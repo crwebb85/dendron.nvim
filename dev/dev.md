@@ -31,7 +31,7 @@ git clone {dendron remote}
 - [ ] publish
 
 ```
-lerna publish from-package --ignore-scripts -y
+npm publish --workspaces --ignore-scripts
 git push
 ```
 

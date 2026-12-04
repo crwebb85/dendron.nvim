@@ -1,3 +1,3 @@
 #!/usr/bin/env bash
 
-npx lerna run test --scope @dendronhq/plugin-core 2>&1
+npm test --workspace=@dendronhq/plugin-core 2>&1

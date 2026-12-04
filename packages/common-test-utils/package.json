@@ -24,13 +24,13 @@
     "clean": "rimraf lib && rimraf coverage",
     "format": "echo nop",
     "lint": "echo stub",
-    "prepublishOnly": "yarn build",
-    "prebuild": "yarn clean && yarn format && yarn lint && echo Using TypeScript && tsc --version",
-    "build": "yarn compile",
-    "buildCI": "yarn compile",
+    "prepublishOnly": "npm run build",
+    "prebuild": "npm run clean && npm run format && npm run lint && echo Using TypeScript && tsc --version",
+    "build": "npm run compile",
+    "buildCI": "npm run compile",
     "compile": "tsc -p tsconfig.json ",
     "coverage": "echo 0 ",
-    "watch": "yarn compile --watch"
+    "watch": "npm run compile -- --watch"
   },
   "devDependencies": {
     "@types/fs-extra": "^9.0.1",

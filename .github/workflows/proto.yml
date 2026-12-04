@@ -20,7 +20,6 @@ jobs:
         run: |
           node --version
           npm --version
-          yarn --version
 
       - name: Configure Git user
         run: |
@@ -36,10 +35,10 @@ jobs:
           node-version: 16.x
 
       - name: Yarn Setup
-        run: yarn setup
+        run: npm run setup
 
       - name: Set Up Yarn Local Registry
-        run: yarn config set registry http://localhost:4873
+        run: npm config set registry http://localhost:4873
 
       - name: Set Up NPM Local Registry
         run: npm set registry http://localhost:4873/
@@ -54,7 +53,7 @@ jobs:
 
       - name: Build the VSIX
         run: |
-          yarn build:patch:local:ci
+          npm run build:patch:local:ci
 
       - name: Check for VSIX
         run: |

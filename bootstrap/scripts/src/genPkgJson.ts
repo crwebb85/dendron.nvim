@@ -83,7 +83,7 @@ const addHuskyConfig = ({
 }) => {
   pkgJson.husky = {
     hooks: {
-      "pre-commit": "lint-staged && yarn hooks:pre-commit",
+      "pre-commit": "lint-staged && npm run hooks:pre-commit",
     },
   };
   if (root !== ".") {

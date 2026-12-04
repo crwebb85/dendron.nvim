@@ -76,7 +76,7 @@ const genTaskJSON = (opts: GenConfigOpts) => {
     config.tasks = config.tasks.concat([
       {
         label: "test:watch",
-        command: "yarn test:watch ${relativeFile} -u",
+        command: "npm run test:watch -- ${relativeFile} -u",
         type: "shell",
         problemMatcher: [],
         options: { env: { LOG_DST: "../../logs/" + pkgName + ".log" } },

@@ -17,11 +17,11 @@
     "export": "npm run build && next export",
     "build:sitemap:ts": "tsc -p tsconfig.sitemap.json && mv dist/scripts/sitemap.js . ",
     "build:sitemap": "next-sitemap --config sitemap.js",
-    "clean": "yarn rimraf public data out",
+    "clean": "npm run rimraf -- public data out",
     "copy:robotstxt": "npx cpx assets/robots.txt public/",
     "rimraf": "npx rimraf",
     "test": "NODE_ENV=test playwright test",
-    "test:skipbuild": "SKIP_BUILD=1 yarn test"
+    "test:skipbuild": "SKIP_BUILD=1 npm run test"
   },
   "dependencies": {
     "@dendronhq/common-all": "^0.124.0",

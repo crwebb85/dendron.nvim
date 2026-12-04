@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Utility functions for installing lerna packages
+# Utility functions for installing workspace packages
 
 function run() {
     cmd=$@
@@ -17,11 +17,11 @@ function install() {
     fi
     echo "install, args: $package $scope"
     if [ $scope ]; then
-        suffix="--scope $scope"
+        suffix="--workspace=$scope"
     fi
-    cmd="lerna add $package"
+    cmd="npm install $package"
     run $cmd $suffix
-    cmd="lerna add -D @types/$package"
+    cmd="npm install --save-dev @types/$package"
     run $cmd $suffix
 }
 

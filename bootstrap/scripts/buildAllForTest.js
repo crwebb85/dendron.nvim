@@ -14,32 +14,32 @@ const $ = (cmd) => {
 const TEST_NEXT_TEMPLATE = process.env.TEST_NEXT_TEMPLATE;
 
 console.log("build all...");
-$(`npx lerna run buildCI --scope @dendronhq/common-all`);
+$(`npm run buildCI --workspace=@dendronhq/common-all`);
 $(
-  `npx lerna run build --parallel --scope "@dendronhq/{unified,common-server}"`
+  `npm run build --workspace=@dendronhq/unified --workspace=@dendronhq/common-server`
 );
-$(`npx lerna run buildCI --scope @dendronhq/dendron-viz `);
-$(`npx lerna run buildCI --scope @dendronhq/engine-server `);
-$(`npx lerna run buildCI --scope @dendronhq/pods-core `);
+$(`npm run buildCI --workspace=@dendronhq/dendron-viz`);
+$(`npm run buildCI --workspace=@dendronhq/engine-server`);
+$(`npm run buildCI --workspace=@dendronhq/pods-core`);
 if (TEST_NEXT_TEMPLATE) {
   $(
-    `npx lerna run buildCI --parallel --scope "@dendronhq/{common-test-utils,api-server,common-assets}"`
+    `npm run buildCI --workspace=@dendronhq/common-test-utils --workspace=@dendronhq/api-server --workspace=@dendronhq/common-assets`
   );
 } else {
   $(
-    `npx lerna run buildCI --parallel --scope "@dendronhq/{common-test-utils,api-server}"`
+    `npm run buildCI --workspace=@dendronhq/common-test-utils --workspace=@dendronhq/api-server`
   );
 }
 $(
-  `npx lerna run buildCI --parallel --scope "@dendronhq/{common-frontend,dendron-cli}"`
+  `npm run buildCI --workspace=@dendronhq/common-frontend --workspace=@dendronhq/dendron-cli`
 );
 
-$(`npx lerna run buildCI --scope "@dendronhq/engine-test-utils"`);
+$(`npm run buildCI --workspace=@dendronhq/engine-test-utils`);
 
-$(`npx lerna run buildCI --scope "@dendronhq/plugin-core"`);
+$(`npm run buildCI --workspace=@dendronhq/plugin-core`);
 
 if (TEST_NEXT_TEMPLATE) {
-  $(`npx lerna run build --scope "@dendronhq/dendron-plugin-views"`);
-  $(`npx yarn dendron dev sync_assets --fast`);
+  $(`npm run build --workspace=@dendronhq/dendron-plugin-views`);
+  $(`npm run dendron -- dev sync_assets --fast`);
 }
 console.log("done");

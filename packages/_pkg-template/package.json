@@ -23,15 +23,14 @@
   "types": "lib/index.d.ts",
   "scripts": {
     "clean": "rimraf lib && rimraf coverage",
-    "prepublishOnly": "yarn build",
-    "prebuild": "yarn clean",
-    "build": "yarn compile",
-    "buildCI": "yarn compile",
+    "prepublishOnly": "npm run build",
+    "prebuild": "npm run clean",
+    "build": "npm run compile",
+    "buildCI": "npm run compile",
     "compile": "tsc -p tsconfig.build.json",
-    "watch": "yarn compile --watch"
+    "watch": "npm run compile -- --watch"
   },
-  "dependencies": {
-  },
+  "dependencies": {},
   "devDependencies": {
     "rimraf": "^2.6.2"
   },

@@ -30,7 +30,7 @@ import { CLIAnalyticsUtils, setupEngine } from "..";
 import {
   BuildUtils,
   ExtensionType,
-  LernaUtils,
+  NpmUtils,
   PublishEndpoint,
   SemverVersion,
 } from "../utils/build";
@@ -336,7 +336,7 @@ export class DevCLICommand extends CLICommand<CommandOpts, CommandOutput> {
           }
           try {
             this.setEndpoint(opts.publishEndpoint);
-            await LernaUtils.publishVersion(opts.publishEndpoint);
+            await NpmUtils.publishVersion(opts.publishEndpoint);
           } finally {
             if (opts.publishEndpoint === PublishEndpoint.LOCAL) {
               BuildUtils.setRegRemote();
@@ -417,7 +417,7 @@ export class DevCLICommand extends CLICommand<CommandOpts, CommandOutput> {
 
   async bumpVersion(opts: BumpVersionOpts) {
     this.print("bump version...");
-    LernaUtils.bumpVersion(opts.upgradeType);
+    NpmUtils.bumpVersion(opts.upgradeType);
   }
 
   async build(opts: BuildCmdOpts) {
@@ -450,7 +450,7 @@ export class DevCLICommand extends CLICommand<CommandOpts, CommandOutput> {
     this.bumpVersion(opts);
 
     this.print("publish version...");
-    await LernaUtils.publishVersion(opts.publishEndpoint);
+    await NpmUtils.publishVersion(opts.publishEndpoint);
 
     this.print("sync assets...");
     await this.syncAssets(opts);
@@ -511,7 +511,7 @@ export class DevCLICommand extends CLICommand<CommandOpts, CommandOutput> {
 
   syncTutorial() {
     const dendronSiteVaultPath = path.join(
-      BuildUtils.getLernaRoot(),
+      BuildUtils.getNpmRoot(),
       "docs",
       "seeds",
       "dendron.dendron-site",

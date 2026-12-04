@@ -9,7 +9,7 @@ const fs = require("fs");
 const path = require("path");
 
 function rootCheck(root) {
-  return fileCheck(path.join(root, "lerna.json"));
+  return fileCheck(path.join(root, "package-lock.json"));
 }
 
 function fileCheck(fpath) {

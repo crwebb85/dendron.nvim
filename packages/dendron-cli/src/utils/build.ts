@@ -1,6 +1,6 @@
 /* eslint-disable no-console */
 import { DendronError, error2PlainObject } from "@dendronhq/common-all";
-import { createLogger, findUpTo } from "@dendronhq/common-server";
+import { createLogger } from "@dendronhq/common-server";
 import execa from "execa";
 import fs from "fs-extra";
 import _ from "lodash";
@@ -58,9 +58,11 @@ const $$ = (
   return out;
 };
 
-export class LernaUtils {
+export class NpmUtils {
   static bumpVersion(version: SemverVersion) {
-    $(`lerna version ${version} --no-git-tag-version`);
+    $(
+      `npm version ${version} --no-git-tag-version --workspaces --include-workspace-root`
+    );
     $(`git add .`);
     $(`git commit -m "chore: publish ${version}"`);
   }
@@ -70,38 +72,45 @@ export class LernaUtils {
       endpoint === PublishEndpoint.LOCAL
         ? LOCAL_NPM_ENDPOINT
         : REMOTE_NPM_ENDPOINT;
-    await $$(`lerna publish from-package --ignore-scripts --registry ${url}`);
+    await $$(`npm publish --workspaces --ignore-scripts --registry ${url}`);
     $(`node bootstrap/scripts/genMeta.js`);
   }
 }
 
 export class BuildUtils {
-  static getLernaRoot() {
-    const maybeRoot = findUpTo({
-      base: process.cwd(),
-      fname: "lerna.json",
-      returnDirPath: true,
-      maxLvl: 4,
-    });
-    if (!maybeRoot) {
-      throw new DendronError({
-        message: `no lerna root found from ${process.cwd()}`,
-      });
+  static getNpmRoot() {
+    let current = process.cwd();
+    for (let depth = 0; depth <= 4; depth += 1) {
+      const packageJsonPath = path.join(current, "package.json");
+      if (fs.existsSync(packageJsonPath)) {
+        const packageJson = fs.readJSONSync(packageJsonPath);
+        if (Array.isArray(packageJson.workspaces)) {
+          return current;
+        }
+      }
+
+      const parent = path.dirname(current);
+      if (parent === current) {
+        break;
+      }
+      current = parent;
     }
-    return maybeRoot;
+    throw new DendronError({
+      message: `no npm project root found from ${process.cwd()}`,
+    });
   }
 
   static getCurrentVersion(): string {
-    return fs.readJSONSync(path.join(this.getLernaRoot(), "lerna.json"))
+    return fs.readJSONSync(path.join(this.getNpmRoot(), "package.json"))
       .version;
   }
 
   static getPluginRootPath() {
-    return path.join(this.getLernaRoot(), "packages", "plugin-core");
+    return path.join(this.getNpmRoot(), "packages", "plugin-core");
   }
 
   static getPluginViewsRootPath() {
-    return path.join(this.getLernaRoot(), "packages", "dendron-plugin-views");
+    return path.join(this.getNpmRoot(), "packages", "dendron-plugin-views");
   }
 
   static getPkgMeta({ pkgPath }: { pkgPath: string }) {
@@ -114,13 +123,11 @@ export class BuildUtils {
   }
 
   static setRegLocal() {
-    $(`yarn config set registry ${LOCAL_NPM_ENDPOINT}`);
-    $(`npm set registry ${LOCAL_NPM_ENDPOINT}`);
+    $(`npm config set registry ${LOCAL_NPM_ENDPOINT}`);
   }
 
   static setRegRemote() {
-    $(`yarn config set registry ${REMOTE_NPM_ENDPOINT}`);
-    $(`npm set registry ${REMOTE_NPM_ENDPOINT}`);
+    $(`npm config set registry ${REMOTE_NPM_ENDPOINT}`);
   }
 
   static genNextVersion(opts: {
@@ -132,13 +139,13 @@ export class BuildUtils {
 
   static buildPluginViews() {
     const root = this.getPluginViewsRootPath();
-    $(`yarn build:prod`, { cwd: root });
+    $(`npm run build:prod`, { cwd: root });
   }
 
   static installPluginDependencies() {
     // remove root package.json before installing locally
-    fs.removeSync(path.join(this.getLernaRoot(), "package.json"));
-    return $(`yarn install --no-lockfile --update-checksums`, {
+    fs.removeSync(path.join(this.getNpmRoot(), "package.json"));
+    return $(`npm install --no-package-lock`, {
       cwd: this.getPluginRootPath(),
     });
   }
@@ -162,7 +169,7 @@ export class BuildUtils {
     quiet?: boolean;
     skipSentry?: boolean;
   }) {
-    await $$(`yarn build:prod`, {
+    await $$(`npm run build:prod`, {
       cwd: this.getPluginRootPath(),
       env: skipSentry ? { SKIP_SENTRY: "true" } : {},
       quiet,
@@ -189,9 +196,9 @@ export class BuildUtils {
     };
 
     if (extensionTarget) {
-      await $$(`vsce package --yarn --target ${extensionTarget}`, execOpts);
+      await $$(`vsce package --target ${extensionTarget}`, execOpts);
     } else {
-      await $$(`vsce package --yarn`, execOpts);
+      await $$(`vsce package`, execOpts);
     }
   }
 
@@ -304,7 +311,7 @@ export class BuildUtils {
    * @throws Error if typecheck is not successful
    */
   static runTypeCheck() {
-    $("yarn lerna:typecheck", { cwd: this.getLernaRoot() });
+    $("npm run typecheck", { cwd: this.getNpmRoot() });
   }
 
   static async sleep(ms: number) {
@@ -355,7 +362,7 @@ export class BuildUtils {
   static async syncStaticAssets() {
     // all assets are stored here
     const commonAssetsRoot = path.join(
-      this.getLernaRoot(),
+      this.getNpmRoot(),
       "packages",
       "common-assets"
     );
@@ -367,7 +374,7 @@ export class BuildUtils {
     const pluginAssetPath = path.join(this.getPluginRootPath(), "assets");
     const pluginStaticPath = path.join(pluginAssetPath, "static");
     const pluginViewsRoot = path.join(
-      this.getLernaRoot(),
+      this.getNpmRoot(),
       "packages",
       "dendron-plugin-views"
     );
@@ -415,14 +422,14 @@ export class BuildUtils {
   static async syncStaticAssetsToNextjsTemplate() {
     // all assets are stored here
     const commonAssetsRoot = path.join(
-      this.getLernaRoot(),
+      this.getNpmRoot(),
       "packages",
       "common-assets"
     );
 
     // destination for assets
     const templatePath = path.join(
-      this.getLernaRoot(),
+      this.getNpmRoot(),
       "packages",
       "nextjs-template"
     );

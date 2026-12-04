@@ -109,32 +109,32 @@ const frontendStandaloneDependencies = [
   DEPENDENCIES.COMMON_ALL,
 ];
 
-function generateBootstrapScript({ scope, group, standalone }) {
-  const standaloneSection = `
-lerna bootstrap --scope ${standalone}
-`;
-
+function generateBootstrapScript({ group }) {
   const script = `
 #!/usr/bin/env sh
 
-${standalone ? standaloneSection : ""}
-
-lerna bootstrap --scope ${scope}
+npm install
 `;
   writeScript(`./scripts/bootstrap-${group}.sh`, script);
 }
 
 function generateBuildScript({ scope, group, standalone }) {
-  const standaloneSection = `
-lerna run build --parallel --scope ${standalone}
-`;
+  const workspaceArgs = scope
+    .split(" --scope ")
+    .map((name) => `--workspace=${name}`)
+    .join(" ");
+  const standaloneArgs = standalone
+    ? standalone
+        .split(" --scope ")
+        .map((name) => `--workspace=${name}`)
+        .join(" ")
+    : undefined;
 
   const script = `
 #!/usr/bin/env sh
 
-${standalone ? standaloneSection : ""}
-
-lerna run build --parallel  --scope ${scope}
+${standaloneArgs ? `npm run build ${standaloneArgs}\n` : ""}
+npm run build ${workspaceArgs}
 `;
   writeScript(`./scripts/build-${group}.sh`, script);
 }
@@ -176,7 +176,10 @@ function generateScript({
 ${lines
   .map(
     // eslint-disable-next-line prefer-template
-    (l) => prefix + l.map((ent) => ent.name).join(" --scope ") + ` ${suffix}`
+    (l) =>
+      prefix +
+      l.map((ent) => ent.name).join(" --workspace=") +
+      ` ${suffix}`
   )
   .join("\n")}
 `;
@@ -184,9 +187,13 @@ ${lines
 }
 
 function generateWatchScript({ scope, group }) {
+  const workspaceArgs = scope
+    .split(" --scope ")
+    .map((name) => `--workspace=${name}`)
+    .join(" ");
   const script = `
 #!/usr/bin/env sh
-lerna run watch --parallel --scope ${scope}
+npm run watch ${workspaceArgs}
   `;
   writeScript(`./scripts/watch-${group}.sh`, script);
 }
@@ -202,26 +209,30 @@ function writeScript(scriptPath, script) {
 function generateScraperScripts() {
   const scope = scraperDependencies.join(" --scope ");
   const group = "scraper";
-  let script = `
+  const workspaceArgs = scope
+    .split(" --scope ")
+    .map((name) => `--workspace=${name}`)
+    .join(" ");
+  const bootstrapScript = `
 #!/usr/bin/env sh
 
 # need to use production version, otherwise file size exceeds zip limit of lambda
-lerna bootstrap --scope ${scope}
+npm install ${workspaceArgs} --omit=dev
 `;
-  writeScript(`./scripts/bootstrap-${group}.sh`, script);
+  writeScript(`./scripts/bootstrap-${group}.sh`, bootstrapScript);
 
-  script = `
+  const buildScript = `
 #!/usr/bin/env sh
 
-lerna run build --parallel  --scope ${scope}
+npm run build ${workspaceArgs}
 `;
-  writeScript(`./scripts/build-${group}.sh`, script);
+  writeScript(`./scripts/build-${group}.sh`, buildScript);
 
-  script = `
+  const watchScript = `
 #!/usr/bin/env sh
-lerna run watch --parallel --scope ${scope}`;
+npm run watch ${workspaceArgs}`;
 
-  writeScript(`./scripts/watch-${group}.sh`, script);
+  writeScript(`./scripts/watch-${group}.sh`, watchScript);
 }
 
 function generateBackendFrontendScripts() {
@@ -247,10 +258,10 @@ function generateBackendScripts() {
   const scope = backendDependencies.join(" --scope ");
 
   // bootstrap prod
-  prefix = "lerna bootstrap --scope ";
+  prefix = "npm install --workspace=";
   const bootstrapScriptProd = generateScript({
     prefix,
-    suffix: " -- --production",
+    suffix: " --omit=dev",
     scope: backendDependenciesv2,
     ignorePhase: true,
     appendPast: false,
@@ -258,7 +269,7 @@ function generateBackendScripts() {
   writeScript("./scripts/bootstrap-backend-prod.sh", bootstrapScriptProd);
 
   // bootstrap init
-  prefix = "lerna bootstrap --scope ";
+  prefix = "npm install --workspace=";
   const bootstrapScript = generateScript({
     prefix,
     scope: backendDependenciesv2,
@@ -268,7 +279,7 @@ function generateBackendScripts() {
   writeScript("./scripts/bootstrap-backend.sh", bootstrapScript);
 
   // build dev
-  prefix = "lerna run build --parallel --scope ";
+  prefix = "npm run build --workspace=";
   const buildBackendScript = generateScript({
     prefix,
     scope: backendDependenciesv2,
@@ -277,7 +288,7 @@ function generateBackendScripts() {
   writeScript("./scripts/build-backend.sh", buildBackendScript);
 
   // watch script
-  prefix = "lerna run watch --parallel --scope ";
+  prefix = "npm run watch --workspace=";
   const watchBackendScript = generateScript({
     prefix,
     scope: backendDependenciesv2,

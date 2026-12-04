@@ -3,7 +3,6 @@ node_modules
 /out/
 /logs/
 /build
-lerna-debug.log
 local
 vendor
 dendron.code-workspace
@@ -15,7 +14,7 @@ packages/pods-core/lib/index.d.ts
 packages/common-server/src/proto.ts
 .dendron.*
 meta.json
-yarn-error.*
+npm-debug.log*
 proto.ts
 packages/common-server/proto/amplify.ts
 unpublish.sh

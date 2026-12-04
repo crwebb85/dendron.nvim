@@ -29,8 +29,8 @@ _setup_node_version(){
   # We need to source verification of NVM due to subshell issue mentioned above.
   source_robust "${DENDRON_MONOREPO:?}"/shell/_verify_nvm_source_me.sh
 
-  # There is an issue with node 17+ and `yarn setup` that causes an error.
-  # Node 16 is the latest version that works with `yarn setup` with
+  # There is an issue with node 17+ and the Dendron setup that causes an error.
+  # Node 16 is the latest version that works with the current setup with
   # current dendron setup.
   #
   # Another option to try is to use later node version with:
@@ -45,16 +45,10 @@ _setup_node_version(){
 main_impl(){
   eae _setup_node_version
 
-  eae npm install -g yarn
-  eae npm install -g lerna
-
   eae cd "${DENDRON_MONOREPO:?}"
 
-  echo "install workspace dependencies..."
-  eae yarn
-
-  echo "install package dependencies..."
-  eae yarn setup
+  echo "install project dependencies and build packages..."
+  eae npm run setup
 }
 
 main() {
@@ -63,7 +57,7 @@ main() {
   eae "${DENDRON_MONOREPO:?}"/shell/_verify_env_variables.sh
   eae "${DENDRON_MONOREPO:?}"/shell/_verify_node_version.sh
   eae "${DENDRON_MONOREPO:?}"/shell/_verify_npm.sh
-  eae "${DENDRON_MONOREPO:?}"/shell/_verify_yarn.sh
+  eae "${DENDRON_MONOREPO:?}"/shell/_verify_npm.sh
 
   main_impl
 

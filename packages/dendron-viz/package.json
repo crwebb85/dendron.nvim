@@ -23,13 +23,13 @@
   "types": "lib/index.d.ts",
   "scripts": {
     "clean": "rimraf lib && rimraf coverage",
-    "prepublishOnly": "yarn build",
-    "prebuild": "yarn clean",
-    "build": "yarn copyNonTSFiles && yarn compile",
-    "buildCI": "yarn copyNonTSFiles && yarn compile",
+    "prepublishOnly": "npm run build",
+    "prebuild": "npm run clean",
+    "build": "npm run copyNonTSFiles && npm run compile",
+    "buildCI": "npm run copyNonTSFiles && npm run compile",
     "copyNonTSFiles": "node ./ensureDir && node copy",
     "compile": "tsc -p tsconfig.build.json",
-    "watch": "yarn copyNonTSFiles && yarn compile --watch"
+    "watch": "npm run copyNonTSFiles && npm run compile -- --watch"
   },
   "dependencies": {
     "@dendronhq/common-all": "^0.124.0",

@@ -20,7 +20,7 @@
     "analyze": "size-limit --why",
     "storybook": "start-storybook -s ./public -p 6006",
     "build-storybook": "build-storybook -s ./public",
-    "deploy-storybook": "yarn build && yarn build-storybook",
+    "deploy-storybook": "npm run build && npm run build-storybook",
     "format": "echo nop"
   },
   "peerDependencies": {

@@ -25,17 +25,17 @@
     "clean": "rimraf lib && rimraf coverage",
     "format": "echo nop",
     "lint": "echo stub",
-    "prepublishOnly": "yarn build",
-    "prebuild": "yarn clean && yarn format && yarn lint && echo Using TypeScript && tsc --version",
-    "build": "yarn compile",
-    "buildCI": "yarn compile",
+    "prepublishOnly": "npm run build",
+    "prebuild": "npm run clean && npm run format && npm run lint && echo Using TypeScript && tsc --version",
+    "build": "npm run compile",
+    "buildCI": "npm run compile",
     "compile": "tsc -p tsconfig.build.json ",
-    "watch": "yarn compile --watch"
+    "watch": "npm run compile -- --watch"
   },
   "dependencies": {
     "@aws-amplify/core": "^4.0.2",
     "@dendronhq/common-all": "^0.124.0",
-    "@reduxjs/toolkit": "^1.5.1",
+    "@reduxjs/toolkit": "1.7.2",
     "lodash": "^4.17.20",
     "querystring": "^0.2.1",
     "react": "^17.0.2",

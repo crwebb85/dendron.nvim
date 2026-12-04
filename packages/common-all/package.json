@@ -25,12 +25,12 @@
     "clean": "rimraf lib && rimraf coverage",
     "format": "echo nop",
     "lint": "echo stub",
-    "prepublishOnly": "yarn build",
-    "prebuild": "yarn clean && yarn format && yarn lint && echo Using TypeScript && tsc --version",
-    "build": "yarn compile",
-    "buildCI": "yarn compile",
+    "prepublishOnly": "npm run build",
+    "prebuild": "npm run clean && npm run format && npm run lint && echo Using TypeScript && tsc --version",
+    "build": "npm run compile",
+    "buildCI": "npm run compile",
     "compile": "tsc -p tsconfig.build.json ",
-    "watch": "yarn compile --watch"
+    "watch": "npm run compile -- --watch"
   },
   "dependencies": {
     "@swc/helpers": "^0.3.2",
@@ -46,7 +46,7 @@
     "luxon": "^1.25.0",
     "minimatch": "5.1.0",
     "nanoid": "^3.1.23",
-    "neverthrow": "^5.0.0",
+    "neverthrow": "5.0.0",
     "normalize-path": "^3.0.0",
     "qs": "^6.10.1",
     "semver": "^7.3.2",

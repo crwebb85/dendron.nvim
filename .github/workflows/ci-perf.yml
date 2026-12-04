@@ -38,7 +38,6 @@ jobs:
           ${{ matrix.env }}
           node --version
           npm --version
-          yarn --version
 
       - name: Checkout source
         uses: actions/checkout@v3
@@ -46,8 +45,8 @@ jobs:
       - uses: actions/setup-node@v3
         with:
           node-version: "${{ matrix.node-version }}"
-          cache: "yarn"
-          cache-dependency-path: yarn.lock
+          cache: "npm"
+          cache-dependency-path: package-lock.json
 
       - name: Restore typescript lib cache
         uses: actions/cache@v3
@@ -55,20 +54,20 @@ jobs:
         with:
           path: |
             packages/*/lib/*
-          key: ${{ runner.os }}-${{ hashFiles('yarn.lock') }}-${{ env.BINARY_CACHE_INDEX }}
+          key: ${{ runner.os }}-${{ hashFiles('package-lock.json') }}-${{ env.BINARY_CACHE_INDEX }}
           restore-keys: |
-            ${{ runner.os }}-yarn-${{ env.BINARY_CACHE_INDEX }}
+            ${{ runner.os }}-npm-${{ env.BINARY_CACHE_INDEX }}
 
       - name: Bootstrap
-        run: yarn bootstrap:bootstrap
+        run: npm run bootstrap:bootstrap
         shell: bash
 
       - name: Build
-        run: yarn bootstrap:buildCI
+        run: npm run bootstrap:buildCI
         shell: bash
 
       - name: Typecheck
-        run: yarn lerna:typecheck
+        run: npm run typecheck
         shell: bash
 
       - name: Start Xvfb
@@ -82,5 +81,5 @@ jobs:
           AIRTABLE_BASE_ID: ${{ secrets.AIRTABLE_BASE_ID }}
           GITHUB_SHA: $GITHUB_SHA
           GITHUB_REF: $GITHUB_REF
-        run: yarn ci:test:plugin-perf
+        run: npm run ci:test:plugin-perf
         timeout-minutes: 30

@@ -9,7 +9,7 @@ import {
   DevCLICommand,
   DevCLICommandOpts,
   DevCommands,
-  LernaUtils,
+  NpmUtils,
   PublishEndpoint,
   SemverVersion,
 } from "@dendronhq/dendron-cli";
@@ -33,9 +33,9 @@ describe("build", () => {
   test.skip("ok, build local", async () => {
     await runEngineTestV5(
       async () => {
-        // stub lerna.json
+        // stub the npm workspace manifest used to locate the project root
         const root = tmpDir().name;
-        fs.writeJsonSync(path.join(root, "lerna.json"), { version: "1.0.0" });
+        fs.writeJsonSync(path.join(root, "package.json"), { workspaces: [] });
         stub(process, "cwd").returns(root);
 
         const prepPublishLocalStub = stub(
@@ -44,8 +44,8 @@ describe("build", () => {
         ).returns(undefined);
 
         const typecheckStub = stub(BuildUtils, "runTypeCheck").returns();
-        const bumpVersionStub = stub(LernaUtils, "bumpVersion").returns();
-        const publishVersionStub = stub(LernaUtils, "publishVersion").returns(
+        const bumpVersionStub = stub(NpmUtils, "bumpVersion").returns();
+        const publishVersionStub = stub(NpmUtils, "publishVersion").returns(
           Promise.resolve()
         );
         const buildPluginViewsStub = stub(

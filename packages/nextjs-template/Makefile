@@ -1,5 +1,5 @@
 build:
-	yarn export
+	npm run export
 
 proto:
 	cd out && python -m http.server

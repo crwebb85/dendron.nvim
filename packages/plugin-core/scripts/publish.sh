@@ -3,7 +3,6 @@
 export OVSX_PAT=`cat $HOME/.ovsx`
 
 # echo "upgrade version..."
-# yarn version --patch
 
 # echo "publish..."
 # vsce package

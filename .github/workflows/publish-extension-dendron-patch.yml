@@ -21,7 +21,6 @@ jobs:
         run: |
           node --version
           npm --version
-          yarn --version
 
       - name: Configure Git user
         run: |
@@ -50,10 +49,10 @@ jobs:
           echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > .npmrc
 
       - name: Yarn Setup
-        run: yarn setup
+        run: npm run setup
 
       - name: Update schema file
-        run: yarn gen:data
+        run: npm run gen:data
 
       - name: Build the VSIX and Publish to NPM Registry
         env:
@@ -64,7 +63,7 @@ jobs:
         run: |
           echo "VSIX_FILE_NAME=dendron-${{ env.DENDRON_RELEASE_VERSION }}.vsix" >> $GITHUB_ENV
           echo "VSIX_RELATIVE_PATH=./packages/plugin-core/dendron-${{ env.DENDRON_RELEASE_VERSION }}.vsix" >> $GITHUB_ENV
-          yarn build:patch:remote:ci
+          npm run build:patch:remote:ci
 
       - name: Upload VSIX Artifact
         uses: actions/upload-artifact@v2
@@ -80,13 +79,13 @@ jobs:
         env:
           VSCE_PAT: ${{ secrets.VSCODE_PUBLISH_PWD }}
         working-directory: ./packages/plugin-core
-        run: yarn deploy:vscode:vsix ${{ env.VSIX_FILE_NAME }}
+        run: npm run deploy:vscode:vsix -- ${{ env.VSIX_FILE_NAME }}
 
       - name: Publish to Open VSX Marketplace
         env:
           OVSX_PAT: ${{ secrets.VSCODIUM_PUBLISH_PWD }}
         working-directory: ./packages/plugin-core
-        run: yarn deploy:ovsx:vsix ${{ env.VSIX_FILE_NAME }}
+        run: npm run deploy:ovsx:vsix -- ${{ env.VSIX_FILE_NAME }}
 
       - name: Tag Release on Github
         if: success() || failure()

@@ -2,8 +2,8 @@
 
 echo "sync client assets..."
 pushd ../common-assets
-yarn  --ignore-lockfile
-yarn build
+npm install --legacy-peer-deps --workspace=@dendronhq/common-assets
+npm run build --workspace=@dendronhq/common-assets
 rsync -avq out/ ../plugin-core/assets/static/ --delete
 rsync -avq assets/js ../plugin-core/assets/static/
 popd

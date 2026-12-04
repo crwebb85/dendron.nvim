@@ -26,7 +26,6 @@ jobs:
         run: |
           node --version
           npm --version
-          yarn --version
 
       - name: Configure Git user
         run: |
@@ -42,13 +41,13 @@ jobs:
           node-version: 16.x
 
       - name: Yarn Setup
-        run: yarn setup
+        run: npm run setup
 
       - name: Update schema file
-        run: yarn gen:data
+        run: npm run gen:data
 
       - name: Set Up Yarn Local Registry
-        run: yarn config set registry http://localhost:4873
+        run: npm config set registry http://localhost:4873
 
       - name: Set Up NPM Local Registry
         run: npm set registry http://localhost:4873/
@@ -63,7 +62,7 @@ jobs:
 
       - name: Build the VSIX
         run: |
-          yarn build:patch:local:ci:nightly
+          npm run build:patch:local:ci:nightly
 
       - name: Check for VSIX
         run: |
@@ -89,10 +88,10 @@ jobs:
         env:
           VSCE_PAT: ${{ secrets.VSCODE_PUBLISH_PWD }}
         working-directory: ./packages/plugin-core
-        run: yarn deploy:vscode:vsix ${{ env.VSIX_FILE_NAME }}
+        run: npm run deploy:vscode:vsix -- ${{ env.VSIX_FILE_NAME }}
 
       - name: Publish to Open VSX Marketplace
         env:
           OVSX_PAT: ${{ secrets.VSCODIUM_PUBLISH_PWD }}
         working-directory: ./packages/plugin-core
-        run: yarn deploy:ovsx:vsix ${{ env.VSIX_FILE_NAME }}
+        run: npm run deploy:ovsx:vsix -- ${{ env.VSIX_FILE_NAME }}

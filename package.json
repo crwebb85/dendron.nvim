@@ -1,11 +1,11 @@
 {
   "name": "root",
   "private": true,
+  "version": "0.124.0",
   "engines": {
-    "node": ">=0.14"
+    "node": ">=14"
   },
-  "workspaces": {
-    "packages": [
+  "workspaces": [
       "packages/common-all",
       "packages/common-assets",
       "packages/common-server",
@@ -20,16 +20,18 @@
       "packages/plugin-core",
       "packages/common-frontend",
       "packages/dendron-plugin-views",
-      "packages/unified"
-    ],
-    "nohoist": [
-      "**/@types/mocha",
-      "**/@types/eslint"
-    ]
-  },
+      "packages/unified",
+      "bootstrap/scripts"
+  ],
   "devDependencies": {
     "@typescript-eslint/eslint-plugin": "^5.39.0",
     "@typescript-eslint/parser": "^5.39.0",
+    "@types/babel__core": "7.1.19",
+    "@types/jest": "27.4.0",
+    "@types/klaw": "3.0.3",
+    "@types/linkify-it": "3.0.2",
+    "@types/babel__traverse": "7.14.2",
+    "@types/lodash": "4.14.186",
     "chalk": "^4.1.1",
     "eslint": "^7.32.0",
     "eslint-config-airbnb": "^18.1.0",
@@ -43,20 +45,23 @@
     "execa": "^5.0.0",
     "husky": "^4.2.5",
     "jest": "^28.1.0",
-    "lerna": "^3.19.0",
     "lint-staged": ">=10",
     "lodash": "^4.17.15",
     "madge": "^5.0.1",
+    "neverthrow": "5.0.0",
     "prettier": "^2.0.4",
+    "redux": "4.1.2",
+    "redux-thunk": "2.4.1",
     "standard-version": "^8.0.0",
     "typedoc": "^0.23.14",
-    "typedoc-plugin-markdown": "^3.13.6",
+    "typedoc-plugin-markdown": "3.13.6",
     "verdaccio": "^5.1.3",
     "verdaccio-auth-memory": "^10.0.1",
-    "vsce": "^2.10.0"
+    "vsce": "^2.10.0",
+    "webpack-sources": "3.2.3"
   },
   "scripts": {
-    "setup": "yarn && yarn bootstrap:bootstrap && yarn bootstrap:build && yarn setup:cli",
+    "setup": "npm run bootstrap:bootstrap && npm run bootstrap:build && npm run setup:cli",
     "setup:cli": "./bootstrap/scripts/chmod-cli.js",
     "build:prerelease:local": "cross-env UPGRADE_TYPE=prerelease PUBLISH_ENDPOINT=local ./bootstrap/scripts/buildPatch.sh",
     "build:prerelease:remote": "cross-env UPGRADE_TYPE=prerelease PUBLISH_ENDPOINT=remote ./bootstrap/scripts/buildPatch.sh",
@@ -70,61 +75,56 @@
     "build:minor:local:ci": "cross-env UPGRADE_TYPE=minor PUBLISH_ENDPOINT=local BUILD_ENV=ci USE_IN_MEMORY_REGISTRY=1 ./bootstrap/scripts/buildPatch.sh",
     "build:minor:remote": "cross-env UPGRADE_TYPE=minor PUBLISH_ENDPOINT=remote ./bootstrap/scripts/buildPatch.sh",
     "build:minor:remote:ci": "cross-env UPGRADE_TYPE=minor PUBLISH_ENDPOINT=remote BUILD_ENV=ci ./bootstrap/scripts/buildPatch.sh",
-    "gen:data": "yarn dendron dev generate_json_schema_from_config",
+    "gen:data": "npm run dendron -- dev generate_json_schema_from_config",
     "dendron": "node packages/dendron-cli/lib/bin/dendron-cli.js",
     "cleanup": "./bootstrap/scripts/cleanup.sh",
     "release": "standard-version",
-    "format": "lerna exec --parallel -- yarn format",
+    "format": "npm run format --workspaces --if-present",
     "format:pkg": "prettier --write",
     "lint": "eslint . --ext ts,tsx",
-    "lerna:typecheck": "lerna exec --parallel --ignore @dendronhq/common-assets --ignore @dendronhq/dendron-plugin-views -- tsc -p tsconfig.build.json --noEmit",
-    "bootstrap:bootstrap": "npx yarn --network-timeout 600000 --frozen-lockfile && yarn gen:meta",
+    "typecheck": "node bootstrap/scripts/typecheck.js",
+    "bootstrap:bootstrap": "npm ci --legacy-peer-deps && npm run gen:meta",
     "bootstrap:build": "node bootstrap/scripts/buildAll.js",
     "bootstrap:buildCI": "node bootstrap/scripts/buildAllForTest.js",
-    "bootstrap:build:fast": "yarn bootstrap:build:common-all && yarn bootstrap:build:common-server && yarn bootstrap:build:common-test-utils && yarn bootstrap:build:engine-server &&  yarn bootstrap:build:api-server && yarn bootstrap:build:engine-test-utils && yarn bootstrap:build:dendron-cli && yarn bootstrap:build:plugin-core",
-    "bootstrap:build:": "npx lerna run build --scope",
-    "bootstrap:build:nextjs-template": "yarn bootstrap:build: @dendronhq/nextjs-template",
-    "bootstrap:build:common-all": "yarn bootstrap:build: @dendronhq/common-all",
-    "bootstrap:build:common-frontend": "yarn bootstrap:build: @dendronhq/common-frontend",
-    "bootstrap:build:plugin-core": "yarn bootstrap:build: @dendronhq/plugin-core",
-    "bootstrap:build:common-server": "yarn bootstrap:build: @dendronhq/common-server",
-    "bootstrap:build:common-test-utils": "yarn bootstrap:build: @dendronhq/common-test-utils",
-    "bootstrap:build:engine-server": "yarn bootstrap:build: @dendronhq/engine-server",
-    "bootstrap:build:engine-test-utils": "yarn bootstrap:build: @dendronhq/engine-test-utils",
-    "bootstrap:build:api-server": "yarn bootstrap:build: @dendronhq/api-server",
-    "bootstrap:build:pods-core": "yarn bootstrap:build: @dendronhq/pods-core",
-    "bootstrap:build:dendron-cli": "yarn bootstrap:build: @dendronhq/dendron-cli",
-    "bootstrap:init": "yarn bootstrap:bootstrap && yarn bootstrap:build",
-    "ci:init": "yarn bootstrap:bootstrap && yarn bootstrap:build",
-    "ci:test:cli": "yarn test:cli",
-    "ci:test:plugin": "npx lerna run test --scope @dendronhq/plugin-core --stream",
-    "ci:test:plugin-web": "npx lerna run compile-web --scope @dendronhq/plugin-core && npx lerna run test-in-browser --scope @dendronhq/plugin-core",
-    "ci:test:plugin-perf": "npx lerna run perf-test --scope @dendronhq/plugin-core",
-    "ci:test:template": "yarn --cwd packages/nextjs-template run test",
-    "ci:test:template:docker": "docker run -it --rm --ipc=host -v \"$(pwd):/test\" -u \"$(id -u ${USER}):$(id -g ${USER})\" mcr.microsoft.com/playwright:v1.26.0-focal /bin/bash -c 'cd /test; npx playwright install; yarn ci:test:template $([ \"$0\" = \"/bin/bash\" ] || ([ \"$#\" = 0 ] && echo \"$0\" || echo \"$0 $@\"))'",
-    "template:build": "yarn --cwd packages/nextjs-template run build",
-    "template:export": "yarn --cwd packages/nextjs-template run export",
-    "template:start": "yarn --cwd packages/nextjs-template run start",
-    "watch": "npx lerna exec --scope $pkg -- tsc -p tsconfig.build.json --watch ",
+    "bootstrap:build:fast": "npm run bootstrap:build:common-all && npm run bootstrap:build:common-server && npm run bootstrap:build:common-test-utils && npm run bootstrap:build:engine-server && npm run bootstrap:build:api-server && npm run bootstrap:build:engine-test-utils && npm run bootstrap:build:dendron-cli && npm run bootstrap:build:plugin-core",
+    "bootstrap:build:": "npm run build --workspace",
+    "bootstrap:build:nextjs-template": "npm run build --workspace @dendronhq/nextjs-template",
+    "bootstrap:build:common-all": "npm run build --workspace @dendronhq/common-all",
+    "bootstrap:build:common-frontend": "npm run build --workspace @dendronhq/common-frontend",
+    "bootstrap:build:plugin-core": "npm run build --workspace @dendronhq/plugin-core",
+    "bootstrap:build:common-server": "npm run build --workspace @dendronhq/common-server",
+    "bootstrap:build:common-test-utils": "npm run build --workspace @dendronhq/common-test-utils",
+    "bootstrap:build:engine-server": "npm run build --workspace @dendronhq/engine-server",
+    "bootstrap:build:engine-test-utils": "npm run build --workspace @dendronhq/engine-test-utils",
+    "bootstrap:build:api-server": "npm run build --workspace @dendronhq/api-server",
+    "bootstrap:build:pods-core": "npm run build --workspace @dendronhq/pods-core",
+    "bootstrap:build:dendron-cli": "npm run build --workspace @dendronhq/dendron-cli",
+    "bootstrap:init": "npm run bootstrap:bootstrap && npm run bootstrap:build",
+    "ci:init": "npm run bootstrap:bootstrap && npm run bootstrap:build",
+    "ci:test:cli": "npm run test:cli",
+    "ci:test:plugin": "npm test --workspace @dendronhq/plugin-core",
+    "ci:test:plugin-web": "npm run compile-web --workspace @dendronhq/plugin-core && npm run test-in-browser --workspace @dendronhq/plugin-core",
+    "ci:test:plugin-perf": "npm run perf-test --workspace @dendronhq/plugin-core",
+    "ci:test:template": "npm test --workspace @dendronhq/nextjs-template --",
+    "ci:test:template:docker": "docker run -it --rm --ipc=host -v \"$(pwd):/test\" -u \"$(id -u ${USER}):$(id -g ${USER})\" mcr.microsoft.com/playwright:v1.26.0-focal /bin/bash -c 'cd /test; npx playwright install; npm run ci:test:template -- $([ \"$0\" = \"/bin/bash\" ] || ([ \"$#\" = 0 ] && echo \"$0\" || echo \"$0 $@\"))'",
+    "template:build": "npm run build --workspace @dendronhq/nextjs-template",
+    "template:export": "npm run export --workspace @dendronhq/nextjs-template",
+    "template:start": "npm run start --workspace @dendronhq/nextjs-template",
+    "watch": "npm run watch --workspace=$pkg",
     "hooks:pre-commit": "node ./hooks/pre-commit.js",
     "hooks:pre-push": "node ./hooks/pre-push.js",
     "gen:meta": "node ./bootstrap/scripts/genMeta.js",
     "backend:updateDendronDeps": "node bootstrap/backend/updateDendronhqDeps.js",
     "stash:unstaged": "git stash save -k 'pre-linting-stash'",
     "stash:pop": "git stash && git stash pop stash@{1} && git read-tree stash && git stash drop",
-    "test": "cross-env LOG_LEVEL=error yarn jest",
+    "test": "cross-env LOG_LEVEL=error jest",
     "test:cli": "cross-env LOG_LEVEL=error npx jest --selectProjects non-plugin-tests --forceExit",
-    "test:cli:update-snapshots": "yarn test:cli -u"
+    "test:cli:update-snapshots": "npm run test:cli -- -u"
   },
-  "packages": [
-    "packages/*",
-    "vendor/*"
-  ],
-  "useWorkspaces": false,
   "husky": {
     "hooks": {
-      "pre-commit": "yarn stash:unstaged && lint-staged && yarn hooks:pre-commit && yarn stash:pop",
-      "pre-push": "yarn hooks:pre-push"
+      "pre-commit": "npm run stash:unstaged && lint-staged && npm run hooks:pre-commit && npm run stash:pop",
+      "pre-push": "npm run hooks:pre-push"
     }
   },
   "lint-staged": {
@@ -147,12 +147,16 @@
     "verdaccio-memory": "^10.0.1",
     "webpack": "^5.74.0"
   },
-  "resolutions": {
-    "trim": "0.0.3",
-    "d3-color": "3.1.0"
-  },
   "overrides": {
     "trim": "0.0.3",
-    "d3-color": "3.1.0"
+    "d3-color": "3.1.0",
+    "@babel/core": "7.17.10",
+    "@babel/generator": "7.17.10",
+    "@babel/helpers": "7.17.9",
+    "@babel/parser": "7.17.10",
+    "@babel/template": "7.16.7",
+    "@babel/traverse": "7.17.10",
+    "@babel/types": "7.17.10",
+    "@types/babel__traverse": "7.14.2"
   }
 }

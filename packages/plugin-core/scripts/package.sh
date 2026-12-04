@@ -1,3 +1,3 @@
 #!/bin/bash
-yarn install --no-lockfile 
-vsce package --yarn
+npm install --legacy-peer-deps --no-package-lock
+npx vsce package

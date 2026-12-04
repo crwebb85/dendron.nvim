@@ -8,13 +8,11 @@ function cdvs() {
 }
 
 function setRegLocal() {
-    yarn config set registry http://localhost:4873
-    npm set registry http://localhost:4873/
+    npm config set registry http://localhost:4873/
 }
 
 function setRegRemote() {
-    yarn config set registry https://registry.npmjs.org/
-    npm set registry https://registry.npmjs.org/
+    npm config set registry https://registry.npmjs.org/
 }
 
 function pweb() {

@@ -21,7 +21,7 @@
   "types": "lib/index.d.ts",
   "scripts": {
     "compile": "tsc -p tsconfig.build.json ",
-    "watch": "yarn compile --watch"
+    "watch": "npm run compile -- --watch"
   },
   "dependencies": {
     "execa": "^5.0.0"

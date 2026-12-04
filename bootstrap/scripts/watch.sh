@@ -3,7 +3,7 @@
 # Watch all packages required for building dendron repo
 
 echo "watching..."
-npx lerna run watch --parallel 
+npm run watch --workspaces --if-present
     \ --scope @dendronhq/common-all 
     \ --scope @dendronhq/unified
     \ --scope @dendronhq/common-server 

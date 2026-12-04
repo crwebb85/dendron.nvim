@@ -12,7 +12,7 @@
     },
     {
       "label": "test:watch",
-      "command": "yarn test ${relativeFile} --watch --bail -u",
+      "command": "npm test -- ${relativeFile} --watch --bail -u",
       "type": "shell",
       "problemMatcher": [],
       "options": {

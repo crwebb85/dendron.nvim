@@ -1,7 +1,7 @@
 {
   "skip": { "tag": true },
-  "packageFiles": [{ "filename": "lerna.json", "type": "json" }],
-  "bumpFiles": [{ "filename": "lerna.json", "type": "json" }],
+  "packageFiles": [{ "filename": "package.json", "type": "json" }],
+  "bumpFiles": [{ "filename": "package.json", "type": "json" }],
   "types": [
     { "type": "feat", "section": "Features" },
     { "type": "spike", "section": "Work in Progress" },

@@ -3,10 +3,8 @@ clean:
 	./bootstrap/scripts/cleanup.sh
 
 install:
-	echo "Installing yarn dependencies..."
-	yarn
-	echo "Installing package dependencies..."
-	yarn setup
+	echo "Installing npm dependencies..."
+	npm run setup
 
 watch:
 	echo "Watching for changes..."
@@ -19,15 +17,14 @@ cleanBuild:
 	make setup-nextjs-public-assets
 
 db-gen:
-	cd packages/engine-server && yarn prisma generate
+	cd packages/engine-server && npx prisma generate
 
 start-local-registry:
-	yarn config set registry http://localhost:4873
-	npm set registry http://localhost:4873/
+	npm config set registry http://localhost:4873/
 	npx verdaccio -c ./bootstrap/data/verdaccio/config.yaml
 
 publish-local:
-	lerna publish from-package --ignore-scripts
+	npm publish --workspaces --ignore-scripts --registry http://localhost:4873/
 
 build-plugin:
 	dendron dev prep_plugin && rm package.json
@@ -43,11 +40,11 @@ docs-pull:
 	cd docs && rm generated-api-docs.zip
 
 docs-build:
-	yarn typedoc --plugin typedoc-plugin-markdown --out docs/generated-api-docs --entryPointStrategy packages "packages/{common-all,common-server}" 
+	npx typedoc --plugin typedoc-plugin-markdown --out docs/generated-api-docs --entryPointStrategy packages "packages/{common-all,common-server}"
 
 setup-nextjs-test:
 	cd test-workspace && npx dendron exportPod --podId dendron.nextjs --config "dest=../packages/nextjs-template/"
 
 setup-nextjs-public-assets:
 	cd packages/nextjs-template && curl -LO https://artifacts-prod-artifactb7980f61-19orqnnuurvwy.s3.us-west-2.amazonaws.com/artifacts/dendron-site.zip && unzip dendron-site.zip
-	cd packages/nextjs-template && yarn copy:robotstxt
+	npm run copy:robotstxt --workspace @dendronhq/nextjs-template
