@@ -10,11 +10,10 @@ export function makeResponse<T>(resp: T) {
  */
 export async function asyncLoopOneAtATime<T, R = any>(
   things: T[],
-  cb: (t: T) => Promise<R>
+  cb: (t: T) => Promise<R>,
 ): Promise<R[]> {
   const returnValues: R[] = [];
   for (const thing of things) {
-    // eslint-disable-next-line no-await-in-loop
     returnValues.push(await cb(thing));
   }
   return returnValues;

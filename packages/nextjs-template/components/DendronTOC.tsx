@@ -1,5 +1,5 @@
 import React from "react";
-import { NoteProps } from "@dendronhq/common-all";
+import type { NoteProps } from "@dendronhq/common-all";
 import { Anchor } from "antd";
 import _ from "lodash";
 import type { ComponentProps } from "react";
@@ -24,7 +24,7 @@ export const DendronTOC = ({
 } & ComponentProps<typeof Anchor>) => {
   return (
     <Anchor style={{ zIndex: 1 }} className="dendron-toc" {...rest}>
-      {Object.entries(note?.anchors).map(([key, entry]) => (
+      {Object.entries(note?.anchors ?? {}).map(([key, entry]) => (
         <React.Fragment key={key}>
           {entry?.type === "header" ? (
             <Link

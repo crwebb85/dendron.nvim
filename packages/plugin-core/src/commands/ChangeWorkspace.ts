@@ -1,7 +1,7 @@
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
-import { OpenDialogOptions, window } from "vscode";
+import { type OpenDialogOptions, window } from "vscode";
 import { DENDRON_COMMANDS } from "../constants";
 import { VSCodeUtils } from "../vsCodeUtils";
 import { BasicCommand } from "./base";
@@ -48,7 +48,7 @@ export class ChangeWorkspaceCommand extends BasicCommand<
     const wsType = await WorkspaceUtils.getWorkspaceTypeFromDir(rootDirRaw);
     if (wsType === WorkspaceType.NONE) {
       window.showErrorMessage(
-        `No Dendron workspace found. Please run ${DENDRON_COMMANDS.INIT_WS.title} to create a workspace at ${rootDirRaw}`
+        `No Dendron workspace found. Please run ${DENDRON_COMMANDS.INIT_WS.title} to create a workspace at ${rootDirRaw}`,
       );
       return;
     }

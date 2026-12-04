@@ -1,21 +1,20 @@
-/* eslint-disable func-names */
 import {
   ConfigUtils,
   CONSTANTS,
   DendronError,
   NoteDictsUtils,
   NoteUtils,
-  Position,
+  type Position,
   VaultUtils,
 } from "@dendronhq/common-all";
 import _ from "lodash";
-import { Eat } from "remark-parse";
-import Unified, { Plugin } from "unified";
+import type { Eat } from "remark-parse";
+import Unified, { type Plugin } from "unified";
 import {
   DendronASTDest,
   DendronASTTypes,
-  WikiLinkDataV4,
-  WikiLinkNoteV4,
+  type WikiLinkDataV4,
+  type WikiLinkNoteV4,
 } from "../types";
 import { MDUtilsV5, ProcMode } from "../utilsv5";
 import { addError, getNoteOrError, LinkUtils } from "./utils";
@@ -58,7 +57,7 @@ function normalizeSpaces(link: string) {
 
 const plugin: Plugin<[CompilerOpts?]> = function (
   this: Unified.Processor,
-  opts?: PluginOpts
+  opts?: PluginOpts,
 ) {
   attachParser(this);
   if (this.Compiler != null) {
@@ -99,7 +98,7 @@ function attachCompiler(proc: Unified.Processor, opts?: CompilerOpts) {
         MDUtilsV5.shouldApplyPublishingRules(proc);
       const enableNoteTitleForLink = ConfigUtils.getEnableNoteTitleForLink(
         config,
-        shouldApplyPublishingRules
+        shouldApplyPublishingRules,
       );
 
       if (
@@ -171,7 +170,7 @@ function attachCompiler(proc: Unified.Processor, opts?: CompilerOpts) {
       switch (dest) {
         case DendronASTDest.MD_REGULAR: {
           return `[${aliasToUse}](${copts.prefix || ""}${normalizeSpaces(
-            value
+            value,
           )})`;
         }
         case DendronASTDest.HTML: {
@@ -251,4 +250,4 @@ function attachParser(proc: Unified.Processor) {
 }
 
 export { plugin as wikiLinks };
-export { PluginOpts as WikiLinksOpts };
+export type { PluginOpts as WikiLinksOpts };

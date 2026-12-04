@@ -2,8 +2,8 @@ import { DendronError } from "@dendronhq/common-all";
 import {
   CopyAsFormat,
   getAllCopyAsFormat,
-  JSONV2PodConfig,
-  MarkdownV2PodConfig,
+  type JSONV2PodConfig,
+  type MarkdownV2PodConfig,
   PodExportScope,
   PodV2Types,
 } from "@dendronhq/pods-core";
@@ -12,7 +12,7 @@ import { PodCommandFactory } from "../components/pods/PodCommandFactory";
 import { PodUIControls } from "../components/pods/PodControls";
 import { DENDRON_COMMANDS } from "../constants";
 import { VSCodeUtils } from "../vsCodeUtils";
-import { BasicCommand, CodeCommandInstance } from "./base";
+import { BasicCommand, type CodeCommandInstance } from "./base";
 
 type CommandOutput = void;
 type CommandOpts = CodeCommandInstance;

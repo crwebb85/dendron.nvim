@@ -1,4 +1,4 @@
-import { Disposable } from "./compat";
+import type { Disposable } from "./compat";
 import { EventEmitter as NodeEventEmitter } from "events";
 
 /**

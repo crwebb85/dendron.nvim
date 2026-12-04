@@ -13,14 +13,14 @@ import {
 import { MenuUnfoldOutlined, MenuFoldOutlined } from "@ant-design/icons";
 import _ from "lodash";
 import { useState } from "react";
-import { GraphConfig, GraphConfigItem } from "../utils/graph";
+import type { GraphConfig, GraphConfigItem } from "../utils/graph";
 import AntThemes from "../styles/theme-antd";
 import { useCurrentTheme } from "../hooks";
 import { postVSCodeMessage } from "../utils/vscode";
 import {
   DMessageSource,
   GraphThemeEnum,
-  GraphViewMessage,
+  type GraphViewMessage,
   GraphViewMessageEnum,
 } from "@dendronhq/common-all";
 import { ideHooks, ideSlice } from "@dendronhq/common-frontend";
@@ -146,7 +146,7 @@ const FilterViewStringInput = ({
   nodeCount: number;
 }) => {
   const [updateTimeout, setUpdateTimeout] = useState<NodeJS.Timeout | null>(
-    null
+    null,
   );
 
   // This timeout is designed to maximize filter responsiveness while minimizing hang times
@@ -160,7 +160,7 @@ const FilterViewStringInput = ({
         updateConfigField(fieldKey, newValue);
 
         setUpdateTimeout(null);
-      }, delay)
+      }, delay),
     );
   };
 
@@ -257,7 +257,7 @@ const FilterViewSection = ({
                       disabled={!entry.mutable}
                       defaultValue={(entry.value as number) || 1}
                       onChange={(newValue) => {
-                        updateConfigField(key, newValue);
+                        updateConfigField(key, newValue!);
                         updateGraphDepth(newValue as number);
                       }}
                     />
@@ -269,7 +269,7 @@ const FilterViewSection = ({
                     <Typography>{label}</Typography>
                     <InputNumber
                       value={entry?.value}
-                      onChange={(newValue) => updateConfigField(key, newValue)}
+                      onChange={(newValue) => updateConfigField(key, newValue!)}
                       disabled={!entry?.mutable}
                     />
                   </>
@@ -303,11 +303,11 @@ const RadioButton = ({
   customCSS?: string;
 }) => {
   let singleSelectOptions = Object.keys(GraphThemeEnum).map(
-    (k) => GraphThemeEnum[k as GraphThemeEnum]
+    (k) => GraphThemeEnum[k as GraphThemeEnum],
   );
   if (!customCSS) {
     singleSelectOptions = singleSelectOptions.filter(
-      (option) => option !== GraphThemeEnum.Custom
+      (option) => option !== GraphThemeEnum.Custom,
     );
   }
   const ideDispatch = ideHooks.useIDEAppDispatch();

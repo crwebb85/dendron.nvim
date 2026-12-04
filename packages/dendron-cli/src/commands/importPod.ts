@@ -1,12 +1,21 @@
 import { getAllImportPods, PROMPT } from "@dendronhq/pods-core";
 import yargs from "yargs";
-import { CLICommand, CommandCommonProps } from "./base";
-import { enrichPodArgs, handleConflict, PodCLIOpts, setupPodArgs } from "./pod";
-import { setupEngineArgs, SetupEngineCLIOpts, SetupEngineResp } from "./utils";
+import { CLICommand, type CommandCommonProps } from "./base";
+import {
+  enrichPodArgs,
+  handleConflict,
+  type PodCLIOpts,
+  setupPodArgs,
+} from "./pod";
+import {
+  setupEngineArgs,
+  type SetupEngineCLIOpts,
+  type SetupEngineResp,
+} from "./utils";
 import prompts from "prompts";
 import { DendronError } from "@dendronhq/common-all";
 
-export { CommandCLIOpts as ExportPodCLIOpts };
+export type { CommandCLIOpts as ExportPodCLIOpts };
 
 type CommandCLIOpts = {} & SetupEngineCLIOpts & PodCLIOpts;
 
@@ -15,7 +24,7 @@ type CommandOpts = CommandCLIOpts &
     podClass: any;
     config: any;
     onPrompt?: (
-      arg0?: PROMPT
+      arg0?: PROMPT,
     ) => Promise<string | { title: string } | undefined>;
   } & SetupEngineResp;
 
@@ -39,7 +48,6 @@ export class ImportPodCLICommand extends CLICommand<
   }
 
   async enrichArgs(args: CommandCLIOpts) {
-    this.addArgsToPayload({ podId: args.podId });
     return enrichPodArgs({ pods: getAllImportPods(), podType: "import" })(args);
   }
 
@@ -68,8 +76,7 @@ export class ImportPodCLICommand extends CLICommand<
                     ? true
                     : `Enter either Yes or No`,
               })
-            : // eslint-disable-next-line no-console
-              console.log("Note is already in sync with the google doc");
+            : console.log("Note is already in sync with the google doc");
 
         return resp;
       },

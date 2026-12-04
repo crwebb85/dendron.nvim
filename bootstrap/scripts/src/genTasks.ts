@@ -1,4 +1,3 @@
-/* eslint-disable  no-template-curly-in-string */
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
@@ -11,7 +10,6 @@ const enum PACKAGE {
   "dendron-cli" = "dendron-cli",
   "engine-server" = "engine-server",
   "engine-test-utils" = "engine-test-utils",
-  "generator-dendron" = "generator-dendron",
   "plugin-core" = "plugin-core",
   "pods-core" = "pods-core",
 }
@@ -76,7 +74,7 @@ const genTaskJSON = (opts: GenConfigOpts) => {
     config.tasks = config.tasks.concat([
       {
         label: "test:watch",
-        command: "yarn test:watch ${relativeFile} -u",
+        command: "npm run test:watch -- ${relativeFile} -u",
         type: "shell",
         problemMatcher: [],
         options: { env: { LOG_DST: "../../logs/" + pkgName + ".log" } },
@@ -145,7 +143,7 @@ const overrides = {
 };
 
 async function main() {
-  const blacklist = [".DS_Store", "plugin-core", PACKAGE["generator-dendron"]];
+  const blacklist = [".DS_Store", "plugin-core"];
   const packages = fs.readdirSync("packages");
   packages
     .filter((ent) => !blacklist.includes(ent))

@@ -1,14 +1,13 @@
-import {
+import type {
   DendronConfig,
   NoteProps,
   NotePropsByIdDict,
 } from "@dendronhq/common-all";
 import {
-  createSlice,
-  EngineSliceState,
+  type EngineSliceState,
   LoadingStatus,
-  PayloadAction,
 } from "@dendronhq/common-frontend";
+import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
 export type BrowserEngineSliceState = Omit<EngineSliceState, "noteFName"> & {
   noteIndex: NoteProps;
@@ -23,20 +22,26 @@ export const slice = createSlice({
   reducers: {
     setLoadingStatus: (
       state: BrowserEngineSliceState,
-      action: PayloadAction<LoadingStatus>
+      action: PayloadAction<LoadingStatus>,
     ) => {
       state.loading = action.payload;
     },
     setConfig: (
       state: BrowserEngineSliceState,
-      action: PayloadAction<DendronConfig>
+      action: PayloadAction<DendronConfig>,
     ) => {
       state.config = action.payload;
     },
-    setNotes: (state, action: PayloadAction<NotePropsByIdDict>) => {
+    setNotes: (
+      state: { notes: any },
+      action: PayloadAction<NotePropsByIdDict>,
+    ) => {
       state.notes = action.payload;
     },
-    setNoteIndex: (state, action: PayloadAction<NoteProps>) => {
+    setNoteIndex: (
+      state: { noteIndex: any },
+      action: PayloadAction<NoteProps>,
+    ) => {
       state.noteIndex = action.payload;
     },
   },

@@ -5,7 +5,7 @@ import {
   error2PlainObject,
   ThemeTarget,
   ThemeType,
-  WorkspaceOpts,
+  type WorkspaceOpts,
 } from "@dendronhq/common-all";
 import { tmpDir, vault2Path } from "@dendronhq/common-server";
 import path from "path";
@@ -42,7 +42,7 @@ describe("assets/get", () => {
         const resp = await api.assetGet({ fpath, ws: wsRoot });
         await checkString((resp as DendronError).message, "not inside a vault");
       },
-      { expect }
+      { expect },
     );
   });
 
@@ -60,7 +60,7 @@ describe("assets/get", () => {
         const resp = await api.assetGet({ fpath, ws: wsRoot });
         await checkString((resp as DendronError).message, "does not exist");
       },
-      { expect, preSetupHook: ENGINE_HOOKS.setupBasic }
+      { expect, preSetupHook: ENGINE_HOOKS.setupBasic },
     );
   });
 
@@ -78,7 +78,7 @@ describe("assets/get", () => {
         const resp = await api.assetGet({ fpath, ws: wsRoot });
         await checkFile({ fpath }, resp as unknown as string);
       },
-      { expect, preSetupHook: ENGINE_HOOKS.setupBasic }
+      { expect, preSetupHook: ENGINE_HOOKS.setupBasic },
     );
   });
 });
@@ -104,7 +104,7 @@ describe("assets/theme/get", () => {
         }
         await checkString(resp as unknown as string, "tomorrow night");
       },
-      { expect }
+      { expect },
     );
   });
 
@@ -124,7 +124,7 @@ describe("assets/theme/get", () => {
         });
         await checkString(resp as unknown as string, "default theme");
       },
-      { expect }
+      { expect },
     );
   });
 });

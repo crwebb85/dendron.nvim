@@ -6,23 +6,22 @@ export {
   LinkUtils,
   AnchorUtils,
   RemarkUtils,
-  mdastBuilder,
   select,
   selectAll,
-  LinkFilter,
   LINK_NAME,
   ALIAS_NAME,
   LINK_CONTENTS,
   visit,
-  ParseLinkV2Resp,
 } from "./utils";
-export { wikiLinks, WikiLinksOpts, matchWikiLink } from "./wikiLinks";
+export type { LinkFilter, ParseLinkV2Resp } from "./utils";
+export { wikiLinks, matchWikiLink } from "./wikiLinks";
+export type { WikiLinksOpts } from "./wikiLinks";
 export {
   blockAnchors,
-  BlockAnchorOpts,
   matchBlockAnchor,
   BLOCK_LINK_REGEX_LOOSE,
 } from "./blockAnchors";
+export type { BlockAnchorOpts } from "./blockAnchors";
 export {
   HASHTAG_REGEX,
   HASHTAG_REGEX_LOOSE,
@@ -38,10 +37,10 @@ export {
 } from "./userTags";
 export {
   extendedImage,
-  ExtendedImageOpts,
   extendedImage2html,
   extendedImage2htmlRaw,
 } from "./extendedImage";
+export type { ExtendedImageOpts } from "./extendedImage";
 export type { Image, Link } from "mdast";
 export { makeImageUrlFullPath } from "./dendronPreview";
 export * from "./backlinksHover";

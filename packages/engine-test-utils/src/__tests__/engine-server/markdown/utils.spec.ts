@@ -1,8 +1,8 @@
 import {
   ConfigUtils,
   NoteDictsUtils,
-  NoteProps,
-  WorkspaceOpts,
+  type NoteProps,
+  type WorkspaceOpts,
 } from "@dendronhq/common-all";
 import {
   AssertUtils,
@@ -13,7 +13,7 @@ import { DConfig } from "@dendronhq/common-server";
 import {
   DendronASTDest,
   MDUtilsV5,
-  Processor,
+  type Processor,
   renderFromNote,
 } from "@dendronhq/unified";
 import fs from "fs-extra";
@@ -44,17 +44,17 @@ function readAndProcessNote(opts: { note: NoteProps; proc: Processor }) {
 
 async function modifyNote(
   opts: WorkspaceOpts,
-  cb: (note: NoteProps) => NoteProps
+  cb: (note: NoteProps) => NoteProps,
 ) {
   await NoteTestUtilsV4.modifyNoteByPath(
     { wsRoot: opts.wsRoot, vault: opts.vaults[0], fname: "foo" },
-    cb
+    cb,
   );
 }
 
 async function createProc(
   opts: Parameters<TestPresetEntryV4["testFunc"]>[0],
-  procOverride?: Partial<Parameters<typeof MDUtilsV5.procRemarkFull>[0]>
+  procOverride?: Partial<Parameters<typeof MDUtilsV5.procRemarkFull>[0]>,
 ) {
   const { engine, vaults, wsRoot, extra } = opts;
 
@@ -95,7 +95,7 @@ const WITH_TITLE = createProcTests({
         await AssertUtils.assertInString({
           body: respProcess,
           match: ["# Foo", "foo body"],
-        })
+        }),
       ).toBeTruthy();
     },
   },
@@ -117,7 +117,7 @@ const WITH_VARIABLE = createProcTests({
         await AssertUtils.assertInString({
           body: respProcess,
           match: ["Title: Foo", "Bond: 42"],
-        })
+        }),
       ).toBeTruthy();
     },
     [DendronASTDest.HTML]: DendronASTDest.MD_REGULAR,
@@ -148,7 +148,7 @@ const WITH_ABBR = createProcTests({
           match: [
             `<p>This plugin works on <abbr title="Markdown Abstract Syntax Tree">MDAST</abbr>, a Markdown <abbr title="Abstract syntax tree">AST</abbr> implemented by <a href="https://github.com/remarkjs/remark">remark</a></p>`,
           ],
-        })
+        }),
       ).toBeTruthy();
     },
   },
@@ -180,7 +180,7 @@ const WITH_MERMAID = createProcTests({
         await AssertUtils.assertInString({
           body: respProcess,
           match: [`<div class="mermaid">`],
-        })
+        }),
       ).toBeTruthy();
     },
   },
@@ -215,7 +215,7 @@ const WITH_FOOTNOTES = createProcTests({
         await AssertUtils.assertInString({
           body: respProcess,
           match: [`Here is the footnote.<a class="fn" href="#fnref-1">˄</a>`],
-        })
+        }),
       ).toBeTruthy();
     },
   },
@@ -263,7 +263,7 @@ const NOTE_REF_BASIC_WITH_REHYPE = createProcTests({
             // html quoted
             `<p><a href="bar">Bar</a></p>`,
           ],
-        })
+        }),
       ).toBeTruthy();
     },
   },
@@ -299,7 +299,7 @@ const NOTE_W_LINK_AND_SPACE = createProcTests({
         await AssertUtils.assertInString({
           body: respProcess,
           match: [`<a href="foo bar"`],
-        })
+        }),
       ).toBeTruthy();
     },
   },
@@ -339,7 +339,7 @@ const NOTE_REF_RECURSIVE_WITH_REHYPE = createProcTests({
         `<a href="foo-id"`,
         // html quoted
         `Foo.One</h1>`,
-        `Foo.Two</h1>`
+        `Foo.Two</h1>`,
       );
     },
   },
@@ -460,7 +460,7 @@ const ALL_TEST_CASES = [
 
 describe("MDUtils.proc", () => {
   test.each(
-    ALL_TEST_CASES.map((ent) => [`${ent.dest}: ${ent.name}`, ent.testCase])
+    ALL_TEST_CASES.map((ent) => [`${ent.dest}: ${ent.name}`, ent.testCase]),
     // @ts-ignore
   )("%p", async (_key, testCase: TestPresetEntryV4) => {
     await runEngineTestV5(testCase.testFunc, {

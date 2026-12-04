@@ -1,4 +1,4 @@
-import { NoteProps, VaultUtils } from "@dendronhq/common-all";
+import { type NoteProps, VaultUtils } from "@dendronhq/common-all";
 import { AssertUtils, NoteTestUtilsV4 } from "@dendronhq/common-test-utils";
 import { describe, test, before } from "mocha";
 import { PreviewPanelFactory } from "../../components/views/PreviewViewFactory";
@@ -45,7 +45,7 @@ suite("GIVEN PreviewPanel", function () {
       expect(note).toBeTruthy();
       await ExtensionProvider.getWSUtils().openNote(note!);
       previewPanel = PreviewPanelFactory.create(
-        ExtensionProvider.getExtension()
+        ExtensionProvider.getExtension(),
       ) as PreviewPanel; // overriding the type here to get the function to expose internals
       previewPanel.show(note);
     });
@@ -60,7 +60,7 @@ suite("GIVEN PreviewPanel", function () {
           await AssertUtils.assertInString({
             body: note.body,
             match: ["^anchor"],
-          })
+          }),
         ).toBeTruthy();
       });
     });
@@ -82,10 +82,10 @@ suite("GIVEN PreviewPanel", function () {
                 path.posix.join(
                   VaultUtils.getRelPath(vaults[0]),
                   "assets",
-                  "image.png"
+                  "image.png",
                 ),
               ],
-            })
+            }),
           ).toBeTruthy();
         });
       });
@@ -106,10 +106,10 @@ suite("GIVEN PreviewPanel", function () {
                 path.posix.join(
                   VaultUtils.getRelPath(vaults[0]),
                   "assets",
-                  "image.png"
+                  "image.png",
                 ),
               ],
-            })
+            }),
           ).toBeTruthy();
         });
       });
@@ -134,10 +134,10 @@ suite("GIVEN PreviewPanel", function () {
                   //  in which `makeImageUrlFullPath()` will expectedly decode "Pasted%20image%20%CE%B1.png"
                   //    to "Pasted image α.png",
                   //  then `panel.webview.asWebviewUri` encodes it back to "Pasted%20image%20%CE%B1.png".
-                  "Pasted%20image%20%CE%B1.png"
+                  "Pasted%20image%20%CE%B1.png",
                 ),
               ],
-            })
+            }),
           ).toBeTruthy();
         });
       });
@@ -153,7 +153,7 @@ suite("GIVEN PreviewPanel", function () {
             await AssertUtils.assertInString({
               body: note.body,
               match: ["https://file", "vscode", "image.png"],
-            })
+            }),
           ).toBeTruthy();
         });
       });
@@ -171,7 +171,7 @@ suite("GIVEN PreviewPanel", function () {
                 "https://org-dendron-public-assets.s3.amazonaws.com/images/rfc-35-template-1.png",
               ],
               nomatch: ["vscode", "https://file"],
-            })
+            }),
           ).toBeTruthy();
         });
       });
@@ -191,7 +191,7 @@ suite("GIVEN PreviewPanel", function () {
                 "https://org-dendron-public-assets.s3.amazonaws.com/images/rfc-35-template-1.png",
               ],
               nomatch: ["vscode", "https://file"],
-            })
+            }),
           ).toBeTruthy();
           // with genRandomId: false, the new note will have the same ID and will update the pervious one
           note = await makeTestNote({
@@ -211,10 +211,10 @@ suite("GIVEN PreviewPanel", function () {
                 path.posix.join(
                   VaultUtils.getRelPath(vaults[0]),
                   "assets",
-                  "image.png"
+                  "image.png",
                 ),
               ],
-            })
+            }),
           ).toBeTruthy();
         });
       });

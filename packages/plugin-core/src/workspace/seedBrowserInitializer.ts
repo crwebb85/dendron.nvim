@@ -1,4 +1,4 @@
-import { DWorkspaceV2 } from "@dendronhq/common-all";
+import { type DWorkspaceV2 } from "@dendronhq/common-all";
 import {
   MetadataService,
   WorkspaceActivationContext,
@@ -9,7 +9,7 @@ import {
   WebViewPanelFactory,
 } from "../commands/SeedBrowseCommand";
 import { getExtension } from "../workspace";
-import { WorkspaceInitializer } from "./workspaceInitializer";
+import type { WorkspaceInitializer } from "./workspaceInitializer";
 
 /**
  * Seed Browser Workspace Initializer - Open the Seed Browser
@@ -21,14 +21,14 @@ export class SeedBrowserInitializer implements WorkspaceInitializer {
    */
   async onWorkspaceOpen(_opts: { ws: DWorkspaceV2 }): Promise<void> {
     const panel = WebViewPanelFactory.create(
-      getExtension().workspaceService!.seedService
+      getExtension().workspaceService!.seedService,
     );
 
     const cmd = new SeedBrowseCommand(panel);
     await cmd.execute();
 
     MetadataService.instance().setActivationContext(
-      WorkspaceActivationContext.normal
+      WorkspaceActivationContext.normal,
     );
 
     vscode.window.showInformationMessage("Seeds Updated");

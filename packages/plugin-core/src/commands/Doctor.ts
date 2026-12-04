@@ -1,19 +1,17 @@
 import {
   DendronError,
-  DEngineClient,
+  type DEngineClient,
   DNodeUtils,
-  DVault,
-  ExtensionEvents,
+  type DVault,
   extractNoteChangeEntryCounts,
   isNotUndefined,
-  KeybindingConflictDetectedSource,
-  NoteChangeEntry,
-  NoteDicts,
+  type NoteChangeEntry,
+  type NoteDicts,
   NoteDictsUtils,
   NoteFnameDictUtils,
-  NoteProps,
-  Position,
-  ValidateFnameResp,
+  type NoteProps,
+  type Position,
+  type ValidateFnameResp,
   VaultUtils,
 } from "@dendronhq/common-all";
 import {
@@ -24,13 +22,19 @@ import {
 import _ from "lodash";
 import _md from "markdown-it";
 import fs from "fs-extra";
-import { QuickPick, QuickPickItem, Uri, ViewColumn, window } from "vscode";
+import {
+  type QuickPick,
+  type QuickPickItem,
+  Uri,
+  ViewColumn,
+  window,
+} from "vscode";
 import {
   ChangeScopeBtn,
   DoctorBtn,
-  IDoctorQuickInputButton,
+  type IDoctorQuickInputButton,
 } from "../components/doctor/buttons";
-import { DoctorScopeType } from "../components/doctor/types";
+import type { DoctorScopeType } from "../components/doctor/types";
 import {
   INCOMPATIBLE_EXTENSIONS,
   DENDRON_COMMANDS,
@@ -40,8 +44,7 @@ import { delayedUpdateDecorations } from "../features/windowDecorations";
 import { VSCodeUtils } from "../vsCodeUtils";
 import { BasicCommand } from "./base";
 import { ReloadIndexCommand } from "./ReloadIndex";
-import { AnalyticsUtils } from "../utils/analytics";
-import { IDendronExtension } from "../dendronExtensionInterface";
+import type { IDendronExtension } from "../dendronExtensionInterface";
 import { KeybindingUtils } from "../KeybindingUtils";
 import { QuickPickHierarchySelector } from "../components/lookup/HierarchySelector";
 import { PodUIControls } from "../components/pods/PodControls";
@@ -113,13 +116,13 @@ const RELOAD_AFTER_ACTIONS: (PluginDoctorActionsEnum | DoctorActionsEnum)[] = [
 ];
 
 function shouldDoctorReloadWorkspaceBeforeDoctorAction(
-  action: PluginDoctorActionsEnum | DoctorActionsEnum
+  action: PluginDoctorActionsEnum | DoctorActionsEnum,
 ) {
   return RELOAD_BEFORE_ACTIONS.includes(action);
 }
 
 function shouldDoctorReloadWorkspaceAfterDoctorAction(
-  action: PluginDoctorActionsEnum | DoctorActionsEnum
+  action: PluginDoctorActionsEnum | DoctorActionsEnum,
 ) {
   return RELOAD_AFTER_ACTIONS.includes(action);
 }
@@ -166,7 +169,6 @@ export class DoctorCommand extends BasicCommand<CommandOpts, CommandOutput> {
   async gatherInputs(inputs: CommandOpts): Promise<CommandOpts | undefined> {
     // If inputs are already provided, don't ask the user.
     if (inputs && inputs.action && inputs.scope) return inputs;
-    // eslint-disable-next-line no-async-promise-executor
     const out = new Promise<CommandOpts | undefined>(async (resolve) => {
       const doctorActionQuickPickItems = _.map(DoctorActionsEnum, (ent) => {
         return { label: ent };
@@ -175,10 +177,10 @@ export class DoctorCommand extends BasicCommand<CommandOpts, CommandOutput> {
         PluginDoctorActionsEnum,
         (ent) => {
           return { label: ent };
-        }
+        },
       ) as QuickPickItem[];
       const allDoctorActionQuickPickItems = doctorActionQuickPickItems.concat(
-        pluginDoctorActionQuickPickItems
+        pluginDoctorActionQuickPickItems,
       );
 
       const changeScopeButton = ChangeScopeBtn.create(false);
@@ -214,7 +216,7 @@ export class DoctorCommand extends BasicCommand<CommandOpts, CommandOutput> {
     ];
     _.forEach(_.sortBy(candidates, ["vault.fsPath"]), (candidate) => {
       content = content.concat(
-        `- ${candidate.vault.fsPath}/${candidate.fname}\n`
+        `- ${candidate.vault.fsPath}/${candidate.fname}\n`,
       );
     });
 
@@ -222,7 +224,7 @@ export class DoctorCommand extends BasicCommand<CommandOpts, CommandOutput> {
       "doctorCreateMissingLinkedNotesPreview",
       "Create MissingLinked Notes Preview",
       ViewColumn.One,
-      {}
+      {},
     );
     panel.webview.html = md.render(content.join("\n"));
   }
@@ -237,7 +239,7 @@ export class DoctorCommand extends BasicCommand<CommandOpts, CommandOutput> {
         column: number;
       }[];
     }[],
-    engine: DEngineClient
+    engine: DEngineClient,
   ) {
     let content = [
       "# Broken Links Preview",
@@ -259,13 +261,13 @@ export class DoctorCommand extends BasicCommand<CommandOpts, CommandOutput> {
       });
       const fileContent = fs.readFileSync(fsPath).toString();
       const nodePosition = RemarkUtils.getNodePositionPastFrontmatter(
-        fileContent
+        fileContent,
       ) as Position;
       ent.links.forEach((link) => {
         content = content.concat(
           `- ${link.value} at line ${
             link.line + nodePosition.end.line
-          } column ${link.column}\n`
+          } column ${link.column}\n`,
         );
       });
     });
@@ -274,7 +276,7 @@ export class DoctorCommand extends BasicCommand<CommandOpts, CommandOutput> {
       "doctorBrokenLinksPreview",
       "Create Broken Links Preview",
       ViewColumn.One,
-      {}
+      {},
     );
     panel.webview.html = md.render(content.join("\n"));
   }
@@ -303,7 +305,7 @@ export class DoctorCommand extends BasicCommand<CommandOpts, CommandOutput> {
         .map((status) => {
           const commandArgs = `"@id:${status.id}"`;
           const commandUri = Uri.parse(
-            `command:workbench.extensions.search?${JSON.stringify(commandArgs)}`
+            `command:workbench.extensions.search?${JSON.stringify(commandArgs)}`,
           );
           const message = status.installed
             ? `[View Extension](${commandUri})`
@@ -320,12 +322,9 @@ export class DoctorCommand extends BasicCommand<CommandOpts, CommandOutput> {
       ViewColumn.One,
       {
         enableCommandUris: true,
-      }
+      },
     );
     panel.webview.html = md.render(contents);
-    AnalyticsUtils.track(
-      ExtensionEvents.IncompatibleExtensionsPreviewDisplayed
-    );
     return { installStatus, contents };
   }
 
@@ -397,7 +396,7 @@ export class DoctorCommand extends BasicCommand<CommandOpts, CommandOutput> {
       ViewColumn.One,
       {
         enableCommandUris: true,
-      }
+      },
     );
     panel.webview.html = md.render(contents);
   }
@@ -408,28 +407,6 @@ export class DoctorCommand extends BasicCommand<CommandOpts, CommandOutput> {
       throw new DendronError({ message: "no engine found." });
     }
     return engine;
-  }
-
-  addAnalyticsPayload(opts: CommandOpts, out: CommandOutput) {
-    let payload = {
-      action: opts.action,
-      scope: opts.scope,
-    };
-    if (out.extra) {
-      switch (opts.action) {
-        case DoctorActionsEnum.FIX_INVALID_FILENAMES: {
-          payload = {
-            ...payload,
-            ...out.extra,
-          };
-          break;
-        }
-        default: {
-          break;
-        }
-      }
-    }
-    return payload;
   }
 
   async execute(opts: CommandOpts) {
@@ -458,7 +435,7 @@ export class DoctorCommand extends BasicCommand<CommandOpts, CommandOutput> {
       if (
         isNotUndefined(document) &&
         isNotUndefined(
-          await this.extension.wsUtils.getNoteFromDocument(document)
+          await this.extension.wsUtils.getNoteFromDocument(document),
         )
       ) {
         await document.save();
@@ -499,9 +476,6 @@ export class DoctorCommand extends BasicCommand<CommandOpts, CommandOutput> {
         });
         if (conflicts.length > 0) {
           await KeybindingUtils.showKeybindingConflictPreview({ conflicts });
-          AnalyticsUtils.track(ExtensionEvents.KeybindingConflictDetected, {
-            source: KeybindingConflictDetectedSource.doctor,
-          });
         } else {
           window.showInformationMessage(`There are no keybinding conflicts!`);
         }
@@ -680,7 +654,7 @@ export class DoctorCommand extends BasicCommand<CommandOpts, CommandOutput> {
                   ? " Don't forget to manually rename invalid notes that cannot be automatically fixed."
                   : "";
               window.showInformationMessage(
-                `Invalid filenames fixed.${maybeReminder}`
+                `Invalid filenames fixed.${maybeReminder}`,
               );
             }
           } else {

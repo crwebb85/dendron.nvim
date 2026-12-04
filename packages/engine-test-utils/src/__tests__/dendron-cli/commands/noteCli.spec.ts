@@ -2,9 +2,9 @@ import { VaultUtils } from "@dendronhq/common-all";
 import { NoteTestUtilsV4 } from "@dendronhq/common-test-utils";
 import {
   NoteCLICommand,
-  NoteCLICommandOpts,
+  type NoteCLICommandOpts,
   NoteCLIOutput,
-  NoteCommandData,
+  type NoteCommandData,
   NoteCommands,
 } from "@dendronhq/dendron-cli";
 import _ from "lodash";
@@ -28,7 +28,7 @@ const runCmd = (opts: Omit<NoteCLICommandOpts, "port" | "server">) => {
 };
 
 const runLookupLegacyCmd = (
-  opts: Omit<NoteCLICommandOpts, "port" | "server" | "cmd">
+  opts: Omit<NoteCLICommandOpts, "port" | "server" | "cmd">,
 ) => {
   const cmd = new NoteCLICommand();
   cmd.opts.quiet = true;
@@ -41,7 +41,7 @@ const runLookupLegacyCmd = (
 };
 
 const runLookupCmd = (
-  opts: Omit<NoteCLICommandOpts, "port" | "server" | "cmd">
+  opts: Omit<NoteCLICommandOpts, "port" | "server" | "cmd">,
 ) => {
   const cmd = new NoteCLICommand();
   cmd.opts.quiet = true;
@@ -81,7 +81,7 @@ describe("WHEN run 'dendron note lookup'", () => {
         {
           createEngine: createEngineV3FromEngine,
           expect,
-        }
+        },
       );
     });
   });
@@ -103,7 +103,7 @@ describe("WHEN run 'dendron note lookup'", () => {
           expect,
           createEngine: createEngineV3FromEngine,
           preSetupHook: ENGINE_HOOKS.setupBasic,
-        }
+        },
       );
     });
   });
@@ -125,7 +125,7 @@ describe("WHEN run 'dendron note lookup'", () => {
           expect,
           createEngine: createEngineV3FromEngine,
           preSetupHook: ENGINE_HOOKS.setupBasic,
-        }
+        },
       );
     });
   });
@@ -140,7 +140,7 @@ describe("WHEN run 'dendron note lookup'", () => {
             wsRoot,
             engine,
             query: `[[dendron://${VaultUtils.getName(
-              engine.vaults[0]
+              engine.vaults[0],
             )}/foo.ch1]]`,
           });
           expect(_.map(notesOutput, (n) => n.fname)).toEqual(["foo.ch1"]);
@@ -149,7 +149,7 @@ describe("WHEN run 'dendron note lookup'", () => {
           expect,
           createEngine: createEngineV3FromEngine,
           preSetupHook: ENGINE_HOOKS.setupBasic,
-        }
+        },
       );
     });
   });
@@ -174,7 +174,7 @@ describe("WHEN run 'dendron note lookup'", () => {
           expect,
           createEngine: createEngineV3FromEngine,
           preSetupHook: ENGINE_HOOKS.setupBasic,
-        }
+        },
       );
     });
   });
@@ -202,7 +202,7 @@ describe("WHEN run 'dendron note get'", () => {
         {
           createEngine: createEngineV3FromEngine,
           expect,
-        }
+        },
       );
     });
   });
@@ -226,7 +226,7 @@ describe("WHEN run 'dendron note get'", () => {
           expect,
           createEngine: createEngineV3FromEngine,
           preSetupHook: ENGINE_HOOKS.setupBasic,
-        }
+        },
       );
     });
   });
@@ -253,7 +253,7 @@ describe("WHEN run 'dendron note find'", () => {
         {
           createEngine: createEngineV3FromEngine,
           expect,
-        }
+        },
       );
     });
   });
@@ -275,7 +275,7 @@ describe("WHEN run 'dendron note find'", () => {
           expect,
           createEngine: createEngineV3FromEngine,
           preSetupHook: ENGINE_HOOKS.setupBasic,
-        }
+        },
       );
     });
   });
@@ -301,7 +301,7 @@ describe("WHEN run 'dendron note find'", () => {
           expect,
           createEngine: createEngineV3FromEngine,
           preSetupHook: ENGINE_HOOKS.setupBasic,
-        }
+        },
       );
     });
   });
@@ -326,7 +326,7 @@ describe("WHEN run 'dendron note find'", () => {
           expect,
           createEngine: createEngineV3FromEngine,
           preSetupHook: ENGINE_HOOKS.setupBasic,
-        }
+        },
       );
     });
   });
@@ -348,7 +348,7 @@ describe("WHEN run 'dendron note find'", () => {
           expect,
           createEngine: createEngineV3FromEngine,
           preSetupHook: ENGINE_HOOKS.setupBasic,
-        }
+        },
       );
     });
   });
@@ -385,7 +385,7 @@ describe("WHEN run 'dendron note lookup_legacy'", () => {
         {
           createEngine: createEngineFromServer,
           expect,
-        }
+        },
       );
     });
   });
@@ -411,7 +411,7 @@ describe("WHEN run 'dendron note lookup_legacy'", () => {
           expect,
           createEngine: createEngineFromServer,
           preSetupHook: ENGINE_HOOKS.setupBasic,
-        }
+        },
       );
     });
   });
@@ -444,10 +444,10 @@ describe("WHEN run 'dendron note lookup_legacy'", () => {
               (note) => {
                 note.body = "![[foo.ch1]]";
                 return note;
-              }
+              },
             );
           },
-        }
+        },
       );
     });
   });
@@ -471,13 +471,13 @@ describe("WHEN run 'dendron note lookup_legacy'", () => {
                 fname: "gamma",
                 vault,
               })
-            )[0]
+            )[0],
           ).toBeTruthy();
         },
         {
           createEngine: createEngineFromServer,
           expect,
-        }
+        },
       );
     });
   });
@@ -509,7 +509,7 @@ describe("WHEN run 'dendron note delete", () => {
           createEngine: createEngineV3FromEngine,
           expect,
           preSetupHook: ENGINE_HOOKS_MULTI.setupBasicMulti,
-        }
+        },
       );
     });
   });
@@ -532,7 +532,7 @@ describe("WHEN run 'dendron note delete", () => {
           createEngine: createEngineV3FromEngine,
           expect,
           preSetupHook: ENGINE_HOOKS_MULTI.setupBasicMulti,
-        }
+        },
       );
     });
   });
@@ -562,7 +562,7 @@ describe("WHEN run 'dendron note write", () => {
           createEngine: createEngineV3FromEngine,
           expect,
           preSetupHook: ENGINE_HOOKS_MULTI.setupBasicMulti,
-        }
+        },
       );
     });
   });
@@ -590,7 +590,7 @@ describe("WHEN run 'dendron note write", () => {
           createEngine: createEngineV3FromEngine,
           expect,
           preSetupHook: ENGINE_HOOKS_MULTI.setupBasicMulti,
-        }
+        },
       );
     });
   });
@@ -618,14 +618,14 @@ describe("WHEN run 'dendron note move'", () => {
                 fname: "moved-note",
                 vault,
               })
-            )[0]
+            )[0],
           ).toBeTruthy();
         },
         {
           createEngine: createEngineV3FromEngine,
           expect,
           preSetupHook: ENGINE_HOOKS.setupBasic,
-        }
+        },
       );
     });
   });
@@ -649,14 +649,14 @@ describe("WHEN run 'dendron note move'", () => {
                 fname: "moved-note",
                 vault,
               })
-            )[0]
+            )[0],
           ).toBeTruthy();
         },
         {
           createEngine: createEngineV3FromEngine,
           expect,
           preSetupHook: ENGINE_HOOKS_MULTI.setupBasicMulti,
-        }
+        },
       );
     });
   });
@@ -682,14 +682,14 @@ describe("WHEN run 'dendron note move'", () => {
                 fname: "car",
                 vault: otherVault,
               })
-            )[0]
+            )[0],
           ).toBeTruthy();
         },
         {
           createEngine: createEngineV3FromEngine,
           expect,
           preSetupHook: ENGINE_HOOKS_MULTI.setupBasicMulti,
-        }
+        },
       );
     });
   });

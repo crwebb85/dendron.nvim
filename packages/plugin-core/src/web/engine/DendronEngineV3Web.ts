@@ -1,41 +1,41 @@
 import {
   BacklinkUtils,
   ConsoleLogger,
-  DeleteNoteResp,
+  type DeleteNoteResp,
   DendronCompositeError,
   DendronError,
   DNodeUtils,
-  DVault,
-  EngineDeleteOpts,
-  EngineEventEmitter,
+  type DVault,
+  type EngineDeleteOpts,
+  type EngineEventEmitter,
   EngineV3Base,
-  EngineWriteOptsV2,
+  type EngineWriteOptsV2,
   error2PlainObject,
   ERROR_SEVERITY,
   ERROR_STATUS,
-  Event,
+  type Event,
   EventEmitter,
   FuseQueryStore,
-  IDendronError,
-  IFileStore,
-  INoteStore,
-  IQueryStore,
-  NoteChangeEntry,
-  NoteDicts,
+  type IDendronError,
+  type IFileStore,
+  type INoteStore,
+  type IQueryStore,
+  type NoteChangeEntry,
+  type NoteDicts,
   NoteDictsUtils,
   NoteFnameDictUtils,
-  NoteProps,
-  NotePropsByFnameDict,
-  NotePropsByIdDict,
-  NotePropsMeta,
+  type NoteProps,
+  type NotePropsByFnameDict,
+  type NotePropsByIdDict,
+  type NotePropsMeta,
   NoteUtils,
-  ReducedDEngine,
-  RenameNoteResp,
-  RespV2,
-  RespV3,
-  RespWithOptError,
+  type ReducedDEngine,
+  type RenameNoteResp,
+  type RespV2,
+  type RespV3,
+  type RespWithOptError,
   VaultUtils,
-  WriteNoteResp,
+  type WriteNoteResp,
 } from "@dendronhq/common-all";
 import _ from "lodash";
 import { inject, singleton } from "tsyringe";
@@ -54,7 +54,7 @@ export class DendronEngineV3Web
     @inject("wsRoot") wsRootURI: URI,
     @inject("vaults") vaults: DVault[],
     @inject("IFileStore") private fileStore: IFileStore, // TODO: Engine shouldn't be aware of FileStore. Currently still needed because of Init Logic
-    @inject("INoteStore") noteStore: INoteStore<string>
+    @inject("INoteStore") noteStore: INoteStore<string>,
   ) {
     super({
       logger: new ConsoleLogger(),
@@ -80,7 +80,7 @@ export class DendronEngineV3Web
   async init(): Promise<RespV2<any>> {
     try {
       const { data: notes, error: storeError } = await this.initNotesNew(
-        this.vaults
+        this.vaults,
       );
 
       // TODO: add schemas to notes
@@ -151,7 +151,7 @@ export class DendronEngineV3Web
 
   async writeNote(
     note: NoteProps,
-    opts?: EngineWriteOptsV2
+    opts?: EngineWriteOptsV2,
   ): Promise<WriteNoteResp> {
     let changes: NoteChangeEntry[] = [];
     const ctx = "DendronEngineV3Web:writeNewNote";
@@ -262,7 +262,7 @@ export class DendronEngineV3Web
 
         // Move children to new note
         changes = changes.concat(
-          await this.updateChildrenWithNewParent(existingNote, note)
+          await this.updateChildrenWithNewParent(existingNote, note),
         );
 
         // Delete the existing note from metadata store. Since fname/vault are the same, no need to touch filesystem
@@ -288,7 +288,7 @@ export class DendronEngineV3Web
       if (!opts?.noAddParent) {
         const ancestorResp = await this.findClosestAncestor(
           note.fname,
-          note.vault
+          note.vault,
         );
         if (ancestorResp.data) {
           const ancestor = ancestorResp.data;
@@ -356,7 +356,7 @@ export class DendronEngineV3Web
 
   async deleteNote(
     id: string,
-    opts?: EngineDeleteOpts | undefined
+    opts?: EngineDeleteOpts | undefined,
   ): Promise<DeleteNoteResp> {
     const ctx = "DendronEngineV3Web:delete";
     const changes = await super.deleteNote(id, opts);
@@ -375,7 +375,7 @@ export class DendronEngineV3Web
   }
 
   private async initNotesNew(
-    vaults: DVault[]
+    vaults: DVault[],
   ): Promise<RespWithOptError<NotePropsByIdDict>> {
     const ctx = "DendronEngineV3Web:initNotes";
     this.logger.info({ ctx, msg: "enter" });
@@ -405,7 +405,7 @@ export class DendronEngineV3Web
 
         // TODO: Remove once this works inside file store.
         const filteredFiles = maybeFiles.data.filter((file) =>
-          file.endsWith(".md")
+          file.endsWith(".md"),
         );
 
         // // Load cache from vault
@@ -423,7 +423,7 @@ export class DendronEngineV3Web
         // };
 
         const { noteDicts, errors: parseErrors } = await new NoteParserV2(
-          this.wsRootURI
+          this.wsRootURI,
         ).parseFiles(filteredFiles, vault);
         errors = errors.concat(parseErrors);
         if (noteDicts) {
@@ -439,7 +439,7 @@ export class DendronEngineV3Web
           return notesById;
         }
         return {};
-      })
+      }),
     );
     const allNotes: NotePropsByIdDict = Object.assign({}, ...allNotesList);
     const notesWithLinks = _.filter(allNotes, (note) => !_.isEmpty(note.links));
@@ -448,7 +448,7 @@ export class DendronEngineV3Web
         notesById: allNotes,
         notesByFname: notesFname,
       },
-      notesWithLinks
+      notesWithLinks,
     );
     // const duration = getDurationMilliseconds(start);
     // this.logger.info({ ctx, msg: `time to init notes: "${duration}" ms` });
@@ -499,7 +499,7 @@ export class DendronEngineV3Web
    */
   private async findClosestAncestor(
     fpath: string,
-    vault: DVault
+    vault: DVault,
   ): Promise<RespV3<NoteProps>> {
     const dirname = DNodeUtils.dirName(fpath);
     // Reached the end, must be root note

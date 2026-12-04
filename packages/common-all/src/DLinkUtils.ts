@@ -1,5 +1,5 @@
 import _ from "lodash";
-import { DLink, DLoc, Position } from "./types";
+import type { DLink, DLoc, Position } from "./types";
 
 export class DLinkUtils {
   static isEquivalent(linkA: DLink, linkB: DLink): boolean {
@@ -13,7 +13,7 @@ export class DLinkUtils {
   }
   static isDLocEquivalent(
     locA: DLoc | undefined,
-    locB: DLoc | undefined
+    locB: DLoc | undefined,
   ): boolean {
     if (!locA && !locB) return true;
     if (locA && locB) {
@@ -27,7 +27,7 @@ export class DLinkUtils {
   }
   static isPositionEquivalent(
     posA: Position | undefined,
-    posB: Position | undefined
+    posB: Position | undefined,
   ): boolean {
     if (!posA && !posB) return true;
     if (posA && posB) {

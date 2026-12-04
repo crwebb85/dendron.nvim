@@ -1,5 +1,5 @@
-import { DStore } from "@dendronhq/common-all";
-import { DLogger } from "@dendronhq/common-server";
+import type { DStore } from "@dendronhq/common-all";
+import type { DLogger } from "@dendronhq/common-server";
 
 export class ParserBase {
   constructor(public opts: { store: DStore; logger: DLogger }) {}

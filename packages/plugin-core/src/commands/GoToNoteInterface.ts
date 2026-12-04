@@ -1,4 +1,8 @@
-import { DNoteAnchorBasic, DVault, NoteProps } from "@dendronhq/common-all";
+import type {
+  DNoteAnchorBasic,
+  DVault,
+  NoteProps,
+} from "@dendronhq/common-all";
 import { Position, ViewColumn } from "vscode";
 
 export enum TargetKind {
@@ -26,7 +30,7 @@ export type GoToNoteCommandOpts = {
    */
   originNote?: NoteProps;
 };
-export { GoToNoteCommandOpts as GotoNoteCommandOpts };
+export type { GoToNoteCommandOpts as GotoNoteCommandOpts };
 
 export enum GotoFileType {
   BINARY = "binary",

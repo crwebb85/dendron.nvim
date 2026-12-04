@@ -1,23 +1,23 @@
 import {
   containsNonDendronUri,
   DendronError,
-  DNoteRefLink,
-  DVault,
+  type DNoteRefLink,
+  type DVault,
   getTextRange,
-  IDendronError,
+  type IDendronError,
   isNotUndefined,
-  NoteProps,
-  NotePropsMeta,
+  type NoteProps,
+  type NotePropsMeta,
   position2VSCodeRange,
-  ReducedDEngine,
+  type ReducedDEngine,
   VaultUtils,
 } from "@dendronhq/common-all";
 import _ from "lodash";
 import { AnchorUtils } from "../remark";
 import { isBeginBlockAnchorId, isEndBlockAnchorId } from "../remark/noteRefsV2";
-import { WikiLinkNoteV4 } from "../types";
-import { decorateTaskNote, DecorationTaskNote } from "./taskNotes";
-import { Decoration, DECORATION_TYPES, Decorator } from "./utils";
+import type { WikiLinkNoteV4 } from "../types";
+import { decorateTaskNote, type DecorationTaskNote } from "./taskNotes";
+import { type Decoration, DECORATION_TYPES, type Decorator } from "./utils";
 
 export type DecorationWikilink = WikiLinkDecorator | NoteRefDecorator;
 
@@ -37,9 +37,7 @@ export type DecorationAlias = Decoration & {
 const RE_ALIAS = /(?<beforeAlias>\[\[)(?<alias>[^|]+)\|/;
 
 type DecorationsForDecorateWikilink =
-  | DecorationWikilink
-  | DecorationAlias
-  | DecorationTaskNote;
+  DecorationWikilink | DecorationAlias | DecorationTaskNote;
 
 export const decorateWikilink: Decorator<
   WikiLinkNoteV4,
@@ -210,7 +208,7 @@ export async function linkedNoteType({
   // For regular notes, we can efficiently check the anchors.
   if (anchorStart || anchorEnd) {
     const allAnchors = _.flatMap(matchingNotes, (note) =>
-      Object.values(note.anchors)
+      Object.values(note.anchors),
     )
       .filter(isNotUndefined)
       .map(AnchorUtils.anchor2string);

@@ -1,4 +1,4 @@
-import { genUUID, NoteTrait } from "@dendronhq/common-all";
+import { genUUID, type NoteTrait } from "@dendronhq/common-all";
 import { afterEach, describe } from "mocha";
 import vscode from "vscode";
 import { ExtensionProvider } from "../../../../ExtensionProvider";
@@ -37,14 +37,14 @@ suite("CommandRegistrar tests", () => {
           expect(cmd).toEqual(expectedCmdName);
 
           expect(_registrar.registeredCommands[traitId]).toEqual(
-            expectedCmdName
+            expectedCmdName,
           );
 
           const allCmds = await vscode.commands.getCommands(true);
 
           expect(allCmds.includes(expectedCmdName)).toBeTruthy();
         });
-      }
+      },
     );
 
     describeSingleWS("WHEN unregistering a command", {}, (ctx) => {

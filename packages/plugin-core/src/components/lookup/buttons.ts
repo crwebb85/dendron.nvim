@@ -1,17 +1,17 @@
 import {
-  LookupNoteType,
+  type LookupNoteType,
   LookupNoteTypeEnum,
-  LookupSelectionType,
+  type LookupSelectionType,
   MODIFIER_DESCRIPTIONS,
 } from "@dendronhq/common-all";
 import _ from "lodash";
 import {
   DendronBtn,
-  LookupEffectType,
-  LookupSplitType,
-  LookupFilterType,
+  type LookupEffectType,
+  type LookupSplitType,
+  type LookupFilterType,
 } from "./ButtonTypes";
-import { DendronQuickPickerV2 } from "./types";
+import type { DendronQuickPickerV2 } from "./types";
 
 export type ButtonType =
   | LookupEffectType
@@ -22,12 +22,7 @@ export type ButtonType =
   | "other";
 
 export type ButtonCategory =
-  | "selection"
-  | "note"
-  | "split"
-  | "filter"
-  | "effect"
-  | "other";
+  "selection" | "note" | "split" | "filter" | "effect" | "other";
 
 export type ButtonHandleOpts = { quickPick: DendronQuickPickerV2 };
 
@@ -209,7 +204,7 @@ export class VaultSelectButton extends DendronBtn {
 }
 
 export function createAllButtons(
-  typesToTurnOn: ButtonType[] = []
+  typesToTurnOn: ButtonType[] = [],
 ): DendronBtn[] {
   const buttons = [
     MultiSelectBtn.create({}),

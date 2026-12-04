@@ -1,4 +1,4 @@
-import { QuickPick } from "vscode";
+import type { QuickPick } from "vscode";
 
 export type DoctorScopeType = "workspace" | "file";
 

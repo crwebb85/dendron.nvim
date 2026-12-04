@@ -1,4 +1,8 @@
-import { NoteProps, SchemaTemplate, VaultUtils } from "@dendronhq/common-all";
+import {
+  type NoteProps,
+  type SchemaTemplate,
+  VaultUtils,
+} from "@dendronhq/common-all";
 import { vault2Path } from "@dendronhq/common-server";
 import {
   AssertUtils,
@@ -55,7 +59,7 @@ suite("GotoNote", function () {
           expect(out).toEqual(note);
           expect(getActiveEditorBasename()).toEqual("foo.md");
         });
-      }
+      },
     );
 
     describeMultiWS(
@@ -88,7 +92,7 @@ suite("GotoNote", function () {
           });
           expect(getActiveEditorBasename()).toEqual("foo.md");
         });
-      }
+      },
     );
 
     describeMultiWS(
@@ -109,7 +113,7 @@ suite("GotoNote", function () {
           });
           expect(getActiveEditorBasename()).toEqual("foo.ch2.md");
         });
-      }
+      },
     );
 
     describeMultiWS(
@@ -129,10 +133,10 @@ suite("GotoNote", function () {
           await cmd.run();
           expect(promptVaultSpy.called).toBeFalsy();
           await runMochaHarness(
-            GOTO_NOTE_PRESETS.LINK_TO_NOTE_IN_SAME_VAULT.results
+            GOTO_NOTE_PRESETS.LINK_TO_NOTE_IN_SAME_VAULT.results,
           );
         });
-      }
+      },
     );
 
     describeMultiWS(
@@ -147,7 +151,7 @@ suite("GotoNote", function () {
           const cmd = createGoToNoteCmd();
           const errorSpy = sinon.spy(
             cmd,
-            "displayInvalidFilenameError" as keyof GotoNoteCommand
+            "displayInvalidFilenameError" as keyof GotoNoteCommand,
           );
           const out = await cmd.run({
             qs: "foo..bar",
@@ -157,7 +161,7 @@ suite("GotoNote", function () {
           expect(errorSpy.called).toBeTruthy();
           errorSpy.restore();
         });
-      }
+      },
     );
 
     describeMultiWS(
@@ -203,7 +207,7 @@ suite("GotoNote", function () {
             value: "new-note",
           });
         });
-      }
+      },
     );
 
     describeMultiWS(
@@ -227,7 +231,7 @@ suite("GotoNote", function () {
             VSCodeUtils.getActiveTextEditor()?.document.getText() as string;
           expect(content.indexOf("ch1 template") >= 0).toBeTruthy();
         });
-      }
+      },
     );
 
     describeMultiWS(
@@ -252,7 +256,7 @@ suite("GotoNote", function () {
             VSCodeUtils.getActiveTextEditor()?.document.getText() as string;
           expect(content.indexOf("ch1 template") >= 0).toBeTruthy();
         });
-      }
+      },
     );
 
     describeMultiWS(
@@ -290,7 +294,7 @@ suite("GotoNote", function () {
             Promise.resolve({
               label: "vaultThree",
               vault: vaults[2],
-            }) as Thenable<vscode.QuickPickItem>
+            }) as Thenable<vscode.QuickPickItem>,
           );
           await createGoToNoteCmd().run({
             qs: "bar.ch1",
@@ -300,10 +304,10 @@ suite("GotoNote", function () {
           const content =
             VSCodeUtils.getActiveTextEditor()?.document.getText() as string;
           expect(
-            content.indexOf("food ch2 template in vaultThree") >= 0
+            content.indexOf("food ch2 template in vaultThree") >= 0,
           ).toBeTruthy();
         });
-      }
+      },
     );
 
     describeMultiWS(
@@ -352,10 +356,10 @@ suite("GotoNote", function () {
           const content =
             VSCodeUtils.getActiveTextEditor()?.document.getText() as string;
           expect(
-            content.indexOf("food ch2 template in vault 2") >= 0
+            content.indexOf("food ch2 template in vault 2") >= 0,
           ).toBeTruthy();
         });
-      }
+      },
     );
 
     describeMultiWS(
@@ -382,7 +386,7 @@ suite("GotoNote", function () {
           expect(selection?.start.line).toEqual(9);
           expect(selection?.start.character).toEqual(0);
         });
-      }
+      },
     );
 
     describeMultiWS(
@@ -414,7 +418,7 @@ suite("GotoNote", function () {
           expect(selection?.start.line).toEqual(9);
           expect(selection?.start.character).toEqual(0);
         });
-      }
+      },
     );
 
     let specialCharsHeader: string;
@@ -443,7 +447,7 @@ suite("GotoNote", function () {
           expect(selection?.start.line).toEqual(9);
           expect(selection?.start.character).toEqual(0);
         });
-      }
+      },
     );
   });
 
@@ -502,14 +506,14 @@ suite("GotoNote", function () {
             VSCodeUtils.getActiveTextEditorOrThrow().selection =
               new vscode.Selection(
                 new vscode.Position(7, 1),
-                new vscode.Position(7, 1)
+                new vscode.Position(7, 1),
               );
             await createGoToNoteCmd().run();
             expect(getActiveEditorBasename()).toEqual("tags.my.test-0.tag.md");
             expect(promptVaultStub.calledOnce).toBeTruthy();
             promptVaultStub.restore();
           });
-        }
+        },
       );
     });
 
@@ -538,16 +542,16 @@ suite("GotoNote", function () {
             VSCodeUtils.getActiveTextEditorOrThrow().selection =
               new vscode.Selection(
                 new vscode.Position(7, 1),
-                new vscode.Position(7, 1)
+                new vscode.Position(7, 1),
               );
             await createGoToNoteCmd().run();
             expect(getActiveEditorBasename()).toEqual(
-              "user.test.mctestface.md"
+              "user.test.mctestface.md",
             );
             expect(promptVaultStub.calledOnce).toBeTruthy();
             promptVaultStub.restore();
           });
-        }
+        },
       );
     });
 
@@ -578,14 +582,14 @@ suite("GotoNote", function () {
             VSCodeUtils.getActiveTextEditorOrThrow().selection =
               new vscode.Selection(
                 new vscode.Position(6, 8),
-                new vscode.Position(6, 8)
+                new vscode.Position(6, 8),
               );
             await createGoToNoteCmd().run();
             expect(getActiveEditorBasename()).toEqual("tags.my.test-0.tag.md");
             expect(promptVaultStub.calledOnce).toBeTruthy();
             promptVaultStub.restore();
           });
-        }
+        },
       );
       describeMultiWS(
         "WHEN tag contains space",
@@ -612,14 +616,14 @@ suite("GotoNote", function () {
             VSCodeUtils.getActiveTextEditorOrThrow().selection =
               new vscode.Selection(
                 new vscode.Position(6, 8),
-                new vscode.Position(6, 8)
+                new vscode.Position(6, 8),
               );
             await createGoToNoteCmd().run();
             expect(getActiveEditorBasename()).toEqual("tags.one.md");
             expect(promptVaultStub.calledOnce).toBeTruthy();
             promptVaultStub.restore();
           });
-        }
+        },
       );
 
       describeMultiWS(
@@ -647,14 +651,14 @@ suite("GotoNote", function () {
             VSCodeUtils.getActiveTextEditorOrThrow().selection =
               new vscode.Selection(
                 new vscode.Position(8, 6),
-                new vscode.Position(8, 6)
+                new vscode.Position(8, 6),
               );
             await createGoToNoteCmd().run();
             expect(getActiveEditorBasename()).toEqual("tags.my.test-0.tag.md");
             expect(promptVaultStub.calledOnce).toBeTruthy();
             promptVaultStub.restore();
           });
-        }
+        },
       );
     });
   });
@@ -672,7 +676,7 @@ suite("GotoNote", function () {
           await createGoToNoteCmd().run();
           await runMochaHarness(GOTO_NOTE_PRESETS.LINK_IN_CODE_BLOCK.results);
         });
-      }
+      },
     );
 
     test("xvault", (done) => {
@@ -694,7 +698,7 @@ suite("GotoNote", function () {
           const suffix =
             path.join(
               vaults[1].fsPath,
-              NOTE_PRESETS_V4.NOTE_WITH_ANCHOR_LINK.fname
+              NOTE_PRESETS_V4.NOTE_WITH_ANCHOR_LINK.fname,
             ) + ".md";
           expect(editor2.document.uri.fsPath.endsWith(suffix)).toBeTruthy();
           done();
@@ -721,11 +725,11 @@ suite("GotoNote", function () {
               });
               await createGoToNoteCmd().run();
               const openedNote = await WSUtils.getNoteFromDocument(
-                VSCodeUtils.getActiveTextEditorOrThrow().document
+                VSCodeUtils.getActiveTextEditorOrThrow().document,
               );
               expect(openedNote?.fname).toEqual("eggs");
               expect(
-                VaultUtils.isEqual(openedNote!.vault, vaults[1], wsRoot)
+                VaultUtils.isEqual(openedNote!.vault, vaults[1], wsRoot),
               ).toBeTruthy();
               expect(prompt.calledOnce).toBeTruthy();
               done();
@@ -750,11 +754,11 @@ suite("GotoNote", function () {
             });
             await createGoToNoteCmd().run();
             const openedNote = await WSUtils.getNoteFromDocument(
-              VSCodeUtils.getActiveTextEditorOrThrow().document
+              VSCodeUtils.getActiveTextEditorOrThrow().document,
             );
             expect(openedNote?.fname).toEqual("eggs");
             expect(
-              VaultUtils.isEqual(openedNote!.vault, vaults[0], wsRoot)
+              VaultUtils.isEqual(openedNote!.vault, vaults[0], wsRoot),
             ).toBeTruthy();
             done();
           },
@@ -775,11 +779,11 @@ suite("GotoNote", function () {
             });
             await createGoToNoteCmd().run();
             const openedNote = await WSUtils.getNoteFromDocument(
-              VSCodeUtils.getActiveTextEditorOrThrow().document
+              VSCodeUtils.getActiveTextEditorOrThrow().document,
             );
             expect(openedNote?.fname).toEqual("eggs");
             expect(
-              VaultUtils.isEqual(openedNote!.vault, vaults[1], wsRoot)
+              VaultUtils.isEqual(openedNote!.vault, vaults[1], wsRoot),
             ).toBeTruthy();
             done();
           },
@@ -800,12 +804,12 @@ suite("GotoNote", function () {
             });
             await createGoToNoteCmd().run();
             const openedNote = await WSUtils.getNoteFromDocument(
-              VSCodeUtils.getActiveTextEditorOrThrow().document
+              VSCodeUtils.getActiveTextEditorOrThrow().document,
             );
             // Should have created the note in this vault
             expect(openedNote?.fname).toEqual("eggs");
             expect(
-              VaultUtils.isEqual(openedNote!.vault, vaults[2], wsRoot)
+              VaultUtils.isEqual(openedNote!.vault, vaults[2], wsRoot),
             ).toBeTruthy();
             done();
           },
@@ -826,12 +830,12 @@ suite("GotoNote", function () {
             });
             await createGoToNoteCmd().run();
             const openedNote = await WSUtils.getNoteFromDocument(
-              VSCodeUtils.getActiveTextEditorOrThrow().document
+              VSCodeUtils.getActiveTextEditorOrThrow().document,
             );
             // Should not have changed notes
             expect(openedNote?.fname).toEqual("test");
             expect(
-              VaultUtils.isEqual(openedNote!.vault, vaults[1], wsRoot)
+              VaultUtils.isEqual(openedNote!.vault, vaults[1], wsRoot),
             ).toBeTruthy();
             done();
           },
@@ -865,7 +869,7 @@ suite("GotoNote", function () {
           const suffix =
             path.join(
               vaults[1].fsPath,
-              NOTE_PRESETS_V4.NOTE_WITH_ANCHOR_LINK.fname
+              NOTE_PRESETS_V4.NOTE_WITH_ANCHOR_LINK.fname,
             ) + ".md";
           expect(editor2.document.uri.fsPath.endsWith(suffix)).toBeTruthy();
           done();
@@ -886,7 +890,7 @@ suite("GotoNote", function () {
               note.body =
                 "this is a [[foolink]]. this is another link [[foo.ch1]]";
               return note;
-            }
+            },
           );
         },
         onInit: async ({ engine, vaults }) => {
@@ -895,7 +899,7 @@ suite("GotoNote", function () {
           // put cursor in location on 48
           editor.selection = new vscode.Selection(
             new vscode.Position(7, 48),
-            new vscode.Position(7, 48)
+            new vscode.Position(7, 48),
           );
           // foo.ch1.md
           await createGoToNoteCmd().run({
@@ -913,19 +917,19 @@ suite("GotoNote", function () {
           const { wsRoot, vaults } = ExtensionProvider.getDWorkspace();
           await fs.writeFile(
             path.join(wsRoot, "test.txt"),
-            "Et voluptatem autem sunt."
+            "Et voluptatem autem sunt.",
           );
           await fs.ensureDir(
-            path.join(wsRoot, VaultUtils.getRelPath(vaults[1]), "assets")
+            path.join(wsRoot, VaultUtils.getRelPath(vaults[1]), "assets"),
           );
           await fs.writeFile(
             path.join(
               wsRoot,
               VaultUtils.getRelPath(vaults[1]),
               "assets",
-              "test.txt"
+              "test.txt",
             ),
-            "Et hic est voluptatem eum quia quas pariatur."
+            "Et hic est voluptatem eum quia quas pariatur.",
           );
         });
 
@@ -946,7 +950,7 @@ suite("GotoNote", function () {
 
           expect(getActiveEditorBasename()).toEqual("test.txt");
           expect(
-            VSCodeUtils.getActiveTextEditorOrThrow().document.getText().trim()
+            VSCodeUtils.getActiveTextEditorOrThrow().document.getText().trim(),
           ).toEqual("Et voluptatem autem sunt.");
         });
 
@@ -971,7 +975,9 @@ suite("GotoNote", function () {
           test("THEN opens the non-note file", async () => {
             expect(getActiveEditorBasename()).toEqual("test.txt");
             expect(
-              VSCodeUtils.getActiveTextEditorOrThrow().document.getText().trim()
+              VSCodeUtils.getActiveTextEditorOrThrow()
+                .document.getText()
+                .trim(),
             ).toEqual("Et voluptatem autem sunt.");
           });
         });
@@ -997,7 +1003,9 @@ suite("GotoNote", function () {
           test("THEN opens the non-note file inside assets", async () => {
             expect(getActiveEditorBasename()).toEqual("test.txt");
             expect(
-              VSCodeUtils.getActiveTextEditorOrThrow().document.getText().trim()
+              VSCodeUtils.getActiveTextEditorOrThrow()
+                .document.getText()
+                .trim(),
             ).toEqual("Et hic est voluptatem eum quia quas pariatur.");
           });
         });
@@ -1026,7 +1034,7 @@ suite("GotoNote", function () {
             });
             await fs.writeFile(
               path.join(wsRoot, "test.txt"),
-              "Et voluptatem autem sunt."
+              "Et voluptatem autem sunt.",
             );
 
             await WSUtils.openNote(note);
@@ -1042,10 +1050,10 @@ suite("GotoNote", function () {
                 body: VSCodeUtils.getActiveTextEditorOrThrow().document.getText(),
                 match: ["Accusantium id et sunt cum esse."],
                 nomatch: ["Voluptatibus et totam qui eligendi qui quaerat."],
-              })
+              }),
             ).toBeTruthy();
           });
-        }
+        },
       );
 
       describeMultiWS(
@@ -1069,7 +1077,7 @@ suite("GotoNote", function () {
                 "Ut dolores fugit qui deserunt.",
                 "Animi et recusandae in blanditiis sapiente.",
                 "Consequatur est repellat non.",
-              ].join("\n")
+              ].join("\n"),
             );
 
             await WSUtils.openNote(note);
@@ -1084,14 +1092,14 @@ suite("GotoNote", function () {
               AssertUtils.assertInString({
                 body: VSCodeUtils.getActiveTextEditorOrThrow().document.getText(),
                 match: ["Animi et recusandae in blanditiis sapiente."],
-              })
+              }),
             ).toBeTruthy();
             expect(
-              VSCodeUtils.getActiveTextEditorOrThrow().selection.start.line
+              VSCodeUtils.getActiveTextEditorOrThrow().selection.start.line,
               // Link is 1-indexed, while VSCode is 0-indexed
             ).toEqual(2);
           });
-        }
+        },
       );
 
       describeMultiWS(
@@ -1111,7 +1119,7 @@ suite("GotoNote", function () {
             await fs.ensureDir(path.join(wsRoot, ".test"));
             await fs.writeFile(
               path.join(wsRoot, ".test", "file.txt"),
-              ["Et corporis assumenda quia libero illo."].join("\n")
+              ["Et corporis assumenda quia libero illo."].join("\n"),
             );
 
             await WSUtils.openNote(note);
@@ -1126,10 +1134,10 @@ suite("GotoNote", function () {
               AssertUtils.assertInString({
                 body: VSCodeUtils.getActiveTextEditorOrThrow().document.getText(),
                 match: ["Et corporis assumenda quia libero illo."],
-              })
+              }),
             ).toBeTruthy();
           });
-        }
+        },
       );
 
       describeMultiWS("WHEN linked to a binary file", { ctx }, () => {
@@ -1148,7 +1156,7 @@ suite("GotoNote", function () {
           await fs.writeFile(path.join(wsRoot, filename), "");
           openWithDefaultApp = sinon.stub(
             PluginFileUtils,
-            "openWithDefaultApp"
+            "openWithDefaultApp",
           );
 
           await ExtensionProvider.getWSUtils().openNote(note);
@@ -1163,7 +1171,7 @@ suite("GotoNote", function () {
           expect(getActiveEditorBasename().startsWith(notename)).toBeTruthy();
           // Used the stubbed function to open in default app
           expect(
-            openWithDefaultApp.calledOnceWith(path.join(wsRoot, filename))
+            openWithDefaultApp.calledOnceWith(path.join(wsRoot, filename)),
           );
         });
       });
@@ -1185,7 +1193,7 @@ suite("GotoNote", function () {
             await fs.ensureDir(path.join(wsRoot, "assets"));
             await fs.writeFile(
               path.join(wsRoot, "assets", "file.txt"),
-              ["Dolorum sed earum enim rem expedita nemo."].join("\n")
+              ["Dolorum sed earum enim rem expedita nemo."].join("\n"),
             );
 
             await WSUtils.openNote(note);
@@ -1200,10 +1208,10 @@ suite("GotoNote", function () {
               AssertUtils.assertInString({
                 body: VSCodeUtils.getActiveTextEditorOrThrow().document.getText(),
                 match: ["Dolorum sed earum enim rem expedita nemo."],
-              })
+              }),
             ).toBeTruthy();
           });
-        }
+        },
       );
     });
   });

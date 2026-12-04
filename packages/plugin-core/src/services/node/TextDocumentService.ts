@@ -1,23 +1,23 @@
 import {
-  DVault,
-  NoteProps,
+  type DVault,
+  type NoteProps,
   NoteUtils,
   string2Note,
   VaultUtils,
 } from "@dendronhq/common-all";
-import { DConfig, DLogger } from "@dendronhq/common-server";
+import { DConfig, type DLogger } from "@dendronhq/common-server";
 import { EngineUtils, WorkspaceUtils } from "@dendronhq/engine-server";
 import _ from "lodash";
 import path from "path";
 import {
   Disposable,
-  Event,
-  TextDocument,
-  TextDocumentChangeEvent,
+  type Event,
+  type TextDocument,
+  type TextDocumentChangeEvent,
 } from "vscode";
-import { IDendronExtension } from "../../dendronExtensionInterface";
+import type { IDendronExtension } from "../../dendronExtensionInterface";
 import { Logger } from "../../logger";
-import { ITextDocumentService } from "../ITextDocumentService";
+import type { ITextDocumentService } from "../ITextDocumentService";
 import { EditorUtils } from "../../utils/EditorUtils";
 
 /**
@@ -93,7 +93,7 @@ export class TextDocumentService implements ITextDocumentService {
    * @returns
    */
   private async onDidSave(
-    document: TextDocument
+    document: TextDocument,
   ): Promise<NoteProps | undefined> {
     const ctx = "TextDocumentService:onDidSave";
     const uri = document.uri;
@@ -223,7 +223,7 @@ export class TextDocumentService implements ITextDocumentService {
    */
   public async applyTextDocumentToNoteProps(
     note: NoteProps,
-    textDocument: TextDocument
+    textDocument: TextDocument,
   ) {
     const ctx = "TextDocumentService:applyTextDocument";
     const uri = textDocument.uri;
@@ -267,7 +267,6 @@ export class TextDocumentService implements ITextDocumentService {
     return true;
   }
 
-  // eslint-disable-next-line camelcase
   __DO_NOT_USE_IN_PROD_exposePropsForTesting() {
     return {
       onDidSave: this.onDidSave.bind(this),

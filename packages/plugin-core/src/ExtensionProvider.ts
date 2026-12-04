@@ -2,8 +2,8 @@ import { DendronError } from "@dendronhq/common-all";
 import { PodUtils } from "@dendronhq/pods-core";
 import { ensureDirSync } from "fs-extra";
 import _ from "lodash";
-import { IDendronExtension } from "./dendronExtensionInterface";
-import { IWSUtilsV2 } from "./WSUtilsV2Interface";
+import type { IDendronExtension } from "./dendronExtensionInterface";
+import type { IWSUtilsV2 } from "./WSUtilsV2Interface";
 
 /**
  * Use this to statically get implementation of IDendronExtension without having to

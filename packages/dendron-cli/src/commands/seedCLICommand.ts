@@ -3,18 +3,18 @@ import {
   DendronError,
   error2PlainObject,
   SeedCommands,
-  SeedConfig,
+  type SeedConfig,
 } from "@dendronhq/common-all";
 import { SeedInitMode, SeedService, SeedUtils } from "@dendronhq/engine-server";
 import _ from "lodash";
 import path from "path";
 import yargs from "yargs";
-import { CLICommand, CommandCommonProps } from "./base";
+import { CLICommand, type CommandCommonProps } from "./base";
 import {
   setupEngine,
   setupEngineArgs,
-  SetupEngineCLIOpts,
-  SetupEngineOpts,
+  type SetupEngineCLIOpts,
+  type SetupEngineOpts,
 } from "./utils";
 
 type CommandCLIOpts = {
@@ -32,7 +32,7 @@ type CommandOpts = CommandCLIOpts & SetupEngineOpts & CommandCommonProps;
 
 type CommandOutput = Partial<{ error?: DendronError; data: any }>;
 
-export { CommandOpts as SeedCLICommandOpts };
+export type { CommandOpts as SeedCLICommandOpts };
 
 export class SeedCLICommand extends CLICommand<CommandOpts, CommandOutput> {
   constructor() {
@@ -64,7 +64,6 @@ export class SeedCLICommand extends CLICommand<CommandOpts, CommandOutput> {
   }
 
   async enrichArgs(args: CommandCLIOpts) {
-    this.addArgsToPayload({ cmd: args.cmd, id: args.id, mode: args.mode });
     const engineOpts: SetupEngineCLIOpts = { ...args, init: false };
     if (
       args.cmd === SeedCommands.INIT &&
@@ -106,7 +105,7 @@ export class SeedCLICommand extends CLICommand<CommandOpts, CommandOutput> {
             {},
             {
               name: path.basename(process.cwd()),
-            }
+            },
           );
           const seed = SeedUtils.genDefaultConfig({
             id: opts.id,

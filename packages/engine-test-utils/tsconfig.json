@@ -1,26 +1,24 @@
 {
+  "extends": "../../tsconfig.json",
   "compilerOptions": {
-    "jsx": "react",
-    "outDir": "lib",
-    "rootDir": "src",
-    "module": "commonjs",
-    "target": "ES2019",
-    "lib": ["es2019", "dom"],
-    "sourceMap": true,
-    "allowSyntheticDefaultImports": true,
-    "esModuleInterop": true,
-    "strict": true,
-    "declaration": true,
-    // --- checks
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
-    "noImplicitAny": true,
-    "noImplicitReturns": true,
-    "noFallthroughCasesInSwitch": true,
-    // --- language features
-    "experimentalDecorators": true,
-    "emitDecoratorMetadata": true
+    "outDir": "./lib",
+    "rootDir": "./src",
+    "composite": true,
+    "lib": ["ES2022", "DOM"],
+    "jsx": "react-jsx",
+    "sourceMap": true
   },
   "compileOnSave": true,
-  "exclude": ["node_modules", "lib", "local", ".vscode-test", "out"]
+  "include": ["src/**/*"],
+  "references": [
+    { "path": "../api-server" },
+    { "path": "../common-all" },
+    { "path": "../common-frontend" },
+    { "path": "../common-server" },
+    { "path": "../common-test-utils" },
+    { "path": "../dendron-cli" },
+    { "path": "../engine-server" },
+    { "path": "../pods-core" },
+    { "path": "../unified" }
+  ]
 }

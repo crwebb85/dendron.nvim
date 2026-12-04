@@ -1,13 +1,17 @@
-import { DendronError, RespV3 } from "@dendronhq/common-all";
+import { DendronError, type RespV3 } from "@dendronhq/common-all";
 import {
   getAllPublishPods,
   PublishPod,
-  PublishPodConfig,
+  type PublishPodConfig,
 } from "@dendronhq/pods-core";
 import yargs from "yargs";
-import { CLICommand, CommandCommonProps } from "./base";
-import { enrichPodArgs, PodCLIOpts, setupPodArgs } from "./pod";
-import { setupEngineArgs, SetupEngineCLIOpts, SetupEngineResp } from "./utils";
+import { CLICommand, type CommandCommonProps } from "./base";
+import { enrichPodArgs, type PodCLIOpts, setupPodArgs } from "./pod";
+import {
+  setupEngineArgs,
+  type SetupEngineCLIOpts,
+  type SetupEngineResp,
+} from "./utils";
 
 type CommandCLIOpts = {} & SetupEngineCLIOpts & PodCLIOpts;
 
@@ -37,7 +41,6 @@ export class PublishPodCLICommand extends CLICommand<
   }
 
   async enrichArgs(args: CommandCLIOpts): Promise<RespV3<CommandOpts>> {
-    this.addArgsToPayload({ podId: args.podId });
     return enrichPodArgs({
       pods: getAllPublishPods(),
       podType: "publish",

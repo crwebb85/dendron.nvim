@@ -1,4 +1,4 @@
-import { DNoteRefData, DNoteRefLink } from "@dendronhq/common-all";
+import type { DNoteRefData, DNoteRefLink } from "@dendronhq/common-all";
 import {
   matchRefMarker,
   parseDendronRef,
@@ -22,7 +22,7 @@ describe("matchEmbedMarker", () => {
   test("basic", () => {
     //@ts-ignore
     expect(matchRefMarker("<!--(([[class.mba.chapters.2]]))-->")[1]).toEqual(
-      "[[class.mba.chapters.2]]"
+      "[[class.mba.chapters.2]]",
     );
   });
 });
@@ -34,19 +34,19 @@ describe("parseFileLink", () => {
 
   it("one anchor", () => {
     expect(parseFileLink("[[foo]]#head1")).toEqual(
-      createFileLink({ anchorStart: "head1" })
+      createFileLink({ anchorStart: "head1" }),
     );
   });
 
   it("all parts", () => {
     expect(parseFileLink("[[foo]]#head1:#head2")).toEqual(
-      createFileLink({ anchorStart: "head1", anchorEnd: "head2" })
+      createFileLink({ anchorStart: "head1", anchorEnd: "head2" }),
     );
   });
 
   it("next anchor", () => {
     expect(parseFileLink("[[foo]]#head1:#*")).toEqual(
-      createFileLink({ anchorStart: "head1", anchorEnd: "*" })
+      createFileLink({ anchorStart: "head1", anchorEnd: "*" }),
     );
   });
 });

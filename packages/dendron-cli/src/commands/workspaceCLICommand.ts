@@ -1,12 +1,12 @@
-import { DEngineClient, WorkspaceService } from "@dendronhq/engine-server";
+import { type DEngineClient, WorkspaceService } from "@dendronhq/engine-server";
 import _ from "lodash";
 import yargs from "yargs";
-import { CLICommand, CommandCommonProps } from "./base";
+import { CLICommand, type CommandCommonProps } from "./base";
 import {
   setupEngine,
   setupEngineArgs,
-  SetupEngineCLIOpts,
-  SetupEngineResp,
+  type SetupEngineCLIOpts,
+  type SetupEngineResp,
 } from "./utils";
 
 type CommandCLIOpts = {
@@ -33,7 +33,7 @@ export enum WorkspaceCommands {
   INFO = "info",
 }
 
-export { CommandOpts as WorkspaceCLICommandOpts };
+export type { CommandOpts as WorkspaceCLICommandOpts };
 
 export class WorkspaceCLICommand extends CLICommand<
   CommandOpts,
@@ -54,7 +54,6 @@ export class WorkspaceCLICommand extends CLICommand<
   }
 
   async enrichArgs(args: CommandCLIOpts) {
-    this.addArgsToPayload({ cmd: args.cmd });
     const engineOpts: SetupEngineCLIOpts = _.defaults(args, { init: false });
     const engineArgs = await setupEngine(engineOpts);
     return { data: { ...args, ...engineArgs } };
@@ -81,7 +80,6 @@ export class WorkspaceCLICommand extends CLICommand<
         }
         case WorkspaceCommands.INFO: {
           const resp = await engine?.info();
-          // eslint-disable-next-line no-console
           console.log(resp);
           break;
         }

@@ -3,7 +3,7 @@ import { WorkspaceUtils } from "@dendronhq/engine-server";
 import _ from "lodash";
 import { Selection, window } from "vscode";
 import { CONFIG, DENDRON_COMMANDS } from "../constants";
-import { IDendronExtension } from "../dendronExtensionInterface";
+import type { IDendronExtension } from "../dendronExtensionInterface";
 import { clipboard } from "../utils";
 import { EditorUtils } from "../utils/EditorUtils";
 import { VSCodeUtils } from "../vsCodeUtils";
@@ -45,7 +45,7 @@ export class CopyNoteURLCommand extends BasicCommand<
     const urlRoot =
       publishingConfig.siteUrl ||
       DendronExtension.configuration().get<string>(
-        CONFIG.COPY_NOTE_URL_ROOT.key
+        CONFIG.COPY_NOTE_URL_ROOT.key,
       );
     const maybeTextEditor = VSCodeUtils.getActiveTextEditor();
 

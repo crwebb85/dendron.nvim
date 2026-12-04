@@ -1,9 +1,9 @@
-import { ConfigUtils, DendronConfig } from "@dendronhq/common-all";
+import { ConfigUtils, type DendronConfig } from "@dendronhq/common-all";
 import { vault2Path } from "@dendronhq/common-server";
 import {
   AssertUtils,
   NoteTestUtilsV4,
-  PreSetupHookFunction,
+  type PreSetupHookFunction,
 } from "@dendronhq/common-test-utils";
 import { ENGINE_HOOKS } from "@dendronhq/engine-test-utils";
 import _ from "lodash";
@@ -46,11 +46,11 @@ suite("CopyNoteRef", function () {
             const editor = await WSUtils.openNote(note);
             editor.selection = new vscode.Selection(7, 0, 7, 12);
             const link = await new CopyNoteRefCommand(
-              ExtensionProvider.getExtension()
+              ExtensionProvider.getExtension(),
             ).run();
             expect(link).toEqual(`![[bar#foo]]`);
           });
-        }
+        },
       );
 
       describeMultiWS(
@@ -66,11 +66,11 @@ suite("CopyNoteRef", function () {
             const editor = await WSUtils.openNote(note);
             editor.selection = new vscode.Selection(7, 0, 7, 4);
             const link = await new CopyNoteRefCommand(
-              ExtensionProvider.getExtension()
+              ExtensionProvider.getExtension(),
             ).run();
             expect(link).toEqual(`![[bar#foo]]`);
           });
-        }
+        },
       );
 
       describeMultiWS(
@@ -98,11 +98,11 @@ suite("CopyNoteRef", function () {
             const editor = await WSUtils.openNote(note);
             editor.selection = new vscode.Selection(7, 0, 7, 12);
             const link = await new CopyNoteRefCommand(
-              ExtensionProvider.getExtension()
+              ExtensionProvider.getExtension(),
             ).run();
             expect(link).toEqual(`![[bar#foo]]`);
           });
-        }
+        },
       );
 
       describeMultiWS(
@@ -138,11 +138,11 @@ suite("CopyNoteRef", function () {
             const editor = await WSUtils.openNote(note);
             editor.selection = new vscode.Selection(8, 0, 8, 0);
             const link = await new CopyNoteRefCommand(
-              ExtensionProvider.getExtension()
+              ExtensionProvider.getExtension(),
             ).run();
             expect(link).toEqual("![[bar#^test-anchor]]");
           });
-        }
+        },
       );
 
       describeMultiWS(
@@ -178,7 +178,7 @@ suite("CopyNoteRef", function () {
             const editor = await WSUtils.openNote(note);
             editor.selection = new vscode.Selection(8, 0, 11, 0);
             const link = await new CopyNoteRefCommand(
-              ExtensionProvider.getExtension()
+              ExtensionProvider.getExtension(),
             ).run();
 
             // make sure the link is correct
@@ -198,7 +198,7 @@ suite("CopyNoteRef", function () {
               match: [[1, anchor]],
             });
           });
-        }
+        },
       );
     });
   });
@@ -219,15 +219,15 @@ suite("CopyNoteRef", function () {
           const { wsRoot, vaults } = ExtensionProvider.getDWorkspace();
           const notePath = path.join(
             vault2Path({ vault: vaults[0], wsRoot }),
-            "foo.md"
+            "foo.md",
           );
           await VSCodeUtils.openFileInEditor(vscode.Uri.file(notePath));
           const link = await new CopyNoteRefCommand(
-            ExtensionProvider.getExtension()
+            ExtensionProvider.getExtension(),
           ).run();
           expect(link).toEqual("![[dendron://vault1/foo]]");
         });
-      }
+      },
     );
 
     describeMultiWS(
@@ -244,15 +244,15 @@ suite("CopyNoteRef", function () {
           const { wsRoot, vaults } = ExtensionProvider.getDWorkspace();
           const notePath = path.join(
             vault2Path({ vault: vaults[0], wsRoot }),
-            "foo.md"
+            "foo.md",
           );
           await VSCodeUtils.openFileInEditor(vscode.Uri.file(notePath));
           const link = await new CopyNoteRefCommand(
-            ExtensionProvider.getExtension()
+            ExtensionProvider.getExtension(),
           ).run();
           expect(link).toEqual("![[foo]]");
         });
-      }
+      },
     );
 
     describeMultiWS(
@@ -267,11 +267,11 @@ suite("CopyNoteRef", function () {
           const note = (await engine.getNoteMeta("foo")).data!;
           await WSUtils.openNote(note);
           const link = await new CopyNoteRefCommand(
-            ExtensionProvider.getExtension()
+            ExtensionProvider.getExtension(),
           ).run();
           expect(link).toEqual("![[foo]]");
         });
-      }
+      },
     );
 
     describe("AND WHEN reference with config", () => {
@@ -299,11 +299,11 @@ suite("CopyNoteRef", function () {
             const editor = await WSUtils.openNote(note);
             editor.selection = new vscode.Selection(7, 0, 7, 12);
             const link = await new CopyNoteRefCommand(
-              ExtensionProvider.getExtension()
+              ExtensionProvider.getExtension(),
             ).run();
             expect(link).toEqual("![[bar#foo]]");
           });
-        }
+        },
       );
     });
   });

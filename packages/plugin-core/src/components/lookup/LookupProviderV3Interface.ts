@@ -1,11 +1,11 @@
-import { DendronQuickPickerV2 } from "./types";
-import { CancellationToken, CancellationTokenSource } from "vscode";
+import type { DendronQuickPickerV2 } from "./types";
+import { type CancellationToken, CancellationTokenSource } from "vscode";
 import {
-  DNodePropsQuickInputV2,
+  type DNodePropsQuickInputV2,
   InvalidFilenameReason,
-  NoteQuickInput,
-  RespV2,
-  SchemaQuickInput,
+  type NoteQuickInput,
+  type RespV2,
+  type SchemaQuickInput,
 } from "@dendronhq/common-all";
 
 export type ILookupProviderV3 = {

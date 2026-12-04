@@ -11,7 +11,7 @@ import { describeMultiWS, describeSingleWS } from "../testUtilsV3";
 import { test, before } from "mocha";
 import { ExtensionProvider } from "../../ExtensionProvider";
 import { VaultUtils } from "@dendronhq/common-all";
-import { MessageItem, window } from "vscode";
+import { type MessageItem, window } from "vscode";
 import sinon from "sinon";
 import { VSCodeUtils } from "../../vsCodeUtils";
 import { NoteTestUtilsV4 } from "@dendronhq/common-test-utils";
@@ -33,7 +33,7 @@ suite("GIVEN ReloadIndex", function () {
 
     test("THEN the root files are recreated", async () => {
       expect(
-        _.every(await Promise.all(rootFiles.map((ent) => fs.pathExists(ent))))
+        _.every(await Promise.all(rootFiles.map((ent) => fs.pathExists(ent)))),
       ).toBeTruthy();
     });
   });
@@ -60,10 +60,10 @@ suite("GIVEN ReloadIndex", function () {
         _.every(
           await Promise.all(
             rootFiles.map(async (ent) =>
-              (await fs.readFile(ent)).includes("bond")
-            )
-          )
-        )
+              (await fs.readFile(ent)).includes("bond"),
+            ),
+          ),
+        ),
       ).toBeTruthy();
     });
   });
@@ -73,7 +73,7 @@ suite("GIVEN ReloadIndex", function () {
     const firstNote = "first";
     const secondNote = "second";
     let showMessage: sinon.SinonStub<
-      Parameters<typeof VSCodeUtils["showMessage"]>
+      Parameters<(typeof VSCodeUtils)["showMessage"]>
     >;
     before(async () => {
       const { wsRoot, vaults } = ExtensionProvider.getDWorkspace();
@@ -104,7 +104,7 @@ suite("GIVEN ReloadIndex", function () {
       expect(showMessage.firstCall.args[1].includes(firstNote)).toBeTruthy();
       expect(showMessage.firstCall.args[1].includes(secondNote)).toBeTruthy();
       expect(
-        showMessage.firstCall.args[1].includes(VaultUtils.getName(vaults[0]))
+        showMessage.firstCall.args[1].includes(VaultUtils.getName(vaults[0])),
       ).toBeTruthy();
     });
   });
@@ -118,7 +118,7 @@ suite("GIVEN ReloadIndex", function () {
       const secondNote = "second";
       const thirdNote = "third";
       let showMessage: sinon.SinonStub<
-        Parameters<typeof VSCodeUtils["showMessage"]>
+        Parameters<(typeof VSCodeUtils)["showMessage"]>
       >;
       before(async () => {
         const { wsRoot, vaults } = ExtensionProvider.getDWorkspace();
@@ -158,20 +158,24 @@ suite("GIVEN ReloadIndex", function () {
         expect(showMessage.callCount).toEqual(2);
         expect(showMessage.getCall(0).args[1].includes(firstNote)).toBeTruthy();
         expect(
-          showMessage.getCall(0).args[1].includes(secondNote)
+          showMessage.getCall(0).args[1].includes(secondNote),
         ).toBeTruthy();
         expect(
-          showMessage.getCall(0).args[1].includes(VaultUtils.getName(vaults[0]))
+          showMessage
+            .getCall(0)
+            .args[1].includes(VaultUtils.getName(vaults[0])),
         ).toBeTruthy();
         expect(
-          showMessage.getCall(1).args[1].includes(secondNote)
+          showMessage.getCall(1).args[1].includes(secondNote),
         ).toBeTruthy();
         expect(showMessage.getCall(1).args[1].includes(thirdNote)).toBeTruthy();
         expect(
-          showMessage.getCall(1).args[1].includes(VaultUtils.getName(vaults[0]))
+          showMessage
+            .getCall(1)
+            .args[1].includes(VaultUtils.getName(vaults[0])),
         ).toBeTruthy();
       });
-    }
+    },
   );
 
   describeMultiWS("WHEN there is a single vault missing", {}, () => {
@@ -188,7 +192,7 @@ suite("GIVEN ReloadIndex", function () {
       const allNotes = await engine?.findNotesMeta({ fname: "root" });
 
       const notes = _.sortBy(allNotes, (note) =>
-        path.basename(note.vault.fsPath)
+        path.basename(note.vault.fsPath),
       );
       expect(notes.length).toEqual(2);
       expect(VaultUtils.isEqualV2(notes[0].vault, vaults[1])).toBeTruthy();
@@ -217,7 +221,7 @@ suite("GIVEN ReloadIndex", function () {
         const reloadWindow = sinon.stub(VSCodeUtils, "reloadWindow");
 
         await ReloadIndexCommand.checkAndPromptForMisconfiguredSelfContainedVaults(
-          { engine: ExtensionProvider.getEngine() }
+          { engine: ExtensionProvider.getEngine() },
         );
 
         // Should reload window after fixing so the plugin picks up new vault config
@@ -226,6 +230,6 @@ suite("GIVEN ReloadIndex", function () {
         const configAfter = DConfig.getOrCreate(wsRoot);
         expect(configAfter.workspace.vaults[0].selfContained).toBeTruthy();
       });
-    }
+    },
   );
 });

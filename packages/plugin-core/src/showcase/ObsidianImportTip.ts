@@ -7,7 +7,7 @@ import _ from "lodash";
 import vscode from "vscode";
 import {
   DisplayLocation,
-  IFeatureShowcaseMessage,
+  type IFeatureShowcaseMessage,
 } from "./IFeatureShowcaseMessage";
 
 export class ObsidianImportTip implements IFeatureShowcaseMessage {
@@ -23,7 +23,7 @@ export class ObsidianImportTip implements IFeatureShowcaseMessage {
 
     return _.includes(
       MetadataService.instance().priorTools,
-      PriorTools.Obsidian
+      PriorTools.Obsidian,
     );
   }
 

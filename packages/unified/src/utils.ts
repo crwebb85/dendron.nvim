@@ -1,28 +1,25 @@
-/* eslint-disable no-plusplus */
 import {
   ConfigUtils,
   FIFOQueue,
   getSlugger,
   getStage,
-  DendronConfig,
-  NoteProps,
+  type DendronConfig,
+  type NoteProps,
 } from "@dendronhq/common-all";
 // @ts-ignore
 // @ts-ignore
 import _ from "lodash";
-import { Heading } from "mdast";
-import { blockquote, paragraph, root, text } from "mdast-builder";
+import type { Heading } from "mdast";
 import path from "path";
 // @ts-ignore
 // @ts-ignore
 // @ts-ignore
-// eslint-disable-next-line import/no-named-default
 import { Node, Parent } from "unist";
-// import { normalizev2 } from "../utils";
 import { RemarkUtils } from "./remark";
-import { DendronASTNode, DendronASTTypes } from "./types";
+import { type DendronASTNode, DendronASTTypes } from "./types";
+import u from "unist-builder";
 
-const toString = require("mdast-util-to-string");
+import { toString } from "mdast-util-to-string";
 
 export const renderFromNote = (opts: { note: NoteProps }) => {
   const { note } = opts;
@@ -44,6 +41,8 @@ type VisitorParentsIndices = ({
   index: number;
   ancestors: ParentWithIndex[];
 }) => boolean | undefined | "skip";
+
+export type { Heading };
 
 export type FindHeaderAnchor = {
   type: "header";
@@ -68,11 +67,11 @@ function normalizev2(text: string, slugger: ReturnType<typeof getSlugger>) {
 /** Contains functions that help dealing with MarkDown Abstract Syntax Trees. */
 export class MdastUtils {
   static genMDMsg(msg: string): Parent {
-    return root(paragraph(text(msg)));
+    return u("root", [u("paragraph", [u("text", msg)])]);
   }
 
   static genMDErrorMsg(msg: string): Parent {
-    return root(blockquote(text(msg)));
+    return u("root", [u("blockquote", [u("text", msg)])]);
   }
 
   static findHeader({
@@ -103,7 +102,7 @@ export class MdastUtils {
           foundNode = node;
         }
         return out;
-      }
+      },
     );
     if (foundIndex < 0) return null;
     return {
@@ -145,7 +144,7 @@ export class MdastUtils {
   }) {
     function recursiveTraversal(
       nodes: Node[],
-      ancestors: ParentWithIndex[]
+      ancestors: ParentWithIndex[],
     ): boolean | undefined {
       for (let i = 0; i < nodes.length; i++) {
         // visit the current node
@@ -185,19 +184,18 @@ export class MdastUtils {
     tree: Node,
     test: string[],
     visitor: (
-      node: Node
+      node: Node,
     ) =>
       | void
       | undefined
       | boolean
       | "skip"
-      | Promise<void | undefined | boolean | "skip">
+      | Promise<void | undefined | boolean | "skip">,
   ) {
     const visitQueue = new FIFOQueue([tree]);
     while (visitQueue.length > 0) {
       const node = visitQueue.dequeue()!;
       if (test.length === 0 || test.includes(node.type)) {
-        // eslint-disable-next-line no-await-in-loop
         const out = await visitor(node);
         if (out === false) return;
         if (out === "skip") continue;
@@ -209,7 +207,7 @@ export class MdastUtils {
   static matchHeading(
     node: Node,
     matchText: string,
-    opts: { depth?: number; slugger: ReturnType<typeof getSlugger> }
+    opts: { depth?: number; slugger: ReturnType<typeof getSlugger> },
   ) {
     const { depth, slugger } = opts;
     if (node.type !== DendronASTTypes.HEADING) {
@@ -246,7 +244,7 @@ export class PublishUtils {
     if (assetsPrefix) {
       sitePrefix = _.join(
         [_.trimEnd(siteUrl, "/"), _.trim(assetsPrefix, "/")],
-        "/"
+        "/",
       );
     }
     const out = _.trimEnd(_.join([sitePrefix, _.trim(suffix, "/")], "/"), "/");

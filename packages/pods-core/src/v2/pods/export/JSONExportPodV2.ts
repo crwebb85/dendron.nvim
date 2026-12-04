@@ -1,15 +1,15 @@
 import {
   DendronError,
-  NoteProps,
+  type NoteProps,
   ResponseUtil,
-  RespV2,
+  type RespV2,
 } from "@dendronhq/common-all";
-import { JSONSchemaType } from "ajv";
+import type { JSONSchemaType } from "ajv";
 import _ from "lodash";
 import path from "path";
 import fs from "fs-extra";
-import { ConfigFileUtils, ExportPodV2 } from "../../..";
-import { JSONV2PodConfig, RunnableJSONV2PodConfig } from "../..";
+import { ConfigFileUtils, type ExportPodV2 } from "../../..";
+import type { JSONV2PodConfig, RunnableJSONV2PodConfig } from "../..";
 
 /**
  * JSON Export Pod (V2 - for compatibility with Pod V2 workflow).

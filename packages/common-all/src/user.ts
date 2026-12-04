@@ -1,5 +1,5 @@
 import { DendronUserSpecial } from "./types";
-import { DVault } from "./types/DVault";
+import type { DVault } from "./types/DVault";
 
 export class DUser {
   public username: string;

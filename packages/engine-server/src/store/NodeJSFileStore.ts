@@ -3,9 +3,9 @@ import {
   DendronError,
   ERROR_SEVERITY,
   ERROR_STATUS,
-  GetAllFilesOpts,
-  IFileStore,
-  RespV3,
+  type GetAllFilesOpts,
+  type IFileStore,
+  type RespV3,
   URI,
 } from "@dendronhq/common-all";
 import _ from "lodash";

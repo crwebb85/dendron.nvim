@@ -1,5 +1,5 @@
-import { DendronConfigEntryCollection } from "../../types/configs/base";
-import { DendronDevConfig } from "../../types/configs/dev/DendronDevConfig";
+import type { DendronConfigEntryCollection } from "../../types/configs/base";
+import type { DendronDevConfig } from "../../types/configs/dev/DendronDevConfig";
 
 export const DEV: DendronConfigEntryCollection<DendronDevConfig> = {
   nextServerUrl: {

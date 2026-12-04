@@ -1,8 +1,6 @@
-/* eslint-disable */
 import { ConfigUtils, Time, GitUtils } from "@dendronhq/common-all";
 import { Row, Col, Typography } from "antd";
 import _ from "lodash";
-import React from "react";
 import { useEngineAppSelector } from "../features/engine/hooks";
 import { useDendronRouter, useNoteActive } from "../utils/hooks";
 
@@ -15,7 +13,7 @@ const ms2ShortDate = (ts: number) => {
 
 export function FooterText() {
   const dendronRouter = useDendronRouter();
-  const engine = useEngineAppSelector((state) => state.engine);
+  const engine = useEngineAppSelector((state: { engine: any }) => state.engine);
   const { noteActive } = useNoteActive(dendronRouter.getActiveNoteId());
   const { config } = engine;
 

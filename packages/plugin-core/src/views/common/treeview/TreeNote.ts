@@ -1,6 +1,6 @@
 import {
   DNodeUtils,
-  NotePropsMeta,
+  type NotePropsMeta,
   TreeViewItemLabelTypeEnum,
   vault2Path,
   VaultUtils,
@@ -49,7 +49,7 @@ export class TreeNote extends vscode.TreeItem {
       note: NotePropsMeta;
       collapsibleState: vscode.TreeItemCollapsibleState;
       labelType: TreeViewItemLabelTypeEnum;
-    }
+    },
   ) {
     super(DNodeUtils.basename(note.fname, true), collapsibleState);
     this.note = note;

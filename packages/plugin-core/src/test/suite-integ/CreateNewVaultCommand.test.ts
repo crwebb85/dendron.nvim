@@ -1,7 +1,7 @@
 import {
   ConfigUtils,
   CONSTANTS,
-  DendronConfig,
+  type DendronConfig,
   FOLDERS,
   VaultUtils,
 } from "@dendronhq/common-all";
@@ -33,7 +33,7 @@ suite("CreateNewVault Command", function () {
           const { wsRoot } = ExtensionProvider.getDWorkspace();
           const vpath = path.join(wsRoot, "vault2");
           const cmd = new CreateNewVaultCommand(
-            ExtensionProvider.getExtension()
+            ExtensionProvider.getExtension(),
           );
           sinon.stub(cmd, "gatherDestinationFolder").resolves(vpath);
           await cmd.run();
@@ -42,7 +42,7 @@ suite("CreateNewVault Command", function () {
 
           expect(vaultsAfter.length).toEqual(2);
           expect(
-            await fs.readdir(vault2Path({ vault: vaultsAfter[1], wsRoot }))
+            await fs.readdir(vault2Path({ vault: vaultsAfter[1], wsRoot })),
           ).toEqual([
             ".dendron.cache.json",
             ".vscode",
@@ -55,10 +55,10 @@ suite("CreateNewVault Command", function () {
               wsRoot,
               vaults: vaultsAfter,
             },
-            expect
+            expect,
           );
         });
-      }
+      },
     );
   });
 });
@@ -94,18 +94,18 @@ describe("GIVEN Create existing vault command is run with self contained vaults 
           wsRoot,
           FOLDERS.DEPENDENCIES,
           FOLDERS.LOCAL_DEPENDENCY,
-          vaultName
+          vaultName,
         );
         await cmd.run();
 
         expect(await fs.pathExists(vaultPath)).toBeTruthy();
         expect(
           await readYAMLAsync(
-            path.join(vaultPath, CONSTANTS.DENDRON_CONFIG_FILE)
-          )
+            path.join(vaultPath, CONSTANTS.DENDRON_CONFIG_FILE),
+          ),
         ).toBeTruthy();
         expect(
-          await fs.pathExists(path.join(vaultPath, FOLDERS.NOTES))
+          await fs.pathExists(path.join(vaultPath, FOLDERS.NOTES)),
         ).toBeTruthy();
       });
 
@@ -123,8 +123,8 @@ describe("GIVEN Create existing vault command is run with self contained vaults 
           path.posix.join(
             FOLDERS.DEPENDENCIES,
             FOLDERS.LOCAL_DEPENDENCY,
-            vaultName
-          )
+            vaultName,
+          ),
         );
       });
 
@@ -141,6 +141,6 @@ describe("GIVEN Create existing vault command is run with self contained vaults 
         expect(note).toBeTruthy();
         expect(note?.vault.name).toEqual(vaultName);
       });
-    }
+    },
   );
 });

@@ -1,21 +1,16 @@
 import { Time } from "@dendronhq/common-all";
 import { Git, WorkspaceService } from "@dendronhq/engine-server";
-import { createObjectCsvWriter } from "csv-writer";
 import fs from "fs-extra";
+import { stringify } from "csv-stringify/sync";
 import _ from "lodash";
 import path from "path";
-import { ExportPod, ExportPodPlantOpts, ExportPodConfig } from "../basev3";
-import { JSONSchemaType } from "ajv";
+import {
+  ExportPod,
+  type ExportPodPlantOpts,
+  type ExportPodConfig,
+} from "../basev3";
+import type { JSONSchemaType } from "ajv";
 import { PodUtils } from "../utils";
-
-const writeCSV = (opts: { dest: string; data: any[]; header: any[] }) => {
-  const { dest, data, header } = opts;
-  const csvWriter = createObjectCsvWriter({
-    path: dest,
-    header,
-  });
-  return csvWriter.writeRecords(data);
-};
 
 export class GitPunchCardExportPod extends ExportPod {
   static id: string = "dendron.gitpunchard";
@@ -91,22 +86,17 @@ export class GitPunchCardExportPod extends ExportPod {
     };
 
     const data = _.flatten(
-      await Promise.all(repoPaths.flatMap((root) => getAllCommits(root)))
+      await Promise.all(repoPaths.flatMap((root) => getAllCommits(root))),
     );
 
     const csvDest = path.join(podDstPath, "commits.csv");
     const htmlDest = path.join(podDstPath, "index.html");
-    await writeCSV({
-      dest: csvDest,
-      data,
-      header: [
-        { id: "commit", title: "commit" },
-        { id: "delete", title: "delete" },
-        { id: "files", title: "files" },
-        { id: "insert", title: "insert" },
-        { id: "time", title: "time" },
-      ],
+    const csvOutput = stringify(data, {
+      header: true,
+      columns: ["commit", "delete", "files", "insert", "time"],
     });
+
+    fs.writeFileSync(csvDest, csvOutput);
     fs.writeFileSync(htmlDest, template);
     return { notes };
   }

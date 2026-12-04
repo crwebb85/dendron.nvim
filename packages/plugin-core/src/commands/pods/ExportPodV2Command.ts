@@ -1,13 +1,13 @@
 import {
   getAllExportPods,
-  PodClassEntryV4,
+  type PodClassEntryV4,
   PodExportScope,
 } from "@dendronhq/pods-core";
 import { PodCommandFactory } from "../../components/pods/PodCommandFactory";
 import { PodUIControls } from "../../components/pods/PodControls";
 import { DENDRON_COMMANDS } from "../../constants";
 import { ExtensionProvider } from "../../ExtensionProvider";
-import { BaseCommand, CodeCommandInstance } from "../base";
+import { BaseCommand, type CodeCommandInstance } from "../base";
 
 type CommandOutput = void;
 type CommandInput = CodeCommandInstance;
@@ -81,12 +81,5 @@ export class ExportPodV2Command extends BaseCommand<
 
   async execute(opts: CommandOpts) {
     opts.run();
-  }
-
-  addAnalyticsPayload(opts: CommandOpts) {
-    return {
-      configured: true,
-      pod: opts.key,
-    };
   }
 }

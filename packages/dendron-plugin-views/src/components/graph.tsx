@@ -1,23 +1,28 @@
-import { createLogger } from "@dendronhq/common-frontend";
 import _ from "lodash";
 import React, { useEffect, useRef, useState } from "react";
-import cytoscape, { Core, EdgeDefinition, EventHandler } from "cytoscape";
+import cytoscape from "cytoscape";
+import type { Core, EdgeDefinition, EventHandler } from "cytoscape";
 import euler from "cytoscape-euler";
 import AntThemes from "../styles/theme-antd";
 import GraphFilterView from "./GraphFilterView";
-import { GraphConfig, GraphConfigItem, GraphElements } from "../utils/graph";
+import type {
+  GraphConfig,
+  GraphConfigItem,
+  GraphElements,
+} from "../utils/graph";
 import {
   ConfigUtils,
   DMessageSource,
   GraphThemeEnum,
   GraphTypeEnum,
-  GraphViewMessage,
+  type GraphViewMessage,
   GraphViewMessageEnum,
   VaultUtils,
   assertUnreachable,
+  type DVault,
 } from "@dendronhq/common-all";
 import useApplyGraphConfig from "../hooks/useApplyGraphConfig";
-import { DendronProps } from "../types";
+import type { DendronProps } from "../types";
 import useSyncGraphWithIDE from "../hooks/useSyncGraphWithIDE";
 import { Button, Space, Spin, Typography } from "antd";
 import { useCurrentTheme, useWorkspaceProps } from "../hooks";
@@ -29,6 +34,7 @@ import MonokaiTheme from "../styles/theme-monokai";
 import popper from "cytoscape-popper";
 import tippy from "tippy.js";
 import "tippy.js/dist/tippy.css";
+import { createLogger } from "@dendronhq/common-server";
 
 export class GraphUtils {
   static isLocalGraph(config: GraphConfig) {
@@ -41,7 +47,7 @@ const getCytoscapeStyle = (
   theme: string | undefined,
   customCSS: string | undefined,
   config: GraphConfig,
-  isSidePanel: boolean | undefined
+  isSidePanel: boolean | undefined,
 ) => {
   if (_.isUndefined(theme)) return "";
 
@@ -159,7 +165,7 @@ export default function Graph({
 
       // Filter elements using config
       Object.entries(config)
-        .filter(([k, v]) => k.includes("connections"))
+        .filter(([k]) => k.includes("connections"))
         .forEach(([k, v]) => {
           if (v?.value) {
             const keyArray = k.split(".");
@@ -176,7 +182,7 @@ export default function Graph({
         currentTheme || "light",
         ide.graphStyles,
         config,
-        isSidePanel
+        isSidePanel,
       ) as any;
       const defaultConfig = ConfigUtils.genDefaultConfig();
 
@@ -189,7 +195,7 @@ export default function Graph({
         },
         style,
         wheelSensitivity: ConfigUtils.getWorkspace(
-          engine.config || defaultConfig
+          engine.config || defaultConfig,
         ).graph.zoomSpeed,
 
         // Zoom levels
@@ -245,7 +251,6 @@ export default function Graph({
       data: {},
       source: DMessageSource.webClient,
     } as GraphViewMessage);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -264,13 +269,11 @@ export default function Graph({
     }
 
     renderGraph();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [graphRef, elements, ide.graphStyles]);
 
   // re-render graph if graph style is changed.
   useEffect(() => {
     renderGraph();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [config.graphTheme.value, ide.showBacklinks, ide.showOutwardLinks]);
 
   useEffect(() => {
@@ -279,7 +282,7 @@ export default function Graph({
       // Get config options for all vaults
       const vaultConfigObject: {
         [key: string]: GraphConfigItem<boolean>;
-      } = engine.vaults.reduce((dict, vault) => {
+      } = engine.vaults.reduce((dict: any, vault: DVault) => {
         const name = VaultUtils.getName(vault);
         const key = `vaults.${name}`;
         const item: GraphConfigItem<boolean> = {
@@ -300,7 +303,6 @@ export default function Graph({
         ...vaultConfigObject,
       }));
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [engine.vaults]);
 
   const updateConfigField = (key: string, value: string | number | boolean) => {
@@ -402,7 +404,7 @@ export default function Graph({
               update={() =>
                 updateConfigField(
                   "options.show-local-graph",
-                  !config?.["options.show-local-graph"]?.value
+                  !config?.["options.show-local-graph"]?.value,
                 )
               }
             >
@@ -483,7 +485,7 @@ const toggleGraphView = (val?: boolean) => {
 
 const makePopperWithTippy = (
   node: cytoscape.SingularElementReturnValue,
-  id2tooltip: { [key: string]: any }
+  id2tooltip: { [key: string]: any },
 ) => {
   const ref = node.popperRef(); // used only for positioning
 

@@ -1,5 +1,5 @@
-import { DVault } from "./DVault";
-import { RemoteEndpoint } from "./RemoteEndpoint";
+import type { DVault } from "./DVault";
+import type { RemoteEndpoint } from "./RemoteEndpoint";
 
 export type DendronWorkspace = {
   name: string;

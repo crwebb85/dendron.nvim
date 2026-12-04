@@ -1,8 +1,8 @@
-import { DVault } from "@dendronhq/common-all";
+import type { DVault } from "@dendronhq/common-all";
 import { vault2Path } from "@dendronhq/common-server";
 import { Snippets } from "@dendronhq/engine-server";
 import path from "path";
-import {
+import type {
   OnWorkspaceCreationOpts,
   WorkspaceInitializer,
 } from "./workspaceInitializer";

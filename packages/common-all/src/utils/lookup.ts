@@ -1,11 +1,11 @@
 import _ from "lodash";
 import {
-  DEngineClient,
+  type DEngineClient,
   FuseExtendedSearchConstants,
-  NoteProps,
-  NotePropsByIdDict,
+  type NoteProps,
+  type NotePropsByIdDict,
   NoteUtils,
-  ReducedDEngine,
+  type ReducedDEngine,
 } from "..";
 
 const PAGINATE_LIMIT = 50;
@@ -194,7 +194,7 @@ function wikiTransform(trimmedQuery: string): TransformedQueryString {
  * */
 function regularTransform(
   trimmedQuery: string,
-  onlyDirectChildren: boolean | undefined
+  onlyDirectChildren: boolean | undefined,
 ): TransformedQueryString {
   // Regular processing:
   let queryString = NoteLookupUtils.slashToDot(trimmedQuery);

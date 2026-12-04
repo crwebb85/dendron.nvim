@@ -1,5 +1,9 @@
-import { NoteProps } from "@dendronhq/common-all";
-import { Disposable, TextDocument, TextDocumentChangeEvent } from "vscode";
+import type { NoteProps } from "@dendronhq/common-all";
+import {
+  Disposable,
+  type TextDocument,
+  type TextDocumentChangeEvent,
+} from "vscode";
 
 /**
  * Interface for a service that processes text document changes from vscode.
@@ -14,7 +18,7 @@ export interface ITextDocumentService extends Disposable {
    * @return NoteProps
    */
   processTextDocumentChangeEvent(
-    event: TextDocumentChangeEvent
+    event: TextDocumentChangeEvent,
   ): Promise<NoteProps | undefined>;
 
   /**
@@ -26,6 +30,6 @@ export interface ITextDocumentService extends Disposable {
    */
   applyTextDocumentToNoteProps(
     note: NoteProps,
-    textDocument: TextDocument
+    textDocument: TextDocument,
   ): Promise<NoteProps>;
 }

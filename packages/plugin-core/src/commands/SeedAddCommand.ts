@@ -3,7 +3,7 @@ import {
   ERROR_SEVERITY,
   SEED_REGISTRY,
 } from "@dendronhq/common-all";
-import { SeedSvcResp } from "@dendronhq/engine-server";
+import type { SeedSvcResp } from "@dendronhq/engine-server";
 import * as vscode from "vscode";
 import { DENDRON_COMMANDS } from "../constants";
 import { SeedCommandBase } from "./SeedCommandBase";
@@ -71,7 +71,7 @@ export class SeedAddCommand extends SeedCommandBase<
             onUpdatingWorkspace: this.onUpdatingWorkspace,
             onUpdatedWorkspace: this.onUpdatedWorkspace,
           });
-        }
+        },
       )
       .then((resp) => {
         if (resp?.error) {

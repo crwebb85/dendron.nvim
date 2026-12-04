@@ -2,14 +2,14 @@ import {
   assertUnreachable,
   ConfigUtils,
   DendronError,
-  DNoteRefLink,
-  DVault,
+  type DNoteRefLink,
+  type DVault,
   ERROR_STATUS,
   getSlugger,
-  DendronConfig,
-  NoteDicts,
-  NotePropsMeta,
-  OptionalExceptFor,
+  type DendronConfig,
+  type NoteDicts,
+  type NotePropsMeta,
+  type OptionalExceptFor,
   ProcFlavor,
 } from "@dendronhq/common-all";
 // @ts-ignore
@@ -34,21 +34,21 @@ import remarkParse from "remark-parse";
 import remark2rehype from "remark-rehype";
 // import rehypeWrap from "rehype-wrap";
 import { wrap } from "./rehype/wrap";
-import { Processor } from "unified";
+import type { Processor } from "unified";
 import { hierarchies } from "./remark";
 import { backlinks } from "./remark/backlinks";
-import { BacklinkOpts, backlinksHover } from "./remark/backlinksHover";
+import { type BacklinkOpts, backlinksHover } from "./remark/backlinksHover";
 import { blockAnchors } from "./remark/blockAnchors";
 import { dendronHoverPreview } from "./remark/dendronPreview";
-import { dendronPub, DendronPubOpts } from "./remark/dendronPub";
+import { dendronPub, type DendronPubOpts } from "./remark/dendronPub";
 import { extendedImage } from "./remark/extendedImage";
 import { hashtags } from "./remark/hashtag";
 import { noteRefsV2 } from "./remark/noteRefsV2";
 import { userTags } from "./remark/userTags";
-import { wikiLinks, WikiLinksOpts } from "./remark/wikiLinks";
-import { DendronASTDest, UnistNode } from "./types";
+import { wikiLinks, type WikiLinksOpts } from "./remark/wikiLinks";
+import { DendronASTDest, type UnistNode } from "./types";
 import path from "path";
-import { Parent } from "unist";
+import type { Parent } from "unist";
 
 export { ProcFlavor };
 
@@ -156,7 +156,7 @@ function checkProps({
     // @ts-ignore
     const missing = _.filter(requiredProps, (prop) =>
       // @ts-ignore
-      _.isUndefined(data[prop])
+      _.isUndefined(data[prop]),
     );
     return { valid: false, missing };
   }
@@ -264,7 +264,7 @@ export class MDUtilsV5 {
    */
   static _procRemark(
     opts: ProcOptsV5,
-    data: OptionalExceptFor<ProcDataFullOptsV5, "config">
+    data: OptionalExceptFor<ProcDataFullOptsV5, "config">,
   ) {
     const errors: DendronError[] = [];
     opts = _.defaults(opts, { flavor: ProcFlavor.REGULAR });
@@ -309,7 +309,7 @@ export class MDUtilsV5 {
             throw DendronError.createFromStatus({
               status: ERROR_STATUS.INVALID_CONFIG,
               message: `missing required fields in data. ${resp.missing.join(
-                " ,"
+                " ,",
               )} missing`,
             });
           }
@@ -355,7 +355,7 @@ export class MDUtilsV5 {
               MDUtilsV5.shouldApplyPublishingRules(proc);
             insertTitle = ConfigUtils.getEnableFMTitle(
               data.config,
-              shouldApplyPublishRules
+              shouldApplyPublishRules,
             );
           }
           const config = data.config;
@@ -393,7 +393,7 @@ export class MDUtilsV5 {
           throw DendronError.createFromStatus({
             status: ERROR_STATUS.INVALID_CONFIG,
             message: `missing required fields in data. ${resp.missing.join(
-              " ,"
+              " ,",
             )} missing`,
           });
         }
@@ -464,14 +464,14 @@ export class MDUtilsV5 {
 
   static procRemarkFull(
     data: ProcDataFullOptsV5,
-    opts?: { mode?: ProcMode; flavor?: ProcFlavor }
+    opts?: { mode?: ProcMode; flavor?: ProcFlavor },
   ) {
     return this._procRemark(
       {
         mode: opts?.mode || ProcMode.FULL,
         flavor: opts?.flavor || ProcFlavor.REGULAR,
       },
-      data
+      data,
     );
   }
 
@@ -483,7 +483,7 @@ export class MDUtilsV5 {
    */
   static procRemarkParse(
     opts: ProcOptsV5,
-    data: OptionalExceptFor<ProcDataFullOptsV5, "config">
+    data: OptionalExceptFor<ProcDataFullOptsV5, "config">,
   ) {
     return this._procRemark({ ...opts, parseOnly: true }, data);
   }
@@ -497,13 +497,13 @@ export class MDUtilsV5 {
    */
   static procRemarkParseNoData(
     opts: Omit<ProcOptsV5, "mode" | "parseOnly">,
-    data: Partial<ProcDataFullOptsV5> & { dest: DendronASTDest }
+    data: Partial<ProcDataFullOptsV5> & { dest: DendronASTDest },
   ) {
     // ProcMode.NO_DATA doesn't need config so we generate default to pass compilation
     const withConfig = { ...data, config: ConfigUtils.genDefaultConfig() };
     return this._procRemark(
       { ...opts, parseOnly: true, mode: ProcMode.NO_DATA },
-      withConfig
+      withConfig,
     );
   }
 
@@ -512,21 +512,21 @@ export class MDUtilsV5 {
    */
   static procRemarkParseFull(
     opts: Omit<ProcOptsV5, "mode" | "parseOnly">,
-    data: ProcDataFullOptsV5
+    data: ProcDataFullOptsV5,
   ) {
     return this._procRemark(
       { ...opts, parseOnly: true, mode: ProcMode.FULL },
-      data
+      data,
     );
   }
 
   static procRehypeFull(
     data: Omit<ProcDataFullOptsV5, "dest">,
-    opts?: { flavor?: ProcFlavor }
+    opts?: { flavor?: ProcFlavor },
   ) {
     const proc = this._procRehype(
       { mode: ProcMode.FULL, parseOnly: false, flavor: opts?.flavor },
-      data
+      data,
     );
     return proc.use(rehypeStringify);
   }

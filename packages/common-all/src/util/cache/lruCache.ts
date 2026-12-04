@@ -1,5 +1,5 @@
 import LRU from "lru-cache";
-import { Cache } from "./cache";
+import type { Cache } from "./cache";
 import { DendronError } from "../../error";
 
 export type LruCacheOpts = {

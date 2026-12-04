@@ -1,7 +1,7 @@
 import {
   CONSTANTS,
   extractNoteChangeEntriesByType,
-  NoteChangeEntry,
+  type NoteChangeEntry,
 } from "@dendronhq/common-all";
 import { vault2Path } from "@dendronhq/common-server";
 import {
@@ -45,7 +45,7 @@ const SCHEMAS = {
     },
     {
       preSetupHook: setupBasic,
-    }
+    },
   ),
 };
 const NOTES = {
@@ -55,7 +55,7 @@ const NOTES = {
       const logger = (engine as DendronEngineClient).logger;
       const cachePath = path.join(
         vault2Path({ wsRoot, vault }),
-        CONSTANTS.DENDRON_CACHE_FILE
+        CONSTANTS.DENDRON_CACHE_FILE,
       );
       const notesCache = new NotesFileSystemCache({ cachePath, logger });
       const keySet = notesCache.getCacheEntryKeys();
@@ -77,21 +77,21 @@ const NOTES = {
         {
           actual: _.find(
             changed,
-            (ent) => ent.status === "delete" && ent.note.fname === "foo.ch1"
+            (ent) => ent.status === "delete" && ent.note.fname === "foo.ch1",
           ),
           expected: true,
         },
         {
           actual: _.find(
             changed,
-            (ent) => ent.status === "delete" && ent.note.fname === "foo"
+            (ent) => ent.status === "delete" && ent.note.fname === "foo",
           ),
           expected: true,
         },
         {
           actual: _.find(
             changed,
-            (ent) => ent.status === "update" && ent.note.fname === "root"
+            (ent) => ent.status === "update" && ent.note.fname === "root",
           ),
           expected: true,
         },
@@ -117,7 +117,7 @@ const NOTES = {
           body: "",
         });
       },
-    }
+    },
   ),
   NOTE_NO_CHILDREN: new TestPresetEntryV4(
     async ({ wsRoot, vaults, engine }) => {
@@ -126,7 +126,7 @@ const NOTES = {
       const notesInVaultBefore = await engine.findNotesMeta({ vault });
       const cachePath = path.join(
         vault2Path({ wsRoot, vault }),
-        CONSTANTS.DENDRON_CACHE_FILE
+        CONSTANTS.DENDRON_CACHE_FILE,
       );
       const notesCache = new NotesFileSystemCache({ cachePath, logger });
       const keySet = notesCache.getCacheEntryKeys();
@@ -177,7 +177,7 @@ const NOTES = {
           body: "",
         });
       },
-    }
+    },
   ),
   NOTE_WITH_TARGET: new TestPresetEntryV4(
     async ({ vaults, engine }) => {
@@ -185,7 +185,7 @@ const NOTES = {
       const notesInVaultBefore = await engine.findNotesMeta({ vault });
       const betaNoteBefore = await engine.getNoteMeta("beta");
       const betaBackLinksBefore = betaNoteBefore.data!.links.filter(
-        (link) => link.type === "backlink"
+        (link) => link.type === "backlink",
       );
       await engine.deleteNote("alpha");
 
@@ -193,7 +193,7 @@ const NOTES = {
       const notesInVaultAfter = await engine.findNotesMeta({ vault });
       const betaNoteAfter = await engine.getNoteMeta("beta");
       const betaBackLinksAfter = betaNoteAfter.data!.links.filter(
-        (link) => link.type === "backlink"
+        (link) => link.type === "backlink",
       );
       return [
         { actual: betaNoteBefore.data?.links.length, expected: 2 },
@@ -215,7 +215,7 @@ const NOTES = {
           vault: vaults[0],
         });
       },
-    }
+    },
   ),
   DOMAIN_CHILDREN: new TestPresetEntryV4(
     async ({ wsRoot, vaults, engine }) => {
@@ -228,17 +228,17 @@ const NOTES = {
 
       const createEntries = extractNoteChangeEntriesByType(
         resp.data!,
-        "create"
+        "create",
       );
 
       const deleteEntries = extractNoteChangeEntriesByType(
         resp.data!,
-        "delete"
+        "delete",
       );
 
       const updateEntries = extractNoteChangeEntriesByType(
         resp.data!,
-        "update"
+        "update",
       );
 
       const notesInVaultAfter = await engine.findNotesMeta({ vault });
@@ -305,7 +305,7 @@ const NOTES = {
           body: "",
         });
       },
-    }
+    },
   ),
   DOMAIN_NO_CHILDREN: new TestPresetEntryV4(
     async ({ wsRoot, vaults, engine }) => {
@@ -314,7 +314,7 @@ const NOTES = {
       const logger = (engine as DendronEngineClient).logger;
       const cachePath = path.join(
         vault2Path({ wsRoot, vault }),
-        CONSTANTS.DENDRON_CACHE_FILE
+        CONSTANTS.DENDRON_CACHE_FILE,
       );
       const notesCache = new NotesFileSystemCache({ cachePath, logger });
       const keySet = notesCache.getCacheEntryKeys();
@@ -375,7 +375,7 @@ const NOTES = {
           wsRoot,
         });
       },
-    }
+    },
   ),
   STALE_CACHE_ENTRY: new TestPresetEntryV4(
     async ({ wsRoot, vaults, engine }) => {
@@ -383,7 +383,7 @@ const NOTES = {
       const logger = (engine as DendronEngineClient).logger;
       const cachePath = path.join(
         vault2Path({ wsRoot, vault }),
-        CONSTANTS.DENDRON_CACHE_FILE
+        CONSTANTS.DENDRON_CACHE_FILE,
       );
       const notesCache = new NotesFileSystemCache({ cachePath, logger });
 
@@ -432,7 +432,7 @@ const NOTES = {
       preSetupHook: async (opts) => {
         await ENGINE_HOOKS.setupBasic(opts);
       },
-    }
+    },
   ),
   MULTIPLE_DELETES: new TestPresetEntryV4(
     async ({ wsRoot, vaults, engine }) => {
@@ -441,7 +441,7 @@ const NOTES = {
       const logger = (engine as DendronEngineClient).logger;
       const cachePath = path.join(
         vault2Path({ wsRoot, vault }),
-        CONSTANTS.DENDRON_CACHE_FILE
+        CONSTANTS.DENDRON_CACHE_FILE,
       );
       const notesCache = new NotesFileSystemCache({ cachePath, logger });
       const keySet = notesCache.getCacheEntryKeys();
@@ -470,14 +470,14 @@ const NOTES = {
         {
           actual: _.find(
             changed,
-            (ent) => ent.status === "delete" && ent.note.fname === "foo.ch1"
+            (ent) => ent.status === "delete" && ent.note.fname === "foo.ch1",
           ),
           expected: true,
         },
         {
           actual: _.find(
             changed2,
-            (ent) => ent.status === "delete" && ent.note.fname === "foo"
+            (ent) => ent.status === "delete" && ent.note.fname === "foo",
           ),
           expected: true,
         },
@@ -508,7 +508,7 @@ const NOTES = {
           body: "",
         });
       },
-    }
+    },
   ),
 };
 export const ENGINE_DELETE_PRESETS = {

@@ -1,13 +1,11 @@
 {
-  "extends": "../../tsconfig.build.json",
+  "extends": "./tsconfig.json",
   "compilerOptions": {
-    "outDir": "lib",
-    "jsx": "react",
-    "esModuleInterop": true,
-    "sourceMap": true,
-    "rootDir": "src",
-    "lib": ["dom", "dom.iterable", "esnext"],
+    "outDir": "./lib",
+    "rootDir": "./src",
+    "composite": true
   },
   "include": ["src/**/*"],
-  "exclude": ["node_modules", "**/*-spec.ts", "**/*.d.ts"]
+  "exclude": ["node_modules", "**/*-spec.ts", "**/*.d.ts"],
+  "references": [{ "path": "../common-all" }]
 }

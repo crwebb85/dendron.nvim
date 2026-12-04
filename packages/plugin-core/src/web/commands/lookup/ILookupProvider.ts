@@ -1,9 +1,9 @@
-import {
+import type {
   DVault,
   NoteQuickInputV2,
   SchemaModuleDict,
 } from "@dendronhq/common-all";
-import { CancellationToken } from "vscode";
+import type { CancellationToken } from "vscode";
 
 export type provideItemsProps = {
   token?: CancellationToken;

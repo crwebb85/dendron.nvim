@@ -3,7 +3,7 @@ import _ from "lodash";
 import { VSCodeUtils } from "../vsCodeUtils";
 import {
   DisplayLocation,
-  IFeatureShowcaseMessage,
+  type IFeatureShowcaseMessage,
 } from "./IFeatureShowcaseMessage";
 
 export class CreateScratchNoteKeybindingTip implements IFeatureShowcaseMessage {
@@ -30,7 +30,7 @@ export class CreateScratchNoteKeybindingTip implements IFeatureShowcaseMessage {
 
   onConfirm() {
     VSCodeUtils.openLink(
-      "https://wiki.dendron.so/notes/50kdbcwwda3gphjhccb0e5t"
+      "https://wiki.dendron.so/notes/50kdbcwwda3gphjhccb0e5t",
     );
   }
 

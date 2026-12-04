@@ -1,18 +1,18 @@
 import {
   ConfigUtils,
-  DendronSiteFM,
-  DVault,
+  type DendronSiteFM,
+  type DVault,
   DVaultVisibility,
-  NoteProps,
-  NotePropsByIdDict,
-  ReducedDEngine,
-  WorkspaceOpts,
+  type NoteProps,
+  type NotePropsByIdDict,
+  type ReducedDEngine,
+  type WorkspaceOpts,
 } from "@dendronhq/common-all";
 import { DConfig, tmpDir, vault2Path } from "@dendronhq/common-server";
 import {
   AssertUtils,
   NoteTestUtilsV4,
-  SetupHookFunction,
+  type SetupHookFunction,
 } from "@dendronhq/common-test-utils";
 import { SiteUtils } from "@dendronhq/engine-server";
 import fs from "fs-extra";
@@ -70,14 +70,14 @@ const checkNotes = async (opts: {
       let note = { ...(await engine.getNote(opts.id)).data };
       note = { ...note, ...opts };
       return note;
-    })
+    }),
   );
   expect(notesActual).toEqual(_.sortBy(notesExpected, "id"));
   if (noMatch) {
     expect(
       _.every(noMatch, ({ id }) => {
         return !_.has(filteredNotes, id);
-      })
+      }),
     ).toBeTruthy();
   }
 };
@@ -103,17 +103,17 @@ describe("SiteUtils", () => {
                   siteHierarchies: ["foo", "foobar"],
                   siteRootDir,
                   writeStubs: true,
-                })
+                }),
               );
               ConfigUtils.setVaults(
                 defaultConfig,
-                ConfigUtils.getVaults(config)
+                ConfigUtils.getVaults(config),
               );
               return defaultConfig;
             },
             {
               wsRoot,
-            }
+            },
           );
           const { notes, domains } = await SiteUtils.filterByConfig({
             engine,
@@ -127,7 +127,7 @@ describe("SiteUtils", () => {
             await AssertUtils.assertInString({
               body: vaultNotes.join(" "),
               match: ["foobar.md"],
-            })
+            }),
           ).toBeTruthy();
         },
         {
@@ -140,7 +140,7 @@ describe("SiteUtils", () => {
               wsRoot,
             });
           }),
-        }
+        },
       );
     });
 
@@ -157,17 +157,17 @@ describe("SiteUtils", () => {
                   siteHierarchies: ["foo", "foobar"],
                   siteRootDir,
                   writeStubs: false,
-                })
+                }),
               );
               ConfigUtils.setVaults(
                 defaultConfig,
-                ConfigUtils.getVaults(config)
+                ConfigUtils.getVaults(config),
               );
               return defaultConfig;
             },
             {
               wsRoot,
-            }
+            },
           );
 
           const { notes } = await SiteUtils.filterByConfig({ engine, config });
@@ -178,7 +178,7 @@ describe("SiteUtils", () => {
             await AssertUtils.assertInString({
               body: vaultNotes.join(" "),
               nomatch: ["foobar.md"],
-            })
+            }),
           ).toBeTruthy();
         },
         {
@@ -191,7 +191,7 @@ describe("SiteUtils", () => {
               wsRoot,
             });
           }),
-        }
+        },
       );
     });
   });
@@ -210,17 +210,17 @@ describe("SiteUtils", () => {
                   siteHierarchies: ["foo"],
                   siteRootDir,
                   enablePrettyRefs: true,
-                })
+                }),
               );
               ConfigUtils.setVaults(
                 defaultConfig,
-                ConfigUtils.getVaults(config)
+                ConfigUtils.getVaults(config),
               );
               return defaultConfig;
             },
             {
               wsRoot,
-            }
+            },
           );
           const { notes } = await SiteUtils.filterByConfig({ engine, config });
           expect(_.size(notes)).toEqual(1);
@@ -241,10 +241,10 @@ describe("SiteUtils", () => {
               (note) => {
                 note.custom = { published: false };
                 return note;
-              }
+              },
             );
           }),
-        }
+        },
       );
     });
 
@@ -261,17 +261,17 @@ describe("SiteUtils", () => {
                   siteHierarchies: ["foo"],
                   siteRootDir,
                   enablePrettyRefs: true,
-                })
+                }),
               );
               ConfigUtils.setVaults(
                 defaultConfig,
-                ConfigUtils.getVaults(config)
+                ConfigUtils.getVaults(config),
               );
               return defaultConfig;
             },
             {
               wsRoot,
-            }
+            },
           );
           const { notes } = await SiteUtils.filterByConfig({ engine, config });
           expect(_.size(notes)).toEqual(2);
@@ -290,10 +290,10 @@ describe("SiteUtils", () => {
               (note) => {
                 note.custom = { nav_exclude: true };
                 return note;
-              }
+              },
             );
           }),
-        }
+        },
       );
     });
   });
@@ -318,14 +318,14 @@ describe("SiteUtils", () => {
               ConfigUtils.setPublishProp(
                 config,
                 "siteUrl",
-                "https://localhost:8080"
+                "https://localhost:8080",
               );
 
               return config;
             },
             {
               wsRoot,
-            }
+            },
           );
 
           const { domains } = await SiteUtils.filterByConfig({
@@ -335,7 +335,7 @@ describe("SiteUtils", () => {
 
           const noteIndex = _.find(
             domains,
-            (ent) => ent.custom.permalink === "/"
+            (ent) => ent.custom.permalink === "/",
           );
           expect(_.isUndefined(noteIndex)).toBeFalsy();
           expect(noteIndex?.fname).toEqual("foo");
@@ -343,7 +343,7 @@ describe("SiteUtils", () => {
         {
           expect,
           preSetupHook: ENGINE_HOOKS.setupBasic,
-        }
+        },
       );
     });
 
@@ -365,17 +365,17 @@ describe("SiteUtils", () => {
                       publishByDefault: true,
                     },
                   },
-                })
+                }),
               );
               ConfigUtils.setVaults(
                 defaultConfig,
-                ConfigUtils.getVaults(config)
+                ConfigUtils.getVaults(config),
               );
               return defaultConfig;
             },
             {
               wsRoot,
-            }
+            },
           );
 
           const { notes, domains } = await SiteUtils.filterByConfig({
@@ -405,7 +405,7 @@ describe("SiteUtils", () => {
           preSetupHook: async (opts) => {
             await ENGINE_HOOKS.setupBasic(opts);
           },
-        }
+        },
       );
     });
 
@@ -427,17 +427,17 @@ describe("SiteUtils", () => {
                       publishByDefault: false,
                     },
                   },
-                })
+                }),
               );
               ConfigUtils.setVaults(
                 defaultConfig,
-                ConfigUtils.getVaults(config)
+                ConfigUtils.getVaults(config),
               );
               return defaultConfig;
             },
             {
               wsRoot,
-            }
+            },
           );
           const { notes } = await SiteUtils.filterByConfig({ engine, config });
           await checkNotes({
@@ -451,7 +451,7 @@ describe("SiteUtils", () => {
           preSetupHook: async (opts) => {
             await ENGINE_HOOKS.setupBasic(opts);
           },
-        }
+        },
       );
     });
 
@@ -468,17 +468,17 @@ describe("SiteUtils", () => {
                   siteHierarchies: ["foo"],
                   siteRootDir,
                   enablePrettyRefs: true,
-                })
+                }),
               );
               ConfigUtils.setVaults(
                 defaultConfig,
-                ConfigUtils.getVaults(config)
+                ConfigUtils.getVaults(config),
               );
               return defaultConfig;
             },
             {
               wsRoot,
-            }
+            },
           );
           const { notes, domains } = await SiteUtils.filterByConfig({
             engine,
@@ -494,7 +494,7 @@ describe("SiteUtils", () => {
         {
           expect,
           preSetupHook: ENGINE_HOOKS.setupBasic,
-        }
+        },
       );
     });
 
@@ -517,17 +517,17 @@ describe("SiteUtils", () => {
                       publishByDefault: true,
                     },
                   },
-                })
+                }),
               );
               ConfigUtils.setVaults(
                 defaultConfig,
-                ConfigUtils.getVaults(config)
+                ConfigUtils.getVaults(config),
               );
               return defaultConfig;
             },
             {
               wsRoot,
-            }
+            },
           );
           const { notes, domains } = await SiteUtils.filterByConfig({
             engine,
@@ -557,7 +557,7 @@ describe("SiteUtils", () => {
             { fsPath: "vault2" },
             { fsPath: "vault3", name: "fooVault" },
           ],
-        }
+        },
       );
     });
 
@@ -574,17 +574,17 @@ describe("SiteUtils", () => {
                   siteHierarchies: ["foo", "bar"],
                   siteRootDir,
                   enablePrettyRefs: true,
-                })
+                }),
               );
               ConfigUtils.setVaults(
                 defaultConfig,
-                ConfigUtils.getVaults(config)
+                ConfigUtils.getVaults(config),
               );
               return defaultConfig;
             },
             {
               wsRoot,
-            }
+            },
           );
           const { notes } = await SiteUtils.filterByConfig({ engine, config });
           await checkNotes({
@@ -600,7 +600,7 @@ describe("SiteUtils", () => {
         {
           expect,
           preSetupHook: ENGINE_HOOKS.setupBasic,
-        }
+        },
       );
     });
 
@@ -626,17 +626,17 @@ describe("SiteUtils", () => {
                       },
                     },
                   },
-                })
+                }),
               );
               ConfigUtils.setVaults(
                 defaultConfig,
-                ConfigUtils.getVaults(config)
+                ConfigUtils.getVaults(config),
               );
               return defaultConfig;
             },
             {
               wsRoot,
-            }
+            },
           );
           const { notes } = await SiteUtils.filterByConfig({ engine, config });
           await checkNotes({
@@ -659,7 +659,7 @@ describe("SiteUtils", () => {
               wsRoot: opts.wsRoot,
             });
           },
-        }
+        },
       );
     });
 
@@ -675,17 +675,17 @@ describe("SiteUtils", () => {
                 createPublishingConfig({
                   siteHierarchies: ["daily"],
                   siteRootDir,
-                })
+                }),
               );
               ConfigUtils.setVaults(
                 defaultConfig,
-                ConfigUtils.getVaults(config)
+                ConfigUtils.getVaults(config),
               );
               return defaultConfig;
             },
             {
               wsRoot,
-            }
+            },
           );
           const { notes } = await SiteUtils.filterByConfig({ engine, config });
           expect(_.values(notes).map((ent) => ent.fname)).toEqual([
@@ -706,11 +706,11 @@ describe("SiteUtils", () => {
               (note) => {
                 (note.custom as DendronSiteFM).skipLevels = 3;
                 return note;
-              }
+              },
             );
             console.log(wsRoot, vault);
           },
-        }
+        },
       );
     });
   });
@@ -767,18 +767,18 @@ describe("SiteUtils", () => {
                         publishByDefault: true,
                       },
                     },
-                  })
+                  }),
                 );
                 ConfigUtils.setVaults(
                   defaultConfig,
-                  ConfigUtils.getVaults(config)
+                  ConfigUtils.getVaults(config),
                 );
                 return defaultConfig;
               },
-              { wsRoot: opts.wsRoot }
+              { wsRoot: opts.wsRoot },
             );
           },
-        }
+        },
       );
     });
   });

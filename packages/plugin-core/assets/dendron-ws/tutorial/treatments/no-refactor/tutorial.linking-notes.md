@@ -47,13 +47,9 @@ This is the **[graph view](https://wiki.dendron.so/notes/587e6d62-3c5b-49b0-aedc
 
 Shows a graph of your current note and immediate neighbors. This is the default view when you run [Show Note Graph](https://wiki.dendron.so/notes/587e6d62-3c5b-49b0-aedc-02f62f0448e6).
 
-![Local Note Graph Dark](https://org-dendron-public-assets.s3.amazonaws.com/images/graph-view-local-dark.png)
-
 #### Full Note Graph
 
 Show graph of all your notes. You can activate this by using the [Show Note Graph Command](https://wiki.dendron.so/notes/587e6d62-3c5b-49b0-aedc-02f62f0448e6) command and toggling the [Show Note Graph](https://wiki.dendron.so/notes/587e6d62-3c5b-49b0-aedc-02f62f0448e6) option.
-
-![Full Note Graph Dark](https://org-dendron-public-assets.s3.amazonaws.com/images/graph-view-full-dark.png)
 
 ## Next Steps
 

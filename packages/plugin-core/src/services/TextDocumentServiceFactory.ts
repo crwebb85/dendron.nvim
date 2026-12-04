@@ -1,7 +1,7 @@
-import { IDendronExtension } from "../dendronExtensionInterface";
+import type { IDendronExtension } from "../dendronExtensionInterface";
 import { TextDocumentService } from "./node/TextDocumentService";
 import { workspace } from "vscode";
-import { ITextDocumentService } from "./ITextDocumentService";
+import type { ITextDocumentService } from "./ITextDocumentService";
 
 export class TextDocumentServiceFactory {
   private static _textDocumentService: ITextDocumentService | undefined;
@@ -14,7 +14,7 @@ export class TextDocumentServiceFactory {
     if (!TextDocumentServiceFactory._textDocumentService) {
       TextDocumentServiceFactory._textDocumentService = new TextDocumentService(
         extension,
-        workspace.onDidSaveTextDocument
+        workspace.onDidSaveTextDocument,
       );
     }
 

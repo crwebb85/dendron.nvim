@@ -1,16 +1,16 @@
 import {
-  DendronConfig,
+  type DendronConfig,
   getStage,
   InstallStatus,
-  WorkspaceSettings,
+  type WorkspaceSettings,
   ConfigUtils,
 } from "@dendronhq/common-all";
-import { createDisposableLogger, DLogger } from "@dendronhq/common-server";
+import { createDisposableLogger, type DLogger } from "@dendronhq/common-server";
 import _ from "lodash";
 import semver from "semver";
 import { WorkspaceService } from "../workspace";
 import { MIGRATION_ENTRIES } from "./migrations";
-import { MigrationChangeSetStatus, Migrations } from "./types";
+import type { MigrationChangeSetStatus, Migrations } from "./types";
 
 type ApplyMigrationRuleOpts = {
   currentVersion: string;
@@ -39,7 +39,7 @@ export class MigrationService {
           semver.lte(previousVersion, ent.version) &&
           semver.gte(currentVersion, ent.version);
         return out;
-      })
+      }),
     );
     const { logger, dispose } = createDisposableLogger("migration");
     logger.info({
@@ -63,7 +63,7 @@ export class MigrationService {
         results.push(out);
         return out;
       },
-      Promise.resolve({})
+      Promise.resolve({}),
     );
     const changes = _.flatten(results);
     if (!_.isEmpty(changes)) {
@@ -73,7 +73,7 @@ export class MigrationService {
       ConfigUtils.setWorkspaceProp(
         data.dendronConfig,
         "dendronVersion",
-        currentVersion
+        currentVersion,
       );
 
       await wsService.setConfig(data.dendronConfig);
@@ -121,7 +121,7 @@ export class MigrationService {
           status: "ok",
           ...rest,
         },
-      } as MigrationChangeSetStatus)
+      } as MigrationChangeSetStatus),
     );
     return results;
   }

@@ -1,5 +1,9 @@
-import { DEngineClient, DVault, WorkspaceOpts } from "@dendronhq/common-all";
-import { SinonStub } from "sinon";
+import type {
+  DEngineClient,
+  DVault,
+  WorkspaceOpts,
+} from "@dendronhq/common-all";
+import type { SinonStub } from "sinon";
 
 export type TestResult = {
   actual: any;
@@ -14,11 +18,11 @@ export type EngineOpt = {
 export type SetupHookFunction<T = any> = (
   opts: {
     engine?: DEngineClient;
-  } & WorkspaceOpts
+  } & WorkspaceOpts,
 ) => Promise<T>;
 
 export type PreSetupHookFunction<T = any> = (
-  opts: WorkspaceOpts & { extra?: any }
+  opts: WorkspaceOpts & { extra?: any },
 ) => Promise<T>;
 export type PreSetupHookFunctionV4<T = any> = (opts: {
   wsRoot: string;
@@ -27,14 +31,14 @@ export type PreSetupHookFunctionV4<T = any> = (opts: {
 }) => Promise<T>;
 
 export type PreSetupCmdHookFunction<T = any> = (
-  opts: Pick<WorkspaceOpts, "wsRoot">
+  opts: Pick<WorkspaceOpts, "wsRoot">,
 ) => Promise<T>;
 
 export type PostSetupHookFunction<T = any> = (
   opts: {
     engine: DEngineClient;
     extra?: any;
-  } & WorkspaceOpts
+  } & WorkspaceOpts,
 ) => Promise<T>;
 
 /** The type for a function stubbed by sinon.

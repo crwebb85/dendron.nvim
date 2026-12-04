@@ -1,8 +1,8 @@
 import {
   ConfigUtils,
-  NoteIndexProps,
+  type NoteIndexProps,
   NoteLookupUtils,
-  NoteProps,
+  type NoteProps,
   SearchMode,
 } from "@dendronhq/common-all";
 import { LoadingStatus } from "@dendronhq/common-frontend";
@@ -12,7 +12,7 @@ import { useCombinedDispatch } from "../features";
 import { browserEngineSlice } from "../features/engine";
 import { useFetchFuse } from "../utils/useFuse";
 import type Fuse from "fuse.js";
-import { DendronCommonProps, verifyNoteData } from "../utils/types";
+import { type DendronCommonProps, verifyNoteData } from "../utils/types";
 import DendronSpinner from "./DendronSpinner";
 import { useDendronLookup, useNoteActive, useNoteBodies } from "../utils/hooks";
 import FileTextOutlined from "@ant-design/icons/lib/icons/FileTextOutlined";
@@ -37,7 +37,7 @@ export function DendronSearch(props: DendronCommonProps) {
 
 type SearchFunction = (
   query: string,
-  setResults: (results: SearchResults) => void
+  setResults: (results: SearchResults) => void,
 ) => void;
 
 function DebouncedDendronSearchComponent(props: DendronCommonProps) {
@@ -81,7 +81,7 @@ enum PlaceholderText {
 function DendronSearchComponent(props: DendronCommonProps & SearchProps) {
   const { noteIndex, dendronRouter, search, error, notes } = props;
 
-  const engine = useEngineAppSelector((state) => state.engine);
+  const engine = useEngineAppSelector((state: { engine: any }) => state.engine);
   const defaultSearchMode = engine.config
     ? ConfigUtils.getSearchMode(engine.config)
     : SearchMode.LOOKUP;
@@ -89,7 +89,7 @@ function DendronSearchComponent(props: DendronCommonProps & SearchProps) {
   const [searchResults, setSearchResults] =
     React.useState<SearchResults>(undefined);
   const [lookupResults, setLookupResults] = React.useState<NoteIndexProps[]>(
-    []
+    [],
   );
   const [searchMode, setSearchMode] =
     React.useState<SearchMode>(defaultSearchMode);
@@ -102,7 +102,7 @@ function DendronSearchComponent(props: DendronCommonProps & SearchProps) {
   const [searchQueryValue, setSearchQueryValue] = React.useState(initValue);
 
   const [placeholderText, setPlaceholderText] = useState<PlaceholderText>(
-    PlaceholderText.LOOKUP
+    PlaceholderText.LOOKUP,
   );
 
   useEffect(() => {
@@ -148,7 +148,7 @@ function DendronSearchComponent(props: DendronCommonProps & SearchProps) {
 
       setLookupResults(_.isUndefined(out) ? [] : out);
     },
-    [lookup, notes, setLookupResults]
+    [lookup, notes, setLookupResults],
   );
 
   // This is needed to make sure the lookup results are updated when notes are fetched
@@ -168,14 +168,14 @@ function DendronSearchComponent(props: DendronCommonProps & SearchProps) {
       setSearchQueryValue(val);
       onLookup(val);
     },
-    [onLookup, setSearchQueryValue]
+    [onLookup, setSearchQueryValue],
   );
 
   const onChangeSearch = useCallback(
     (val: string) => {
       setSearchQueryValue(val);
     },
-    [setSearchQueryValue]
+    [setSearchQueryValue],
   );
 
   const onSelect = useCallback(
@@ -188,11 +188,11 @@ function DendronSearchComponent(props: DendronCommonProps & SearchProps) {
       const id = option.key?.toString()!;
       dendronRouter.changeActiveNote(id, { noteIndex });
       dispatch(
-        browserEngineSlice.actions.setLoadingStatus(LoadingStatus.PENDING)
+        browserEngineSlice.actions.setLoadingStatus(LoadingStatus.PENDING),
       );
       setSearchQueryValue("");
     },
-    [dendronRouter, dispatch, noteIndex]
+    [dendronRouter, dispatch, noteIndex],
   );
 
   if (error) {
@@ -339,7 +339,7 @@ function MatchBody(props: {
       style={{ fontWeight: "bold" }}
     >
       {cleanWhitespace(body.slice(startIndex, endIndex + 1))}
-    </span>
+    </span>,
   );
 
   // Add the part after the match as regular text
@@ -348,7 +348,7 @@ function MatchBody(props: {
 
   // Add a ... part at the end, if we're not at the end of the note
   renderedBody.push(
-    <OmittedText after={afterEnd} before={body.length} body={body} />
+    <OmittedText after={afterEnd} before={body.length} body={body} />,
   );
 
   return (
@@ -383,11 +383,11 @@ function OmittedText(props: { after: number; before: number; body: string }) {
 const highlight: (
   i: number,
   indices?: Fuse.FuseResultMatch["indices"],
-  value?: string
+  value?: string,
 ) => JSX.Element | null = (
   i: number,
   indices?: Fuse.FuseResultMatch["indices"],
-  value?: string
+  value?: string,
 ) => {
   const pair = indices?.[indices.length - i];
 

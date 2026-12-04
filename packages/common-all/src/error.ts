@@ -2,7 +2,7 @@ import { StatusCodes } from "http-status-codes";
 import _ from "lodash";
 import { AxiosError } from "axios";
 import { ERROR_SEVERITY, ERROR_STATUS } from "./constants";
-import { RespV3, RespV3ErrorResp } from "./types";
+import type { RespV3, RespV3ErrorResp } from "./types";
 
 export type DendronErrorProps<TCode = StatusCodes | undefined> = {
   /**
@@ -82,15 +82,6 @@ export class DendronError<TCode = StatusCodes | undefined>
       payload.payload = this.payloadStringify();
     }
     return JSON.stringify(payload);
-  }
-
-  /** The output that may be sent to Sentry, or other telemetry service.
-   *
-   * This function will eventually check that the output is stripped of PII,
-   * but for now that's the same as these.
-   */
-  public stringifyForTelemetry() {
-    return this.stringifyForLogs();
   }
 
   /** If false, this error does not necessarily mean the operation failed. It should be possible to recover and resume. */
@@ -190,7 +181,7 @@ export class DendronCompositeError extends Error implements IDendronError {
   }
 
   static isDendronCompositeError(
-    error: IDendronError
+    error: IDendronError,
   ): error is DendronCompositeError {
     if (error.payload && _.isString(error.payload)) {
       try {
@@ -223,18 +214,7 @@ export function errorsList(error: any) {
 
 export class DendronServerError
   extends DendronError
-  implements IDendronError, ServerErrorProps
-{
-  /**
-   * Optional HTTP status code for error
-   */
-  public code?: StatusCodes;
-
-  /**
-   * Custom status errors
-   */
-  public status?: string;
-}
+  implements IDendronError, ServerErrorProps {}
 
 export class IllegalOperationError extends DendronError {}
 

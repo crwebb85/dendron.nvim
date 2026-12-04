@@ -1,4 +1,4 @@
-import { DHookType, IDendronError } from "@dendronhq/common-all";
+import { DHookType, type IDendronError } from "@dendronhq/common-all";
 import { DConfig } from "@dendronhq/common-server";
 import { HookUtils } from "@dendronhq/engine-server";
 import fs from "fs-extra";

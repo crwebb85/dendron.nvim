@@ -1,6 +1,5 @@
 import React, { useEffect } from "react";
 import Script from "next/script";
-import { createLogger } from "@dendronhq/common-frontend";
 
 interface MermaidScriptProps {
   noteBody: string;
@@ -23,8 +22,6 @@ export const MermaidScript: React.FC<MermaidScriptProps> = (props) => {
   }, [noteBody]);
 
   if (loadMermaid) {
-    const logger = createLogger("MermaidScript");
-    logger.info({ ctx: "loading mermaid" });
     return (
       <Script
         id="initmermaid"

@@ -4,14 +4,14 @@ import { ResultAsync } from "neverthrow";
 import { SchemaUtils } from "../dnode";
 import { DendronError } from "../error";
 import { FuseEngine } from "../FuseEngine";
-import {
+import type {
   NoteChangeEntry,
   NotePropsByIdDict,
   NotePropsMeta,
   SchemaModuleDict,
   SchemaModuleProps,
 } from "../types";
-import { INoteQueryOpts, IQueryStore } from "./IDataQuery";
+import type { INoteQueryOpts, IQueryStore } from "./IDataQuery";
 
 export class FuseQueryStore implements IQueryStore {
   fuseEngine: FuseEngine;
@@ -25,19 +25,19 @@ export class FuseQueryStore implements IQueryStore {
   addSchemaToIndex(schema: SchemaModuleProps) {
     return ResultAsync.fromPromise(
       Promise.resolve(
-        this.fuseEngine.schemaIndex.add(SchemaUtils.getModuleRoot(schema))
+        this.fuseEngine.schemaIndex.add(SchemaUtils.getModuleRoot(schema)),
       ),
       (err) =>
         new DendronError({
           message: "issue adding schema to index",
           innerError: err as Error,
-        })
+        }),
     );
   }
 
   queryNotes(
     qs: string,
-    opts: INoteQueryOpts
+    opts: INoteQueryOpts,
   ): ResultAsync<NotePropsMeta[], DendronError<StatusCodes | undefined>> {
     const items = this.fuseEngine.queryNote({
       qs,
@@ -47,14 +47,14 @@ export class FuseQueryStore implements IQueryStore {
   }
 
   querySchemas(
-    qs: string
+    qs: string,
   ): ResultAsync<{ id: string }[], DendronError<StatusCodes | undefined>> {
     const schemaIds = this.fuseEngine.querySchema({ qs });
     return ResultAsync.fromSafePromise(Promise.resolve(schemaIds));
   }
 
   removeSchemaFromIndex(
-    schema: SchemaModuleProps
+    schema: SchemaModuleProps,
   ): ResultAsync<void, DendronError> {
     this.fuseEngine.removeSchemaFromIndex(schema);
     return ResultAsync.fromSafePromise(Promise.resolve());
@@ -67,12 +67,12 @@ export class FuseQueryStore implements IQueryStore {
         new DendronError({
           message: "issue replacing index",
           innerError: err as Error,
-        })
+        }),
     );
   }
 
   replaceSchemasIndex(
-    props: SchemaModuleDict
+    props: SchemaModuleDict,
   ): ResultAsync<void, DendronError> {
     return ResultAsync.fromPromise(
       this.fuseEngine.replaceSchemaIndex(props),
@@ -80,12 +80,12 @@ export class FuseQueryStore implements IQueryStore {
         new DendronError({
           message: "issue replacing index",
           innerError: err as Error,
-        })
+        }),
     );
   }
 
   updateNotesIndex(
-    changes: NoteChangeEntry[]
+    changes: NoteChangeEntry[],
   ): ResultAsync<void, DendronError> {
     return ResultAsync.fromPromise(
       // return signature requires us to return void vs void[]
@@ -94,7 +94,7 @@ export class FuseQueryStore implements IQueryStore {
         new DendronError({
           message: "issue updating index",
           innerError: err as Error,
-        })
+        }),
     );
   }
   updateSchemasIndex(): ResultAsync<

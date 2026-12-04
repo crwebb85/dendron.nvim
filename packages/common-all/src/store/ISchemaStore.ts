@@ -1,4 +1,4 @@
-import {
+import type {
   SchemaModuleProps,
   RespV3,
   WriteSchemaOpts,

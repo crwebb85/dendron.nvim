@@ -74,12 +74,6 @@ You just navigated the link!
 - > NOTE: when you rename a note, Dendron updates all links and references of the original note being renamed. Try switching back to [[tutorial]] to see the updated link!
 - > TIP: in addition to renaming one note at a time, dendron has [an entire collection](https://wiki.dendron.so/notes/srajljj10V2dl19nCSFiC) of refactoring commands that let you change headers, move around sections, and refactor entire hierarchies!
 
-## Conclusion
-
-Congrats, you finished the Dendron tutorial!
-
-Was there anything **unclear or buggy** about this tutorial? Please [**report it**](https://github.com/dendronhq/dendron/discussions/3266) so we can **make it better**!
-
 ## Next Steps
 
 Depending on your needs, here are some common next steps:
@@ -101,13 +95,3 @@ Depending on your needs, here are some common next steps:
 - I want to use Dendron as a **knowledge base for my team**: Read the [Dendron team setup](https://wiki.dendron.so/notes/98f6d928-3f61-49fb-9c9e-70c27d25f838) to get started
 
 > Coming from Obsidian? Click [here](command:dendron.importObsidianPod) to import your Obsidian notes (or any markdown notes) into Dendron to see how they look.
-
-## Community
-
-Dendron is more that just a tool - we are also a community of individuals that are passionate about knowledge management. If you need help or want to connect with the community, join us in the [Discords](https://link.dendron.so/discord).
-
-You can also:
-
-- Star us on [GitHub](https://github.com/dendronhq/dendron)
-- Follow us on [Twitter](https://twitter.com/dendronhq)
-- Subscribe to the [Dendron Newsletter](https://link.dendron.so/newsletter)

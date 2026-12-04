@@ -1,7 +1,7 @@
-import { DNodePropsQuickInputV2 } from "@dendronhq/common-all";
+import type { DNodePropsQuickInputV2 } from "@dendronhq/common-all";
 import {
-  HistoryEvent,
-  HistoryEventAction,
+  type HistoryEvent,
+  type HistoryEventAction,
   HistoryService,
 } from "@dendronhq/engine-server";
 import _ from "lodash";
@@ -10,12 +10,12 @@ import path from "path";
 // // as well as import your extension to test it
 import * as vscode from "vscode";
 import { DendronBtn } from "../components/lookup/ButtonTypes";
-import { DendronQuickPickerV2 } from "../components/lookup/types";
+import type { DendronQuickPickerV2 } from "../components/lookup/types";
 import { VSCodeUtils } from "../vsCodeUtils";
 
 export function getActiveEditorBasename() {
   return path.basename(
-    VSCodeUtils.getActiveTextEditor()?.document.uri.fsPath as string
+    VSCodeUtils.getActiveTextEditor()?.document.uri.fsPath as string,
   );
 }
 
@@ -68,7 +68,7 @@ export function onWSInit(cb: Function) {
       if (_event.action === "initialized") {
         await cb();
       }
-    }
+    },
   );
 }
 
@@ -85,7 +85,7 @@ export function onExtension({
       if (_event.action === action) {
         await cb(_event);
       }
-    }
+    },
   );
 }
 
@@ -102,6 +102,6 @@ export function onWatcher({
       if (_event.action === action) {
         await cb();
       }
-    }
+    },
   );
 }

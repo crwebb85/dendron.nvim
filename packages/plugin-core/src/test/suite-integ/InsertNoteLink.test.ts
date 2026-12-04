@@ -10,8 +10,7 @@ import { expect } from "../testUtilsv2";
 import { runLegacyMultiWorkspaceTest, setupBeforeAfter } from "../testUtilsV3";
 
 suite("InsertNoteLink", function () {
-  let ctx: vscode.ExtensionContext;
-  ctx = setupBeforeAfter(this);
+  const ctx: vscode.ExtensionContext = setupBeforeAfter(this);
 
   describe("basic", () => {
     test("basic", (done) => {
@@ -27,14 +26,14 @@ suite("InsertNoteLink", function () {
           sinon.stub(cmd, "gatherInputs").returns(
             Promise.resolve({
               notes: [note],
-            })
+            }),
           );
           const editor = VSCodeUtils.getActiveTextEditorOrThrow();
           editor.selection = new vscode.Selection(10, 0, 10, 12);
           await cmd.run();
           const body = editor.document.getText();
           expect(
-            await AssertUtils.assertInString({ body, match: ["[[foo]]"] })
+            await AssertUtils.assertInString({ body, match: ["[[foo]]"] }),
           ).toBeTruthy();
           done();
         },
@@ -55,7 +54,7 @@ suite("InsertNoteLink", function () {
           sinon.stub(cmd, "gatherInputs").returns(
             Promise.resolve({
               notes: [foo, fooCh1],
-            })
+            }),
           );
           const editor = VSCodeUtils.getActiveTextEditorOrThrow();
           editor.selection = new vscode.Selection(10, 0, 10, 12);
@@ -65,7 +64,7 @@ suite("InsertNoteLink", function () {
             await AssertUtils.assertInString({
               body,
               match: ["[[foo]]", "[[foo.ch1]]"],
-            })
+            }),
           ).toBeTruthy();
           done();
         },
@@ -84,14 +83,17 @@ suite("InsertNoteLink", function () {
           sinon.stub(cmd, "gatherInputs").returns(
             Promise.resolve({
               notes: [note],
-            })
+            }),
           );
           const editor = VSCodeUtils.getActiveTextEditorOrThrow();
           editor.selection = new vscode.Selection(10, 0, 10, 12);
           await cmd.run({ aliasMode: "snippet" });
           const body = editor.document.getText();
           expect(
-            await AssertUtils.assertInString({ body, match: ["[[alias|foo]]"] })
+            await AssertUtils.assertInString({
+              body,
+              match: ["[[alias|foo]]"],
+            }),
           ).toBeTruthy();
           const { text } = VSCodeUtils.getSelection();
           expect(text).toEqual("alias");
@@ -112,7 +114,7 @@ suite("InsertNoteLink", function () {
           sinon.stub(cmd, "gatherInputs").returns(
             Promise.resolve({
               notes: [foo, fooCh1],
-            })
+            }),
           );
           const editor = VSCodeUtils.getActiveTextEditorOrThrow();
           editor.selection = new vscode.Selection(10, 0, 10, 12);
@@ -122,7 +124,7 @@ suite("InsertNoteLink", function () {
             await AssertUtils.assertInString({
               body,
               match: ["[[alias|foo]]", "[[alias|foo.ch1]]"],
-            })
+            }),
           ).toBeTruthy();
           const { text } = VSCodeUtils.getSelection();
           expect(text).toEqual("alias");
@@ -143,7 +145,7 @@ suite("InsertNoteLink", function () {
           sinon.stub(cmd, "gatherInputs").returns(
             Promise.resolve({
               notes: [foo],
-            })
+            }),
           );
           const editor = VSCodeUtils.getActiveTextEditorOrThrow();
           editor.selection = new vscode.Selection(7, 0, 7, 12);
@@ -153,7 +155,7 @@ suite("InsertNoteLink", function () {
             await AssertUtils.assertInString({
               body,
               match: ["[[foo.ch1 body|foo]]"],
-            })
+            }),
           ).toBeTruthy();
           done();
         },
@@ -172,7 +174,7 @@ suite("InsertNoteLink", function () {
           sinon.stub(cmd, "gatherInputs").returns(
             Promise.resolve({
               notes: [foo, fooCh1],
-            })
+            }),
           );
           const editor = VSCodeUtils.getActiveTextEditorOrThrow();
           editor.selection = new vscode.Selection(7, 0, 7, 12);
@@ -182,7 +184,7 @@ suite("InsertNoteLink", function () {
             await AssertUtils.assertInString({
               body,
               match: ["[[foo.ch1 body|foo]]", "[[foo.ch1 body|foo.ch1]]"],
-            })
+            }),
           ).toBeTruthy();
           done();
         },
@@ -201,14 +203,14 @@ suite("InsertNoteLink", function () {
           sinon.stub(cmd, "gatherInputs").returns(
             Promise.resolve({
               notes: [foo],
-            })
+            }),
           );
           const editor = VSCodeUtils.getActiveTextEditorOrThrow();
           editor.selection = new vscode.Selection(10, 0, 10, 12);
           await cmd.run({ aliasMode: "title" });
           const body = editor.document.getText();
           expect(
-            await AssertUtils.assertInString({ body, match: ["[[Foo|foo]]"] })
+            await AssertUtils.assertInString({ body, match: ["[[Foo|foo]]"] }),
           ).toBeTruthy();
           done();
         },
@@ -227,7 +229,7 @@ suite("InsertNoteLink", function () {
           sinon.stub(cmd, "gatherInputs").returns(
             Promise.resolve({
               notes: [foo, fooCh1],
-            })
+            }),
           );
           const editor = VSCodeUtils.getActiveTextEditorOrThrow();
           editor.selection = new vscode.Selection(10, 0, 10, 12);
@@ -237,7 +239,7 @@ suite("InsertNoteLink", function () {
             await AssertUtils.assertInString({
               body,
               match: ["[[Foo|foo]]", "[[Ch1|foo.ch1]]"],
-            })
+            }),
           ).toBeTruthy();
           done();
         },
@@ -256,7 +258,7 @@ suite("InsertNoteLink", function () {
           sinon.stub(cmd, "gatherInputs").returns(
             Promise.resolve({
               notes: [foo],
-            })
+            }),
           );
           sinon.stub(cmd, "promptForAlias").resolves("user input");
           const editor = VSCodeUtils.getActiveTextEditorOrThrow();
@@ -267,7 +269,7 @@ suite("InsertNoteLink", function () {
             await AssertUtils.assertInString({
               body,
               match: ["[[user input|foo]]"],
-            })
+            }),
           ).toBeTruthy();
           done();
         },
@@ -286,7 +288,7 @@ suite("InsertNoteLink", function () {
           sinon.stub(cmd, "gatherInputs").returns(
             Promise.resolve({
               notes: [foo, fooCh1],
-            })
+            }),
           );
           sinon
             .stub(cmd, "promptForAlias")
@@ -302,7 +304,7 @@ suite("InsertNoteLink", function () {
             await AssertUtils.assertInString({
               body,
               match: ["[[input 1|foo]]", "[[input 2|foo.ch1]]"],
-            })
+            }),
           ).toBeTruthy();
           done();
         },
@@ -321,14 +323,14 @@ suite("InsertNoteLink", function () {
           sinon.stub(cmd, "gatherInputs").returns(
             Promise.resolve({
               notes: [foo],
-            })
+            }),
           );
           const editor = VSCodeUtils.getActiveTextEditorOrThrow();
           editor.selection = new vscode.Selection(10, 0, 10, 12);
           await cmd.run({ aliasMode: "none" });
           const body = editor.document.getText();
           expect(
-            await AssertUtils.assertInString({ body, match: ["[[foo]]"] })
+            await AssertUtils.assertInString({ body, match: ["[[foo]]"] }),
           ).toBeTruthy();
           done();
         },
@@ -347,7 +349,7 @@ suite("InsertNoteLink", function () {
           sinon.stub(cmd, "gatherInputs").returns(
             Promise.resolve({
               notes: [foo, fooCh1],
-            })
+            }),
           );
           const editor = VSCodeUtils.getActiveTextEditorOrThrow();
           editor.selection = new vscode.Selection(10, 0, 10, 12);
@@ -357,7 +359,7 @@ suite("InsertNoteLink", function () {
             await AssertUtils.assertInString({
               body,
               match: ["[[foo]]", "[[foo.ch1]]"],
-            })
+            }),
           ).toBeTruthy();
           done();
         },

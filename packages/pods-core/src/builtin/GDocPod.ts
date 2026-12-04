@@ -1,20 +1,20 @@
 import {
   ImportPod,
-  ImportPodConfig,
-  ImportPodPlantOpts,
+  type ImportPodConfig,
+  type ImportPodPlantOpts,
   PROMPT,
 } from "../basev3";
-import { JSONSchemaType } from "ajv";
-import { GDocUtilMethods, PodUtils } from "../utils";
+import type { JSONSchemaType } from "ajv";
+import { type GDocUtilMethods, PodUtils } from "../utils";
 import axios from "axios";
 import _ from "lodash";
 import {
   DendronError,
-  DVault,
-  NoteProps,
+  type DVault,
+  type NoteProps,
   NoteUtils,
   stringifyError,
-  DEngineClient,
+  type DEngineClient,
   Time,
   FOLDERS,
 } from "@dendronhq/common-all";
@@ -124,7 +124,7 @@ export class GDocImportPod extends ImportPod<GDocImportPodConfig> {
             q: `mimeType= 'application/vnd.google-apps.document' and name = '${documentName}'`,
           },
           headers,
-        }
+        },
       );
 
       response = result.data.files[0]?.id;
@@ -150,7 +150,7 @@ export class GDocImportPod extends ImportPod<GDocImportPodConfig> {
         },
         headers,
         timeout: 5000,
-      }
+      },
     );
     return result;
   };
@@ -201,7 +201,7 @@ export class GDocImportPod extends ImportPod<GDocImportPodConfig> {
       importComments?: ImportComments;
     },
     config: ImportPodConfig,
-    assetDir: string
+    assetDir: string,
   ): Promise<Partial<NoteProps>> => {
     let response: Partial<NoteProps>;
     const { documentId, accessToken, hierarchyDestination, importComments } =
@@ -213,7 +213,7 @@ export class GDocImportPod extends ImportPod<GDocImportPodConfig> {
     try {
       const result = await axios.get(
         `https://docs.googleapis.com/v1/documents/${documentId}`,
-        { headers }
+        { headers },
       );
       const markdown = PodUtils.googleDocsToMarkdown(result.data, assetDir);
 
@@ -242,7 +242,7 @@ export class GDocImportPod extends ImportPod<GDocImportPodConfig> {
    */
   getCommentsFromDoc = async (
     opts: Partial<GDocImportPodConfig> & { documentId: string },
-    response: Partial<NoteProps>
+    response: Partial<NoteProps>,
   ): Promise<Partial<NoteProps>> => {
     let comments;
     const { documentId, accessToken, importComments } = opts;
@@ -253,7 +253,7 @@ export class GDocImportPod extends ImportPod<GDocImportPodConfig> {
     try {
       comments = await axios.get(
         `https://www.googleapis.com/drive/v2/files/${documentId}/comments`,
-        { headers }
+        { headers },
       );
 
       const items = comments.data.items;
@@ -314,7 +314,7 @@ export class GDocImportPod extends ImportPod<GDocImportPodConfig> {
     entry: Partial<NoteProps>,
     opts: Pick<ImportPodConfig, "fnameAsId"> & {
       vault: DVault;
-    }
+    },
   ) {
     const { vault } = opts;
     if (!entry.fname) {
@@ -459,7 +459,7 @@ export class GDocImportPod extends ImportPod<GDocImportPodConfig> {
     /**hierarchy destination entered by user */
     const hierarchyDestination = await showInputBox(
       hierarchyDestOptions,
-      defaultChoice
+      defaultChoice,
     );
 
     if (_.isUndefined(hierarchyDestination)) {
@@ -475,12 +475,12 @@ export class GDocImportPod extends ImportPod<GDocImportPodConfig> {
     let response = await this.getDataFromGDoc(
       { documentId, accessToken, hierarchyDestination, importComments },
       config,
-      assetDir
+      assetDir,
     );
     if (importComments?.enable) {
       response = await this.getCommentsFromDoc(
         { documentId, accessToken, importComments },
-        response
+        response,
       );
     }
     const note: NoteProps = await this._docs2Notes(response, {

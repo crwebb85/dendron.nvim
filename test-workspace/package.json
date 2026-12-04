@@ -1,9 +1,19 @@
 {
-  "name": "dendron-site",
+  "name": "dendron-demo-vault",
   "version": "1.0.0",
-  "main": "index.js",
   "license": "MIT",
+  "main": "index.js",
   "dependencies": {
-    "@dendronhq/dendron-cli": "*"
+    "@dendronhq/dendron-cli": "^0.124.0"
+  },
+  "scripts": {
+    "prebuild": "echo stub",
+    "build": "echo stub",
+    "buildCI": "echo stub",
+    "clean": "echo stub",
+    "compile": "echo stub",
+    "lint": "echo stub",
+    "prepublishOnly": "echo stub",
+    "watch": "echo stub"
   }
 }

@@ -1,7 +1,7 @@
 import {
-  DendronConfig,
+  type DendronConfig,
   NoteDictsUtils,
-  NoteProps,
+  type NoteProps,
 } from "@dendronhq/common-all";
 import {
   NoteTestUtilsV4,
@@ -12,7 +12,7 @@ import {
   DendronASTDest,
   getParsingDependencyDicts,
   MDUtilsV5,
-  ProcDataFullOptsV5,
+  type ProcDataFullOptsV5,
 } from "@dendronhq/unified";
 import { runEngineTestV5 } from "../../../engine";
 import { ENGINE_HOOKS } from "../../../presets";
@@ -21,7 +21,7 @@ import { checkNotInVFile, checkVFile, createProcTests } from "./utils";
 function procDendronForPublish(
   opts: Omit<ProcDataFullOptsV5, "dest"> & {
     noteIndex: NoteProps;
-  }
+  },
 ) {
   const { config, fname, vault, noteToRender, noteCacheForRenderDict } = opts;
   const proc = MDUtilsV5.procRehypeFull({
@@ -48,11 +48,11 @@ describe("hierarchies", () => {
         noteToRender,
         engine,
         config,
-        vaults
+        vaults,
       );
       NoteDictsUtils.add(
         (await engine.findNotes({ fname: "foo.ch1", vault: vaults[0] }))[0],
-        noteCacheForRenderDict
+        noteCacheForRenderDict,
       );
       if (extra.dest !== DendronASTDest.HTML) {
         const proc = MDUtilsV5.procRemarkFull({
@@ -180,7 +180,7 @@ describe("hierarchies", () => {
         (note: NoteProps) => {
           note.custom.hierarchyDisplay = false;
           return note;
-        }
+        },
       );
     },
   });
@@ -203,7 +203,7 @@ describe("hierarchies", () => {
         noteToRender,
         engine,
         config,
-        vaults
+        vaults,
       );
       if (extra.dest !== DendronASTDest.HTML) {
         const proc = MDUtilsV5.procRemarkFull({
@@ -249,7 +249,7 @@ describe("hierarchies", () => {
         noteToRender,
         engine,
         config,
-        vaults
+        vaults,
       );
       NoteDictsUtils.add(
         (
@@ -258,7 +258,7 @@ describe("hierarchies", () => {
             vault: vaults[0],
           })
         )[0],
-        noteCacheForRenderDict
+        noteCacheForRenderDict,
       );
       NoteDictsUtils.add(
         (
@@ -267,7 +267,7 @@ describe("hierarchies", () => {
             vault: vaults[0],
           })
         )[0],
-        noteCacheForRenderDict
+        noteCacheForRenderDict,
       );
       NoteDictsUtils.add(
         (
@@ -276,7 +276,7 @@ describe("hierarchies", () => {
             vault: vaults[0],
           })
         )[0],
-        noteCacheForRenderDict
+        noteCacheForRenderDict,
       );
       NoteDictsUtils.add(
         (
@@ -285,7 +285,7 @@ describe("hierarchies", () => {
             vault: vaults[0],
           })
         )[0],
-        noteCacheForRenderDict
+        noteCacheForRenderDict,
       );
       NoteDictsUtils.add(
         (
@@ -294,7 +294,7 @@ describe("hierarchies", () => {
             vault: vaults[0],
           })
         )[0],
-        noteCacheForRenderDict
+        noteCacheForRenderDict,
       );
       NoteDictsUtils.add(
         (
@@ -303,7 +303,7 @@ describe("hierarchies", () => {
             vault: vaults[0],
           })
         )[0],
-        noteCacheForRenderDict
+        noteCacheForRenderDict,
       );
       NoteDictsUtils.add(
         (
@@ -312,7 +312,7 @@ describe("hierarchies", () => {
             vault: vaults[0],
           })
         )[0],
-        noteCacheForRenderDict
+        noteCacheForRenderDict,
       );
       if (extra.dest !== DendronASTDest.HTML) {
         const proc = MDUtilsV5.procRemarkFull({
@@ -348,7 +348,7 @@ describe("hierarchies", () => {
         await checkVFile(
           resp,
           "daily.journal.2020.07.01.one",
-          "daily.journal.2020.07.05.two"
+          "daily.journal.2020.07.05.two",
         );
       },
     },
@@ -359,7 +359,7 @@ describe("hierarchies", () => {
         (note) => {
           note.custom.skipLevels = 4;
           return note;
-        }
+        },
       );
     },
   });
@@ -373,7 +373,7 @@ describe("hierarchies", () => {
   ];
 
   test.each(
-    ALL_TEST_CASES.map((ent) => [`${ent.dest}: ${ent.name}`, ent.testCase])
+    ALL_TEST_CASES.map((ent) => [`${ent.dest}: ${ent.name}`, ent.testCase]),
     // @ts-ignore
   )("%p", async (_key, testCase: TestPresetEntryV4) => {
     await runEngineTestV5(testCase.testFunc, {

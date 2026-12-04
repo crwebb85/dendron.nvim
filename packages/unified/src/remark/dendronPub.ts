@@ -1,13 +1,13 @@
 import {
   ConfigUtils,
   DendronError,
-  DVault,
+  type DVault,
   ERROR_SEVERITY,
-  DendronConfig,
+  type DendronConfig,
   isNotUndefined,
   isWebUri,
   NoteDictsUtils,
-  NoteProps,
+  type NoteProps,
   NoteUtils,
   ProcFlavor,
   StatusCodes,
@@ -17,34 +17,33 @@ import {
 } from "@dendronhq/common-all";
 import _ from "lodash";
 import type { Image, Link, Root } from "mdast";
-import { paragraph, text } from "mdast-builder";
-import Unified, { Processor, Transformer } from "unified";
-import { Node, Parent } from "unist";
+import Unified, { type Processor, type Transformer } from "unified";
+import type { Node, Parent } from "unist";
 import u from "unist-builder";
 import visitParents from "unist-util-visit-parents";
-import { VFile } from "vfile";
+import type { VFile } from "vfile";
 import { SiteUtils } from "../SiteUtils";
 import {
-  BlockAnchor,
+  type BlockAnchor,
   DendronASTDest,
   DendronASTTypes,
-  ExtendedImage,
-  HashTag,
-  NoteRefDataV4,
-  RehypeLinkData,
-  UserTag,
+  type ExtendedImage,
+  type HashTag,
+  type NoteRefDataV4,
+  type RehypeLinkData,
+  type UserTag,
   VaultMissingBehavior,
-  WikiLinkNoteV4,
+  type WikiLinkNoteV4,
 } from "../types";
 import {
   MDUtilsV5,
-  ProcDataFullOptsV5,
+  type ProcDataFullOptsV5,
   ProcMode,
-  ProcOptsV5,
+  type ProcOptsV5,
 } from "../utilsv5";
 import { blockAnchor2html } from "./blockAnchors";
 import { extendedImage2html } from "./extendedImage";
-import { convertNoteRefToHAST, NoteRefsOptsV2 } from "./noteRefsV2";
+import { convertNoteRefToHAST, type NoteRefsOptsV2 } from "./noteRefsV2";
 import {
   addError,
   hashTag2WikiLinkNoteV4,
@@ -98,7 +97,7 @@ function getVault({
  * reference ![[ref]] in children array is replaced with the given `data`. */
 function replacedUnrenderedRefWithConvertedData(
   data: Parent[],
-  children: Node[]
+  children: Node[],
 ) {
   if (children.length > 1) {
     const idx = _.findIndex(children, RemarkUtils.isNoteRefV2);
@@ -152,7 +151,7 @@ class NodeUrlHandler {
 
   static handle(
     node: Image | Link,
-    { proc, cOpts }: DendronUnifiedHandlerHandleOpts<PluginOpts>
+    { proc, cOpts }: DendronUnifiedHandlerHandleOpts<PluginOpts>,
   ): { node: Image | Link; nextAction?: DendronUnifiedHandlerNextAction } {
     if (!isWebUri(node.url) && !NodeUrlHandler.isSamePageHeaderUrl(node.url)) {
       const { config } = MDUtilsV5.getProcData(proc);
@@ -211,7 +210,7 @@ function plugin(this: Unified.Processor, opts?: PluginOpts): Transformer {
         // TODO: tmp
         throw new DendronError({
           message: `dendronPub - no fname or vault for node: ${JSON.stringify(
-            tree
+            tree,
           )}`,
         });
       }
@@ -228,7 +227,7 @@ function plugin(this: Unified.Processor, opts?: PluginOpts): Transformer {
         root.children.splice(
           idx,
           0,
-          u(DendronASTTypes.HEADING, { depth: 1 }, [u("text", note.title)])
+          u(DendronASTTypes.HEADING, { depth: 1 }, [u("text", note.title)]),
         );
       }
     }
@@ -245,7 +244,7 @@ function plugin(this: Unified.Processor, opts?: PluginOpts): Transformer {
           node = hashTag2WikiLinkNoteV4(hashtag);
         } else {
           // If they are inside a link, rendering them as wikilinks will break the link rendering. Convert them to regular text.
-          node = text(hashtag.value);
+          node = u("text", hashtag.value);
         }
         parent.children[parentIndex] = node;
       }
@@ -258,7 +257,7 @@ function plugin(this: Unified.Processor, opts?: PluginOpts): Transformer {
         if (!ancestors.some((node) => RemarkUtils.isLink(node))) {
           node = userTag2WikiLinkNoteV4(userTag);
         } else {
-          node = text(userTag.value);
+          node = u("text", userTag.value);
         }
         parent.children[parentIndex] = node;
       }
@@ -267,7 +266,7 @@ function plugin(this: Unified.Processor, opts?: PluginOpts): Transformer {
           MDUtilsV5.shouldApplyPublishingRules(proc);
         const enableNoteTitleForLink = ConfigUtils.getEnableNoteTitleForLink(
           config,
-          shouldApplyPublishingRules
+          shouldApplyPublishingRules,
         );
 
         // If the target is Dendron, no processing of links is needed
@@ -279,7 +278,6 @@ function plugin(this: Unified.Processor, opts?: PluginOpts): Transformer {
         const valueOrig = value;
         let isPublished = true;
         const data = _node.data;
-        // eslint-disable-next-line prefer-const
         let { vault } = MDUtilsV5.getProcData(proc);
         vault = getVault({
           vault,
@@ -331,7 +329,7 @@ function plugin(this: Unified.Processor, opts?: PluginOpts): Transformer {
               message: "no note",
               code,
               severity: ERROR_SEVERITY.MINOR,
-            })
+            }),
           );
         } else if (note && opts?.transformNoPublish) {
           if (error) {
@@ -346,7 +344,7 @@ function plugin(this: Unified.Processor, opts?: PluginOpts): Transformer {
                 message: "no config",
                 code,
                 severity: ERROR_SEVERITY.MINOR,
-              })
+              }),
             );
           } else {
             isPublished = SiteUtils.isPublished({
@@ -472,7 +470,7 @@ function plugin(this: Unified.Processor, opts?: PluginOpts): Transformer {
         if (noteRefHAST) {
           parent.children = replacedUnrenderedRefWithConvertedData(
             noteRefHAST,
-            parent.children
+            parent.children,
           );
         }
       }
@@ -535,7 +533,7 @@ function plugin(this: Unified.Processor, opts?: PluginOpts): Transformer {
           // For some elements (for example code blocks) we can't install the block anchor on them.
           // In that case we at least put a link before the element so that the link will at least work.
           const targetIndex = _.indexOf(grandParent.children, target);
-          const targetWrapper = paragraph([
+          const targetWrapper = u("paragraph", [
             anchorHTML,
             grandParent.children[targetIndex],
           ]);
@@ -578,7 +576,7 @@ function plugin(this: Unified.Processor, opts?: PluginOpts): Transformer {
         parent.children.splice(
           index,
           1,
-          extendedImage2html(node as ExtendedImage)
+          extendedImage2html(node as ExtendedImage),
         );
       }
       return; // continue traversal
@@ -662,4 +660,4 @@ function span(className: string, text: string) {
 }
 
 export { plugin as dendronPub };
-export { PluginOpts as DendronPubOpts };
+export type { PluginOpts as DendronPubOpts };

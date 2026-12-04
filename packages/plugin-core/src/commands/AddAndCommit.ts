@@ -1,6 +1,6 @@
 import { DendronError, ERROR_SEVERITY } from "@dendronhq/common-all";
 import {
-  SyncActionResult,
+  type SyncActionResult,
   SyncActionStatus,
   WorkspaceUtils,
 } from "@dendronhq/engine-server";
@@ -40,7 +40,7 @@ export class AddAndCommit extends BasicCommand<CommandOpts, CommandReturns> {
       fn: (repos: string) => {
         msg: string;
         severity: MessageSeverity;
-      }
+      },
     ) => {
       const uniqResults = _.uniq(_.flattenDeep(results));
       const repos = WorkspaceUtils.getFilteredRepoNames(uniqResults, status);
@@ -97,7 +97,7 @@ export class AddAndCommit extends BasicCommand<CommandOpts, CommandReturns> {
         });
         L.info(committed);
         return committed;
-      }
+      },
     );
     const { message, maxMessageSeverity } = AddAndCommit.generateReportMessage({
       committed,

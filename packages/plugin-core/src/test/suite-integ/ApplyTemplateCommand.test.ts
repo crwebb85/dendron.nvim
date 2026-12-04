@@ -1,4 +1,4 @@
-import { NoteProps } from "@dendronhq/common-all";
+import type { NoteProps } from "@dendronhq/common-all";
 import { AssertUtils, NoteTestUtilsV4 } from "@dendronhq/common-test-utils";
 import { ENGINE_HOOKS } from "@dendronhq/engine-test-utils";
 import sinon from "sinon";
@@ -23,7 +23,7 @@ async function executeTemplateApply({
     Promise.resolve({
       templateNote,
       targetNote,
-    })
+    }),
   );
   const resp = await cmd.run();
   const updatedTargetNote = resp?.updatedTargetNote as NoteProps;
@@ -83,10 +83,10 @@ suite("ApplyTemplate", function () {
         });
         const { body } = await runTemplateTest({ templateNote });
         expect(
-          await AssertUtils.assertInString({ body, match: ["template text"] })
+          await AssertUtils.assertInString({ body, match: ["template text"] }),
         ).toBeTruthy();
       });
-    }
+    },
   );
 
   describeMultiWS(
@@ -113,10 +113,10 @@ suite("ApplyTemplate", function () {
           await AssertUtils.assertInString({
             body,
             match: ["template text"],
-          })
+          }),
         ).toBeTruthy();
       });
-    }
+    },
   );
 
   describeMultiWS(
@@ -139,10 +139,10 @@ suite("ApplyTemplate", function () {
           await AssertUtils.assertInString({
             body,
             match: ["hello john"],
-          })
+          }),
         ).toBeTruthy();
       });
-    }
+    },
   );
 
   describeSingleWS(
@@ -177,9 +177,9 @@ suite("ApplyTemplate", function () {
           await AssertUtils.assertInString({
             body,
             match: ["original value"],
-          })
+          }),
         ).toBeTruthy();
       });
-    }
+    },
   );
 });

@@ -1,13 +1,13 @@
 import {
   DendronASTDest,
-  DLogger,
-  DVault,
+  type DLogger,
+  type DVault,
   genHash,
-  NoteProps,
+  type NoteProps,
   NoteUtils,
-  Point,
-  PointOffset,
-  ReducedDEngine,
+  type Point,
+  type PointOffset,
+  type ReducedDEngine,
   string2Note,
   URI,
   VaultUtilsV2,
@@ -19,13 +19,13 @@ import visit from "unist-util-visit";
 import * as vscode from "vscode";
 import {
   Disposable,
-  Event,
-  TextDocument,
-  TextDocumentChangeEvent,
+  type Event,
+  type TextDocument,
+  type TextDocumentChangeEvent,
 } from "vscode";
 import { Utils } from "vscode-uri";
 import { isPathInWorkspace } from "../../web/utils/isPathInWorkspace";
-import { ITextDocumentService } from "../ITextDocumentService";
+import type { ITextDocumentService } from "../ITextDocumentService";
 
 /**
  * This version of TextDocumentService is specific to Web Ext and has the
@@ -48,7 +48,7 @@ export class TextDocumentService implements ITextDocumentService {
     @inject("wsRoot") private wsRoot: URI,
     @inject("vaults") private vaults: DVault[],
     @inject("ReducedDEngine") private engine: ReducedDEngine,
-    @inject("logger") private L: DLogger
+    @inject("logger") private L: DLogger,
   ) {
     this._textDocumentEventHandle = textDocumentEvent(this.onDidSave, this);
   }
@@ -103,7 +103,7 @@ export class TextDocumentService implements ITextDocumentService {
    * @returns
    */
   private async onDidSave(
-    document: TextDocument
+    document: TextDocument,
   ): Promise<NoteProps | undefined> {
     const ctx = "TextDocumentService:onDidSave";
     const uri = document.uri;
@@ -233,7 +233,7 @@ export class TextDocumentService implements ITextDocumentService {
    */
   public async applyTextDocumentToNoteProps(
     note: NoteProps,
-    textDocument: TextDocument
+    textDocument: TextDocument,
   ) {
     const ctx = "TextDocumentService:applyTextDocument";
     const uri = textDocument.uri;
@@ -278,12 +278,12 @@ export class TextDocumentService implements ITextDocumentService {
   }
 
   private getFrontmatterPosition = (
-    document: vscode.TextDocument
+    document: vscode.TextDocument,
   ): Promise<vscode.Position | false> => {
     return new Promise((resolve) => {
       const proc = MDUtilsV5.procRemarkParseNoData(
         {},
-        { dest: DendronASTDest.MD_DENDRON }
+        { dest: DendronASTDest.MD_DENDRON },
       );
       const parsed = proc.parse(document.getText());
       visit(parsed, ["yaml"], (node) => {
@@ -314,7 +314,7 @@ export class TextDocumentService implements ITextDocumentService {
     return new vscode.Position(
       // remark Point's are 0 indexed
       point.line - 1 + (offset?.line || 0),
-      point.column - 1 + (offset?.column || 0)
+      point.column - 1 + (offset?.column || 0),
     );
   }
 }

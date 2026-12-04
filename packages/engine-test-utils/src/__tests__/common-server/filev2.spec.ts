@@ -1,6 +1,6 @@
 import {
   DNodeUtils as _du,
-  DVault,
+  type DVault,
   ErrorUtils,
   SchemaUtils as _su,
 } from "@dendronhq/common-all";
@@ -37,7 +37,7 @@ describe("goUpTo", () => {
     const match1 = goUpTo({ base: cwd2, fname: "foo" });
     expect(match1).toEqual(cwd);
     expect(goUpTo({ base: path.join(match1, ".."), fname: "foo" })).toEqual(
-      root
+      root,
     );
   });
 });
@@ -99,7 +99,7 @@ config:
   global:
     enableChildLinks: false
 ---
-Foo body`
+Foo body`,
       );
       const resp = file2Note(notePath, vault);
       expect(ErrorUtils.isErrorResp(resp)).toBeFalsy();
@@ -155,7 +155,7 @@ describe("file2Schema", () => {
     desc: important areas of a project
     namespace: true
   `,
-      { encoding: "utf-8" }
+      { encoding: "utf-8" },
     );
     const schema = await file2Schema(fpath, root);
     expect(_.values(schema.schemas).length).toEqual(8);
@@ -173,7 +173,7 @@ describe("GIVEN createFileWithSuffixThatDoesNotExist", () => {
     });
     test("THEN create file", () => {
       expect(
-        FileUtils.genFilePathWithSuffixThatDoesNotExist({ fpath })
+        FileUtils.genFilePathWithSuffixThatDoesNotExist({ fpath }),
       ).toEqual({ filePath: path.join(root, "foo"), acc: 0 });
     });
   });
@@ -186,7 +186,7 @@ describe("GIVEN createFileWithSuffixThatDoesNotExist", () => {
     });
     test("THEN increment suffix", () => {
       expect(
-        FileUtils.genFilePathWithSuffixThatDoesNotExist({ fpath })
+        FileUtils.genFilePathWithSuffixThatDoesNotExist({ fpath }),
       ).toEqual({ filePath: path.join(root, "foo-1"), acc: 1 });
     });
   });
@@ -202,7 +202,7 @@ describe("GIVEN createFileWithSuffixThatDoesNotExist", () => {
     });
     test("THEN increment suffix", () => {
       expect(
-        FileUtils.genFilePathWithSuffixThatDoesNotExist({ fpath })
+        FileUtils.genFilePathWithSuffixThatDoesNotExist({ fpath }),
       ).toEqual({ filePath: path.join(root, "foo-2"), acc: 2 });
     });
   });

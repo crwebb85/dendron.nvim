@@ -1,7 +1,7 @@
-import { RenderNoteResp } from "@dendronhq/common-all";
+import type { RenderNoteResp } from "@dendronhq/common-all";
 import {
-  Comment,
-  CommentAuthorInformation,
+  type Comment,
+  type CommentAuthorInformation,
   CommentMode,
   MarkdownString,
 } from "vscode";

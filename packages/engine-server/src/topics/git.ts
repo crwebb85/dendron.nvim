@@ -1,4 +1,4 @@
-import execa from "execa";
+import { execa } from "execa";
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
@@ -12,7 +12,7 @@ export class Git {
   }
 
   constructor(
-    public opts: { localUrl: string; remoteUrl?: string; bare?: boolean }
+    public opts: { localUrl: string; remoteUrl?: string; bare?: boolean },
   ) {}
 
   async _execute(cmd: string) {
@@ -48,7 +48,7 @@ export class Git {
     if (destOverride) {
       cmdParts.push(destOverride);
     }
-    await execa.command(cmdParts.join(" "), {
+    await execa(cmdParts.join(" "), {
       shell: true,
       cwd: localUrl,
     });
@@ -110,7 +110,7 @@ export class Git {
 
   async pull() {
     const { localUrl: cwd } = this.opts;
-    await execa.command([`git pull --rebase`].join(" "), {
+    await execa([`git pull --rebase`].join(" "), {
       shell: true,
       cwd,
     });
@@ -129,7 +129,7 @@ export class Git {
     let setUpstremArg = "";
     if (setUpstream)
       setUpstremArg = ` --set-upstream ${setUpstream.remote} ${setUpstream.branch}`;
-    await execa.command([`git push${setUpstremArg}`].join(" "), {
+    await execa([`git push${setUpstremArg}`].join(" "), {
       shell: true,
       cwd,
     });
@@ -145,7 +145,7 @@ export class Git {
   async isValidStashCommit(commit: string): Promise<boolean> {
     try {
       const { localUrl: cwd } = this.opts;
-      const { exitCode } = await execa.command(`git stash show ${commit}`, {
+      const { exitCode } = await execa(`git stash show ${commit}`, {
         cwd,
       });
       return exitCode === 0;
@@ -181,7 +181,7 @@ export class Git {
   // === extra commands
 
   async addAll() {
-    await execa.command(["git add ."].join(" "), {
+    await execa(["git add ."].join(" "), {
       shell: true,
       cwd: this.opts.localUrl,
     });
@@ -194,7 +194,7 @@ export class Git {
     const { stdout } = await execa(
       "git",
       [`log`, `--pretty=format:'%H'`].concat(suffix),
-      { cwd }
+      { cwd },
     );
     return stdout
       .split("\n")
@@ -210,7 +210,7 @@ export class Git {
         [`rev-parse`, `--abbrev-ref`, `HEAD`],
         {
           cwd,
-        }
+        },
       );
       return stdout.trim();
     } catch (err) {
@@ -220,7 +220,7 @@ export class Git {
         ["symbolic-ref", "-q", "--short", "HEAD"],
         {
           cwd,
-        }
+        },
       );
       return stdout.trim();
     }
@@ -231,7 +231,7 @@ export class Git {
     if (opts && opts.untrackedFiles)
       untrackedFilesArg = ` --untracked-files=${opts.untrackedFiles}`;
     const { stdout } = await this._execute(
-      `git status --porcelain${untrackedFilesArg}`
+      `git status --porcelain${untrackedFilesArg}`,
     );
     return !_.isEmpty(stdout);
   }
@@ -328,7 +328,7 @@ export class Git {
       const upstream = await this.getUpstream();
       if (upstream === undefined) return false; // no upstream, no push
       const { stdout } = await this._execute(
-        `git branch ${branch} --contains ${upstream}`
+        `git branch ${branch} --contains ${upstream}`,
       );
       // If the output is empty, then upstream has something that local doesn't
       // in which case we can't push
@@ -344,7 +344,7 @@ export class Git {
   async getUpstream(): Promise<string | undefined> {
     try {
       const { stdout } = await this._execute(
-        "git rev-parse --abbrev-ref @{upstream}"
+        "git rev-parse --abbrev-ref @{upstream}",
       );
       return _.trim(stdout);
     } catch {
@@ -418,7 +418,7 @@ export class Git {
     if (_.isUndefined(oldCommit)) oldCommit = "";
     if (_.isUndefined(newCommit)) newCommit = "";
     const { stdout } = await this._execute(
-      `git diff ${nameOnlyOption} ${oldCommit} ${newCommit}`
+      `git diff ${nameOnlyOption} ${oldCommit} ${newCommit}`,
     );
     return _.trim(stdout);
   }

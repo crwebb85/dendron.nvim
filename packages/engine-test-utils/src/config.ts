@@ -1,5 +1,5 @@
 import { DConfig, readYAML, writeYAML } from "@dendronhq/common-server";
-import { DendronConfig } from "@dendronhq/common-all";
+import type { DendronConfig } from "@dendronhq/common-all";
 
 export class TestConfigUtils {
   static getConfig = (opts: { wsRoot: string }) => {
@@ -10,7 +10,7 @@ export class TestConfigUtils {
 
   static withConfig = (
     func: (config: DendronConfig) => DendronConfig,
-    opts: { wsRoot: string }
+    opts: { wsRoot: string },
   ) => {
     const config = TestConfigUtils.getConfig(opts);
 

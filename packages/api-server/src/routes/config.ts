@@ -1,6 +1,6 @@
-import { WorkspaceRequest } from "@dendronhq/common-all";
+import type { WorkspaceRequest } from "@dendronhq/common-all";
 import { ExpressUtils } from "@dendronhq/common-server";
-import { Request, Response, Router } from "express";
+import { type Request, type Response, Router } from "express";
 import asyncHandler from "express-async-handler";
 import { getLogger } from "../core";
 import { ConfigController } from "../modules/config";
@@ -14,11 +14,11 @@ router.get(
   asyncHandler(async (req: Request, res: Response) => {
     L.info({ ctx, msg: "get:enter" });
     const resp = await ConfigController.instance().get(
-      req.query as WorkspaceRequest
+      req.query as WorkspaceRequest,
     );
     L.info({ ctx, msg: "get:ext", resp });
     ExpressUtils.setResponse(res, resp);
-  })
+  }),
 );
 
 export { router as configRouter };

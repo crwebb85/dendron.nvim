@@ -2,7 +2,7 @@ import { DendronError } from "@dendronhq/common-all";
 import { WorkspaceService } from "@dendronhq/engine-server";
 import _ from "lodash";
 import yargs from "yargs";
-import { CLICommand, CommandCommonProps } from "./base";
+import { CLICommand, type CommandCommonProps } from "./base";
 import { setupEngine } from "./utils";
 
 type CommandCLIOpts = {
@@ -38,7 +38,6 @@ export class WorkspaceCLICommand extends CLICommand<CommandOpts> {
   }
 
   async enrichArgs(args: CommandCLIOpts) {
-    this.addArgsToPayload({ action: args.action });
     const engineArgs = await setupEngine({ ...args, init: false });
     return { data: { ...args, ...engineArgs } };
   }

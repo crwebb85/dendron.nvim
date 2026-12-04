@@ -1,4 +1,8 @@
-import { DEngineClient, DVault, DendronConfig } from "@dendronhq/common-all";
+import type {
+  DEngineClient,
+  DVault,
+  DendronConfig,
+} from "@dendronhq/common-all";
 
 export enum SyncActionStatus {
   DONE = "",
@@ -36,6 +40,6 @@ export interface IWorkspaceService {
 
   markVaultAsRemoteInConfig(
     targetVault: DVault,
-    remoteUrl: string
+    remoteUrl: string,
   ): Promise<void>;
 }

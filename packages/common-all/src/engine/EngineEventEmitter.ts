@@ -1,4 +1,4 @@
-import { Disposable, Event, NoteChangeEntry } from "../types";
+import type { Disposable, Event, NoteChangeEntry } from "../types";
 
 /**
  * Interface providing events signaling changes that have been made to engine

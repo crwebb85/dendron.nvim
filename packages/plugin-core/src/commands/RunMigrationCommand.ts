@@ -1,15 +1,15 @@
 import { WorkspaceType } from "@dendronhq/common-all";
 import {
   MIGRATION_ENTRIES,
-  MigrationChangeSetStatus,
-  Migrations,
+  type MigrationChangeSetStatus,
+  type Migrations,
   MigrationService,
   WorkspaceService,
 } from "@dendronhq/engine-server";
 import _ from "lodash";
 import * as vscode from "vscode";
 import { DENDRON_COMMANDS } from "../constants";
-import { IDendronExtension } from "../dendronExtensionInterface";
+import type { IDendronExtension } from "../dendronExtensionInterface";
 import { BasicCommand } from "./base";
 
 type CommandOpts = {
@@ -46,7 +46,7 @@ export class RunMigrationCommand extends BasicCommand<
             .join("\n"),
           alwaysShow: true,
         };
-      }
+      },
     );
 
     if (_.isUndefined(opts)) {
@@ -68,7 +68,7 @@ export class RunMigrationCommand extends BasicCommand<
     const { version } = opts;
     const migrationsToRun: Migrations[] = _.filter(
       MIGRATION_ENTRIES,
-      (migration) => migration.version === version
+      (migration) => migration.version === version,
     );
     const ws = this.extension.getDWorkspace();
     const { wsRoot, config } = ws;
@@ -97,7 +97,7 @@ export class RunMigrationCommand extends BasicCommand<
             dendronConfig: config,
           });
           return out;
-        }
+        },
       )
       .then((resp) => {
         resp.map((status) => {
@@ -105,7 +105,7 @@ export class RunMigrationCommand extends BasicCommand<
             vscode.window.showErrorMessage("Error: ", status.error.message);
           } else {
             vscode.window.showInformationMessage(
-              `${status.data.changeName} (v${status.data.version}) apply status: ${status.data.status}`
+              `${status.data.changeName} (v${status.data.version}) apply status: ${status.data.status}`,
             );
           }
         });

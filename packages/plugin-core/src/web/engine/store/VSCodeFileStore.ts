@@ -2,12 +2,12 @@ import {
   DendronError,
   ERROR_SEVERITY,
   ERROR_STATUS,
-  GetAllFilesOpts,
+  type GetAllFilesOpts,
   globMatch,
-  IFileStore,
+  type IFileStore,
   isNotNull,
-  RespV2,
-  RespV3,
+  type RespV2,
+  type RespV3,
   URI,
 } from "@dendronhq/common-all";
 import _ from "lodash";
@@ -60,7 +60,7 @@ export class VSCodeFileStore implements IFileStore {
     try {
       await vscode.workspace.fs.writeFile(
         uri,
-        new Uint8Array(Buffer.from(content, "utf-8"))
+        new Uint8Array(Buffer.from(content, "utf-8")),
       );
       return { data: uri };
     } catch (err) {
@@ -110,7 +110,7 @@ export class VSCodeFileStore implements IFileStore {
  * Implemented this function again here from common-server.
  */
 export async function getAllFiles(
-  opts: GetAllFilesOpts
+  opts: GetAllFilesOpts,
 ): Promise<RespV2<string[]>> {
   const out = await getAllFilesWithTypes(opts);
   const data = out.data?.map((item) => item[0]);

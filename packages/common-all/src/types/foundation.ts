@@ -1,6 +1,6 @@
 import { URI } from "vscode-uri";
-import { DendronGlobalConfig } from ".";
-import { DVault } from "./DVault";
+import type { DendronGlobalConfig } from ".";
+import type { DVault } from "./DVault";
 
 export interface Point {
   /**
@@ -268,18 +268,14 @@ export type DNoteLoc = {
 };
 
 export type DNoteAnchor =
-  | DNoteBlockAnchor
-  | DNoteHeaderAnchor
-  | DNoteLineAnchor;
+  DNoteBlockAnchor | DNoteHeaderAnchor | DNoteLineAnchor;
 
 /**
  * Anchor without {@link DNoteHeaderAnchor.depth} info
  * @todo see migration [[DNoteAnchorBasic|dendron://dendron.docs/dev.changelog#dnoteanchorbasic]]
  */
 export type DNoteAnchorBasic =
-  | DNoteBlockAnchor
-  | Omit<DNoteHeaderAnchor, "depth">
-  | DNoteLineAnchor;
+  DNoteBlockAnchor | Omit<DNoteHeaderAnchor, "depth"> | DNoteLineAnchor;
 
 export type DNoteBlockAnchor = {
   type: "block";

@@ -4,9 +4,9 @@ import vscode, { Uri } from "vscode";
 import { SchemaParser } from "@dendronhq/engine-server";
 import path from "path";
 import { VSCodeUtils } from "../vsCodeUtils";
-import { ISchemaSyncService } from "./SchemaSyncServiceInterface";
-import { IDendronExtension } from "../dendronExtensionInterface";
-import { WriteSchemaResp } from "@dendronhq/common-all";
+import type { ISchemaSyncService } from "./SchemaSyncServiceInterface";
+import type { IDendronExtension } from "../dendronExtensionInterface";
+import type { WriteSchemaResp } from "@dendronhq/common-all";
 
 /** Currently responsible for keeping the engine in sync with schema
  *  changes on disk. */
@@ -43,14 +43,14 @@ export class SchemaSyncService implements ISchemaSyncService {
 
     const parsedSchema = await schemaParser.parse(
       [path.basename(uri.fsPath)],
-      this.extension.wsUtils.getVaultFromUri(uri)
+      this.extension.wsUtils.getVaultFromUri(uri),
     );
 
     if (_.isEmpty(parsedSchema.errors)) {
       const resp = await Promise.all(
         _.map(parsedSchema.schemas, async (schema) => {
           return engineClient.writeSchema(schema, { metaOnly: true });
-        })
+        }),
       );
 
       const msg = `${
@@ -66,7 +66,7 @@ export class SchemaSyncService implements ISchemaSyncService {
     } else {
       const navigateButtonText = "Go to schema.";
       const msg = `Failed to update '${path.basename(
-        uri.fsPath
+        uri.fsPath,
       )}'. Details: ${parsedSchema.errors?.map((e) => e.message)}`;
 
       // If the user clicks on navigate button the error (including the reason) goes
@@ -78,7 +78,7 @@ export class SchemaSyncService implements ISchemaSyncService {
 
       const userAction = await vscode.window.showErrorMessage(
         msg,
-        navigateButtonText
+        navigateButtonText,
       );
       if (userAction === navigateButtonText) {
         await VSCodeUtils.openFileInEditor(uri);

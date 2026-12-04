@@ -1,7 +1,11 @@
-import { DendronError, DVault, NoteProps } from "@dendronhq/common-all";
+import {
+  DendronError,
+  type DVault,
+  type NoteProps,
+} from "@dendronhq/common-all";
 import {
   NoteTestUtilsV4,
-  PreSetupHookFunction,
+  type PreSetupHookFunction,
 } from "@dendronhq/common-test-utils";
 import { VSCodeUtils } from "../../vsCodeUtils";
 import { runLegacyMultiWorkspaceTest, setupBeforeAfter } from "../testUtilsV3";
@@ -231,17 +235,19 @@ suite("MoveHeader", function () {
               }, 500);
             });
             const refNote = out!.changed.find(
-              (n) => n.note.id === "ref-note"
+              (n) => n.note.id === "ref-note",
             )!.note;
             const refNote2 = out!.changed.find(
-              (n) => n.note.id === "ref-note2"
+              (n) => n.note.id === "ref-note2",
             )!.note;
 
             expect(
-              refNote.body.includes("[[Foo|dest#foo-header]]")
+              refNote.body.includes("[[Foo|dest#foo-header]]"),
             ).toBeTruthy();
             expect(
-              refNote2.body.includes("[[Foo|dendron://vault1/dest#foo-header]]")
+              refNote2.body.includes(
+                "[[Foo|dendron://vault1/dest#foo-header]]",
+              ),
             );
             expect(refNote.body.includes("[[Origin|dest]]")).toBeFalsy();
             done();
@@ -276,13 +282,13 @@ suite("MoveHeader", function () {
               }, 100);
             });
             const refNote = out!.changed.find(
-              (n) => n.note.id === "ref-note"
+              (n) => n.note.id === "ref-note",
             )!.note;
             expect(
-              refNote.body.includes("[[Foo|dest#foo-header]]")
+              refNote.body.includes("[[Foo|dest#foo-header]]"),
             ).toBeFalsy();
             expect(
-              refNote.body.includes("[[Foo|dendron://vault1/dest#foo-header]]")
+              refNote.body.includes("[[Foo|dendron://vault1/dest#foo-header]]"),
             );
             expect(refNote.body.includes("[[Origin|dest]]")).toBeFalsy();
             done();

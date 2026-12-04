@@ -1,8 +1,12 @@
-import { ConfigUtils, NotePropsMeta, NoteUtils } from "@dendronhq/common-all";
+import {
+  ConfigUtils,
+  type NotePropsMeta,
+  NoteUtils,
+} from "@dendronhq/common-all";
 import _ from "lodash";
 import { Uri, window } from "vscode";
 import { DENDRON_COMMANDS } from "../constants";
-import { IDendronExtension } from "../dendronExtensionInterface";
+import type { IDendronExtension } from "../dendronExtensionInterface";
 import { VSCodeUtils } from "../vsCodeUtils";
 import { BasicCommand } from "./base";
 
@@ -39,7 +43,6 @@ export class RandomNoteCommand extends BasicCommand<
 
       let isMatch = false;
 
-      // eslint-disable-next-line no-restricted-syntax
       for (const pattern of includeSet) {
         if (note.fname.toLowerCase().startsWith(pattern.toLowerCase())) {
           isMatch = true;
@@ -49,7 +52,6 @@ export class RandomNoteCommand extends BasicCommand<
 
       // Remove Exclude Paths, if specified:
       if (randomNoteConfig.exclude) {
-        // eslint-disable-next-line no-restricted-syntax
         for (const pattern of randomNoteConfig.exclude) {
           if (note.fname.toLowerCase().startsWith(pattern.toLowerCase())) {
             isMatch = false;
@@ -67,7 +69,7 @@ export class RandomNoteCommand extends BasicCommand<
     const noteCount = noteSet.length;
     if (noteCount === 0) {
       window.showInformationMessage(
-        "No notes match the search pattern. Adjust the patterns with the Dendron:Configure (yaml) command"
+        "No notes match the search pattern. Adjust the patterns with the Dendron:Configure (yaml) command",
       );
       return;
     }

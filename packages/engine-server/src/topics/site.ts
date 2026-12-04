@@ -1,25 +1,25 @@
 import {
   assert,
-  DendronConfig,
+  type DendronConfig,
   DendronError,
-  DendronSiteFM,
+  type DendronSiteFM,
   DNodeUtils,
-  DuplicateNoteBehavior,
-  DVault,
+  type DuplicateNoteBehavior,
+  type DVault,
   DVaultVisibility,
-  HierarchyConfig,
-  NotePropsByIdDict,
-  NoteProps,
+  type HierarchyConfig,
+  type NotePropsByIdDict,
+  type NoteProps,
   NoteUtils,
-  UseVaultBehavior,
+  type UseVaultBehavior,
   VaultUtils,
   ConfigUtils,
-  DendronPublishingConfig,
+  type DendronPublishingConfig,
   isBlockAnchor,
   getSlugger,
-  IDendronError,
+  type IDendronError,
   asyncLoopOneAtATime,
-  NotePropsMeta,
+  type NotePropsMeta,
 } from "@dendronhq/common-all";
 import {
   createLogger,
@@ -30,7 +30,7 @@ import {
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
-import { DEngineClient } from "../types";
+import type { DEngineClient } from "../types";
 import { HierarchyUtils, stripLocalOnlyTags } from "../utils";
 
 const LOGGER_NAME = "SiteUtils";
@@ -144,7 +144,6 @@ export class SiteUtils {
       body: [
         "[Dendron](https://dendron.so/) (the tool used to generate this site) lets authors selective publish content. You will see this page whenever you click on a link to an unpublished page",
         "",
-        "![](https://foundation-prod-assetspublic53c57cce-8cpvgjldwysl.s3-us-west-2.amazonaws.com/assets/images/not-sprouted.png)",
       ].join("\n"),
     });
   }
@@ -164,7 +163,7 @@ export class SiteUtils {
     const { engine, config } = opts;
 
     const cleanPublishingConfig = DConfig.cleanPublishingConfig(
-      ConfigUtils.getPublishing(config)
+      ConfigUtils.getPublishing(config),
     );
 
     DConfig.setCleanPublishingConfig({
@@ -190,7 +189,7 @@ export class SiteUtils {
           return undefined;
         }
         return out;
-      })
+      }),
     );
 
     // synchronous pass to add notes in order
@@ -225,7 +224,7 @@ export class SiteUtils {
         (ent, acc) => {
           return _.merge(acc, ent);
         },
-        {}
+        {},
       ),
       domains,
     };
@@ -331,16 +330,13 @@ export class SiteUtils {
       // TODO: legacy behavior around stubs, will need to remove
       if (publishingConfig.writeStubs && note.stub) {
         delete note.stub;
-        // eslint-disable-next-line no-await-in-loop
         await engine.writeNote(note);
       } else {
-        // eslint-disable-next-line no-await-in-loop
         await engine.writeNote(note, { metaOnly: true });
       }
 
       // if `skipLevels` is enabled, the children of the current note are descendants
       // further down
-      // eslint-disable-next-line no-await-in-loop
       let children = await HierarchyUtils.getChildren({
         skipLevels: siteFM.skipLevels || 0,
         note,
@@ -359,7 +355,7 @@ export class SiteUtils {
           note,
           config,
           engine,
-        })
+        }),
       );
       logger.debug({
         ctx: "filterByHierarchy:post-filter-children",
@@ -419,11 +415,11 @@ export class SiteUtils {
       _.get(hierarchyConfig, "root", {
         publishByDefault: true,
         customFrontmatter: [],
-      })
+      }),
     );
     const hConfig: HierarchyConfig = _.defaults(
       _.get(hierarchyConfig, domain),
-      rConfig
+      rConfig,
     );
     return hConfig;
   }
@@ -575,7 +571,7 @@ export class SiteUtils {
     } else {
       const vault = dupBehavior.payload.vault;
       const maybeDomainNotes = noteCandidates.filter((n) =>
-        VaultUtils.isEqual(n.vault, vault, engine.wsRoot)
+        VaultUtils.isEqual(n.vault, vault, engine.wsRoot),
       );
       const logger = createLogger(LOGGER_NAME);
       if (maybeDomainNotes.length < 1) {

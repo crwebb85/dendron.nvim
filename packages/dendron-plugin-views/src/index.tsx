@@ -1,5 +1,3 @@
-/* eslint-disable no-console, global-require, import/no-dynamic-require  */
-
 import { renderOnDOM } from "./bootstrap";
 // const VIEW_NAME = process.env["REACT_APP_VIEW_NAME"] || "";
 const VALID_NAMES = [
@@ -30,8 +28,8 @@ if (VALID_NAMES.includes(VIEW_NAME)) {
 } else {
   console.log(
     `${VIEW_NAME} is an invalid or empty name. please use one of the following: ${VALID_NAMES.join(
-      " "
-    )}`
+      " ",
+    )}`,
   );
 }
 

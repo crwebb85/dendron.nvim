@@ -1,6 +1,6 @@
-import { DVault, VaultUtils } from "@dendronhq/common-all";
+import { type DVault, VaultUtils } from "@dendronhq/common-all";
 import { NoteTestUtilsV4 } from "@dendronhq/common-test-utils";
-import { WorkspaceOpts } from "../engine";
+import type { WorkspaceOpts } from "../engine";
 
 export * from "./engine-server";
 export * from "./pods-core";
@@ -27,7 +27,7 @@ export async function callSetupHook(
   opts: {
     workspaceType: "single" | "multi";
     withVaultPrefix?: boolean;
-  } & WorkspaceOpts
+  } & WorkspaceOpts,
 ) {
   const { workspaceType, vaults, wsRoot, withVaultPrefix } = opts;
   const isMultiVault = workspaceType !== "single";

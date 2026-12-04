@@ -1,9 +1,9 @@
 import { ProcFlavor } from "@dendronhq/common-all";
 import { AssertUtils, TestPresetEntryV4 } from "@dendronhq/common-test-utils";
-import { BacklinkOpts, DendronASTDest } from "@dendronhq/unified";
+import { type BacklinkOpts, DendronASTDest } from "@dendronhq/unified";
 import { runEngineTestV5 } from "../../../../engine";
 import { ENGINE_HOOKS } from "../../../../presets";
-import { createProcCompileTests, ProcTests } from "../utils";
+import { createProcCompileTests, type ProcTests } from "../utils";
 import { getOpts, runTestCases } from "./utils";
 
 /**
@@ -62,7 +62,7 @@ function runAllTests(opts: {
   const _describe = opts["only"] ? describe["only"] : describe;
   _describe(name, () => {
     test.each(
-      testCases.map((ent) => [`${ent.dest}: ${ent.name}`, ent.testCase])
+      testCases.map((ent) => [`${ent.dest}: ${ent.name}`, ent.testCase]),
       // @ts-ignore
     )("%p", async (_key, testCase: TestPresetEntryV4) => {
       await runEngineTestV5(testCase.testFunc, {

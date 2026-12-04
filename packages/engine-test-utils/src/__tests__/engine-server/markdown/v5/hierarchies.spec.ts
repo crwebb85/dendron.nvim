@@ -1,4 +1,4 @@
-import { NoteUtils, WorkspaceOpts } from "@dendronhq/common-all";
+import { NoteUtils, type WorkspaceOpts } from "@dendronhq/common-all";
 import { NoteTestUtilsV4 } from "@dendronhq/common-test-utils";
 import { DendronASTDest, ProcFlavor } from "@dendronhq/unified";
 import { TestConfigUtils } from "../../../../config";
@@ -25,7 +25,7 @@ describe("WHEN enableChildLinks", () => {
         },
       },
       preSetupHook: ENGINE_HOOKS.setupBasic,
-    })
+    }),
   );
 });
 
@@ -56,10 +56,10 @@ describe("WHEN note enableChildLinks = false", () => {
               enableChildLinks: false,
             });
             return note;
-          }
+          },
         );
       },
-    })
+    }),
   );
 });
 
@@ -83,7 +83,7 @@ describe("WHEN enableHierarchyDisplay is set to true", () => {
         },
       },
       preSetupHook: ENGINE_HOOKS.setupBasic,
-    })
+    }),
   );
 });
 
@@ -114,7 +114,7 @@ describe("WHEN enableHierarchyDisplay is set to false", () => {
         },
       },
       preSetupHook,
-    })
+    }),
   );
 });
 
@@ -145,6 +145,6 @@ describe("WHEN hierarchyDisplayTitle is set to 'Better Children' ", () => {
         },
       },
       preSetupHook,
-    })
+    }),
   );
 });

@@ -1,29 +1,25 @@
 import { postVSCodeMessage } from "../utils/vscode";
 import _ from "lodash";
 import { useEffect, useState } from "react";
-import { EventHandler } from "cytoscape";
+import type { EventHandler } from "cytoscape";
 import Graph from "./graph";
 import useGraphElements from "../hooks/useGraphElements";
-import { graphConfig, GraphConfig } from "../utils/graph";
+import { graphConfig, type GraphConfig } from "../utils/graph";
 import {
   DMessageSource,
-  GraphViewMessage,
+  type GraphViewMessage,
   GraphViewMessageEnum,
 } from "@dendronhq/common-all";
-import { createLogger, engineHooks } from "@dendronhq/common-frontend";
-import { DendronComponent } from "../types";
+import { engineHooks } from "@dendronhq/common-frontend";
+import type { DendronComponent } from "../types";
 
 const DendronSchemaGraphPanel: DendronComponent = (props) => {
-  const logger = createLogger("DendronSchemaGraphView");
   const { workspace, ide, engine } = props;
   const { useEngine } = engineHooks;
   // initialize engine. This is necessary because graph view require full engine state.
   useEngine({
     engineState: engine,
     opts: { url: workspace.url, ws: workspace.ws },
-  });
-  logger.info({
-    msg: "enter",
   });
   const [config, setConfig] = useState<GraphConfig>(graphConfig.schema);
   const elements = useGraphElements({
@@ -78,9 +74,6 @@ const DendronSchemaGraphPanel: DendronComponent = (props) => {
     }
   };
 
-  logger.info({
-    msg: "exit",
-  });
   return (
     <Graph
       elements={elements}

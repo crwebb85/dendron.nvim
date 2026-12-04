@@ -1,6 +1,6 @@
-import { DVault, WorkspaceOpts } from "@dendronhq/common-all";
+import type { DVault, WorkspaceOpts } from "@dendronhq/common-all";
 import {
-  CreateNoteOptsV4,
+  type CreateNoteOptsV4,
   NoteTestUtilsV4,
 } from "@dendronhq/common-test-utils";
 import fs from "fs";
@@ -8,7 +8,7 @@ import { describe } from "mocha";
 import path from "path";
 import vscode from "vscode";
 import { GoToSiblingCommand } from "../../commands/GoToSiblingCommand";
-import { IDendronExtension } from "../../dendronExtensionInterface";
+import type { IDendronExtension } from "../../dendronExtensionInterface";
 import { ExtensionProvider } from "../../ExtensionProvider";
 import { VSCodeUtils } from "../../vsCodeUtils";
 import { WSUtilsV2 } from "../../WSUtilsV2";
@@ -23,7 +23,7 @@ const createNotes = async ({
   fnames: string[];
 }) => {
   Promise.all(
-    fnames.map(async (fname) => NoteTestUtilsV4.createNote({ ...opts, fname }))
+    fnames.map(async (fname) => NoteTestUtilsV4.createNote({ ...opts, fname })),
   );
 };
 
@@ -61,7 +61,7 @@ suite("GoToSibling", () => {
           expect(resp).toEqual({ msg: "ok" });
           expect(getActiveDocumentFname()?.endsWith("foo.b.md")).toBeTruthy();
         });
-      }
+      },
     );
 
     describeSingleWS(
@@ -78,7 +78,7 @@ suite("GoToSibling", () => {
           expect(resp).toEqual({ msg: "ok" });
           expect(getActiveDocumentFname()?.endsWith("foo.a.md")).toBeTruthy();
         });
-      }
+      },
     );
 
     describeSingleWS(
@@ -107,7 +107,7 @@ suite("GoToSibling", () => {
           expect(resp2).toEqual({ msg: "ok" });
           expect(getActiveDocumentFname()?.endsWith("foo.3.md")).toBeTruthy();
         });
-      }
+      },
     );
 
     describeSingleWS(
@@ -131,8 +131,8 @@ suite("GoToSibling", () => {
           expect(resp1).toEqual({ msg: "ok" });
           expect(
             VSCodeUtils.getActiveTextEditor()?.document.uri.fsPath.endsWith(
-              "foo.a.md"
-            )
+              "foo.a.md",
+            ),
           ).toBeTruthy();
 
           const resp2 = await new GoToSiblingCommand().execute({
@@ -141,8 +141,8 @@ suite("GoToSibling", () => {
           expect(resp2).toEqual({ msg: "ok" });
           expect(
             VSCodeUtils.getActiveTextEditor()?.document.uri.fsPath.endsWith(
-              "foo.b.md"
-            )
+              "foo.b.md",
+            ),
           ).toBeTruthy();
 
           const resp4 = await new GoToSiblingCommand().execute({
@@ -151,11 +151,11 @@ suite("GoToSibling", () => {
           expect(resp4).toEqual({ msg: "ok" });
           expect(
             VSCodeUtils.getActiveTextEditor()?.document.uri.fsPath.endsWith(
-              "foo.3.md"
-            )
+              "foo.3.md",
+            ),
           ).toBeTruthy();
         });
-      }
+      },
     );
 
     describeSingleWS(
@@ -172,7 +172,7 @@ suite("GoToSibling", () => {
           expect(resp).toEqual({ msg: "other_error" });
           expect(getActiveDocumentFname()?.endsWith("foo.md")).toBeTruthy();
         });
-      }
+      },
     );
 
     describeSingleWS("no editor", {}, () => {
@@ -219,7 +219,7 @@ suite("GoToSibling", () => {
           expect(resp).toEqual({ msg: "ok" });
           expect(getActiveDocumentFname()?.endsWith("foo.md")).toBeTruthy();
         });
-      }
+      },
     );
 
     describeMultiWS(
@@ -238,7 +238,7 @@ suite("GoToSibling", () => {
                 vault,
                 fname: "foo.b",
               });
-            })
+            }),
           );
         },
       },
@@ -253,7 +253,7 @@ suite("GoToSibling", () => {
           expect(resp).toEqual({ msg: "ok" });
           expect(getActiveDocumentFname()?.endsWith("foo.b.md")).toBeTruthy();
         });
-      }
+      },
     );
   });
 
@@ -275,10 +275,10 @@ suite("GoToSibling", () => {
           });
           expect(resp).toEqual({ msg: "ok" });
           expect(
-            getActiveDocumentFname()?.endsWith("journal.2022.07.07.md")
+            getActiveDocumentFname()?.endsWith("journal.2022.07.07.md"),
           ).toBeTruthy();
         });
-      }
+      },
     );
 
     describeSingleWS(
@@ -298,10 +298,10 @@ suite("GoToSibling", () => {
           });
           expect(resp).toEqual({ msg: "ok" });
           expect(
-            getActiveDocumentFname()?.endsWith("journal.2022.07.01.md")
+            getActiveDocumentFname()?.endsWith("journal.2022.07.01.md"),
           ).toBeTruthy();
         });
-      }
+      },
     );
 
     describeSingleWS(
@@ -321,10 +321,10 @@ suite("GoToSibling", () => {
           });
           expect(resp).toEqual({ msg: "ok" });
           expect(
-            getActiveDocumentFname()?.endsWith("journal.2022.01.01.md")
+            getActiveDocumentFname()?.endsWith("journal.2022.01.01.md"),
           ).toBeTruthy();
         });
-      }
+      },
     );
 
     describeSingleWS(
@@ -345,10 +345,10 @@ suite("GoToSibling", () => {
           });
           expect(resp).toEqual({ msg: "ok" });
           expect(
-            getActiveDocumentFname()?.endsWith("journal.2022.07.06.md")
+            getActiveDocumentFname()?.endsWith("journal.2022.07.06.md"),
           ).toBeTruthy();
         });
-      }
+      },
     );
 
     describeSingleWS(
@@ -374,10 +374,10 @@ suite("GoToSibling", () => {
           });
           expect(resp).toEqual({ msg: "ok" });
           expect(
-            getActiveDocumentFname()?.endsWith("journal.06.01.md")
+            getActiveDocumentFname()?.endsWith("journal.06.01.md"),
           ).toBeTruthy();
         });
-      }
+      },
     );
   });
 });
@@ -388,7 +388,7 @@ const getActiveDocumentFname = () =>
 const openNote = async (
   ext: IDendronExtension,
   fname: string,
-  vault?: DVault
+  vault?: DVault,
 ) => {
   const { engine } = ext.getDWorkspace();
   const hitNotes = await engine.findNotesMeta({ fname, vault });

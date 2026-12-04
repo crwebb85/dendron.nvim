@@ -1,13 +1,13 @@
 import { WorkspaceService } from "@dendronhq/engine-server";
 import {
   DendronError,
-  DVault,
-  SelfContainedVault,
-  VaultRemoteSource,
+  type DVault,
+  type SelfContainedVault,
+  type VaultRemoteSource,
 } from "@dendronhq/common-all";
 import yargs from "yargs";
-import { CLICommand, CommandCommonProps } from "./base";
-import { setupEngine, setupEngineArgs, SetupEngineResp } from "./utils";
+import { CLICommand, type CommandCommonProps } from "./base";
+import { setupEngine, setupEngineArgs, type SetupEngineResp } from "./utils";
 import { DConfig } from "@dendronhq/common-server";
 
 type CommandCLIOpts = {
@@ -28,7 +28,7 @@ export enum VaultCommands {
   CONVERT = "convert",
 }
 
-export { CommandOpts as VaultCLICommandOpts };
+export type { CommandOpts as VaultCLICommandOpts };
 
 export class VaultCLICommand extends CLICommand<CommandOpts> {
   constructor() {
@@ -54,7 +54,7 @@ export class VaultCLICommand extends CLICommand<CommandOpts> {
     });
     args.option("remoteUrl", {
       describe:
-        "If converting to a remote vault, URL of the remote to use. Like https://github.com/dendronhq/dendron-site.git or git@github.com:dendronhq/dendron-site.git",
+        "If converting to a remote vault, URL of the remote to use. Like https://github.com/crwebb85/dendron.nvim.git or git@github.com:crwebb85/dendron.nvim.git",
       type: "string",
     });
     args.option("type", {
@@ -65,7 +65,6 @@ export class VaultCLICommand extends CLICommand<CommandOpts> {
   }
 
   async enrichArgs(args: CommandCLIOpts) {
-    this.addArgsToPayload({ cmd: args.cmd });
     const engineArgs = await setupEngine(args);
     return { data: { ...args, ...engineArgs } };
   }
@@ -107,7 +106,7 @@ export class VaultCLICommand extends CLICommand<CommandOpts> {
         case VaultCommands.CONVERT: {
           // Find the full vault object because convert commands will need it to correctly edit `dendron.yml`
           const vault = opts.engine.vaults.find(
-            (vault) => vault.fsPath === vaultPath
+            (vault) => vault.fsPath === vaultPath,
           );
           if (!vault)
             throw new DendronError({

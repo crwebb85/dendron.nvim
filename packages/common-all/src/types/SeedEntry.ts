@@ -1,4 +1,4 @@
-import { SeedSite } from "./seed";
+import type { SeedSite } from "./seed";
 
 export type SeedEntry = {
   /**

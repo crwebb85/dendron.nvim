@@ -1,12 +1,21 @@
 {
-  "extends": "../../tsconfig.build.json",
+  "extends": "./tsconfig.json",
   "compilerOptions": {
     "outDir": "./lib",
-    "rootDir": "src",
-    "lib": ["DOM", "ES2019"],
-    "jsx": "react",
-    "skipLibCheck": true
+    "rootDir": "./src",
+    "composite": true
   },
   "include": ["src/**/*"],
-  "exclude": ["node_modules", "**/*-spec.ts"]
+  "exclude": ["node_modules", "lib", "local", "out", "**/*-spec.ts"],
+  "references": [
+    { "path": "../api-server" },
+    { "path": "../common-all" },
+    { "path": "../common-frontend" },
+    { "path": "../common-server" },
+    { "path": "../common-test-utils" },
+    { "path": "../dendron-cli" },
+    { "path": "../engine-server" },
+    { "path": "../pods-core" },
+    { "path": "../unified" }
+  ]
 }

@@ -1,12 +1,17 @@
 import { vault2Path } from "@dendronhq/common-all";
 import _ from "lodash";
-import { Image, Link, Text } from "mdast";
-import Unified, { Transformer } from "unified";
-import { Node } from "unist";
+import type { Image, Link, Text } from "mdast";
+import Unified, { type Transformer } from "unified";
+import type { Node } from "unist";
 import visit from "unist-util-visit";
-import { VFile } from "vfile";
+import type { VFile } from "vfile";
 import { AnchorUtils, RemarkUtils } from ".";
-import { DendronASTTypes, HashTag, UserTag, WikiLinkNoteV4 } from "../types";
+import {
+  DendronASTTypes,
+  type HashTag,
+  type UserTag,
+  type WikiLinkNoteV4,
+} from "../types";
 import { MDUtilsV5 } from "../utilsv5";
 import { URI, Utils } from "vscode-uri";
 
@@ -28,7 +33,7 @@ export function makeImageUrlFullPath({
   const { wsRoot, vault } = MDUtilsV5.getProcData(proc);
   const uri = Utils.joinPath(
     vault2Path({ wsRoot: URI.file(wsRoot), vault }),
-    decodeURI(node.url)
+    decodeURI(node.url),
   );
   node.url = uri.fsPath;
 }
@@ -95,7 +100,7 @@ function modifyTagValueToCommandUri({
 
 export function dendronHoverPreview(
   this: Unified.Processor,
-  _opts?: PluginOpts
+  _opts?: PluginOpts,
 ): Transformer {
   const proc = this;
   function transformer(tree: Node, _file: VFile) {
@@ -125,10 +130,10 @@ export function dendronHoverPreview(
           modifyTagValueToCommandUri({ proc, node });
         }
         return undefined; // continue
-      }
+      },
     );
   }
   return transformer;
 }
 
-export { PluginOpts as DendronPreviewOpts };
+export type { PluginOpts as DendronPreviewOpts };

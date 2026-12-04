@@ -1,8 +1,12 @@
 import { ConfigUtils, NoteDictsUtils } from "@dendronhq/common-all";
 import { DConfig } from "@dendronhq/common-server";
 import { getParsingDependencyDicts, MDUtilsV5 } from "@dendronhq/unified";
-import { JSONSchemaType } from "ajv";
-import { PublishPod, PublishPodConfig, PublishPodPlantOpts } from "../basev3";
+import type { JSONSchemaType } from "ajv";
+import {
+  PublishPod,
+  type PublishPodConfig,
+  type PublishPodPlantOpts,
+} from "../basev3";
 import { PodUtils } from "../utils";
 
 const ID = "dendron.html";
@@ -71,7 +75,7 @@ export class HTMLPublishPod extends PublishPod<HTMLPublishPodConfig> {
       note,
       engine,
       config,
-      config.vaults
+      config.vaults,
     );
 
     // Also include children to render the 'children' hierarchy at the footer of the page:
@@ -84,7 +88,7 @@ export class HTMLPublishPod extends PublishPod<HTMLPublishPodConfig> {
         if (childNote.data) {
           NoteDictsUtils.add(childNote.data, noteCacheForRenderDict);
         }
-      })
+      }),
     );
 
     const proc = MDUtilsV5.procRehypeFull({

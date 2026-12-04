@@ -1,5 +1,9 @@
-import { DNoteAnchorBasic, DVault, VaultUtils } from "@dendronhq/common-all";
-import { Position, Selection, TextEditor, ViewColumn } from "vscode";
+import {
+  type DNoteAnchorBasic,
+  type DVault,
+  VaultUtils,
+} from "@dendronhq/common-all";
+import { Position, Selection, type TextEditor, ViewColumn } from "vscode";
 import * as vscode from "vscode";
 import { URI, Utils } from "vscode-uri";
 import { AnchorUtils } from "@dendronhq/unified";
@@ -19,7 +23,7 @@ export async function openNote({
 }) {
   const doc = await vscode.workspace.openTextDocument(
     // TODO: Replace with getURIForNote utils method
-    Utils.joinPath(wsRoot, VaultUtils.getRelPath(vault), fname + ".md")
+    Utils.joinPath(wsRoot, VaultUtils.getRelPath(vault), fname + ".md"),
   );
 
   const editor = await vscode.window.showTextDocument(doc, column);
@@ -32,7 +36,7 @@ export async function openNote({
 // Borrowed from WSUtilsV2.ts
 async function trySelectRevealNonNoteAnchor(
   editor: TextEditor,
-  anchor: DNoteAnchorBasic
+  anchor: DNoteAnchorBasic,
 ): Promise<void> {
   let position: Position | undefined;
   switch (anchor.type) {
@@ -43,7 +47,7 @@ async function trySelectRevealNonNoteAnchor(
     case "block":
       // We don't parse non note files for anchors, so read the document and find where the anchor is
       position = editor?.document.positionAt(
-        editor?.document.getText().indexOf(AnchorUtils.anchor2string(anchor))
+        editor?.document.getText().indexOf(AnchorUtils.anchor2string(anchor)),
       );
       break;
     default:

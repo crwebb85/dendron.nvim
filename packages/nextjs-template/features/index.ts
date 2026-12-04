@@ -1,11 +1,11 @@
 import {
-  TypedUseSelectorHook,
+  type TypedUseSelectorHook,
   useDispatch,
   useSelector,
-  configureStore,
   ideSlice,
 } from "@dendronhq/common-frontend";
 import { browserEngineSlice } from "./engine";
+import { configureStore } from "@reduxjs/toolkit";
 
 const store = configureStore({
   reducer: {

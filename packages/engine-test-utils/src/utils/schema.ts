@@ -1,9 +1,9 @@
 import { SchemaUtils, VaultUtils } from "@dendronhq/common-all";
-import { SetupHookFunction } from "@dendronhq/common-test-utils";
+import type { SetupHookFunction } from "@dendronhq/common-test-utils";
 import _ from "lodash";
 import fs from "fs-extra";
 import path from "path";
-import { RunEngineTestFunctionV5 } from "..";
+import type { RunEngineTestFunctionV5 } from "..";
 
 export type SchemaTest = {
   testCase: RunEngineTestFunctionV5;
@@ -58,7 +58,7 @@ export function makeSchemaTests({
         const schemaPath = path.join(
           wsRoot,
           VaultUtils.getRelPath(vaults[0]),
-          "root.schema.yml"
+          "root.schema.yml",
         );
         await fs.writeFile(schemaPath, schema);
       },

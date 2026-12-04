@@ -6,28 +6,26 @@ import {
   LookupViewMessageEnum,
   NoteViewMessageEnum,
   NoteUtils,
-  OnDidChangeActiveTextEditorMsg,
+  type OnDidChangeActiveTextEditorMsg,
   SeedBrowserMessageType,
-  OnUpdatePreviewHTMLMsg,
+  type OnUpdatePreviewHTMLMsg,
 } from "@dendronhq/common-all";
 import {
   combinedStore,
-  createLogger,
   engineHooks,
   engineSlice,
   ideHooks,
   ideSlice,
-  LOG_LEVEL,
   Provider,
-  setLogLevel,
 } from "@dendronhq/common-frontend";
 import { Layout } from "antd";
 import _ from "lodash";
 import React from "react";
 import { useWorkspaceProps } from "../hooks";
 import "../styles/scss/main-plugin.scss";
-import { DendronComponent } from "../types";
+import type { DendronComponent } from "../types";
 import { postVSCodeMessage, useVSCodeMessage } from "../utils/vscode";
+import { createLogger } from "@dendronhq/common-server";
 
 const { Content } = Layout;
 
@@ -35,8 +33,8 @@ const { useEngineAppSelector } = engineHooks;
 
 function DendronVSCodeApp({ Component }: { Component: DendronComponent }) {
   const ctx = "DendronVSCodeApp";
-  const ide = ideHooks.useIDEAppSelector((state) => state.ide);
-  const engine = useEngineAppSelector((state) => state.engine);
+  const ide = ideHooks.useIDEAppSelector((state: { ide: any }) => state.ide);
+  const engine = useEngineAppSelector((state: { engine: any }) => state.engine);
   const ideDispatch = ideHooks.useIDEAppDispatch();
   const [workspace] = useWorkspaceProps();
   const logger = createLogger("DendronApp");
@@ -52,7 +50,6 @@ function DendronVSCodeApp({ Component }: { Component: DendronComponent }) {
   // === Hooks
   // run once
   React.useEffect(() => {
-    setLogLevel(LOG_LEVEL.INFO);
     // tell vscode that the client is ready
     postVSCodeMessage({
       type: DMessageEnum.INIT,
@@ -60,7 +57,6 @@ function DendronVSCodeApp({ Component }: { Component: DendronComponent }) {
       source: DMessageSource.webClient,
     });
     logger.info({ ctx, msg: "postVSCodeMessage:post" });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // register a listener for vscode messages
@@ -103,7 +99,7 @@ function DendronVSCodeApp({ Component }: { Component: DendronComponent }) {
 
         const updatePreviewMsg = msg as OnUpdatePreviewHTMLMsg;
         ideDispatch(
-          ideSlice.actions.setPreviewHTML(updatePreviewMsg.data.html)
+          ideSlice.actions.setPreviewHTML(updatePreviewMsg.data.html),
         );
         const noteToActivate = updatePreviewMsg.data.note;
         ideDispatch(ideSlice.actions.setNoteActive(noteToActivate));

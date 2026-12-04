@@ -2,16 +2,16 @@ import {
   ConfigUtils,
   DendronCompositeError,
   DendronError,
-  DEngineClient,
-  DVault,
+  type DEngineClient,
+  type DVault,
   FOLDERS,
-  IDendronError,
-  DendronConfig,
-  IProgress,
-  IProgressStep,
-  NoteProps,
+  type IDendronError,
+  type DendronConfig,
+  type IProgress,
+  type IProgressStep,
+  type NoteProps,
   ResponseUtil,
-  RespV2,
+  type RespV2,
   VaultUtils,
 } from "@dendronhq/common-all";
 import {
@@ -25,7 +25,7 @@ import {
   MDUtilsV5,
   RemarkUtils,
 } from "@dendronhq/unified";
-import { JSONSchemaType } from "ajv";
+import type { JSONSchemaType } from "ajv";
 import { mapLimit } from "async";
 import fs from "fs-extra";
 import _ from "lodash";
@@ -33,9 +33,9 @@ import path from "path";
 import { PodExportScope } from "../..";
 import {
   ConfigFileUtils,
-  ExportPodV2,
-  MarkdownV2PodConfig,
-  RunnableMarkdownV2PodConfig,
+  type ExportPodV2,
+  type MarkdownV2PodConfig,
+  type RunnableMarkdownV2PodConfig,
 } from "../../..";
 
 /**
@@ -45,9 +45,7 @@ import {
 export type MarkdownExportReturnType = RespV2<{
   exportedNotes?: string | NoteProps[];
 }>;
-export class MarkdownExportPodV2
-  implements ExportPodV2<MarkdownExportReturnType>
-{
+export class MarkdownExportPodV2 implements ExportPodV2<MarkdownExportReturnType> {
   private _config: RunnableMarkdownV2PodConfig;
   private _engine: DEngineClient;
   private _dendronConfig: DendronConfig;
@@ -68,7 +66,7 @@ export class MarkdownExportPodV2
 
   async exportNotes(
     notes: NoteProps[],
-    progress?: IProgress<IProgressStep>
+    progress?: IProgress<IProgressStep>,
   ): Promise<MarkdownExportReturnType> {
     const { logger, dispose } = createDisposableLogger("MarkdownExportV2");
     const { destination, exportScope } = this._config;
@@ -170,24 +168,24 @@ export class MarkdownExportPodV2
         const destPath = path.join(
           destination,
           VaultUtils.getRelPath(vault),
-          FOLDERS.ASSETS
+          FOLDERS.ASSETS,
         );
         const srcPath = path.join(
           this._engine.wsRoot,
           VaultUtils.getRelPath(vault),
-          FOLDERS.ASSETS
+          FOLDERS.ASSETS,
         );
         if (fs.pathExistsSync(srcPath)) {
           await fs.copy(srcPath, destPath);
         }
-      })
+      }),
     ).catch((err) => {
       errors.push(err as DendronError);
     });
     dispose();
 
     const exportedNotes = result.filter(
-      (ent): ent is NoteProps => !_.isUndefined(ent)
+      (ent): ent is NoteProps => !_.isUndefined(ent),
     );
     if (errors.length > 0) {
       return {
@@ -236,7 +234,7 @@ export class MarkdownExportPodV2
       note,
       engine,
       config,
-      engine.vaults
+      engine.vaults,
     );
 
     let remark = MDUtilsV5.procRemarkFull({
@@ -265,8 +263,8 @@ export class MarkdownExportPodV2
           note,
           [],
           this._engine,
-          this._dendronConfig
-        )
+          this._dendronConfig,
+        ),
       );
     } else {
       remark = remark.use(RemarkUtils.convertLinksFromDotNotation(note, []));

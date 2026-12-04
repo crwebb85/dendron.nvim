@@ -1,4 +1,4 @@
-import { NoteProps } from "@dendronhq/common-all";
+import type { NoteProps } from "@dendronhq/common-all";
 import { DendronASTDest, ProcFlavor } from "@dendronhq/unified";
 import fs from "fs-extra";
 import path from "path";
@@ -26,7 +26,7 @@ describe("GIVEN mermaid", () => {
               expect(resp).toMatchSnapshot();
               await checkString(
                 resp.contents,
-                `<h1 id="mermaid-code-block">mermaid code block<a aria-hidden="true" class="anchor-heading icon-link" href="#mermaid-code-block"></a></h1>`
+                `<h1 id="mermaid-code-block">mermaid code block<a aria-hidden="true" class="anchor-heading icon-link" href="#mermaid-code-block"></a></h1>`,
               );
             },
             // [ProcFlavor.PREVIEW]: ProcFlavor.REGULAR,
@@ -47,7 +47,7 @@ Start --> Stop
             return note;
           });
         },
-      })
+      }),
     );
   });
 });

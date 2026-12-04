@@ -1,4 +1,4 @@
-import { SeedConfig, SEED_REGISTRY } from "@dendronhq/common-all";
+import { type SeedConfig, SEED_REGISTRY } from "@dendronhq/common-all";
 
 type SeedRegistryEntry = {} & SeedConfig;
 

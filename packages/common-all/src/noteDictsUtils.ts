@@ -1,12 +1,12 @@
 import _ from "lodash";
-import {
+import type {
   NotePropsByIdDict,
   NotePropsByFnameDict,
   NoteProps,
   NoteDicts,
   NotePropsMeta,
 } from "./types";
-import { DVault } from "./types/DVault";
+import type { DVault } from "./types/DVault";
 import { cleanName, isNotUndefined } from "./utils";
 import { VaultUtils } from "./vault";
 
@@ -136,11 +136,11 @@ export class NoteFnameDictUtils {
    * @returns
    */
   static createNotePropsByFnameDict(
-    notesById: NotePropsByIdDict
+    notesById: NotePropsByIdDict,
   ): NotePropsByFnameDict {
     const notesByFname = {};
     _.values(notesById).forEach((note) =>
-      NoteFnameDictUtils.add(note, notesByFname)
+      NoteFnameDictUtils.add(note, notesByFname),
     );
     return notesByFname;
   }
@@ -170,7 +170,7 @@ export class NoteFnameDictUtils {
    */
   static delete(
     note: NotePropsMeta,
-    notesByFname: NotePropsByFnameDict
+    notesByFname: NotePropsByFnameDict,
   ): boolean {
     const fname = cleanName(note.fname);
     const ids = notesByFname[fname];
@@ -192,7 +192,7 @@ export class NoteFnameDictUtils {
    */
   static merge(
     fnameDictOne: NotePropsByFnameDict,
-    fnameDictTwo: NotePropsByFnameDict
+    fnameDictTwo: NotePropsByFnameDict,
   ) {
     const notesByFname = _.cloneDeep(fnameDictOne);
     _.entries(fnameDictTwo).forEach(([key, value]) => {

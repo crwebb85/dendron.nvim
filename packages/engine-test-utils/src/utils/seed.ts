@@ -1,4 +1,8 @@
-import { DEngineClient, SeedCommands, SeedConfig } from "@dendronhq/common-all";
+import {
+  type DEngineClient,
+  SeedCommands,
+  type SeedConfig,
+} from "@dendronhq/common-all";
 import { tmpDir, writeYAML } from "@dendronhq/common-server";
 import { SeedCLICommand } from "@dendronhq/dendron-cli";
 import { SeedInitMode, SeedService, SeedUtils } from "@dendronhq/engine-server";
@@ -72,7 +76,6 @@ export class TestSeedUtils {
     });
     try {
       await GitTestUtils.addRepoToWorkspace(opts.wsRoot);
-      // eslint-disable-next-line no-empty
     } catch (err) {}
     return seed;
   }

@@ -4,8 +4,8 @@ import {
   genUUIDInsecure,
   isBlockAnchor,
   isLineAnchor,
-  NoteChangeEntry,
-  NotePropsMeta,
+  type NoteChangeEntry,
+  type NotePropsMeta,
   NoteUtils,
   VaultUtils,
 } from "@dendronhq/common-all";
@@ -13,11 +13,11 @@ import { DConfig, isInsidePath } from "@dendronhq/common-server";
 import { AnchorUtils } from "@dendronhq/unified";
 import _ from "lodash";
 import path from "path";
-import { Disposable, TextEditor, window } from "vscode";
+import { Disposable, type TextEditor, window } from "vscode";
 import { DendronClientUtilsV2 } from "../clientUtils";
 import { PickerUtilsV2 } from "../components/lookup/utils";
 import { DENDRON_COMMANDS } from "../constants";
-import { IDendronExtension } from "../dendronExtensionInterface";
+import type { IDendronExtension } from "../dendronExtensionInterface";
 import { clipboard } from "../utils";
 import { EditorUtils } from "../utils/EditorUtils";
 import { VSCodeUtils } from "../vsCodeUtils";
@@ -81,7 +81,7 @@ export class CopyNoteLinkCommand
           ignoreFocusOut: true,
           title:
             "What type of anchors should Dendron create for links in non-note files?",
-        }
+        },
       );
       // User cancelled the prompt
       if (preference?.label !== "line" && preference?.label !== "block") {
@@ -175,10 +175,6 @@ export class CopyNoteLinkCommand
     };
   }
 
-  addAnalyticsPayload(_opts: CommandOpts, resp: CommandOutput) {
-    return { type: resp?.type, anchorType: resp?.anchorType };
-  }
-
   private anchorType(anchor?: string) {
     if (!anchor) return undefined;
     if (isBlockAnchor(anchor)) return "block";
@@ -198,14 +194,15 @@ export class CopyNoteLinkCommand
         .engineEventEmitter.onEngineNoteStateChanged(
           async (noteChangeEntries: NoteChangeEntry[]) => {
             const savedNote = noteChangeEntries.filter(
-              (entry) => entry.note.fname === fname && entry.status === "update"
+              (entry) =>
+                entry.note.fname === fname && entry.status === "update",
             );
             // Received event from engine about successful save
             if (savedNote.length > 0) {
               await this.executeCopyNoteLink(savedNote[0].note, editor);
               this.dispose();
             }
-          }
+          },
         );
       await editor.document.save();
       // Dispose of listener after 1 sec (if not already disposed) in case engine events never arrive
@@ -234,7 +231,7 @@ export class CopyNoteLinkCommand
 
   private async executeCopyNoteLink(
     note: NotePropsMeta | undefined,
-    editor: TextEditor
+    editor: TextEditor,
   ) {
     let link: string;
     let type;

@@ -1,14 +1,14 @@
 import {
-  DNodeType,
+  type DNodeType,
   LookupNoteTypeEnum,
   LookupSelectionTypeEnum,
 } from "@dendronhq/common-all";
 import _ from "lodash";
-import { IDendronExtension } from "../../dendronExtensionInterface";
+import type { IDendronExtension } from "../../dendronExtensionInterface";
 import { TwoWayBinding } from "../../utils/TwoWayBinding";
 import { VaultSelectButton } from "./buttons";
 import { LookupControllerV3 } from "./LookupControllerV3";
-import {
+import type {
   ILookupControllerV3,
   ILookupControllerV3Factory,
   LookupControllerV3CreateOpts,
@@ -35,7 +35,7 @@ export class LookupControllerV3Factory implements ILookupControllerV3Factory {
     const isMultiVault = vaults.length > 1 && !disableVaultSelection;
     // should vault toggle be pressed?
     const maybeVaultSelectButtonPressed = _.isUndefined(
-      opts?.vaultButtonPressed
+      opts?.vaultButtonPressed,
     )
       ? isMultiVault
       : isMultiVault && opts!.vaultButtonPressed;
@@ -55,16 +55,16 @@ export class LookupControllerV3Factory implements ILookupControllerV3Factory {
 
     const viewModel = {
       selectionState: new TwoWayBinding<LookupSelectionTypeEnum>(
-        LookupSelectionTypeEnum.none
+        LookupSelectionTypeEnum.none,
       ),
       vaultSelectionMode: new TwoWayBinding<VaultSelectionMode>(
-        VaultSelectionMode.auto
+        VaultSelectionMode.auto,
       ),
       isMultiSelectEnabled: new TwoWayBinding<boolean>(false),
       isCopyNoteLinkEnabled: new TwoWayBinding<boolean>(false),
       isApplyDirectChildFilter: new TwoWayBinding<boolean>(false),
       nameModifierMode: new TwoWayBinding<LookupNoteTypeEnum>(
-        LookupNoteTypeEnum.none
+        LookupNoteTypeEnum.none,
       ),
       isSplitHorizontally: new TwoWayBinding<boolean>(false),
     };

@@ -1,10 +1,10 @@
-import { DVault } from "@dendronhq/common-all";
-import { DirResult, tmp, vault2Path } from "@dendronhq/common-server";
+import type { DVault } from "@dendronhq/common-all";
+import { type DirResult, tmp, vault2Path } from "@dendronhq/common-server";
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
 import { AssertUtils } from "./utils";
-export { DirResult };
+export type { DirResult };
 
 tmp.setGracefulCleanup();
 
@@ -24,7 +24,7 @@ export class FileTestUtils {
   static cmpFiles = (
     root: string,
     expected: string[],
-    opts?: { add?: string[]; remove?: string[]; ignore?: string[] }
+    opts?: { add?: string[]; remove?: string[]; ignore?: string[] },
   ) => {
     const cleanOpts = _.defaults(opts, { add: [], remove: [], ignore: [] });
     const dirEnts = fs
@@ -51,7 +51,7 @@ export class FileTestUtils {
   static cmpFilesV2 = (
     root: string,
     expected: string[],
-    opts?: { add?: string[]; remove?: string[]; ignore?: string[] }
+    opts?: { add?: string[]; remove?: string[]; ignore?: string[] },
   ) => {
     const cleanOpts = _.defaults(opts, { add: [], remove: [], ignore: [] });
     const dirEnts = fs
@@ -125,7 +125,7 @@ export class FileTestUtils {
         if (ent.body) {
           fs.writeFileSync(fpath, ent.body, { encoding: "utf8" });
         }
-      })
+      }),
     );
   }
 

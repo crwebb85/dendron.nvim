@@ -1,4 +1,4 @@
-import { getSlugger, NoteProps, NoteUtils } from "@dendronhq/common-all";
+import { getSlugger, type NoteProps, NoteUtils } from "@dendronhq/common-all";
 import { NoteTestUtilsV4, NOTE_PRESETS_V4 } from "@dendronhq/common-test-utils";
 import {
   callSetupHook,
@@ -10,7 +10,7 @@ import { before, describe } from "mocha";
 import path from "path";
 import sinon from "sinon";
 import * as vscode from "vscode";
-import { TextEditor } from "vscode";
+import type { TextEditor } from "vscode";
 import { ExtensionProvider } from "../../ExtensionProvider";
 import DefinitionProvider from "../../features/DefinitionProvider";
 import { PluginFileUtils } from "../../utils/files";
@@ -31,7 +31,7 @@ async function provide(editor: TextEditor) {
   const locations = await provider.provideDefinition(
     doc,
     LocationTestUtils.getPresetWikiLinkPosition(),
-    null as any
+    null as any,
   );
   return locations;
 }
@@ -66,10 +66,10 @@ suite("DefinitionProvider", function () {
             NoteUtils.getFullPath({
               wsRoot: _wsRoot,
               note: noteWithLink,
-            }).toLowerCase()
+            }).toLowerCase(),
           );
         });
-      }
+      },
     );
 
     describeMultiWS(
@@ -92,10 +92,10 @@ suite("DefinitionProvider", function () {
           const editor = await WSUtils.openNote(note);
           const location = (await provide(editor)) as vscode.Location;
           expect(location.uri.fsPath.toLowerCase()).toEqual(
-            NoteUtils.getFullPath({ wsRoot, note: beta }).toLowerCase()
+            NoteUtils.getFullPath({ wsRoot, note: beta }).toLowerCase(),
           );
         });
-      }
+      },
     );
 
     describeMultiWS(
@@ -123,13 +123,13 @@ suite("DefinitionProvider", function () {
           const loc = (await provider.provideDefinition(
             doc,
             pos,
-            null as any
+            null as any,
           )) as vscode.Location;
           expect(LocationTestUtils.getBasenameFromLocation(loc)).toEqual(
-            "alpha.md"
+            "alpha.md",
           );
         });
-      }
+      },
     );
 
     describeMultiWS(
@@ -155,10 +155,10 @@ suite("DefinitionProvider", function () {
             NoteUtils.getFullPath({
               wsRoot: _wsRoot,
               note: noteWithTarget,
-            }).toLowerCase()
+            }).toLowerCase(),
           );
         });
-      }
+      },
     );
 
     const { ANCHOR_WITH_SPECIAL_CHARS } = GOTO_NOTE_PRESETS;
@@ -191,13 +191,13 @@ suite("DefinitionProvider", function () {
           const loc = (await provider.provideDefinition(
             doc,
             pos,
-            null as any
+            null as any,
           )) as vscode.Location;
           expect(LocationTestUtils.getBasenameFromLocation(loc)).toEqual(
-            "alpha.md"
+            "alpha.md",
           );
         });
-      }
+      },
     );
   });
 
@@ -219,13 +219,13 @@ suite("DefinitionProvider", function () {
         const locations = (await provider.provideDefinition(
           doc,
           LocationTestUtils.getPresetWikiLinkPosition(),
-          null as any
+          null as any,
         )) as vscode.Location;
         expect(locations.uri.fsPath.toLowerCase()).toEqual(
-          path.join(wsRoot, vaults[1].fsPath, "beta.md").toLowerCase()
+          path.join(wsRoot, vaults[1].fsPath, "beta.md").toLowerCase(),
         );
       });
-    }
+    },
   );
   describeMultiWS(
     "GIVEN multi vault with prefix",
@@ -250,13 +250,13 @@ suite("DefinitionProvider", function () {
         const locations = (await provider.provideDefinition(
           doc,
           LocationTestUtils.getPresetWikiLinkPosition(),
-          null as any
+          null as any,
         )) as vscode.Location;
         expect(locations.uri.fsPath.toLowerCase()).toEqual(
-          path.join(wsRoot, vaults[1].fsPath, "beta.md").toLowerCase()
+          path.join(wsRoot, vaults[1].fsPath, "beta.md").toLowerCase(),
         );
       });
-    }
+    },
   );
 
   let noteTarget1: NoteProps;
@@ -300,7 +300,7 @@ suite("DefinitionProvider", function () {
           }).toLowerCase(),
         ]);
       });
-    }
+    },
   );
 
   describeMultiWS(
@@ -340,7 +340,7 @@ suite("DefinitionProvider", function () {
           }).toLowerCase(),
         ]);
       });
-    }
+    },
   );
 
   describe("WHEN used on a link to a non-note file", () => {
@@ -349,7 +349,7 @@ suite("DefinitionProvider", function () {
         const { wsRoot } = ExtensionProvider.getDWorkspace();
         await fs.writeFile(
           path.join(wsRoot, "test.txt"),
-          "Et voluptatem autem sunt."
+          "Et voluptatem autem sunt.",
         );
       });
 
@@ -371,7 +371,7 @@ suite("DefinitionProvider", function () {
         const location = (await new DefinitionProvider().provideDefinition(
           document,
           pos,
-          stubCancellationToken()
+          stubCancellationToken(),
         )) as vscode.Location;
         // The open file should not have changed
         expect(getActiveEditorBasename()).toEqual("test.note.md");
@@ -386,7 +386,7 @@ suite("DefinitionProvider", function () {
         const { wsRoot } = ExtensionProvider.getDWorkspace();
         await fs.writeFile(
           path.join(wsRoot, "test.txt"),
-          "Et voluptatem autem sunt."
+          "Et voluptatem autem sunt.",
         );
         await fs.ensureFile(path.join(wsRoot, "test.png"));
       });
@@ -412,7 +412,7 @@ suite("DefinitionProvider", function () {
         await new DefinitionProvider().provideDefinition(
           document,
           pos,
-          stubCancellationToken()
+          stubCancellationToken(),
         );
         // The open file should not have changed
         expect(getActiveEditorBasename()).toEqual("test.note.md");

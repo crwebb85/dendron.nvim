@@ -1,15 +1,15 @@
-import {
+import type {
   DNodePropsQuickInputV2,
   DNodeProps,
   NoteProps,
   DVault,
   NoteQuickInput,
 } from "@dendronhq/common-all";
-import { QuickPick, TextEditor, Uri } from "vscode";
+import { type QuickPick, type TextEditor, Uri } from "vscode";
 import { DendronBtn } from "./ButtonTypes";
 
 export type FilterQuickPickFunction = (
-  items: NoteQuickInput[]
+  items: NoteQuickInput[],
 ) => NoteQuickInput[];
 type ModifyPickerValueFunc = (value?: string) => {
   noteName: string;

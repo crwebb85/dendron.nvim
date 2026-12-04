@@ -1,14 +1,14 @@
 import {
   DendronError,
-  Diagnostic,
+  type Diagnostic,
   DiagnosticSeverity,
-  IDendronError,
+  type IDendronError,
   newRange,
-  NoteProps,
+  type NoteProps,
   position2VSCodeRange,
 } from "@dendronhq/common-all";
 import _ from "lodash";
-import { FrontmatterContent } from "mdast";
+import type { FrontmatterContent } from "mdast";
 import YAML from "js-yaml";
 
 // These are used to match the warnings to code actions. Also displayed for users along with the warning message.
@@ -41,7 +41,7 @@ export function warnMissingFrontmatter() {
 
 export function checkAndWarnBadFrontmatter(
   note: NoteProps,
-  frontmatter: FrontmatterContent
+  frontmatter: FrontmatterContent,
 ) {
   const diagnostics: Diagnostic[] = [];
   const errors: IDendronError[] = [];
@@ -56,7 +56,7 @@ export function checkAndWarnBadFrontmatter(
           range,
           code: BAD_FRONTMATTER_CODE,
           severity: DiagnosticSeverity.Error,
-        })
+        }),
       );
     } else if (frontmatterData.id.match(/^[-_]|[-_]$/)) {
       diagnostics.push(
@@ -65,7 +65,7 @@ export function checkAndWarnBadFrontmatter(
           range,
           code: BAD_FRONTMATTER_CODE,
           severity: DiagnosticSeverity.Warning,
-        })
+        }),
       );
     } else if (note && frontmatterData.stub && /[^\s]/.test(note.body)) {
       // note body has non-whitespace characters in it
@@ -75,7 +75,7 @@ export function checkAndWarnBadFrontmatter(
           range,
           code: NOT_A_STUB,
           severity: DiagnosticSeverity.Warning,
-        })
+        }),
       );
     }
   } catch (err) {
@@ -83,14 +83,14 @@ export function checkAndWarnBadFrontmatter(
       new DendronError({
         message: "failed to parse frontmatter",
         payload: err,
-      })
+      }),
     );
     diagnostics.push(
       badFrontmatter({
         message: `The frontmatter is broken. ${RESOLVE_MESSAGE}`,
         range,
         severity: DiagnosticSeverity.Error,
-      })
+      }),
     );
   }
   return { diagnostics, errors };

@@ -1,8 +1,8 @@
 /* eslint-disable */
 import {
   CONSTANTS,
-  DendronConfig,
-  DendronPublishingConfig,
+  type DendronConfig,
+  type DendronPublishingConfig,
   Time,
 } from "@dendronhq/common-all";
 import { readYAML, writeYAML } from "@dendronhq/common-server";

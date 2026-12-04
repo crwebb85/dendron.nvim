@@ -1,70 +1,70 @@
 import {
-  BulkWriteNotesOpts,
-  Cache,
+  type BulkWriteNotesOpts,
+  type Cache,
   ConfigUtils,
   DendronASTDest,
   DendronCompositeError,
   DendronError,
-  DEngine,
-  DEngineClient,
-  DeleteSchemaResp,
-  DEngineInitResp,
-  DEngineMode,
-  DHookDict,
-  DNodeType,
-  DStore,
-  DVault,
-  EngineSchemaWriteOpts,
-  EngineDeleteOpts,
-  EngineInfoResp,
-  EngineWriteOptsV2,
+  type DEngine,
+  type DEngineClient,
+  type DeleteSchemaResp,
+  type DEngineInitResp,
+  type DEngineMode,
+  type DHookDict,
+  type DNodeType,
+  type DStore,
+  type DVault,
+  type EngineSchemaWriteOpts,
+  type EngineDeleteOpts,
+  type EngineInfoResp,
+  type EngineWriteOptsV2,
   error2PlainObject,
   ERROR_SEVERITY,
   ERROR_STATUS,
-  FindNoteOpts,
+  type FindNoteOpts,
   FuseEngine,
-  GetDecorationsOpts,
-  GetDecorationsResp,
-  GetNoteBlocksOpts,
-  GetNoteBlocksResp,
-  IDendronError,
-  DendronConfig,
+  type GetDecorationsOpts,
+  type GetDecorationsResp,
+  type GetNoteBlocksOpts,
+  type GetNoteBlocksResp,
+  type IDendronError,
+  type DendronConfig,
   LruCache,
   milliseconds,
   newRange,
-  NoteChangeEntry,
-  NoteDicts,
+  type NoteChangeEntry,
+  type NoteDicts,
   NoteDictsUtils,
-  NoteProps,
-  NotePropsByIdDict,
-  NotePropsMeta,
-  QueryNotesResp,
+  type NoteProps,
+  type NotePropsByIdDict,
+  type NotePropsMeta,
+  type QueryNotesResp,
   NoteUtils,
   NullCache,
-  QueryNotesOpts,
-  RenameNoteOpts,
-  RenderNoteOpts,
-  SchemaModuleDict,
-  SchemaModuleProps,
-  QuerySchemaResp,
+  type QueryNotesOpts,
+  type RenameNoteOpts,
+  type RenderNoteOpts,
+  type SchemaModuleDict,
+  type SchemaModuleProps,
+  type QuerySchemaResp,
   StatusCodes,
   stringifyError,
   VaultUtils,
-  WorkspaceOpts,
-  WriteNoteResp,
-  BulkGetNoteResp,
-  BulkGetNoteMetaResp,
-  RenameNoteResp,
-  RenderNoteResp,
-  GetSchemaResp,
-  GetNoteMetaResp,
-  GetNoteResp,
+  type WorkspaceOpts,
+  type WriteNoteResp,
+  type BulkGetNoteResp,
+  type BulkGetNoteMetaResp,
+  type RenameNoteResp,
+  type RenderNoteResp,
+  type GetSchemaResp,
+  type GetNoteMetaResp,
+  type GetNoteResp,
   isNotUndefined,
 } from "@dendronhq/common-all";
 import {
   createLogger,
   DConfig,
-  DLogger,
+  type DLogger,
   NodeJSUtils,
 } from "@dendronhq/common-server";
 import _ from "lodash";
@@ -99,7 +99,7 @@ type CachedPreview = {
 
 function createRenderedCache(
   config: DendronConfig,
-  logger: DLogger
+  logger: DLogger,
 ): Cache<string, CachedPreview> {
   const ctx = "createRenderedCache";
 
@@ -245,7 +245,7 @@ export class DendronEngineV2 implements DEngine {
       });
       this.logger.info({ ctx, msg: "initialize hooks" });
       const allErrors = (_.isUndefined(storeError) ? [] : [storeError]).concat(
-        hookErrors
+        hookErrors,
       );
       let error: IDendronError | undefined;
       switch (_.size(allErrors)) {
@@ -336,14 +336,14 @@ export class DendronEngineV2 implements DEngine {
 
   async deleteNote(
     id: string,
-    opts?: EngineDeleteOpts
+    opts?: EngineDeleteOpts,
   ): ReturnType<DEngineClient["deleteNote"]> {
     try {
       const note = this.notes[id];
       const changed = await this.store.deleteNote(id, opts);
       const noteChangeEntry = _.find(
         changed,
-        (ent) => ent.note.id === id
+        (ent) => ent.note.id === id,
       ) as NoteChangeEntry;
       if (noteChangeEntry.status === "delete") {
         await this.fuseEngine.removeNoteFromIndex(note);
@@ -361,7 +361,7 @@ export class DendronEngineV2 implements DEngine {
 
   async deleteSchema(
     id: string,
-    opts?: EngineDeleteOpts
+    opts?: EngineDeleteOpts,
   ): Promise<DeleteSchemaResp> {
     const data = (await this.store.deleteSchema(id, opts)) as DeleteSchemaResp;
     // deleted schema might affect notes
@@ -515,7 +515,7 @@ export class DendronEngineV2 implements DEngine {
       return {
         error: new DendronError({
           message: `Unable to render note ${note.fname} in ${VaultUtils.getName(
-            note.vault
+            note.vault,
           )}`,
           payload: error,
         }),
@@ -541,7 +541,7 @@ export class DendronEngineV2 implements DEngine {
 
   private isCachedPreviewUpToDate(
     cachedPreview: CachedPreview,
-    note: NoteProps
+    note: NoteProps,
   ) {
     // Most of the times the preview is going to be invalidated by users making changes to
     // the note itself, hence before going through the trouble of checking whether linked
@@ -643,14 +643,14 @@ export class DendronEngineV2 implements DEngine {
     flavor: ProcFlavor;
     dest: DendronASTDest;
   }): Promise<string> {
-    let proc: ReturnType<typeof MDUtilsV5["procRehypeFull"]>;
+    let proc: ReturnType<(typeof MDUtilsV5)["procRehypeFull"]>;
     const config = DConfig.readConfigSync(this.wsRoot);
 
     const noteCacheForRenderDict = await getParsingDependencyDicts(
       note,
       this,
       config,
-      this.vaults
+      this.vaults,
     );
 
     if (dest === DendronASTDest.HTML) {
@@ -664,7 +664,7 @@ export class DendronEngineV2 implements DEngine {
           vaults: this._vaults,
           wsRoot: this.wsRoot,
         },
-        { flavor }
+        { flavor },
       );
     } else {
       proc = MDUtilsV5.procRemarkFull(
@@ -678,7 +678,7 @@ export class DendronEngineV2 implements DEngine {
           vaults: this._vaults,
           wsRoot: this.wsRoot,
         },
-        { flavor }
+        { flavor },
       );
     }
     const payload = await proc.process(NoteUtils.serialize(note));
@@ -702,7 +702,7 @@ export class DendronEngineV2 implements DEngine {
           });
           this.store.updateNote(ent.note);
         }
-      })
+      }),
     );
     this.fuseEngine.replaceNotesIndex(this.notes);
   }
@@ -732,7 +732,7 @@ export class DendronEngineV2 implements DEngine {
 
   async writeNote(
     note: NoteProps,
-    opts?: EngineWriteOptsV2
+    opts?: EngineWriteOptsV2,
   ): Promise<WriteNoteResp> {
     const out = await this.store.writeNote(note, opts);
     this.fuseEngine.replaceNotesIndex(this.notes);
@@ -760,7 +760,7 @@ export class DendronEngineV2 implements DEngine {
       if (opts.filterByAnchorType) {
         _.remove(
           blocks,
-          (block) => block.anchor?.type !== opts.filterByAnchorType
+          (block) => block.anchor?.type !== opts.filterByAnchorType,
         );
       }
       return { data: blocks };
@@ -788,7 +788,7 @@ export class DendronEngineV2 implements DEngine {
             _.toNumber(item.range.start.line),
             _.toNumber(item.range.start.character),
             _.toNumber(item.range.end.line),
-            _.toNumber(item.range.end.character)
+            _.toNumber(item.range.end.character),
           ),
         };
       });

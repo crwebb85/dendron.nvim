@@ -2,7 +2,7 @@ import {
   ConfigUtils,
   DVaultVisibility,
   NoteUtils,
-  WorkspaceOpts,
+  type WorkspaceOpts,
 } from "@dendronhq/common-all";
 import { note2File } from "@dendronhq/common-server";
 import { NoteTestUtilsV4 } from "@dendronhq/common-test-utils";
@@ -34,7 +34,7 @@ describe("GIVEN dendron.yml default", () => {
             },
           },
           preSetupHook: ENGINE_HOOKS.setupLinks,
-        })
+        }),
       );
     });
   });
@@ -69,7 +69,7 @@ describe("GIVEN dendron.yml default", () => {
           preSetupHook: async (opts) => {
             return setup(opts);
           },
-        })
+        }),
       );
     });
 
@@ -101,10 +101,10 @@ describe("GIVEN dendron.yml default", () => {
                     enableBackLinks: true,
                   });
                   return note;
-                }
+                },
               );
             },
-          })
+          }),
         );
       });
 
@@ -135,10 +135,10 @@ describe("GIVEN dendron.yml default", () => {
                     enableBackLinks: false,
                   });
                   return note;
-                }
+                },
               );
             },
-          })
+          }),
         );
       });
     });
@@ -162,7 +162,7 @@ describe("GIVEN dendron.yml default", () => {
                 await checkVFile(
                   resp,
                   "Backlinks",
-                  `<a href="/">Alpha (vault1)</a>`
+                  `<a href="/">Alpha (vault1)</a>`,
                 );
               },
             },
@@ -178,17 +178,17 @@ describe("GIVEN dendron.yml default", () => {
                 ConfigUtils.setPublishProp(
                   config,
                   "siteUrl",
-                  "https://foo.com"
+                  "https://foo.com",
                 );
                 ConfigUtils.setPublishProp(config, "siteIndex", "alpha");
                 return config;
               },
               {
                 wsRoot,
-              }
+              },
             );
           },
-        })
+        }),
       );
     });
   });
@@ -214,12 +214,12 @@ describe("GIVEN dendron.yml default", () => {
               const { resp } = extra;
               await checkVFile(
                 resp,
-                `<a href="/notes/not-secret">Not Secret (vaultThree)</a>`
+                `<a href="/notes/not-secret">Not Secret (vaultThree)</a>`,
               );
               await checkNotInVFile(
                 resp,
                 `<a href="/notes/secret1">Secret1 (vault2)</a>`,
-                `<a href="/notes/secret2">Secret2 (vault2)</a>`
+                `<a href="/notes/secret2">Secret2 (vault2)</a>`,
               );
             },
           },
@@ -236,7 +236,7 @@ describe("GIVEN dendron.yml default", () => {
               ConfigUtils.setVaults(defaultConfig, vaults);
               return defaultConfig;
             },
-            { wsRoot: opts.wsRoot }
+            { wsRoot: opts.wsRoot },
           );
 
           const { wsRoot, vaults } = opts;
@@ -265,7 +265,7 @@ describe("GIVEN dendron.yml default", () => {
             body: "[[one]]",
           });
         },
-      })
+      }),
     );
   });
 
@@ -317,7 +317,7 @@ describe("GIVEN dendron.yml default", () => {
           });
           await note2File({ note, vault: vaults[1], wsRoot });
         },
-      })
+      }),
     );
   });
 });
@@ -350,10 +350,10 @@ describe("GIVEN note override,", () => {
                 enableBackLinks: true,
               });
               return note;
-            }
+            },
           );
         },
-      })
+      }),
     );
   });
 
@@ -384,10 +384,10 @@ describe("GIVEN note override,", () => {
                 enableBackLinks: false,
               });
               return note;
-            }
+            },
           );
         },
-      })
+      }),
     );
   });
 });

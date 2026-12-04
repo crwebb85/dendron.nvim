@@ -1,7 +1,7 @@
 import {
   DendronError,
   ERROR_SEVERITY,
-  RespV2,
+  type RespV2,
   Time,
 } from "@dendronhq/common-all";
 import { readYAML, writeYAML } from "@dendronhq/common-server";
@@ -50,7 +50,7 @@ export class GoogleAuthController implements TokenMethods {
           wsRoot,
           "pods",
           "service-connections",
-          `svcconfig.${connectionId}.yml`
+          `svcconfig.${connectionId}.yml`,
         )
       : path.join(wsRoot, "pods", "dendron.gdoc", "config.import.yml");
     const port = await fs.readFile(path.join(wsRoot, ".dendron.port"), {
@@ -118,7 +118,7 @@ export class GoogleAuthController implements TokenMethods {
               wsRoot,
               "pods",
               "service-connections",
-              `svcconfig.${connectionId}.yml`
+              `svcconfig.${connectionId}.yml`,
             )
           : path.join(wsRoot, "pods", "dendron.gdoc", "config.import.yml"),
         tokens: {

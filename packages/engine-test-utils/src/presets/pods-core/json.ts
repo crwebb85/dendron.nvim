@@ -1,13 +1,13 @@
-import { DPod, DVault, VaultUtils } from "@dendronhq/common-all";
+import { type DPod, type DVault, VaultUtils } from "@dendronhq/common-all";
 import { tmpDir, vault2Path } from "@dendronhq/common-server";
 import {
   AssertUtils,
   TestPresetEntryV4,
   FileTestUtils,
-  GenTestResults,
-  SetupTestFunctionV4,
+  type GenTestResults,
+  type SetupTestFunctionV4,
 } from "@dendronhq/common-test-utils";
-import { ImportPod, ImportPodConfig } from "@dendronhq/pods-core";
+import { ImportPod, type ImportPodConfig } from "@dendronhq/pods-core";
 import fs from "fs-extra";
 import path from "path";
 import { setupBasic } from "../engine-server/utils";
@@ -19,7 +19,7 @@ type JSONEntry = {
 
 const createJSONEntries = (
   jsonEntries: JSONEntry[],
-  opts?: { customRoot?: string }
+  opts?: { customRoot?: string },
 ) => {
   const importDir = opts?.customRoot || tmpDir().name;
   const importSrc = path.join(importDir, "import.json");
@@ -139,7 +139,7 @@ const IMPORT = {
           expected: true,
         },
       ];
-    }
+    },
   ),
   BASIC_W_REL_PATH: new TestPresetEntryV4(
     async ({ wsRoot, engine, vaults, extra }) => {
@@ -151,7 +151,7 @@ const IMPORT = {
             fname: "foo",
           },
         ],
-        { customRoot: wsRoot }
+        { customRoot: wsRoot },
       );
 
       const basename = path.basename(importSrc);
@@ -177,7 +177,7 @@ const IMPORT = {
           expected: true,
         },
       ];
-    }
+    },
   ),
   CONCATENATE: new TestPresetEntryV4(
     async ({ wsRoot, engine, vaults, extra }) => {
@@ -226,7 +226,7 @@ const IMPORT = {
           expected: true,
         },
       ];
-    }
+    },
   ),
   CONCATENATE_W_NO_DEST: new TestPresetEntryV4(
     async ({ wsRoot, engine, vaults, extra }) => {
@@ -259,7 +259,7 @@ const IMPORT = {
         return [];
       }
       throw new Error("bad test");
-    }
+    },
   ),
 };
 
@@ -309,7 +309,7 @@ const EXPORT = {
       preSetupHook: setupBasic,
       genTestResults: genTestResultsForExportBasic,
       setupTest: setupTestForExportBasic,
-    }
+    },
   ),
 };
 

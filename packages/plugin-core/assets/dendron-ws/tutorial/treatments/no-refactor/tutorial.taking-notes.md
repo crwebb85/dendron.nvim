@@ -15,8 +15,6 @@ nav_order: 1
 
 You can interact with Dendron using the Lookup bar. Use the **Lookup Bar** for both finding notes and creating new notes. Enter `Dendron: Lookup` (`Ctrl+L` / `Cmd+L`) to open the [Lookup Bar](https://wiki.dendron.so/notes/a7c3a810-28c8-4b47-96a6-8156b1524af3).
 
-![Using Lookup to Navigate the Tutorial](https://org-dendron-public-assets.s3.amazonaws.com/images/tutorial-lookup.gif)
-
 ## Create a Note
 
 To create a note in Dendron, do the following:
@@ -100,15 +98,11 @@ Click **Tree View** to see the `vegetarian` note under the `recipes` hierarchy. 
 
 In the example listed above, **vegetarian** is considered as a child note of **recipes**. When looking at the `recipes` note, the preview view will list `vegetarian` (and any other `recipes.*` notes) at the bottom as **Children.** Children notes can also be seen and navigated via the tree view.
 
-![Children](https://org-dendron-public-assets.s3.amazonaws.com/images/children.png)
-
 ### Create a hierarchy at any level
 
 You can create a hierarchy at any level. For example, type `recipes.italian.desserts.tiramisu` in the lookup bar and press **Enter**.
 
 You'll see there is a `+` sign next to `italian` and `desserts` when viewing in the lookup or tree view. The plus sign indicates that this note is a stub. A **[stub](https://wiki.dendron.so/notes/c6fd6bc4-7f75-4cbb-8f34-f7b99bfe2d50)** is a placeholder for a note that hasn't been created. Dendron uses stubs to avoid cluttering your file system with empty notes when creating hierarchies.
-
-![Tree View Dark](https://org-dendron-public-assets.s3.amazonaws.com/images/tutorial-tree-view-dark.png)
 
 Following this recipes example, you can create other related notes. Some examples:
 

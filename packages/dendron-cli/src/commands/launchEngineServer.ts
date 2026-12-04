@@ -1,6 +1,6 @@
 import { launchv2 } from "@dendronhq/api-server";
 import { ConfigUtils } from "@dendronhq/common-all";
-import { LogLvl, resolvePath } from "@dendronhq/common-server";
+import { type LogLvl, resolvePath } from "@dendronhq/common-server";
 import {
   DendronEngineClient,
   EngineUtils,
@@ -10,7 +10,7 @@ import _ from "lodash";
 import { Socket } from "net";
 import yargs from "yargs";
 import { CLIUtils } from "../utils/cli";
-import { CLICommand, CommandCommonProps } from "./base";
+import { CLICommand, type CommandCommonProps } from "./base";
 
 type CommandOutput = { port: number; server: any } & CommandCommonProps;
 type CommandOpts = Required<Omit<CommandCLIOpts, keyof CommandCLIOnlyOpts>> & {
@@ -34,7 +34,7 @@ type CommandCLIOpts = {
   fast?: boolean;
 } & CommandCLIOnlyOpts;
 
-export { CommandCLIOpts as LaunchEngineServerCLIOpts };
+export type { CommandCLIOpts as LaunchEngineServerCLIOpts };
 
 export class LaunchEngineServerCommand extends CLICommand<
   CommandOpts,
@@ -124,13 +124,6 @@ export class LaunchEngineServerCommand extends CLICommand<
       //     entries,
       //     "delete"
       //   ).length;
-
-      //   CLIAnalyticsUtils.track(EngagementEvents.EngineStateChanged, {
-      //     created: createCount,
-      //     updated: updateCount,
-      //     deleted: deleteCount,
-      //   });
-      // });
 
       if (out.error) {
         this.printError(out.error);

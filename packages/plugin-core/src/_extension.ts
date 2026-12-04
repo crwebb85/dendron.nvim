@@ -2,30 +2,18 @@ import "reflect-metadata"; // This needs to be the topmost import for tsyringe t
 
 import {
   CONSTANTS,
-  DWorkspaceV2,
+  type DWorkspaceV2,
   getStage,
-  GLOBAL_STATE_KEYS,
-  GraphEvents,
   GraphThemeEnum,
-  GraphThemeTestGroups,
-  GRAPH_THEME_TEST,
   InstallStatus,
   isDisposable,
-  VSCodeEvents,
-  WorkspaceEvents,
 } from "@dendronhq/common-all";
-import {
-  getDurationMilliseconds,
-  getOS,
-  initializeSentry,
-  SegmentClient,
-} from "@dendronhq/common-server";
+import { getDurationMilliseconds, getOS } from "@dendronhq/common-server";
 import {
   HistoryService,
   MetadataService,
   WorkspaceUtils,
 } from "@dendronhq/engine-server";
-import * as Sentry from "@sentry/node";
 import fs from "fs-extra";
 import os from "os";
 import path from "path";
@@ -64,7 +52,6 @@ import { Logger } from "./logger";
 import { StateService } from "./services/stateService";
 import { Extensions } from "./settings";
 import { FeatureShowcaseToaster } from "./showcase/FeatureShowcaseToaster";
-import { AnalyticsUtils, sentryReportingCallback } from "./utils/analytics";
 import { ExtensionUtils } from "./utils/ExtensionUtils";
 import { StartupPrompts } from "./utils/StartupPrompts";
 import { StartupUtils } from "./utils/StartupUtils";
@@ -84,7 +71,7 @@ const MARKDOWN_WORD_PATTERN = new RegExp("([\\w\\.]+)");
 
 // this method is called when your extension is activated
 export function activate(
-  context: vscode.ExtensionContext
+  context: vscode.ExtensionContext,
 ): vscode.ExtensionContext {
   const stage = getStage();
   // override default word pattern
@@ -128,7 +115,7 @@ export async function _activate(
      * Skip showing tree view
      */
     skipTreeView: boolean;
-  }>
+  }>,
 ): Promise<boolean> {
   const startActivate = process.hrtime();
   const isDebug = VSCodeUtils.isDevMode();
@@ -159,43 +146,6 @@ export async function _activate(
   const maybeUUIDPath = path.join(os.homedir(), CONSTANTS.DENDRON_ID);
   const UUIDPathExists = await fs.pathExists(maybeUUIDPath);
 
-  // this is the first time we are accessing the segment client instance.
-  // unlock Segment client.
-  SegmentClient.unlock();
-
-  // If telemetry is not disabled, we enable telemetry and error reporting ^rw8l1w51hnjz
-  // - NOTE: we do this outside of the try/catch block in case we run into an error with initialization
-  if (!SegmentClient.instance().hasOptedOut && getStage() === "prod") {
-    initializeSentry({
-      environment: getStage(),
-      sessionId: AnalyticsUtils.getSessionId(),
-      release: AnalyticsUtils.getVSCodeSentryRelease(),
-    });
-
-    // Temp: store the user's anonymous ID into global state so that we can link
-    // local ext users to web ext users. If one already exists in global state,
-    // then override that one with the segment client one.
-    context.globalState.setKeysForSync([GLOBAL_STATE_KEYS.ANONYMOUS_ID]);
-
-    const segmentAnonymousId = SegmentClient.instance().anonymousId;
-
-    const globalStateId = context.globalState.get<string | undefined>(
-      GLOBAL_STATE_KEYS.ANONYMOUS_ID
-    );
-
-    if (globalStateId !== segmentAnonymousId) {
-      if (globalStateId) {
-        AnalyticsUtils.track(WorkspaceEvents.MultipleTelemetryIdsDetected, {
-          ids: [segmentAnonymousId, globalStateId],
-        });
-      }
-      context.globalState.update(
-        GLOBAL_STATE_KEYS.ANONYMOUS_ID,
-        SegmentClient.instance().anonymousId
-      );
-    }
-  }
-
   try {
     // Setup the workspace trust callback to detect changes from the user's
     // workspace trust settings
@@ -220,14 +170,14 @@ export async function _activate(
       context.subscriptions.push(
         vscode.commands.registerCommand(
           DENDRON_COMMANDS.RELOAD_INDEX.key,
-          sentryReportingCallback(async (silent?: boolean) => {
+          async (silent?: boolean) => {
             const out = await new ReloadIndexCommand().run({ silent });
             if (!silent) {
               vscode.window.showInformationMessage(`finish reload`);
             }
             return out;
-          })
-        )
+          },
+        ),
       );
     }
     await _setupCommands({ ext: ws, context, requireActiveWorkspace: true });
@@ -264,26 +214,8 @@ export async function _activate(
       !isSecondaryInstall &&
       extensionInstallStatus === InstallStatus.INITIAL_INSTALL
     ) {
-      // For new users, we want to load graph with new graph themes as default
-      let graphTheme;
-      const ABUserGroup = GRAPH_THEME_TEST.getUserGroup(
-        SegmentClient.instance().anonymousId
-      );
-      switch (ABUserGroup) {
-        case GraphThemeTestGroups.monokai: {
-          graphTheme = GraphThemeEnum.Monokai;
-          break;
-        }
-        case GraphThemeTestGroups.block: {
-          graphTheme = GraphThemeEnum.Block;
-          break;
-        }
-        default:
-          graphTheme = GraphThemeEnum.Classic;
-      }
-      AnalyticsUtils.track(GraphEvents.GraphThemeChanged, {
-        setDuringInstall: true,
-      });
+      const graphTheme = GraphThemeEnum.Classic;
+
       MetadataService.instance().setGraphTheme(graphTheme);
     }
     const assetUri = VSCodeUtils.getAssetUri(context);
@@ -327,8 +259,6 @@ export async function _activate(
         vaults: wsImpl.vaults,
         engine: resp.data.engine,
       });
-      // initialize Segment client
-      AnalyticsUtils.setupSegmentWithCacheFlush({ context, ws: wsImpl });
 
       // show interactive elements when **extension starts**
       if (!opts?.skipInteractiveElements) {
@@ -347,9 +277,6 @@ export async function _activate(
         });
       }
 
-      // Re-use the id for error reporting too:
-      Sentry.setUser({ id: SegmentClient.instance().anonymousId });
-
       // stats
       const platform = getOS();
       const extensions = Extensions.getDendronExtensionRecommendations().map(
@@ -359,7 +286,7 @@ export async function _activate(
             version: ext?.packageJSON?.version,
             active: ext?.isActive,
           };
-        }
+        },
       );
 
       Logger.info({
@@ -403,7 +330,7 @@ export async function _activate(
             semver.lt(firstInstallVersion, "0.113.0")
           ) {
             hasShown = showcase.showSpecificToast(
-              new CreateScratchNoteKeybindingTip()
+              new CreateScratchNoteKeybindingTip(),
             );
           }
           if (!hasShown) {
@@ -414,17 +341,11 @@ export async function _activate(
     } else {
       // ws not active
       Logger.info({ ctx, msg: "dendron not active" });
-      AnalyticsUtils.setupSegmentWithCacheFlush({ context });
-      Sentry.setUser({ id: SegmentClient.instance().anonymousId });
     }
 
     if (extensionInstallStatus === InstallStatus.INITIAL_INSTALL) {
       // if keybinding conflict is detected, let the users know and guide them how to resolve  ^rikhd9cc0rwb
       await KeybindingUtils.maybePromptKeybindingConflict();
-      // if user hasn't opted out of telemetry, notify them about it ^njhii5plxmxr
-      if (!SegmentClient.instance().hasOptedOut) {
-        AnalyticsUtils.showTelemetryNotice();
-      }
     }
 
     if (!opts?.skipInteractiveElements) {
@@ -457,7 +378,6 @@ export async function _activate(
     }
     return false;
   } catch (error) {
-    Sentry.captureException(error);
     throw error;
   }
 }
@@ -529,11 +449,9 @@ async function showWelcomeOrWhatsNew({
         _.set(
           installTrackProps,
           "ageOfCodeInstallInWeeks",
-          ageOfCodeInstallInWeeks
+          ageOfCodeInstallInWeeks,
         );
       }
-      // track how long install process took ^e8itkyfj2rn3
-      AnalyticsUtils.track(VSCodeEvents.Install, installTrackProps);
 
       metadataService.setGlobalVersion(version);
 
@@ -550,29 +468,20 @@ async function showWelcomeOrWhatsNew({
 
       metadataService.setGlobalVersion(version);
 
-      AnalyticsUtils.track(VSCodeEvents.Upgrade, {
-        previousVersion: previousExtensionVersion,
-        duration: getDurationMilliseconds(start),
-      });
-
       const buttonAction = "See what's new";
 
       vscode.window
         .showInformationMessage(
           `Dendron has been upgraded to ${version}`,
-          buttonAction
+          buttonAction,
         )
         .then((resp) => {
           if (resp === buttonAction) {
-            AnalyticsUtils.track(VSCodeEvents.UpgradeSeeWhatsChangedClicked, {
-              previousVersion: previousExtensionVersion,
-              duration: getDurationMilliseconds(start),
-            });
             vscode.commands.executeCommand(
               "vscode.open",
               vscode.Uri.parse(
-                "https://dendron.so/notes/9bc92432-a24c-492b-b831-4d5378c1692b.html"
-              )
+                "https://dendron.so/notes/9bc92432-a24c-492b-b831-4d5378c1692b.html",
+              ),
             );
           }
         });
@@ -613,12 +522,9 @@ async function _setupCommands({
 
     if (!existingCommands.includes(cmd.key))
       context.subscriptions.push(
-        vscode.commands.registerCommand(
-          cmd.key,
-          sentryReportingCallback(async (args: any) => {
-            await cmd.run(args);
-          })
-        )
+        vscode.commands.registerCommand(cmd.key, async (args: any) => {
+          await cmd.run(args);
+        }),
       );
   });
   // ---
@@ -627,20 +533,20 @@ async function _setupCommands({
       context.subscriptions.push(
         vscode.commands.registerCommand(
           DENDRON_COMMANDS.GO_NEXT_HIERARCHY.key,
-          sentryReportingCallback(async () => {
+          async () => {
             await new GoToSiblingCommand().execute({ direction: "next" });
-          })
-        )
+          },
+        ),
       );
     }
     if (!existingCommands.includes(DENDRON_COMMANDS.GO_PREV_HIERARCHY.key)) {
       context.subscriptions.push(
         vscode.commands.registerCommand(
           DENDRON_COMMANDS.GO_PREV_HIERARCHY.key,
-          sentryReportingCallback(async () => {
+          async () => {
             await new GoToSiblingCommand().execute({ direction: "prev" });
-          })
-        )
+          },
+        ),
       );
     }
 
@@ -650,13 +556,13 @@ async function _setupCommands({
       context.subscriptions.push(
         vscode.commands.registerCommand(
           DENDRON_COMMANDS.TOGGLE_PREVIEW.key,
-          sentryReportingCallback(async (args) => {
+          async (args) => {
             if (args === undefined) {
               args = {};
             }
             await new TogglePreviewCommand(preview).run(args);
-          })
-        )
+          },
+        ),
       );
     }
 
@@ -664,13 +570,13 @@ async function _setupCommands({
       context.subscriptions.push(
         vscode.commands.registerCommand(
           DENDRON_COMMANDS.TOGGLE_PREVIEW_LOCK.key,
-          sentryReportingCallback(async (args) => {
+          async (args) => {
             if (args === undefined) {
               args = {};
             }
             await new TogglePreviewLockCommand(preview).run(args);
-          })
-        )
+          },
+        ),
       );
     }
 
@@ -678,12 +584,12 @@ async function _setupCommands({
       context.subscriptions.push(
         vscode.commands.registerCommand(
           DENDRON_COMMANDS.SHOW_SCHEMA_GRAPH.key,
-          sentryReportingCallback(async () => {
+          async () => {
             await new ShowSchemaGraphCommand(
-              SchemaGraphViewFactory.create(ext)
+              SchemaGraphViewFactory.create(ext),
             ).run();
-          })
-        )
+          },
+        ),
       );
     }
 
@@ -691,12 +597,12 @@ async function _setupCommands({
       context.subscriptions.push(
         vscode.commands.registerCommand(
           DENDRON_COMMANDS.SHOW_NOTE_GRAPH.key,
-          sentryReportingCallback(async () => {
+          async () => {
             await new ShowNoteGraphCommand(
-              NoteGraphPanelFactory.create(ext, ext.getEngine())
+              NoteGraphPanelFactory.create(ext, ext.getEngine()),
             ).run();
-          })
-        )
+          },
+        ),
       );
     }
 
@@ -704,27 +610,27 @@ async function _setupCommands({
       context.subscriptions.push(
         vscode.commands.registerCommand(
           DENDRON_COMMANDS.CONFIGURE_UI.key,
-          sentryReportingCallback(async () => {
+          async () => {
             await new ConfigureWithUICommand(
-              ConfigureUIPanelFactory.create(ext)
+              ConfigureUIPanelFactory.create(ext),
             ).run();
-          })
-        )
+          },
+        ),
       );
     }
     if (!existingCommands.includes(DENDRON_COMMANDS.TREEVIEW_GOTO_NOTE.key)) {
       context.subscriptions.push(
         vscode.commands.registerCommand(
           DENDRON_COMMANDS.TREEVIEW_GOTO_NOTE.key,
-          sentryReportingCallback(async (id: string) => {
+          async (id: string) => {
             const resp = await ext.getEngine().getNoteMeta(id);
             const { data } = resp;
             await new GotoNoteCommand(ext).run({
               qs: data?.fname,
               vault: data?.vault,
             });
-          })
-        )
+          },
+        ),
       );
     }
   }
@@ -748,15 +654,15 @@ async function _setupCommands({
     context.subscriptions.push(
       vscode.commands.registerCommand(
         DENDRON_COMMANDS.SEED_BROWSE.key,
-        sentryReportingCallback(async () => {
+        async () => {
           const panel = WebViewPanelFactory.create(
-            ext.workspaceService!.seedService
+            ext.workspaceService!.seedService,
           );
           const cmd = new SeedBrowseCommand(panel);
 
           return cmd.run();
-        })
-      )
+        },
+      ),
     );
   }
 }
@@ -770,34 +676,34 @@ function _setupLanguageFeatures(context: vscode.ExtensionContext) {
   context.subscriptions.push(
     vscode.languages.registerReferenceProvider(
       mdLangSelector,
-      new ReferenceProvider()
-    )
+      new ReferenceProvider(),
+    ),
   );
   context.subscriptions.push(
     vscode.languages.registerDefinitionProvider(
       // Allows definition provider to work for wikilinks in non-note files
       anyLangSelector,
-      new DefinitionProvider()
-    )
+      new DefinitionProvider(),
+    ),
   );
   context.subscriptions.push(
     vscode.languages.registerHoverProvider(
       // Allows hover provider to work for wikilinks in non-note files
       anyLangSelector,
-      new ReferenceHoverProvider()
-    )
+      new ReferenceHoverProvider(),
+    ),
   );
   context.subscriptions.push(
     vscode.languages.registerFoldingRangeProvider(
       mdLangSelector,
-      new FrontmatterFoldingRangeProvider()
-    )
+      new FrontmatterFoldingRangeProvider(),
+    ),
   );
   context.subscriptions.push(
     vscode.languages.registerRenameProvider(
       mdLangSelector,
-      new RenameProvider()
-    )
+      new RenameProvider(),
+    ),
   );
   completionProvider.activate(context);
   codeActionProvider.activate(context);

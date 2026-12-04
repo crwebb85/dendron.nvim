@@ -2,7 +2,7 @@ import { ShowcaseEntry } from "@dendronhq/engine-server";
 import * as vscode from "vscode";
 import {
   DisplayLocation,
-  IFeatureShowcaseMessage,
+  type IFeatureShowcaseMessage,
 } from "./IFeatureShowcaseMessage";
 import { DendronTreeViewKey } from "@dendronhq/common-all";
 

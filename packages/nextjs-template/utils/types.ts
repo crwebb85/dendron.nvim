@@ -1,6 +1,10 @@
-import { DVault, NoteProps, NotePropsByIdDict } from "@dendronhq/common-all";
+import type {
+  DVault,
+  NoteProps,
+  NotePropsByIdDict,
+} from "@dendronhq/common-all";
 import _ from "lodash";
-import { DendronRouterProps } from "./hooks";
+import type { DendronRouterProps } from "./hooks";
 
 declare global {
   interface Window {
@@ -31,7 +35,7 @@ export type DendronCommonProps = Partial<NoteData> & {
 export type DendronPageWithNoteDataProps = NoteData & DendronCommonProps;
 
 export function verifyNoteData(
-  noteData: Partial<NoteData>
+  noteData: Partial<NoteData>,
 ): noteData is NoteData {
   const { notes } = noteData;
   return !(_.isUndefined(notes) || _.isEmpty(notes) || _.isUndefined(notes));

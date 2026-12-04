@@ -1,10 +1,10 @@
 import {
-  AssetGetRequest,
-  AssetGetThemeRequest,
+  type AssetGetRequest,
+  type AssetGetThemeRequest,
   DendronError,
   ERROR_STATUS,
   getStage,
-  RespV2,
+  type RespV2,
   ThemeTarget,
   ThemeType,
 } from "@dendronhq/common-all";

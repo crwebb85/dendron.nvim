@@ -1,7 +1,7 @@
 import {
-  DVault,
+  type DVault,
   normalizeUnixPath,
-  NoteProps,
+  type NoteProps,
   VaultUtils,
   type ReducedDEngine,
 } from "@dendronhq/common-all";
@@ -16,7 +16,7 @@ export class WSUtilsWeb {
     @inject("ReducedDEngine")
     private engine: ReducedDEngine,
     @inject("wsRoot") private wsRoot: URI,
-    @inject("vaults") private vaults: DVault[]
+    @inject("vaults") private vaults: DVault[],
   ) {}
 
   getVaultFromDocument(document: vscode.TextDocument) {
@@ -72,7 +72,7 @@ export class WSUtilsWeb {
     return Utils.joinPath(
       this.wsRoot,
       VaultUtils.getRelPath(vault),
-      fname + ".md"
+      fname + ".md",
     );
   }
 }

@@ -1,50 +1,28 @@
 {
   "name": "@dendronhq/engine-test-utils",
-  "private": true,
   "version": "0.124.0",
-  "description": "",
-  "license": "Apache 2.0",
+  "private": true,
   "repository": {
     "type": "git",
-    "url": "ssh://git@github.com/dendronhq/dendron.git",
+    "url": "ssh://git@github.com/crwebb85/dendron.nvim.git",
     "directory": "packages/engine-test-utils"
   },
-  "author": {
-    "name": "Kevin Lin",
-    "email": "kevin@thence.io",
-    "url": "https://kevinslin.com"
-  },
-  "keywords": [],
+  "license": "Apache 2.0",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
   "files": [
     "lib"
   ],
-  "main": "lib/index.js",
-  "types": "lib/index.d.ts",
   "scripts": {
-    "clean": "rimraf lib && rimraf coverage",
-    "format": "echo nop",
-    "lint": "echo stub",
-    "prepublishOnly": "yarn build",
-    "prebuild": "yarn clean && yarn format && yarn lint && echo Using TypeScript && tsc --version",
-    "build": "yarn compile",
-    "buildCI": "yarn clean && yarn compile",
+    "prebuild": "npm run clean && npm run lint && echo Using TypeScript && tsc --version",
+    "build": "npm run compile",
+    "buildCI": "npm run clean && npm run compile",
+    "clean": "rimraf lib && rimraf coverage && rimraf tsconfig.build.tsbuildinfo",
     "compile": "tsc -p tsconfig.build.json ",
     "coverage": "jest --coverage",
-    "watch": "yarn compile --watch"
-  },
-  "devDependencies": {
-    "@testing-library/react": "12.1.0",
-    "@testing-library/react-hooks": "7.0.2",
-    "@types/fs-extra": "^9.0.1",
-    "@types/lodash": "^4.14.161",
-    "@types/node": "13.11.0",
-    "rimraf": "^2.6.2"
-  },
-  "engines": {
-    "node": ">=12.0.0"
-  },
-  "publishConfig": {
-    "access": "public"
+    "lint": "echo stub",
+    "prepublishOnly": "npm run build",
+    "watch": "npm run compile -- --watch"
   },
   "dependencies": {
     "@dendronhq/api-server": "^0.124.0",
@@ -56,17 +34,14 @@
     "@dendronhq/engine-server": "^0.124.0",
     "@dendronhq/pods-core": "^0.124.0",
     "@dendronhq/unified": "^0.124.0",
-    "@reduxjs/toolkit": "^1.6.0",
+    "@reduxjs/toolkit": "^2.16.0",
     "@types/sinon": "^9.0.9",
-    "cross-env": "^7.0.3",
-    "fs-extra": "^9.0.1",
-    "jest": "^28.1.0",
-    "jest-mock-extended": "^2.0.7",
-    "lodash": "^4.17.20",
     "prompts": "^2.4.2",
-    "react": "^17.0.2",
-    "react-redux": "^7.2.4",
     "react-test-renderer": "^17.0.2",
     "sinon": "^9.2.1"
+  },
+  "devDependencies": {
+    "@testing-library/react": "12.1.0",
+    "@testing-library/react-hooks": "7.0.2"
   }
 }

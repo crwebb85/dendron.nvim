@@ -6,7 +6,7 @@ import {
 } from "@ant-design/icons";
 import {
   DMessageSource,
-  SeedBrowserMessage,
+  type SeedBrowserMessage,
   SeedBrowserMessageType,
 } from "@dendronhq/common-all";
 import { Tooltip } from "antd";

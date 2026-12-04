@@ -1,4 +1,4 @@
-import { ConfigUtils, NoteProps } from "@dendronhq/common-all";
+import { ConfigUtils, type NoteProps } from "@dendronhq/common-all";
 import { NoteTestUtilsV4 } from "@dendronhq/common-test-utils";
 import { describe } from "mocha";
 import * as vscode from "vscode";
@@ -38,7 +38,7 @@ suite("Contextual UI Tests", function () {
               selection: editor.selection,
               engine,
               note: noteWithLink,
-            })
+            }),
           ).toBeTruthy();
           done();
         },
@@ -67,7 +67,7 @@ suite("Contextual UI Tests", function () {
                 selection: editor.selection,
                 engine,
                 note: noteWithLink,
-              })
+              }),
             ).toBeTruthy();
             done();
           },
@@ -100,7 +100,7 @@ suite("Contextual UI Tests", function () {
                   selection: editor.selection,
                   engine,
                   note: noteWithLink,
-                })
+                }),
               ).toBeFalsy();
               done();
             },
@@ -136,16 +136,16 @@ suite("Contextual UI Tests", function () {
             selection: editor.selection,
             engine,
             note: noteWithLink,
-          })
+          }),
         ).toBeFalsy();
         expect(
           EditorUtils.getHeaderAt({
             document: editor.document,
             position: start,
-          })
+          }),
         ).toNotEqual(undefined);
       });
-    }
+    },
   );
 
   describeMultiWS(
@@ -171,7 +171,7 @@ suite("Contextual UI Tests", function () {
           EditorUtils.getHeaderAt({
             document: editor.document,
             position: start,
-          })
+          }),
         ).toEqual(undefined);
         expect(
           await EditorUtils.isBrokenWikilink({
@@ -179,9 +179,9 @@ suite("Contextual UI Tests", function () {
             selection: editor.selection,
             engine,
             note: noteWithLink,
-          })
+          }),
         ).toBeFalsy();
       });
-    }
+    },
   );
 });

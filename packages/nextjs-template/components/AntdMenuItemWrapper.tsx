@@ -1,4 +1,4 @@
-import { Menu, MenuItemProps } from "antd";
+import { Menu, type MenuItemProps } from "antd";
 
 function AntdMenuItemWrapper(props: MenuItemProps) {
   return <Menu.Item {...props} />;

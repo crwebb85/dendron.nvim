@@ -1,4 +1,4 @@
-import { NoteProps, VaultUtils } from "@dendronhq/common-all";
+import { type NoteProps, VaultUtils } from "@dendronhq/common-all";
 import {
   AssertUtils,
   FileTestUtils,
@@ -62,7 +62,7 @@ suite("GIVEN ReferenceHoverProvider", function () {
           const { wsRoot } = ExtensionProvider.getDWorkspace();
           const notePath = path.join(wsRoot, "sample.empty");
           const editor = await VSCodeUtils.openFileInEditor(
-            vscode.Uri.file(notePath)
+            vscode.Uri.file(notePath),
           );
           const hover = await provideForNonNote(editor!);
           expect(hover).toEqual(null);
@@ -74,13 +74,13 @@ suite("GIVEN ReferenceHoverProvider", function () {
           const { wsRoot } = ExtensionProvider.getDWorkspace();
           const notePath = path.join(wsRoot, "sample.with-header");
           const editor = await VSCodeUtils.openFileInEditor(
-            vscode.Uri.file(notePath)
+            vscode.Uri.file(notePath),
           );
           const hover = await provideForNonNote(editor!);
           expect(hover).toEqual(null);
         });
       });
-    }
+    },
   );
 
   describe("has correct hover contents", () => {
@@ -113,7 +113,7 @@ suite("GIVEN ReferenceHoverProvider", function () {
             const provider = new ReferenceHoverProvider();
             const hover = await provider.provideHover(
               editor.document,
-              new vscode.Position(7, 4)
+              new vscode.Position(7, 4),
             );
             expect(hover).toBeTruthy();
             await AssertUtils.assertInString({
@@ -193,7 +193,7 @@ suite("GIVEN ReferenceHoverProvider", function () {
                 `![](${path.join(
                   wsRoot,
                   VaultUtils.getRelPath(vaults[0]),
-                  "assets/test/image.png"
+                  "assets/test/image.png",
                 )})`,
               ],
             });
@@ -230,7 +230,7 @@ suite("GIVEN ReferenceHoverProvider", function () {
             const provider = new ReferenceHoverProvider();
             const hover = await provider.provideHover(
               editor.document,
-              new vscode.Position(7, 4)
+              new vscode.Position(7, 4),
             );
             expect(hover).toBeTruthy();
             // remote images should be unmodified
@@ -364,7 +364,7 @@ suite("GIVEN ReferenceHoverProvider", function () {
             const provider = new ReferenceHoverProvider();
             const hover = await provider.provideHover(
               editor.document,
-              new vscode.Position(7, 12)
+              new vscode.Position(7, 12),
             );
             expect(hover).toBeTruthy();
             await AssertUtils.assertInString({
@@ -452,7 +452,7 @@ suite("GIVEN ReferenceHoverProvider", function () {
               wsRoot,
               fname: "source",
               body: `[[My note: with an alias|dendron://${VaultUtils.getName(
-                vaults[1]
+                vaults[1],
               )}/target#numquam-occaecati]]`,
             });
           },
@@ -496,7 +496,7 @@ suite("GIVEN ReferenceHoverProvider", function () {
                   body: (hover!.contents[0] as MarkdownString).value,
                   match: ["vault 1"],
                   nomatch: ["vault 0", "the test note"],
-                })
+                }),
               ).toBeTruthy();
               done();
             },
@@ -515,7 +515,7 @@ suite("GIVEN ReferenceHoverProvider", function () {
               const provider = new ReferenceHoverProvider();
               const hover = await provider.provideHover(
                 editor.document,
-                new vscode.Position(8, 4)
+                new vscode.Position(8, 4),
               );
               expect(hover).toBeTruthy();
               expect(
@@ -523,7 +523,7 @@ suite("GIVEN ReferenceHoverProvider", function () {
                   body: (hover!.contents[0] as MarkdownString).value,
                   match: ["vault 0"],
                   nomatch: ["vault 1", "the test note"],
-                })
+                }),
               ).toBeTruthy();
               done();
             },
@@ -542,7 +542,7 @@ suite("GIVEN ReferenceHoverProvider", function () {
               const provider = new ReferenceHoverProvider();
               const hover = await provider.provideHover(
                 editor.document,
-                new vscode.Position(9, 4)
+                new vscode.Position(9, 4),
               );
               expect(hover).toBeTruthy();
               expect(
@@ -550,7 +550,7 @@ suite("GIVEN ReferenceHoverProvider", function () {
                   body: (hover!.contents[0] as MarkdownString).value,
                   match: ["vault 1"],
                   nomatch: ["vault 0", "the test note"],
-                })
+                }),
               ).toBeTruthy();
               done();
             },
@@ -569,7 +569,7 @@ suite("GIVEN ReferenceHoverProvider", function () {
               const provider = new ReferenceHoverProvider();
               const hover = await provider.provideHover(
                 editor.document,
-                new vscode.Position(10, 4)
+                new vscode.Position(10, 4),
               );
               expect(hover).toBeTruthy();
               expect(
@@ -583,7 +583,7 @@ suite("GIVEN ReferenceHoverProvider", function () {
                     "vault2",
                     "the test note",
                   ],
-                })
+                }),
               ).toBeTruthy();
               done();
             },
@@ -602,7 +602,7 @@ suite("GIVEN ReferenceHoverProvider", function () {
               const provider = new ReferenceHoverProvider();
               const hover = await provider.provideHover(
                 editor.document,
-                new vscode.Position(11, 4)
+                new vscode.Position(11, 4),
               );
               expect(hover).toBeTruthy();
               expect(
@@ -616,7 +616,7 @@ suite("GIVEN ReferenceHoverProvider", function () {
                     "vault2",
                     "the test note",
                   ],
-                })
+                }),
               ).toBeTruthy();
               done();
             },
@@ -877,7 +877,7 @@ suite("GIVEN ReferenceHoverProvider", function () {
           const provider = new ReferenceHoverProvider();
           const hover = await provider.provideHover(
             editor.document,
-            new vscode.Position(7, 6)
+            new vscode.Position(7, 6),
           );
           expect(hover).toBeTruthy();
           await AssertUtils.assertInString({
@@ -918,7 +918,7 @@ suite("GIVEN ReferenceHoverProvider", function () {
           const provider = new ReferenceHoverProvider();
           const hover = await provider.provideHover(
             editor.document,
-            new vscode.Position(7, 6)
+            new vscode.Position(7, 6),
           );
           expect(hover).toBeFalsy();
           done();
@@ -951,7 +951,7 @@ suite("GIVEN ReferenceHoverProvider", function () {
           const provider = new ReferenceHoverProvider();
           const hover = await provider.provideHover(
             editor.document,
-            new vscode.Position(7, 6)
+            new vscode.Position(7, 6),
           );
           expect(hover).toBeTruthy();
           await AssertUtils.assertInString({
@@ -992,7 +992,7 @@ suite("GIVEN ReferenceHoverProvider", function () {
           const provider = new ReferenceHoverProvider();
           const hover = await provider.provideHover(
             editor.document,
-            new vscode.Position(7, 6)
+            new vscode.Position(7, 6),
           );
           expect(hover).toBeFalsy();
           done();
@@ -1028,7 +1028,7 @@ suite("GIVEN ReferenceHoverProvider", function () {
             const provider = new ReferenceHoverProvider();
             const hover = await provider.provideHover(
               editor.document,
-              new vscode.Position(6, 10)
+              new vscode.Position(6, 10),
             );
             expect(hover).toBeTruthy();
             await AssertUtils.assertInString({
@@ -1079,7 +1079,7 @@ suite("GIVEN ReferenceHoverProvider", function () {
             const provider = new ReferenceHoverProvider();
             const hover = await provider.provideHover(
               editor.document,
-              new vscode.Position(8, 4)
+              new vscode.Position(8, 4),
             );
             expect(hover).toBeTruthy();
             await AssertUtils.assertInString({
@@ -1102,8 +1102,8 @@ suite("GIVEN ReferenceHoverProvider", function () {
                 wsRoot,
                 VaultUtils.getName(vaults[0]),
                 "assets",
-                "image.png"
-              )
+                "image.png",
+              ),
             );
             await NoteTestUtilsV4.createNote({
               vault: vaults[0],
@@ -1120,7 +1120,7 @@ suite("GIVEN ReferenceHoverProvider", function () {
             const provider = new ReferenceHoverProvider();
             const hover = await provider.provideHover(
               editor.document,
-              new vscode.Position(7, 4)
+              new vscode.Position(7, 4),
             );
             expect(hover).toBeTruthy();
             await AssertUtils.assertInString({
@@ -1151,7 +1151,7 @@ suite("GIVEN ReferenceHoverProvider", function () {
             const provider = new ReferenceHoverProvider();
             const hover = await provider.provideHover(
               editor.document,
-              new vscode.Position(7, 4)
+              new vscode.Position(7, 4),
             );
             expect(hover).toBeTruthy();
             await AssertUtils.assertInString({
@@ -1182,7 +1182,7 @@ suite("GIVEN ReferenceHoverProvider", function () {
             const provider = new ReferenceHoverProvider();
             const hover = await provider.provideHover(
               editor.document,
-              new vscode.Position(7, 4)
+              new vscode.Position(7, 4),
             );
             expect(hover).toBeTruthy();
             await AssertUtils.assertInString({
@@ -1212,7 +1212,7 @@ suite("GIVEN ReferenceHoverProvider", function () {
             const provider = new ReferenceHoverProvider();
             const hover = await provider.provideHover(
               editor.document,
-              position
+              position,
             );
             expect(hover).toBeTruthy();
             expect(
@@ -1221,7 +1221,7 @@ suite("GIVEN ReferenceHoverProvider", function () {
                 match: [
                   'Note foo.bar.baz is missing, use "Dendron: Go to Note" command to create it.',
                 ],
-              })
+              }),
             ).toBeTruthy();
           });
         });
@@ -1233,7 +1233,7 @@ suite("GIVEN ReferenceHoverProvider", function () {
             const provider = new ReferenceHoverProvider();
             const hover = await provider.provideHover(
               editor.document,
-              position
+              position,
             );
             expect(hover).toBeTruthy();
             expect(
@@ -1242,7 +1242,7 @@ suite("GIVEN ReferenceHoverProvider", function () {
                 match: [
                   "Note `foo.bar..baz` is missing, and the filename is invalid for the following reason:\n\n `Hierarchies cannot be empty strings`.\n\n Maybe you meant `foo.bar.baz`?",
                 ],
-              })
+              }),
             ).toBeTruthy();
           });
         });
@@ -1256,7 +1256,7 @@ suite("GIVEN ReferenceHoverProvider", function () {
             const { wsRoot, vaults } = ExtensionProvider.getDWorkspace();
             await fs.writeFile(
               path.join(wsRoot, "test.txt"),
-              "Et nam velit laboriosam."
+              "Et nam velit laboriosam.",
             );
             const note = await NoteTestUtilsV4.createNote({
               vault: vaults[0],
@@ -1272,14 +1272,14 @@ suite("GIVEN ReferenceHoverProvider", function () {
             const provider = new ReferenceHoverProvider();
             const hover = await provider.provideHover(
               editor.document,
-              new vscode.Position(7, 4)
+              new vscode.Position(7, 4),
             );
             expect(hover).toBeTruthy();
             expect(
               await AssertUtils.assertInString({
                 body: hover!.contents.join(""),
                 match: ["test.txt"],
-              })
+              }),
             ).toBeTruthy();
           });
 
@@ -1289,7 +1289,7 @@ suite("GIVEN ReferenceHoverProvider", function () {
               const provider = new ReferenceHoverProvider();
               const hover = await provider.provideHover(
                 editor.document,
-                new vscode.Position(8, 4)
+                new vscode.Position(8, 4),
               );
               expect(hover).toBeTruthy();
               expect(
@@ -1297,11 +1297,11 @@ suite("GIVEN ReferenceHoverProvider", function () {
                   body: hover!.contents.join(""),
                   match: ["test.txt"],
                   nomatch: ["L6"],
-                })
+                }),
               ).toBeTruthy();
             });
           });
-        }
+        },
       );
     });
   });

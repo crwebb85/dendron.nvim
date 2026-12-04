@@ -1,4 +1,4 @@
-import { DVault } from "./DVault";
+import type { DVault } from "./DVault";
 
 /**
  * Properties used to find notes by. If multiple properties are provided, then returned notes

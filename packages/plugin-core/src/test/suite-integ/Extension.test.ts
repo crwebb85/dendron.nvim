@@ -1,14 +1,11 @@
 import {
   ConfigUtils,
   InstallStatus,
-  DendronConfig,
+  type DendronConfig,
   Time,
 } from "@dendronhq/common-all";
-import {
-  DEPRECATED_PATHS,
-  execa,
-  MetadataService,
-} from "@dendronhq/engine-server";
+import { DEPRECATED_PATHS, MetadataService } from "@dendronhq/engine-server";
+import * as engineServer from "@dendronhq/engine-server";
 import { VAULTS } from "@dendronhq/engine-test-utils";
 import * as mocha from "mocha";
 import { describe } from "mocha";
@@ -21,6 +18,7 @@ import { describeMultiWS, describeSingleWS } from "../testUtilsV3";
 import { DConfig, LocalConfigScope } from "@dendronhq/common-server";
 import * as vscode from "vscode";
 import os from "os";
+import type { Options, Result } from "execa";
 
 async function inactiveMessageTest(opts: {
   done: mocha.Done;
@@ -88,12 +86,12 @@ suite("GIVEN local config", () => {
           const ext = ExtensionProvider.getExtension();
           const _defaultConfig = getDefaultConfig();
           _defaultConfig.workspace.vaults = localVaults.concat(
-            defaultConfig.workspace.vaults
+            defaultConfig.workspace.vaults,
           );
           const config = ext.getDWorkspace().config;
           expect(config).toEqual(_defaultConfig);
         });
-      }
+      },
     );
   });
 });
@@ -219,10 +217,10 @@ suite("missing default config detection", () => {
         const out = ConfigUtils.detectMissingDefaults({ config });
         expect(out.needsBackfill).toBeTruthy();
         expect(
-          out.backfilledConfig.workspace.workspaceVaultSyncMode
+          out.backfilledConfig.workspace.workspaceVaultSyncMode,
         ).toBeTruthy();
       });
-    }
+    },
   );
 
   describe("GIVEN upgraded", () => {
@@ -244,7 +242,7 @@ suite("missing default config detection", () => {
           });
           expect(out).toBeTruthy();
         });
-      }
+      },
     );
 
     describeMultiWS("AND not missing default key", {}, () => {
@@ -278,13 +276,13 @@ suite("missing default config detection", () => {
                 {
                   ext,
                   extensionInstallStatus,
-                }
+                },
               );
               expect(out).toBeFalsy();
-            }
+            },
           );
         });
-      }
+      },
     );
 
     describeMultiWS("AND not missing default key", {}, () => {
@@ -297,7 +295,7 @@ suite("missing default config detection", () => {
               extensionInstallStatus,
             });
             expect(out).toBeFalsy();
-          }
+          },
         );
       });
     });
@@ -326,7 +324,7 @@ suite("deprecated config detection", () => {
         });
         expect(out).toEqual(["dev.enableWebUI"]);
       });
-    }
+    },
   );
 
   describe("GIVEN upgraded", () => {
@@ -349,7 +347,7 @@ suite("deprecated config detection", () => {
           });
           expect(out).toBeTruthy();
         });
-      }
+      },
     );
 
     describeMultiWS("AND deprecated key doesn't exist", {}, () => {
@@ -385,10 +383,10 @@ suite("deprecated config detection", () => {
                 extensionInstallStatus,
               });
               expect(out).toBeFalsy();
-            }
+            },
           );
         });
-      }
+      },
     );
 
     describeMultiWS("AND deprecated key doesn't exist", {}, () => {
@@ -401,7 +399,7 @@ suite("deprecated config detection", () => {
               extensionInstallStatus,
             });
             expect(out).toBeFalsy();
-          }
+          },
         );
       });
     });
@@ -419,7 +417,7 @@ suite("duplicate config entry detection", () => {
         });
         configContent = configContent.replace(
           "    enablePreviewV2: true",
-          "    enablePreviewV2: true\n    enablePreviewV2: false"
+          "    enablePreviewV2: true\n    enablePreviewV2: false",
         );
         fs.writeFileSync(configPath, configContent);
       },
@@ -434,7 +432,7 @@ suite("duplicate config entry detection", () => {
 
         expect(out.includes("duplicated mapping key")).toBeTruthy();
       });
-    }
+    },
   );
 
   describeMultiWS("GIVEN dendron.yml without duplicate config", {}, () => {
@@ -456,7 +454,7 @@ suite("localhost blocked on user's machine", () => {
     { timeout: 5e3 },
     () => {
       test("THEN warning toaster with mitigation docs link is displayed", async () => {
-        sinon.stub(execa, "command").resolves({
+        sinon.stub(engineServer, "execa").resolves({
           failed: true,
           stderr: Buffer.from("error"),
           stdout: Buffer.from(""),
@@ -464,19 +462,18 @@ suite("localhost blocked on user's machine", () => {
           command: "ping",
           exitCode: 0,
           timedOut: false,
-          killed: false,
-        });
+        } as unknown as Result<Options>);
         const warningToaster = sinon
           .stub(vscode.window, "showWarningMessage")
           .resolves(undefined);
         await StartupUtils.showWhitelistingLocalhostDocsIfNecessary();
         expect(warningToaster.callCount).toEqual(1);
         expect(warningToaster.args[0][0]).toEqual(
-          "Dendron is facing issues while connecting with localhost. Please ensure that you don't have anything running that can block localhost."
+          "Dendron is facing issues while connecting with localhost. Please ensure that you don't have anything running that can block localhost.",
         );
         expect(warningToaster.args[0][1]).toEqual("Open troubleshooting docs");
       });
-    }
+    },
   );
   describeMultiWS(
     "GIVEN localhost is not blocked user's machine",
@@ -487,8 +484,9 @@ suite("localhost blocked on user's machine", () => {
           os.platform() === "win32"
             ? "ping -n 1 127.0.0.1"
             : "ping -c 1 127.0.0.1";
+
         sinon
-          .stub(execa, "command")
+          .stub(engineServer, "execa")
           .withArgs(pingArgs)
           .resolves({
             failed: false,
@@ -498,14 +496,13 @@ suite("localhost blocked on user's machine", () => {
             command: "ping",
             exitCode: 0,
             timedOut: false,
-            killed: false,
-          });
+          } as unknown as Result<Options>);
         const warningToaster = sinon
           .stub(vscode.window, "showWarningMessage")
           .resolves(undefined);
         await StartupUtils.showWhitelistingLocalhostDocsIfNecessary();
         expect(warningToaster.callCount).toEqual(0);
       });
-    }
+    },
   );
 });

@@ -1,4 +1,4 @@
-import {
+import type {
   DEngineClient,
   DLink,
   NoteProps,
@@ -9,7 +9,7 @@ import { NoteTestUtilsV4 } from "@dendronhq/common-test-utils";
 import {
   DendronASTDest,
   DendronASTTypes,
-  LinkFilter,
+  type LinkFilter,
   LinkUtils,
   MDUtilsV5,
   RemarkUtils,
@@ -29,8 +29,8 @@ const checkLink = ({ src, target }: { src: Partial<DLink>; target: DLink }) => {
       `diff between ${JSON.stringify(src, null, 4)} and ${JSON.stringify(
         target,
         null,
-        4
-      )}`
+        4,
+      )}`,
     );
   }
   expect(true).toBeTruthy();
@@ -64,7 +64,7 @@ describe("RemarkUtils and LinkUtils", () => {
             });
           },
           expect,
-        }
+        },
       );
     });
     test("one block anchor", async () => {
@@ -92,7 +92,7 @@ describe("RemarkUtils and LinkUtils", () => {
             });
           },
           expect,
-        }
+        },
       );
     });
     test("doesn't find block anchor within wikilink", async () => {
@@ -121,7 +121,7 @@ describe("RemarkUtils and LinkUtils", () => {
             });
           },
           expect,
-        }
+        },
       );
     });
   });
@@ -149,7 +149,7 @@ describe("RemarkUtils and LinkUtils", () => {
           });
         },
         expect,
-      }
+      },
     );
   });
   test("doesn't find block anchor within code block", async () => {
@@ -180,7 +180,7 @@ describe("RemarkUtils and LinkUtils", () => {
           });
         },
         expect,
-      }
+      },
     );
   });
 
@@ -203,7 +203,7 @@ describe("RemarkUtils and LinkUtils", () => {
             wsRoot,
           });
         },
-      }
+      },
     );
 
     testWithEngine(
@@ -224,7 +224,7 @@ describe("RemarkUtils and LinkUtils", () => {
             wsRoot,
           });
         },
-      }
+      },
     );
 
     testWithEngine(
@@ -253,7 +253,7 @@ describe("RemarkUtils and LinkUtils", () => {
             wsRoot,
           });
         },
-      }
+      },
     );
 
     testWithEngine(
@@ -274,7 +274,7 @@ describe("RemarkUtils and LinkUtils", () => {
             wsRoot,
           });
         },
-      }
+      },
     );
 
     test("note ref", async () => {
@@ -312,7 +312,7 @@ describe("RemarkUtils and LinkUtils", () => {
           preSetupHook: async (opts) => {
             await ENGINE_HOOKS.setupNoteRefRecursive(opts);
           },
-        }
+        },
       );
     });
 
@@ -358,7 +358,7 @@ describe("RemarkUtils and LinkUtils", () => {
           {
             expect,
             preSetupHook,
-          }
+          },
         );
       });
 
@@ -373,7 +373,7 @@ describe("RemarkUtils and LinkUtils", () => {
           {
             expect,
             preSetupHook,
-          }
+          },
         );
       });
     });
@@ -405,7 +405,7 @@ describe("RemarkUtils and LinkUtils", () => {
             await ENGINE_HOOKS.setupNoteRefRecursive(opts);
           },
           expect,
-        }
+        },
       );
     });
 
@@ -444,7 +444,7 @@ describe("RemarkUtils and LinkUtils", () => {
           {
             preSetupHook,
             expect,
-          }
+          },
         );
       });
 
@@ -474,7 +474,7 @@ describe("RemarkUtils and LinkUtils", () => {
           {
             preSetupHook,
             expect,
-          }
+          },
         );
       });
 
@@ -504,7 +504,7 @@ describe("RemarkUtils and LinkUtils", () => {
           {
             preSetupHook,
             expect,
-          }
+          },
         );
       });
     });
@@ -540,7 +540,7 @@ describe("RemarkUtils and LinkUtils", () => {
               ].join("\n"),
             });
           },
-        }
+        },
       );
     });
 
@@ -573,7 +573,7 @@ describe("RemarkUtils and LinkUtils", () => {
               ].join("\n"),
             });
           },
-        }
+        },
       );
     });
 
@@ -609,7 +609,7 @@ describe("RemarkUtils and LinkUtils", () => {
               ].join("\n"),
             });
           },
-        }
+        },
       );
     });
 
@@ -645,7 +645,7 @@ describe("RemarkUtils and LinkUtils", () => {
               ].join("\n"),
             });
           },
-        }
+        },
       );
     });
 
@@ -694,7 +694,7 @@ describe("RemarkUtils and LinkUtils", () => {
               ].join("\n"),
             });
           },
-        }
+        },
       );
     });
 
@@ -731,7 +731,7 @@ describe("RemarkUtils and LinkUtils", () => {
               ].join("\n"),
             });
           },
-        }
+        },
       );
     });
   });
@@ -881,7 +881,7 @@ describe("RemarkUtils and LinkUtils", () => {
         {
           expect,
           preSetupHook,
-        }
+        },
       );
     });
 
@@ -899,7 +899,7 @@ describe("RemarkUtils and LinkUtils", () => {
         {
           expect,
           preSetupHook,
-        }
+        },
       );
     });
 
@@ -917,7 +917,7 @@ describe("RemarkUtils and LinkUtils", () => {
         {
           expect,
           preSetupHook,
-        }
+        },
       );
     });
   });
@@ -953,7 +953,7 @@ describe("h1ToTitle", () => {
               .process(note.body);
             note.body = newBody.toString();
             return note;
-          })
+          }),
         );
       },
       {
@@ -973,7 +973,7 @@ describe("h1ToTitle", () => {
             body: [`# Bar Header`, `## Bar Content`].join("\n"),
           });
         },
-      }
+      },
     );
   });
 });

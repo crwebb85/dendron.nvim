@@ -1,10 +1,10 @@
-import { Theme } from "./theme-classic";
+import type { Theme } from "./theme-classic";
 
 export const getStyles = (
   theme: string,
   themeObj: { [theme: string]: Theme },
   isSidePanel?: boolean,
-  customCSS?: string
+  customCSS?: string,
 ) => {
   // Cytoscape's "diamond" node is smaller than it's "circle" node, so
   // this modifier adjusts to make parent and child nodes similarly sized.

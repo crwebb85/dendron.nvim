@@ -18,9 +18,9 @@ import {
   MarkdownPublishPod,
 } from "./builtin/MarkdownPod";
 import { NextjsExportPod } from "./builtin/NextjsExportPod";
-import { PodClassEntryV4 } from "./types";
+import type { PodClassEntryV4 } from "./types";
 import { NotionExportPod } from "./builtin/NotionPod";
-import { JSONSchemaType } from "ajv";
+import type { JSONSchemaType } from "ajv";
 import { OrbitImportPod } from "./builtin/OrbitPod";
 import type {
   Page,
@@ -74,12 +74,13 @@ export function getAllImportPods(): PodClassEntryV4[] {
 }
 
 export enum CopyAsFormat {
-  "JSON" = "JSON",
-  "MARKDOWN" = "Markdown",
+  JSON = "JSON",
+  MARKDOWN = "Markdown",
 }
 
 export function getAllCopyAsFormat(): CopyAsFormat[] {
   return Object.values(CopyAsFormat);
 }
 
-export { JSONSchemaType, Client, Page, TitlePropertyValue };
+export { Client };
+export type { JSONSchemaType, Page, TitlePropertyValue };

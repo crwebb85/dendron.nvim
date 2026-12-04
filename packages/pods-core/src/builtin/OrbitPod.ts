@@ -1,18 +1,22 @@
-import { ImportPod, ImportPodConfig, ImportPodPlantOpts } from "../basev3";
-import { JSONSchemaType } from "ajv";
-import { ConflictHandler, PodUtils } from "../utils";
+import {
+  ImportPod,
+  type ImportPodConfig,
+  type ImportPodPlantOpts,
+} from "../basev3";
+import type { JSONSchemaType } from "ajv";
+import { type ConflictHandler, PodUtils } from "../utils";
 import {
   asyncLoopOneAtATime,
   cleanName,
-  Conflict,
+  type Conflict,
   DendronError,
-  DEngineClient,
-  DVault,
+  type DEngineClient,
+  type DVault,
   ERROR_SEVERITY,
   MergeConflictOptions,
-  NoteProps,
+  type NoteProps,
   NoteUtils,
-  PodConflictResolveOpts,
+  type PodConflictResolveOpts,
   stringifyError,
   Time,
 } from "@dendronhq/common-all";
@@ -80,7 +84,7 @@ export class OrbitImportPod extends ImportPod<OrbitImportPodConfig> {
    * @returns members
    */
   getMembersFromOrbit = async (
-    opts: OrbitImportPodCustomOpts & { link: string }
+    opts: OrbitImportPodCustomOpts & { link: string },
   ): Promise<any> => {
     const { token, workspaceSlug } = opts;
     let { link } = opts;
@@ -153,7 +157,7 @@ export class OrbitImportPod extends ImportPod<OrbitImportPodConfig> {
 
       if (
         _.values({ ...social, email }).every(
-          (val) => _.isNull(val) || _.isUndefined(val)
+          (val) => _.isNull(val) || _.isUndefined(val),
         )
       ) {
         this.L.error({ ctx: "memberToNotes", member });
@@ -171,7 +175,7 @@ export class OrbitImportPod extends ImportPod<OrbitImportPodConfig> {
           const conflictData = this.getConflictedData({ note, social });
           if (conflictData.length > 0) {
             fname = `people.orbit.duplicate.${Time.now().toFormat(
-              "y.MM.dd"
+              "y.MM.dd",
             )}.${noteName}`;
             conflicts.push({
               conflictNote: note,
@@ -196,7 +200,7 @@ export class OrbitImportPod extends ImportPod<OrbitImportPodConfig> {
                 orbitId,
                 social,
               },
-            })
+            }),
           );
         }
       }
@@ -204,7 +208,7 @@ export class OrbitImportPod extends ImportPod<OrbitImportPodConfig> {
     await Promise.all(
       notesToUpdate.map(({ note, social, engine }) => {
         return this.updateNoteData({ note, social, engine });
-      })
+      }),
     );
 
     return { create, conflicts };
@@ -261,7 +265,7 @@ export class OrbitImportPod extends ImportPod<OrbitImportPodConfig> {
     index: number;
     handleConflict: (
       conflict: Conflict,
-      conflictResolveOpts: PodConflictResolveOpts
+      conflictResolveOpts: PodConflictResolveOpts,
     ) => Promise<string | undefined>;
     engine: DEngineClient;
     conflictResolvedNotes: NoteProps[];
@@ -326,7 +330,7 @@ export class OrbitImportPod extends ImportPod<OrbitImportPodConfig> {
     let conflictentries = "";
     conflict.conflictData.forEach((key) => {
       conflictentries = conflictentries.concat(
-        `\n${key}: \nremote: ${conflict.conflictEntry.custom.social[key]}\nlocal: ${conflict.conflictNote.custom.social[key]}\n`
+        `\n${key}: \nremote: ${conflict.conflictEntry.custom.social[key]}\nlocal: ${conflict.conflictNote.custom.social[key]}\n`,
       );
     });
     return `\nWe noticed different fields for user ${conflict.conflictNote.title} in the note: ${conflict.conflictNote.fname}. ${conflictentries}\n`;
@@ -356,7 +360,7 @@ export class OrbitImportPod extends ImportPod<OrbitImportPodConfig> {
       config,
     });
     const conflictNoteArray = conflicts.map(
-      (conflict) => conflict.conflictNote
+      (conflict) => conflict.conflictNote,
     );
     this.L.debug({
       ctx: "createdAndConflictedNotes",

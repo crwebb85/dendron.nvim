@@ -1,9 +1,9 @@
 import {
   DendronError,
-  DEngineClient,
+  type DEngineClient,
   ERROR_SEVERITY,
-  NoteProps,
-  RespV3,
+  type NoteProps,
+  type RespV3,
   URI,
   VaultUtils,
 } from "@dendronhq/common-all";
@@ -14,7 +14,11 @@ import {
 } from "@dendronhq/pods-core";
 import _ from "lodash";
 import yargs from "yargs";
-import { setupEngine, SetupEngineCLIOpts, SetupEngineResp } from "./utils";
+import {
+  setupEngine,
+  type SetupEngineCLIOpts,
+  type SetupEngineResp,
+} from "./utils";
 
 export type PodCLIOpts = {
   podConfig?: URI;
@@ -67,7 +71,7 @@ export function setupPodArgs(args: yargs.Argv) {
 }
 
 export async function enrichPodArgs(
-  args: PodCommandCLIOpts
+  args: PodCommandCLIOpts,
 ): Promise<RespV3<PodCommandOpts>> {
   const { inlineConfig } = args;
   let { configValues = {} } = args;
@@ -195,7 +199,7 @@ export async function enrichPodArgs(
  * @returns all notes in workspace
  */
 const getPropsForWorkspaceScope = async (
-  engine: DEngineClient
+  engine: DEngineClient,
 ): Promise<NoteProps[]> => {
   return engine.findNotes({ excludeStub: true });
 };

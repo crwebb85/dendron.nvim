@@ -1,39 +1,35 @@
 import {
-  DLogger,
-  EngineEventEmitter,
-  getStage,
-  IDataStore,
-  IFileStore,
-  INoteStore,
-  DendronConfig,
+  type DLogger,
+  type EngineEventEmitter,
+  type IDataStore,
+  type IFileStore,
+  type INoteStore,
+  type DendronConfig,
   NoteMetadataStore,
-  NotePropsMeta,
+  type NotePropsMeta,
   NoteStore,
   type ReducedDEngine,
 } from "@dendronhq/common-all";
 import { container, Lifecycle } from "tsyringe";
 import * as vscode from "vscode";
-import { Event, EventEmitter, TextDocument, workspace } from "vscode";
+import { type Event, EventEmitter, type TextDocument, workspace } from "vscode";
 import { URI } from "vscode-uri";
-import { IPreviewLinkHandler } from "../../components/views/IPreviewLinkHandler";
-import { PreviewProxy } from "../../components/views/PreviewProxy";
-import { ITextDocumentService } from "../../services/ITextDocumentService";
+import type { IPreviewLinkHandler } from "../../components/views/IPreviewLinkHandler";
+import type { PreviewProxy } from "../../components/views/PreviewProxy";
+import type { ITextDocumentService } from "../../services/ITextDocumentService";
 import { TextDocumentService } from "../../services/web/TextDocumentService";
-import { DummyTelemetryClient } from "../../telemetry/common/DummyTelemetryClient";
-import { ITelemetryClient } from "../../telemetry/common/ITelemetryClient";
-import { WebTelemetryClient } from "../../telemetry/web/WebTelemetryClient";
-import { ITreeViewConfig } from "../../views/common/treeview/ITreeViewConfig";
+import type { ITreeViewConfig } from "../../views/common/treeview/ITreeViewConfig";
 import { TreeViewDummyConfig } from "../../views/common/treeview/TreeViewDummyConfig";
-import { ILookupProvider } from "../commands/lookup/ILookupProvider";
+import type { ILookupProvider } from "../commands/lookup/ILookupProvider";
 import { NoteLookupProvider } from "../commands/lookup/NoteLookupProvider";
 import { DendronEngineV3Web } from "../engine/DendronEngineV3Web";
-import { INoteRenderer } from "../engine/INoteRenderer";
+import type { INoteRenderer } from "../engine/INoteRenderer";
 import { PluginNoteRenderer } from "../engine/PluginNoteRenderer";
 import { VSCodeFileStore } from "../engine/store/VSCodeFileStore";
 import { ConsoleLogger } from "../utils/ConsoleLogger";
 import {
   DummyPreviewPanelConfig,
-  IPreviewPanelConfig,
+  type IPreviewPanelConfig,
 } from "../views/preview/IPreviewPanelConfig";
 import { PreviewLinkHandler } from "../views/preview/PreviewLinkHandler";
 import { PreviewPanel } from "../views/preview/PreviewPanel";
@@ -79,7 +75,7 @@ export async function setupWebExtContainer(context: vscode.ExtensionContext) {
     {
       useClass: DendronEngineV3Web,
     },
-    { lifecycle: Lifecycle.Singleton }
+    { lifecycle: Lifecycle.Singleton },
   );
 
   container.register<IFileStore>("IFileStore", {
@@ -91,7 +87,7 @@ export async function setupWebExtContainer(context: vscode.ExtensionContext) {
     {
       useClass: NoteMetadataStore,
     },
-    { lifecycle: Lifecycle.Singleton }
+    { lifecycle: Lifecycle.Singleton },
   );
 
   container.register("wsRoot", { useValue: wsRoot });
@@ -123,18 +119,16 @@ export async function setupWebExtContainer(context: vscode.ExtensionContext) {
           () => {},
           (reason) => {
             throw new Error(`Dendron Engine Failed to Initialize: ${reason}`);
-          }
+          },
         );
       }
     },
-    { frequency: "Once" }
+    { frequency: "Once" },
   );
 
   container.register<ITreeViewConfig>("ITreeViewConfig", {
     useClass: TreeViewDummyConfig,
   });
-
-  setupTelemetry();
 
   container.register<PreviewProxy>("PreviewProxy", {
     useClass: PreviewPanel,
@@ -182,25 +176,6 @@ export async function setupWebExtContainer(context: vscode.ExtensionContext) {
   setupTabAutoComplete(context);
 }
 
-function setupTelemetry() {
-  const stage = getStage();
-
-  switch (stage) {
-    case "prod": {
-      container.register<ITelemetryClient>("ITelemetryClient", {
-        useClass: WebTelemetryClient,
-      });
-      break;
-    }
-    default: {
-      container.register<ITelemetryClient>("ITelemetryClient", {
-        useClass: DummyTelemetryClient,
-      });
-      break;
-    }
-  }
-}
-
 function setupTabAutoComplete(context: vscode.ExtensionContext) {
   const emitter = new vscode.EventEmitter<void>();
 
@@ -209,7 +184,7 @@ function setupTabAutoComplete(context: vscode.ExtensionContext) {
 
   container.registerInstance<EventEmitter<void>>(
     "AutoCompleteEventEmitter",
-    emitter
+    emitter,
   );
 
   container.registerInstance<Event<void>>("AutoCompleteEvent", emitter.event);

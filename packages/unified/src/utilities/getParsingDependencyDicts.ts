@@ -1,26 +1,25 @@
-/* eslint-disable no-await-in-loop */
 import {
   DendronASTDest,
-  DNodeCompositeKey,
+  type DNodeCompositeKey,
   DUtils,
-  DVault,
-  DendronConfig,
-  NoteDicts,
+  type DVault,
+  type DendronConfig,
+  type NoteDicts,
   NoteDictsUtils,
-  NoteProps,
+  type NoteProps,
   NoteUtils,
-  ReducedDEngine,
+  type ReducedDEngine,
   VaultUtils,
 } from "@dendronhq/common-all";
 import _ from "lodash";
-import { Data, Node } from "unist";
+import type { Data, Node } from "unist";
 import visit from "unist-util-visit";
 import {
   DendronASTTypes,
-  HashTag,
-  NoteRefNoteV4,
-  UserTag,
-  WikiLinkNoteV4,
+  type HashTag,
+  type NoteRefNoteV4,
+  type UserTag,
+  type WikiLinkNoteV4,
 } from "../types";
 import { MDUtilsV5 } from "../utilsv5";
 
@@ -40,12 +39,17 @@ export async function getParsingDependencyDicts(
   noteToProcess: NoteProps,
   engine: ReducedDEngine,
   config: DendronConfig,
-  vaults: DVault[]
+  vaults: DVault[],
 ): Promise<NoteDicts> {
   let allData: NoteProps[] = [];
 
   allData.push(
-    ...(await getForwardLinkDependencies(noteToProcess, vaults, engine, config))
+    ...(await getForwardLinkDependencies(
+      noteToProcess,
+      vaults,
+      engine,
+      config,
+    )),
   );
 
   allData.push(...(await getBacklinkDependencies(noteToProcess, engine)));
@@ -59,7 +63,7 @@ export async function getParsingDependencyDicts(
 
 async function getChildrenDependencies(
   noteToRender: NoteProps,
-  engine: ReducedDEngine
+  engine: ReducedDEngine,
 ): Promise<NoteProps[]> {
   const results: NoteProps[] = [];
 
@@ -73,7 +77,7 @@ async function getChildrenDependencies(
       if (childNote.data) {
         results.push(childNote.data);
       }
-    })
+    }),
   );
 
   return results;
@@ -81,7 +85,7 @@ async function getChildrenDependencies(
 
 async function getBacklinkDependencies(
   noteToRender: NoteProps,
-  engine: ReducedDEngine
+  engine: ReducedDEngine,
 ): Promise<NoteProps[]> {
   const results = await Promise.all(
     noteToRender.links
@@ -92,7 +96,7 @@ async function getBacklinkDependencies(
           return linkedNote.data;
         }
         return undefined;
-      })
+      }),
   );
 
   return _.uniqBy(_.compact(results), (value) => value.id);
@@ -118,7 +122,7 @@ function getNoteDependencies(ast: Node<Data>): DNodeCompositeKey[] {
         fname: wikilink.value,
         vaultName: wikilink.data.vaultName,
       });
-    }
+    },
   );
 
   visit(ast, [DendronASTTypes.HASHTAG], (hashtag: HashTag, _index) => {
@@ -145,7 +149,7 @@ function getNoteDependencies(ast: Node<Data>): DNodeCompositeKey[] {
  */
 async function getRecursiveNoteDependencies(
   ast: Node<Data>,
-  engine: ReducedDEngine
+  engine: ReducedDEngine,
 ): Promise<DNodeCompositeKey[]> {
   const renderDependencies: DNodeCompositeKey[] = [];
   const wildCards: { fname: string; vaultName?: string }[] = [];
@@ -165,7 +169,7 @@ async function getRecursiveNoteDependencies(
           vaultName: noteRef.data.link.data.vaultName,
         });
       }
-    }
+    },
   );
 
   // In the case that it's a wildcard note reference, then we need to include
@@ -179,13 +183,13 @@ async function getRecursiveNoteDependencies(
       });
 
       const out = _.filter(resp, (ent) =>
-        DUtils.minimatch(ent.fname, data.fname)
+        DUtils.minimatch(ent.fname, data.fname),
       );
 
       out.forEach((value) => {
         renderDependencies.push({ fname: value.fname });
       });
-    })
+    }),
   );
 
   return renderDependencies;
@@ -205,7 +209,7 @@ async function getForwardLinkDependencies(
   noteToRender: NoteProps,
   vaults: DVault[],
   engine: ReducedDEngine,
-  config: DendronConfig
+  config: DendronConfig,
 ): Promise<NoteProps[]> {
   const MAX_DEPTH = 3;
 
@@ -259,14 +263,14 @@ async function getForwardLinkDependencies(
 
             const recursiveDependencies = await getRecursiveNoteDependencies(
               ast,
-              engine
+              engine,
             );
             allDependencies.push(...getNoteDependencies(ast));
             allDependencies.push(...recursiveDependencies);
             newRecursiveDependencies.push(...recursiveDependencies);
-          })
+          }),
         );
-      })
+      }),
     );
 
     curDependencies = newRecursiveDependencies;
@@ -282,7 +286,7 @@ async function getForwardLinkDependencies(
         : undefined;
       const notes = await engine.findNotes({ fname: dependency.fname, vault });
       allData.push(...notes);
-    })
+    }),
   );
 
   allData = _.compact(allData);

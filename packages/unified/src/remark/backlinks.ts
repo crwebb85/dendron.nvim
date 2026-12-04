@@ -1,16 +1,14 @@
 import { ConfigUtils, NoteDictsUtils, VaultUtils } from "@dendronhq/common-all";
 import _ from "lodash";
-import { Content, Root } from "mdast";
-import { list, listItem, paragraph } from "mdast-builder";
-import Unified, { Plugin } from "unified";
-import { Node } from "unist";
+import type { Content, Root } from "mdast";
+import Unified, { type Plugin } from "unified";
+import type { Node } from "unist";
 import u from "unist-builder";
 import { SiteUtils } from "../SiteUtils";
-import { DendronASTDest, DendronASTTypes, WikiLinkNoteV4 } from "../types";
+import { DendronASTDest, DendronASTTypes, type WikiLinkNoteV4 } from "../types";
 import { MDUtilsV5 } from "../utilsv5";
 
 // Plugin that adds backlinks at the end of each page if they exist
-// eslint-disable-next-line func-names
 const plugin: Plugin = function (this: Unified.Processor) {
   const proc = this;
   function transformer(tree: Node): void {
@@ -54,7 +52,7 @@ const plugin: Plugin = function (this: Unified.Processor) {
 
     let backlinksToPublish = _.uniqBy(
       (note?.links || []).filter((ent) => ent.type === "backlink"),
-      (ent) => ent.from.fname + (ent.from.vaultName || "")
+      (ent) => ent.from.fname + (ent.from.vaultName || ""),
     );
 
     // filter out invalid backlinks
@@ -95,8 +93,9 @@ const plugin: Plugin = function (this: Unified.Processor) {
       });
       root.children.push(u("strong", [{ type: "text", value: "Backlinks" }]));
       root.children.push(
-        list(
-          "unordered",
+        u(
+          "list",
+          { ordered: false, spread: false },
           backlinksToPublish.map((mdLink) => {
             let alias;
 
@@ -120,19 +119,24 @@ const plugin: Plugin = function (this: Unified.Processor) {
             } else {
               alias = `Unable to find backlinked note ${mdLink.from.fname!}.`;
             }
-            return listItem(
-              paragraph({
-                type: DendronASTTypes.WIKI_LINK,
-                value: mdLink.from.fname,
-                data: {
-                  alias,
-                  vaultName: mdLink.from.vaultName!,
-                },
-                children: [],
-              } as WikiLinkNoteV4)
-            );
-          })
-        ) as Content
+
+            return u("listItem", { spread: false }, [
+              u("paragraph", [
+                u(
+                  DendronASTTypes.WIKI_LINK,
+                  {
+                    value: mdLink.from.fname,
+                    data: {
+                      alias,
+                      vaultName: mdLink.from.vaultName!,
+                    },
+                  },
+                  [],
+                ) as WikiLinkNoteV4,
+              ]),
+            ]);
+          }),
+        ) as Content,
       );
     }
 

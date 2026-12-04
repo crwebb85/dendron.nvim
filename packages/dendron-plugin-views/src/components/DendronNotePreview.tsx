@@ -6,15 +6,16 @@ import {
   FOOTNOTE_REF_CLASS,
   NoteViewMessageEnum,
 } from "@dendronhq/common-all";
-import { createLogger, DendronNote } from "@dendronhq/common-frontend";
+import { DendronNote } from "@dendronhq/common-frontend";
 import { Button } from "antd";
 import _ from "lodash";
 import mermaid from "mermaid";
 import type { SyntheticEvent } from "react";
 import React from "react";
 import { useCurrentTheme, useMermaid, useRenderedNoteBody } from "../hooks";
-import { DendronComponent } from "../types";
+import type { DendronComponent } from "../types";
 import { postVSCodeMessage } from "../utils/vscode";
+import { createLogger } from "@dendronhq/common-server";
 
 function isHTMLAnchorElement(element: Element): element is HTMLAnchorElement {
   return element.nodeName === "A";
@@ -38,7 +39,7 @@ const useClickHandler = (noteId?: string) => {
       if (isHTMLAnchorElement(target)) {
         if (
           _.some(target.classList, (class_) =>
-            DEFAULT_ACTION_ANCHOR_CLASSES.has(class_)
+            DEFAULT_ACTION_ANCHOR_CLASSES.has(class_),
           )
         ) {
           return;
@@ -57,7 +58,7 @@ const useClickHandler = (noteId?: string) => {
         }
       }
     },
-    [noteId]
+    [noteId],
   );
   React.useEffect(() => {
     window.addEventListener("click", onClickHandler);

@@ -3,7 +3,7 @@ import { DENDRON_COMMANDS } from "../constants";
 import { VSCodeUtils } from "../vsCodeUtils";
 import { BasicCommand } from "./base";
 import {
-  CommandOutput as NoteLookupCommandOut,
+  type CommandOutput as NoteLookupCommandOut,
   NoteLookupCommand,
 } from "./NoteLookupCommand";
 

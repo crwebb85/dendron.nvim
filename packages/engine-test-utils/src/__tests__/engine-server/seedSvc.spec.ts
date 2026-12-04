@@ -1,8 +1,8 @@
 import {
-  DEngineClient,
-  DVault,
+  type DEngineClient,
+  type DVault,
   ERROR_STATUS,
-  SeedConfig,
+  type SeedConfig,
 } from "@dendronhq/common-all";
 import { DConfig, tmpDir } from "@dendronhq/common-server";
 import { SeedInitMode, SeedService, SeedUtils } from "@dendronhq/engine-server";
@@ -43,7 +43,7 @@ runTest("remove", () => {
       },
       {
         expect,
-      }
+      },
     );
   });
 
@@ -74,13 +74,13 @@ runTest("remove", () => {
             wsRoot,
             vaults,
           },
-          expect
+          expect,
         );
       },
       {
         expect,
         addVSWorkspace: true,
-      }
+      },
     );
   });
 
@@ -100,7 +100,7 @@ runTest("remove", () => {
         const seedPath = SeedUtils.seed2Path({ wsRoot, id });
         await checkNotInDir(
           { fpath: path.dirname(seedPath), snapshot: true },
-          id
+          id,
         );
         expect(id).toMatchSnapshot();
         await checkFile({
@@ -112,13 +112,13 @@ runTest("remove", () => {
             wsRoot,
             vaults,
           },
-          expect
+          expect,
         );
       },
       {
         expect,
         addVSWorkspace: true,
-      }
+      },
     );
   });
 });
@@ -136,7 +136,7 @@ runTest("add", () => {
       },
       {
         expect,
-      }
+      },
     );
   });
 
@@ -158,7 +158,7 @@ runTest("add", () => {
           { fpath: path.join(wsRoot, "seeds", id), snapshot: true },
           "dendron.yml",
           "seed.yml",
-          "vault"
+          "vault",
         );
         // seed.yml should not be present in the workspace
         await checkNotInDir(
@@ -166,7 +166,7 @@ runTest("add", () => {
             fpath: wsRoot,
             snapshot: true,
           },
-          "seed.yml"
+          "seed.yml",
         );
         await checkFile({
           fpath: path.join(wsRoot, "dendron.yml"),
@@ -177,22 +177,22 @@ runTest("add", () => {
             fpath: path.join(wsRoot, "dendron.code-workspace"),
             snapshot: true,
           },
-          getSeedVaultPathForCheckFile(id)
+          getSeedVaultPathForCheckFile(id),
         );
         await checkVaults(
           {
             wsRoot,
             vaults: [{ fsPath: "vault", seed: id, name: id } as DVault].concat(
-              vaults
+              vaults,
             ),
           },
-          expect
+          expect,
         );
       },
       {
         expect,
         addVSWorkspace: true,
-      }
+      },
     );
   });
 
@@ -221,7 +221,7 @@ runTest("add", () => {
           { fpath: path.join(wsRoot, "seeds", id), snapshot: true },
           "dendron.yml",
           "seed.yml",
-          "vault"
+          "vault",
         );
         // seed.yml should not be present in the workspace
         await checkNotInDir(
@@ -229,7 +229,7 @@ runTest("add", () => {
             fpath: wsRoot,
             snapshot: true,
           },
-          "seed.yml"
+          "seed.yml",
         );
         await checkFile(
           {
@@ -237,29 +237,29 @@ runTest("add", () => {
             snapshot: true,
           },
           "url: https://foo.com",
-          "index: foo"
+          "index: foo",
         );
         await checkFile(
           {
             fpath: path.join(wsRoot, "dendron.code-workspace"),
             snapshot: true,
           },
-          getSeedVaultPathForCheckFile(id)
+          getSeedVaultPathForCheckFile(id),
         );
         await checkVaults(
           {
             wsRoot,
             vaults: [{ fsPath: "vault", seed: id, name: id } as DVault].concat(
-              vaults
+              vaults,
             ),
           },
-          expect
+          expect,
         );
       },
       {
         expect,
         addVSWorkspace: true,
-      }
+      },
     );
   });
 });
@@ -296,7 +296,7 @@ runTest("init", () => {
             "dendron.yml",
             "seed.yml",
             "dendron.code-workspace",
-            "vault"
+            "vault",
           );
           await checkFile({
             fpath: path.join(wsRoot, "dendron.yml"),
@@ -315,17 +315,17 @@ runTest("init", () => {
                 },
               ],
             },
-            expect
+            expect,
           );
           expect(DConfig.getOrCreate(wsRoot).workspace.seeds).toEqual(
-            undefined
+            undefined,
           );
         },
         {
           expect,
           preSetupHook: async () => {},
           vaults: [],
-        }
+        },
       );
     });
   });
@@ -345,27 +345,27 @@ runTest("init", () => {
         async ({ engine, wsRoot }) => {
           const error = await runInit({ engine, wsRoot });
           expect(error?.message).toContain(
-            "workspace must have exactly one vault"
+            "workspace must have exactly one vault",
           );
           await checkDir(
             {
               fpath: wsRoot,
               snapshot: true,
             },
-            "dendron.yml"
+            "dendron.yml",
           );
           await checkFile({
             fpath: path.join(wsRoot, "dendron.yml"),
             snapshot: true,
           });
           expect(DConfig.getOrCreate(wsRoot).workspace.seeds).toEqual(
-            undefined
+            undefined,
           );
         },
         {
           expect,
           vaults: [],
-        }
+        },
       );
     });
 
@@ -385,7 +385,7 @@ runTest("init", () => {
               remote: { type: "git", url: "" },
             },
           ],
-        }
+        },
       );
     });
 
@@ -400,7 +400,7 @@ runTest("init", () => {
               snapshot: true,
             },
             "dendron.yml",
-            "seed.yml"
+            "seed.yml",
           );
           await checkFile({
             fpath: path.join(wsRoot, "dendron.yml"),
@@ -411,13 +411,13 @@ runTest("init", () => {
               fpath: path.join(wsRoot, "seed.yml"),
               snapshot: true,
             },
-            "root: fooVault"
+            "root: fooVault",
           );
         },
         {
           expect,
           vaults: [{ fsPath: "fooVault" }],
-        }
+        },
       );
     });
   });
@@ -434,7 +434,7 @@ runTest("helpers", () => {
       },
       {
         expect,
-      }
+      },
     );
   });
 
@@ -448,7 +448,7 @@ runTest("helpers", () => {
       },
       {
         expect,
-      }
+      },
     );
   });
 
@@ -470,7 +470,7 @@ runTest("helpers", () => {
       {
         expect,
         addVSWorkspace: true,
-      }
+      },
     );
   });
 
@@ -493,7 +493,7 @@ runTest("helpers", () => {
       {
         expect,
         addVSWorkspace: true,
-      }
+      },
     );
   });
 });

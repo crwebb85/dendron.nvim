@@ -1,4 +1,4 @@
-import { SeedRegistryDict, SEED_REGISTRY } from "@dendronhq/common-all";
+import { type SeedRegistryDict, SEED_REGISTRY } from "@dendronhq/common-all";
 import { readYAML } from "@dendronhq/common-server";
 
 type SeedCommandOpts = {

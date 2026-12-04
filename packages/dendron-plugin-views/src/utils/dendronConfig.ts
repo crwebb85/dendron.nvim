@@ -268,10 +268,6 @@ export const dendronConfig: { [key: string]: Config } = {
     type: "string",
     group: "publishing",
   },
-  "publishing.ga.tracking": {
-    type: "string",
-    group: "publishing",
-  },
   "publishing.siteFaviconPath": {
     type: "string",
     group: "publishing",
@@ -417,6 +413,6 @@ export const getSortedConfig = () => {
   return Object.keys(dendronConfig).sort(
     (a, b) =>
       configSortOrder.indexOf(a.split(".")[0]) -
-      configSortOrder.indexOf(b.split(".")[0])
+      configSortOrder.indexOf(b.split(".")[0]),
   );
 };

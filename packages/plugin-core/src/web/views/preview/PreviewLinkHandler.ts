@@ -1,19 +1,19 @@
 import {
-  DLogger,
-  DNoteAnchorBasic,
+  type DLogger,
+  type DNoteAnchorBasic,
   ErrorFactory,
   isVSCodeCommandUri,
   isWebUri,
-  NotePropsMeta,
-  NoteViewMessage,
-  ReducedDEngine,
+  type NotePropsMeta,
+  type NoteViewMessage,
+  type ReducedDEngine,
   URI,
 } from "@dendronhq/common-all";
 import * as vscode from "vscode";
 import { AnchorUtils } from "@dendronhq/unified";
 import _ from "lodash";
 import {
-  IPreviewLinkHandler,
+  type IPreviewLinkHandler,
   LinkType,
 } from "../../../components/views/IPreviewLinkHandler";
 import { inject, injectable } from "tsyringe";
@@ -28,7 +28,7 @@ export class PreviewLinkHandler implements IPreviewLinkHandler {
   constructor(
     @inject("wsRoot") private wsRoot: URI,
     @inject("ReducedDEngine") private engine: ReducedDEngine,
-    @inject("logger") private logger: DLogger
+    @inject("logger") private logger: DLogger,
   ) {}
 
   public async onLinkClicked({
@@ -151,7 +151,7 @@ export class PreviewLinkHandler implements IPreviewLinkHandler {
     if (!data.href) {
       throw ErrorFactory.createInvalidStateError({
         message: `href is missing from data: '${ErrorFactory.safeStringify(
-          data
+          data,
         )}'`,
       });
     }
@@ -160,13 +160,13 @@ export class PreviewLinkHandler implements IPreviewLinkHandler {
     if (!noteId) {
       throw ErrorFactory.createInvalidStateError({
         message: `Failed to extract noteId from '${ErrorFactory.safeStringify(
-          data
+          data,
         )}'`,
       });
     }
 
     const anchor = AnchorUtils.string2anchor(
-      vscode.Uri.parse(data.href).fragment
+      vscode.Uri.parse(data.href).fragment,
     );
 
     const resp = await this.engine.getNoteMeta(noteId);

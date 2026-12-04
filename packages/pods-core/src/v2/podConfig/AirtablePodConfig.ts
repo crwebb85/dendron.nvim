@@ -1,8 +1,8 @@
-import { JSONSchemaType } from "ajv";
-import { SrcFieldMapping } from "../../builtin/AirtablePod";
+import type { JSONSchemaType } from "ajv";
+import type { SrcFieldMapping } from "../../builtin/AirtablePod";
 import { AirtableConnection } from "../external-services/AirtableConnection";
-import { ExternalTarget } from "../external-services/ExternalConnectionManager";
-import { ExportPodConfigurationV2 } from "./PodV2Types";
+import type { ExternalTarget } from "../external-services/ExternalConnectionManager";
+import type { ExportPodConfigurationV2 } from "./PodV2Types";
 
 /**
  * Defines filters for export pod
@@ -47,7 +47,7 @@ export type RunnableAirtableV2PodConfig = Omit<
  * @returns
  */
 export function isRunnableAirtableV2PodConfig(
-  object: any
+  object: any,
 ): object is RunnableAirtableV2PodConfig {
   return (
     object !== undefined &&

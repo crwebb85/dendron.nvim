@@ -2,106 +2,23 @@
   "name": "@dendronhq/dendron-plugin-views",
   "version": "0.124.0",
   "private": true,
-  "workspaces": {
-    "nohoist": [
-      "webpack",
-      "webpack/**"
-    ]
-  },
-  "dependencies": {
-    "@babel/core": "7.12.3",
-    "@dendronhq/common-all": "^0.124.0",
-    "@dendronhq/common-frontend": "^0.124.0",
-    "@dendronhq/common-server": "^0.124.0",
-    "@pmmmwh/react-refresh-webpack-plugin": "0.4.3",
-    "@svgr/webpack": "5.5.0",
-    "@testing-library/jest-dom": "^5.11.4",
-    "@testing-library/react": "^11.1.0",
-    "@testing-library/user-event": "^12.1.10",
-    "@types/cytoscape": "^3.19.4",
-    "@types/cytoscape-popper": "^2.0.0",
-    "@types/jest": "^26.0.15",
-    "@types/node": "^12.0.0",
-    "@types/react": "^17.0.0",
-    "@types/react-dom": "^17.0.0",
-    "antd": "^4.21.4",
-    "babel-jest": "^26.6.0",
-    "babel-loader": "8.1.0",
-    "babel-plugin-named-asset-import": "^0.3.7",
-    "babel-preset-react-app": "^10.0.0",
-    "bfj": "^7.0.2",
-    "camelcase": "^6.1.0",
-    "case-sensitive-paths-webpack-plugin": "2.3.0",
-    "css-loader": "4.3.0",
-    "cytoscape": "3.19.0",
-    "cytoscape-euler": "^1.2.2",
-    "cytoscape-popper": "^2.0.0",
-    "dotenv": "8.2.0",
-    "dotenv-expand": "5.1.0",
-    "eslint-config-react-app": "^6.0.0",
-    "eslint-plugin-flowtype": "^5.2.0",
-    "eslint-plugin-import": "^2.22.1",
-    "eslint-plugin-jest": "^24.1.0",
-    "eslint-plugin-jsx-a11y": "^6.3.1",
-    "eslint-plugin-react": "^7.21.5",
-    "eslint-plugin-react-hooks": "^4.2.0",
-    "eslint-plugin-testing-library": "^3.9.2",
-    "eslint-webpack-plugin": "^2.5.2",
-    "file-loader": "6.1.1",
-    "fs-extra": "^9.0.1",
-    "html-webpack-plugin": "4.5.0",
-    "identity-obj-proxy": "3.0.0",
-    "jest": "26.6.0",
-    "jest-circus": "26.6.0",
-    "jest-resolve": "26.6.0",
-    "jest-watch-typeahead": "0.6.1",
-    "lodash": "^4.17.21",
-    "mermaid": "^9.1.2",
-    "mini-css-extract-plugin": "0.11.3",
-    "node-sass": "^7.0.0",
-    "optimize-css-assets-webpack-plugin": "5.0.4",
-    "pnp-webpack-plugin": "1.6.4",
-    "postcss-flexbugs-fixes": "4.2.1",
-    "postcss-loader": "3.0.0",
-    "postcss-normalize": "8.0.1",
-    "postcss-preset-env": "6.7.0",
-    "postcss-safe-parser": "5.0.2",
-    "prompts": "2.4.0",
-    "react": "^17.0.2",
-    "react-app-polyfill": "^2.0.0",
-    "react-css-theme-switcher": "^0.3.0",
-    "react-dev-utils": "^11.0.3",
-    "react-dom": "^17.0.2",
-    "react-refresh": "^0.8.3",
-    "resolve": "1.18.1",
-    "resolve-url-loader": "^3.1.2",
-    "sass-loader": "^10.0.5",
-    "semver": "7.3.2",
-    "style-loader": "1.3.0",
-    "terser-webpack-plugin": "4.2.3",
-    "tippy.js": "^6.3.7",
-    "ts-pnp": "1.2.0",
-    "typescript": "^4.1.2",
-    "url-loader": "4.1.1",
-    "web-vitals": "^1.0.1",
-    "webpack": "4.44.2",
-    "webpack-dev-server": "3.11.1",
-    "webpack-manifest-plugin": "2.2.0",
-    "workbox-webpack-plugin": "5.1.4"
-  },
   "scripts": {
-    "start": "yarn build:index && node scripts/start.js",
-    "setup": "yarn build:index && yarn build:styles",
-    "build": "yarn build:dev && yarn build:styles",
-    "buildCI": "echo nop",
-    "build:dev": "yarn setup && npx cross-env BUILD_DEV=1 node scripts/build.js",
-    "build:prod": "yarn setup && GENERATE_SOURCEMAP=false node scripts/build.js",
+    "build": "npm run build:dev && npm run build:styles",
+    "build:dev": "npm run setup && npx cross-env BUILD_DEV=1 node scripts/build.js",
+    "build:index": "node scripts/buildIndex.cjs",
+    "build:prod": "npm run setup && GENERATE_SOURCEMAP=false node scripts/build.js",
     "build:styles": "node scripts/buildStyles.js",
-    "build:index": "node scripts/buildIndex.js",
+    "buildCI": "echo nop",
+    "clean": "rimraf -- build public/static public/*.css public/index.html node_modules",
+    "setup": "npm run build:index && npm run build:styles",
+    "start": "npm run build:index && node scripts/start.js",
     "test": "echo 0",
-    "test-local": "node scripts/test.js",
-    "clean": "yarn rimraf build public/static public/*.css public/index.html node_modules || 0",
-    "rimraf": "npx rimraf"
+    "test-local": "node scripts/test.js"
+  },
+  "babel": {
+    "presets": [
+      "react-app"
+    ]
   },
   "browserslist": {
     "production": [
@@ -116,39 +33,10 @@
     ]
   },
   "jest": {
-    "roots": [
-      "<rootDir>/src"
-    ],
     "collectCoverageFrom": [
       "src/**/*.{js,jsx,ts,tsx}",
       "!src/**/*.d.ts"
     ],
-    "setupFiles": [
-      "react-app-polyfill/jsdom"
-    ],
-    "setupFilesAfterEnv": [
-      "<rootDir>/src/setupTests.ts"
-    ],
-    "testMatch": [
-      "<rootDir>/src/**/__tests__/**/*.{js,jsx,ts,tsx}",
-      "<rootDir>/src/**/*.{spec,test}.{js,jsx,ts,tsx}"
-    ],
-    "testEnvironment": "jsdom",
-    "testRunner": "/Users/kevinlin/code/dendron/packages/dendron-plugin-views/node_modules/jest-circus/runner.js",
-    "transform": {
-      "^.+\\.(js|jsx|mjs|cjs|ts|tsx)$": "<rootDir>/config/jest/babelTransform.js",
-      "^.+\\.css$": "<rootDir>/config/jest/cssTransform.js",
-      "^(?!.*\\.(js|jsx|mjs|cjs|ts|tsx|css|json)$)": "<rootDir>/config/jest/fileTransform.js"
-    },
-    "transformIgnorePatterns": [
-      "[/\\\\]node_modules[/\\\\].+\\.(js|jsx|mjs|cjs|ts|tsx)$",
-      "^.+\\.module\\.(css|sass|scss)$"
-    ],
-    "modulePaths": [],
-    "moduleNameMapper": {
-      "^react-native$": "react-native-web",
-      "^.+\\.module\\.(css|sass|scss)$": "identity-obj-proxy"
-    },
     "moduleFileExtensions": [
       "web.js",
       "js",
@@ -161,21 +49,94 @@
       "jsx",
       "node"
     ],
+    "moduleNameMapper": {
+      "^react-native$": "react-native-web",
+      "^.+\\.module\\.(css|sass|scss)$": "identity-obj-proxy"
+    },
+    "modulePaths": [],
+    "resetMocks": true,
+    "roots": [
+      "<rootDir>/src"
+    ],
+    "setupFiles": [
+      "react-app-polyfill/jsdom"
+    ],
+    "setupFilesAfterEnv": [
+      "<rootDir>/src/setupTests.ts"
+    ],
+    "testEnvironment": "jsdom",
+    "testMatch": [
+      "<rootDir>/src/**/__tests__/**/*.{js,jsx,ts,tsx}",
+      "<rootDir>/src/**/*.{spec,test}.{js,jsx,ts,tsx}"
+    ],
+    "testRunner": "/Users/kevinlin/code/dendron/packages/dendron-plugin-views/node_modules/jest-circus/runner.js",
+    "transform": {
+      "^.+\\.(js|jsx|mjs|cjs|ts|tsx)$": "<rootDir>/config/jest/babelTransform.js",
+      "^.+\\.css$": "<rootDir>/config/jest/cssTransform.js",
+      "^(?!.*\\.(js|jsx|mjs|cjs|ts|tsx|css|json)$)": "<rootDir>/config/jest/fileTransform.js"
+    },
+    "transformIgnorePatterns": [
+      "[/\\\\]node_modules[/\\\\].+\\.(js|jsx|mjs|cjs|ts|tsx)$",
+      "^.+\\.module\\.(css|sass|scss)$"
+    ],
     "watchPlugins": [
       "jest-watch-typeahead/filename",
       "jest-watch-typeahead/testname"
-    ],
-    "resetMocks": true
-  },
-  "babel": {
-    "presets": [
-      "react-app"
     ]
   },
+  "dependencies": {
+    "@dendronhq/common-all": "^0.124.0",
+    "@dendronhq/common-frontend": "^0.124.0",
+    "@dendronhq/common-server": "^0.124.0",
+    "antd": "^4.21.4",
+    "cytoscape": "3.19.0",
+    "cytoscape-euler": "^1.2.2",
+    "cytoscape-popper": "^2.0.0",
+    "mermaid": "^9.1.2",
+    "react-css-theme-switcher": "^0.3.0",
+    "tippy.js": "^6.3.7",
+    "web-vitals": "^1.0.1"
+  },
   "devDependencies": {
-    "@types/lodash": "^4.14.176",
+    "@babel/core": "^7.29.17",
+    "@testing-library/jest-dom": "^5.11.4",
+    "@testing-library/react": "^11.1.0",
+    "@testing-library/user-event": "^12.1.10",
+    "@types/cytoscape": "^3.19.4",
+    "@types/cytoscape-popper": "^2.0.0",
     "@types/mermaid": "^8.2.9",
-    "cross-env": "^7.0.3",
-    "rimraf": "^3.0.2"
+    "babel-jest": "^26.6.3",
+    "babel-loader": "^10.1.1",
+    "babel-plugin-named-asset-import": "^0.3.8",
+    "babel-preset-react-app": "^10.1.0",
+    "bfj": "^7.0.2",
+    "camelcase": "^6.1.0",
+    "case-sensitive-paths-webpack-plugin": "^2.4.0",
+    "css-loader": "^7.1.5",
+    "dotenv": "^18.0.10",
+    "dotenv-expand": "^1000.0.0",
+    "eslint-config-react-app": "^7.0.1",
+    "file-loader": "^6.2.0",
+    "identity-obj-proxy": "^3.0.0",
+    "mini-css-extract-plugin": "^2.10.2",
+    "optimize-css-assets-webpack-plugin": "^5.0.8",
+    "path-browserify": "^1.0.1",
+    "postcss-flexbugs-fixes": "^5.0.2",
+    "postcss-loader": "^8.2.2",
+    "postcss-normalize": "^13.0.1",
+    "postcss-preset-env": "^11.6.3",
+    "postcss-safe-parser": "^7.1.0",
+    "prompts": "^2.4.0",
+    "react-app-polyfill": "^2.0.0",
+    "react-dev-utils": "^11.0.3",
+    "react-refresh": "^0.14.2",
+    "resolve": "^1.22.14",
+    "resolve-url-loader": "^3.1.2",
+    "sass": "^1.109.0",
+    "sass-loader": "^10.0.5",
+    "semver": "^7.8.6",
+    "style-loader": "1.3.0",
+    "ts-pnp": "^1.2.0",
+    "url-loader": "^4.1.1"
   }
 }

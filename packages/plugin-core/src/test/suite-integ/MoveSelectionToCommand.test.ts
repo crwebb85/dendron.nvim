@@ -1,4 +1,4 @@
-import { NoteProps } from "@dendronhq/common-all";
+import { type NoteProps } from "@dendronhq/common-all";
 import { NoteTestUtilsV4 } from "@dendronhq/common-test-utils";
 import { describeMultiWS } from "../testUtilsV3";
 import * as vscode from "vscode";
@@ -51,7 +51,7 @@ suite("MoveSelectionToCommand", function () {
           const cmd = new MoveSelectionToCommand(extension);
           editor!.selection = new vscode.Selection(
             new vscode.Position(7, 0),
-            new vscode.Position(13, 0)
+            new vscode.Position(13, 0),
           );
 
           await cmd.run({
@@ -75,7 +75,7 @@ suite("MoveSelectionToCommand", function () {
           )[0];
           expect(newNote).toBeTruthy();
           expect(newNote.body.trim()).toEqual(
-            "## Stuff\none\ntwo\nthree\n\nsome text ^test"
+            "## Stuff\none\ntwo\nthree\n\nsome text ^test",
           );
           const postRunRefNote = (
             await extension.getEngine().findNotes({
@@ -84,10 +84,10 @@ suite("MoveSelectionToCommand", function () {
             })
           )[0];
           expect(postRunRefNote.body).toEqual(
-            "[[stuff|newNote#stuff]]\n[[link to anchor|newNote#^test]]"
+            "[[stuff|newNote#stuff]]\n[[link to anchor|newNote#^test]]",
           );
         });
-      }
+      },
     );
 
     describeMultiWS(
@@ -138,7 +138,7 @@ suite("MoveSelectionToCommand", function () {
           const cmd = new MoveSelectionToCommand(extension);
           editor!.selection = new vscode.Selection(
             new vscode.Position(7, 0),
-            new vscode.Position(13, 0)
+            new vscode.Position(13, 0),
           );
 
           await cmd.run({
@@ -161,7 +161,7 @@ suite("MoveSelectionToCommand", function () {
             })
           )[0];
           expect(anotherNote.body.trim()).toEqual(
-            "anotherNote\n\n## Stuff\none\ntwo\nthree\n\nsome text ^test"
+            "anotherNote\n\n## Stuff\none\ntwo\nthree\n\nsome text ^test",
           );
           const postRunRefNote = (
             await extension.getEngine().findNotes({
@@ -170,10 +170,10 @@ suite("MoveSelectionToCommand", function () {
             })
           )[0];
           expect(postRunRefNote.body).toEqual(
-            "[[stuff|anotherNote#stuff]]\n[[link to anchor|anotherNote#^test]]"
+            "[[stuff|anotherNote#stuff]]\n[[link to anchor|anotherNote#^test]]",
           );
         });
-      }
+      },
     );
   });
 });

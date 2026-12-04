@@ -1,13 +1,13 @@
 import {
   ConfigUtils,
-  DendronConfig,
-  ReducedDEngine,
+  type DendronConfig,
+  type ReducedDEngine,
   TaskNoteUtils,
   VaultUtils,
-  VSRange,
+  type VSRange,
 } from "@dendronhq/common-all";
 import _ from "lodash";
-import { Decoration, DECORATION_TYPES } from "./utils";
+import { type Decoration, DECORATION_TYPES } from "./utils";
 
 export type DecorationTaskNote = Decoration & {
   type: DECORATION_TYPES.taskNote;

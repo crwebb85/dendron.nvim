@@ -1,5 +1,5 @@
-import { QuickInputButton, ThemeIcon } from "vscode";
-import { DoctorQuickPickItem, DoctorScopeType } from "./types";
+import { type QuickInputButton, ThemeIcon } from "vscode";
+import { type DoctorQuickPickItem, type DoctorScopeType } from "./types";
 
 export type DoctorQuickPicker = DoctorQuickPickItem & {
   /**
@@ -74,10 +74,6 @@ export class DoctorBtn implements IDoctorQuickInputButton {
 
   get tooltip(): string {
     return `${this.title}, status: ${this.pressed ? "on" : "off"}`;
-  }
-
-  toggle() {
-    this.pressed = !this.pressed;
   }
 }
 

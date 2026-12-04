@@ -3,31 +3,27 @@ import {
   CONSTANTS,
   createSerializedFuseNoteIndex,
   DendronError,
-  DendronPublishingConfig,
-  DEngineClient,
+  type DendronPublishingConfig,
+  type DEngineClient,
   ERROR_SEVERITY,
   getStage,
-  DendronConfig,
+  type DendronConfig,
   isWebUri,
-  NoteProps,
-  NotePropsByIdDict,
+  type NoteProps,
+  type NotePropsByIdDict,
   NoteUtils,
   PublishUtils,
-  RespV3,
+  type RespV3,
   Theme,
   TreeUtils,
   processSidebar,
   parseSidebarConfig,
   DisabledSidebar,
   DefaultSidebar,
-  NoteDicts,
+  type NoteDicts,
   NoteDictsUtils,
 } from "@dendronhq/common-all";
-import {
-  DConfig,
-  simpleGit,
-  SimpleGitResetMode,
-} from "@dendronhq/common-server";
+import { DConfig, SimpleGitResetMode } from "@dendronhq/common-server";
 import { execa, SiteUtils } from "@dendronhq/engine-server";
 import {
   getParsingDependencyDicts,
@@ -35,21 +31,24 @@ import {
   MDUtilsV5,
   ProcFlavor,
 } from "@dendronhq/unified";
-import { JSONSchemaType } from "ajv";
+import type { JSONSchemaType } from "ajv";
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
 import { URI } from "vscode-uri";
-import { ExportPod, ExportPodConfig, ExportPodPlantOpts } from "../basev3";
+import {
+  ExportPod,
+  type ExportPodConfig,
+  type ExportPodPlantOpts,
+} from "../basev3";
 import { PodUtils } from "../utils";
+import { simpleGit } from "simple-git";
 
 const ID = "dendron.nextjs";
 
 const TEMPLATE_REMOTE = "origin";
 const TEMPLATE_REMOTE_URL = "https://github.com/dendronhq/nextjs-template.git";
 const TEMPLATE_BRANCH = "main";
-
-const $$ = execa.command;
 
 type NextjsExportPodCustomOpts = {
   overrides?: Partial<DendronPublishingConfig>;
@@ -63,7 +62,7 @@ export enum PublishTarget {
 
 export const mapObject = (
   obj: { [k: string]: any },
-  fn: (k: string, v: any) => any
+  fn: (k: string, v: any) => any,
 ) => Object.fromEntries(Object.entries(obj).map(([k, v]) => [k, fn(k, v)]));
 
 export const removeBodyFromNote = ({ body, ...note }: Record<string, any>) =>
@@ -80,7 +79,7 @@ function getSiteConfig({
   overrides?: Partial<DendronPublishingConfig>;
 }): DendronPublishingConfig {
   const publishingConfig = ConfigUtils.getPublishing(
-    config
+    config,
   ) as DendronPublishingConfig;
   return {
     ...publishingConfig,
@@ -121,7 +120,7 @@ export class NextjsExportPodUtils {
   static async buildSiteMap(opts: { nextPath: string }) {
     const { nextPath } = opts;
     const cmdDev = "npm run build:sitemap";
-    const out = $$(cmdDev, { cwd: nextPath });
+    const out = execa(cmdDev, { cwd: nextPath });
     out.stdout?.pipe(process.stdout);
     return out.pid;
   }
@@ -149,7 +148,7 @@ export class NextjsExportPodUtils {
 
   static async installDependencies(opts: { nextPath: string }) {
     const { nextPath } = opts;
-    await $$("npm install", { cwd: nextPath });
+    await execa("npm install", { cwd: nextPath });
   }
 
   static async cloneTemplate(opts: { nextPath: string }) {
@@ -201,7 +200,7 @@ export class NextjsExportPodUtils {
 
     if (nextPathExists) {
       const pkgJsonExists = await fs.pathExists(
-        path.join(nextPath, "package.json")
+        path.join(nextPath, "package.json"),
       );
       if (pkgJsonExists) {
         return true;
@@ -215,9 +214,9 @@ export class NextjsExportPodUtils {
     const cmd = quiet ? "npm run --silent export" : "npm run export";
     let out;
     if (quiet) {
-      out = await $$(cmd, { cwd: nextPath });
+      out = await execa(cmd, { cwd: nextPath });
     } else {
-      out = $$(cmd, { cwd: nextPath });
+      out = execa(cmd, { cwd: nextPath });
       out.stdout?.pipe(process.stdout);
     }
     return out;
@@ -230,13 +229,13 @@ export class NextjsExportPodUtils {
   }) {
     const { nextPath, quiet, windowsHide } = opts;
     const cmdDev = quiet ? "npm run --silent dev" : "npm run dev";
-    const out = $$(cmdDev, { cwd: nextPath, windowsHide });
+    const out = execa(cmdDev, { cwd: nextPath, windowsHide });
     out.stdout?.pipe(process.stdout);
     return out.pid;
   }
 
   static async loadSidebarsFile(
-    sidebarFilePath: string | false | undefined | null
+    sidebarFilePath: string | false | undefined | null,
   ): Promise<unknown> {
     if (sidebarFilePath === false) {
       return DisabledSidebar;
@@ -251,7 +250,6 @@ export class NextjsExportPodUtils {
       throw new Error(`no sidebar file found at ${sidebarFilePath}`);
     }
 
-    /* eslint-disable-next-line import/no-dynamic-require, global-require */
     return require(path.resolve(sidebarFilePath));
   }
 }
@@ -293,7 +291,7 @@ export class NextjsExportPod extends ExportPod<NextjsExportConfig> {
         vaults: engine.vaults,
         wsRoot: engine.wsRoot,
       },
-      { flavor: ProcFlavor.PUBLISHING }
+      { flavor: ProcFlavor.PUBLISHING },
     );
     const payload = await proc.process(NoteUtils.serialize(note));
     return payload.toString();
@@ -349,7 +347,6 @@ export class NextjsExportPod extends ExportPod<NextjsExportConfig> {
     await vaults.reduce(async (resp, vault) => {
       await resp;
       if (vault.visibility === "private") {
-        // eslint-disable-next-line no-console
         console.log(`skipping copy assets from private vault ${vault.fsPath}`);
         return Promise.resolve({});
       }
@@ -383,7 +380,7 @@ export class NextjsExportPod extends ExportPod<NextjsExportConfig> {
       }
       fs.copySync(
         bannerPath,
-        PublishUtils.getCustomSiteBannerPathToPublish(dest)
+        PublishUtils.getCustomSiteBannerPathToPublish(dest),
       );
     }
 
@@ -434,7 +431,7 @@ export class NextjsExportPod extends ExportPod<NextjsExportConfig> {
       fs.ensureDirSync(publishedThemeRoot);
       fs.copySync(
         customThemePath,
-        path.join(publishedThemeRoot, CONSTANTS.CUSTOM_THEME_CSS)
+        path.join(publishedThemeRoot, CONSTANTS.CUSTOM_THEME_CSS),
       );
     }
   }
@@ -512,9 +509,8 @@ export class NextjsExportPod extends ExportPod<NextjsExportConfig> {
 
     const sidebarPath =
       "sidebarPath" in siteConfig ? siteConfig.sidebarPath : undefined;
-    const sidebarConfigInput = await NextjsExportPodUtils.loadSidebarsFile(
-      sidebarPath
-    );
+    const sidebarConfigInput =
+      await NextjsExportPodUtils.loadSidebarsFile(sidebarPath);
     const sidebarConfig = parseSidebarConfig(sidebarConfigInput);
 
     // fail early, before computing `SiteUtils.filterByConfig`.
@@ -527,7 +523,7 @@ export class NextjsExportPod extends ExportPod<NextjsExportConfig> {
     this.L.info({ ctx, msg: "filtering notes..." });
     const engineConfig: DendronConfig = ConfigUtils.overridePublishingConfig(
       config,
-      siteConfig
+      siteConfig,
     );
 
     const { notes: publishedNotes, domains } = await SiteUtils.filterByConfig({
@@ -595,7 +591,7 @@ export class NextjsExportPod extends ExportPod<NextjsExportConfig> {
           this.renderMetaToJSON({ note, notesDir: notesMetaDir }),
           this.renderBodyAsMD({ note, notesDir: notesBodyDir }),
         ]);
-      })
+      }),
     );
 
     let refIds: string[] = [];
@@ -616,7 +612,7 @@ export class NextjsExportPod extends ExportPod<NextjsExportConfig> {
             noteForRef,
             engine,
             config,
-            engine.vaults
+            engine.vaults,
           );
           const proc = MDUtilsV5.procRehypeFull(
             {
@@ -630,7 +626,7 @@ export class NextjsExportPod extends ExportPod<NextjsExportConfig> {
               config,
               insideNoteRef: true,
             },
-            { flavor: ProcFlavor.PUBLISHING }
+            { flavor: ProcFlavor.PUBLISHING },
           );
 
           const out = proc.stringify(proc.runSync(prettyHAST));
@@ -640,7 +636,7 @@ export class NextjsExportPod extends ExportPod<NextjsExportConfig> {
           fs.ensureFileSync(dst);
           fs.writeFileSync(dst, out);
           return refIdString;
-        })
+        }),
       );
     }
 
@@ -664,7 +660,7 @@ export class NextjsExportPod extends ExportPod<NextjsExportConfig> {
           ...payload,
           notes: removeBodyFromNotesDict(payload.notes),
         },
-        { encoding: "utf8", spaces: 2 }
+        { encoding: "utf8", spaces: 2 },
       ),
       fs.writeJSONSync(refDstPath, refIds, {
         encoding: "utf8",

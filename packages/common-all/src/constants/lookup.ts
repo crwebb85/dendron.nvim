@@ -1,4 +1,4 @@
-import { AllModifierType } from "../types/lookup";
+import type { AllModifierType } from "../types/lookup";
 
 export const MODIFIER_DESCRIPTIONS: {
   [key in Exclude<AllModifierType, "none"> as string]: string;

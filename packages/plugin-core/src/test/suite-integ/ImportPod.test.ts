@@ -1,4 +1,4 @@
-import { DPod } from "@dendronhq/common-all";
+import type { DPod } from "@dendronhq/common-all";
 import { writeYAML } from "@dendronhq/common-server";
 import { PODS_CORE } from "@dendronhq/engine-test-utils";
 import {

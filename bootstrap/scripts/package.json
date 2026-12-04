@@ -1,39 +1,30 @@
 {
   "name": "@dendronhq/bootstrap",
-  "description": "",
   "private": true,
-  "license": "Apache 2.0",
+  "description": "",
+  "keywords": [],
   "repository": {
     "type": "git",
-    "url": "ssh://git@github.com/dendronhq/dendron.git",
+    "url": "ssh://git@github.com/crwebb85/dendron.nvim.git",
     "directory": "bootstrap/scripts"
   },
-  "author": {
-    "name": "Kevin Lin",
-    "email": "kevin@dendron.so",
-    "url": "https://kevinslin.com"
-  },
-  "keywords": [],
+  "license": "Apache 2.0",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
   "files": [
     "lib"
   ],
-  "main": "lib/index.js",
-  "types": "lib/index.d.ts",
   "scripts": {
+    "prebuild": "npm run clean",
+    "build": "npm run compile",
+    "clean": "rimraf lib && rimraf tsconfig.build.tsbuildinfo",
     "compile": "tsc -p tsconfig.build.json ",
-    "watch": "yarn compile --watch"
-  },
-  "dependencies": {
-    "execa": "^5.0.0"
-  },
-  "devDependencies": {},
-  "engines": {
-    "node": ">=12.0.0"
-  },
-  "publishConfig": {
-    "access": "public"
+    "watch": "npm run compile -- --watch"
   },
   "jest": {
     "preset": "ts-jest"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

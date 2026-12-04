@@ -1,15 +1,15 @@
 import {
   DendronError,
-  DEngineClient,
-  DVault,
-  NoteProps,
+  type DEngineClient,
+  type DVault,
+  type NoteProps,
   parseDendronURI,
-  RespV3,
+  type RespV3,
   SchemaUtils,
   Time,
   VaultUtils,
 } from "@dendronhq/common-all";
-import Handlebars, { HelperOptions } from "handlebars";
+import Handlebars, { type HelperOptions } from "handlebars";
 import _ from "lodash";
 
 type TemplateFunctionProps = {
@@ -118,7 +118,7 @@ class TemplateHelpers {
 
     fnameToDate: (
       patternOrOptions: string | DendronHandlebarsHelpers,
-      options?: DendronHandlebarsHelpers
+      options?: DendronHandlebarsHelpers,
     ) => {
       let pattern = "(?<year>[\\d]{4}).(?<month>[\\d]{2}).(?<day>[\\d]{2})";
       let fname;
@@ -137,7 +137,7 @@ class TemplateHelpers {
       return new Date(
         parseInt(year, 10),
         parseInt(month, 10) - 1,
-        parseInt(day, 10)
+        parseInt(day, 10),
       );
     },
 

@@ -1,4 +1,4 @@
-import { NoteProps } from "@dendronhq/common-all";
+import type { NoteProps } from "@dendronhq/common-all";
 import { note2String } from "@dendronhq/common-server";
 import { AssertUtils, NoteTestUtilsV4 } from "@dendronhq/common-test-utils";
 import { beforeEach, afterEach, describe } from "mocha";
@@ -6,7 +6,7 @@ import sinon from "sinon";
 import * as vscode from "vscode";
 import {
   RenameHeaderCommand,
-  CommandOutput,
+  type CommandOutput,
 } from "../../commands/RenameHeader";
 import { ExtensionProvider } from "../../ExtensionProvider";
 import { WSUtils } from "../../WSUtils";
@@ -37,7 +37,7 @@ async function checkFile({
       body,
       match,
       nomatch,
-    })
+    }),
   ).toBeTruthy();
 }
 
@@ -88,7 +88,7 @@ suite("RenameNote", function () {
           .stub(vscode.window, "showInputBox")
           .returns(Promise.resolve("Foo Bar"));
         const out = (await new RenameHeaderCommand(
-          ExtensionProvider.getExtension()
+          ExtensionProvider.getExtension(),
         ).run({})) as CommandOutput;
 
         const updateResps = out!.data?.filter((resp) => {
@@ -98,7 +98,7 @@ suite("RenameNote", function () {
         expect(updateResps?.length).toEqual(1);
         expect(updateResps![0].note.fname).toEqual("target");
       });
-    }
+    },
   );
 
   describe("using selection", () => {
@@ -129,7 +129,7 @@ suite("RenameNote", function () {
             .returns(Promise.resolve("Foo Bar"));
           try {
             await new RenameHeaderCommand(ExtensionProvider.getExtension()).run(
-              {}
+              {},
             );
 
             const afterRename = (
@@ -140,7 +140,7 @@ suite("RenameNote", function () {
                 body: afterRename!.body,
                 match: ["## Foo Bar"],
                 nomatch: ["Lorem", "ipsum", "dolor", "amet"],
-              })
+              }),
             ).toBeTruthy();
             const afterRenameLink = (
               await engine.findNotes({ fname: "has-link", vault: vaults[0] })
@@ -150,7 +150,7 @@ suite("RenameNote", function () {
                 body: afterRenameLink!.body,
                 match: ["[[has-header#foo-bar]]"],
                 nomatch: ["[[has-header#lorem-ipsum-dolor-amet]]"],
-              })
+              }),
             ).toBeTruthy();
             done();
           } finally {
@@ -187,7 +187,7 @@ suite("RenameNote", function () {
             .returns(Promise.resolve("Foo Bar"));
           try {
             await new RenameHeaderCommand(ExtensionProvider.getExtension()).run(
-              {}
+              {},
             );
 
             const afterRename = (
@@ -198,7 +198,7 @@ suite("RenameNote", function () {
                 body: afterRename!.body,
                 match: ["## Foo Bar"],
                 nomatch: ["Lorem", "ipsum", "dolor", "amet"],
-              })
+              }),
             ).toBeTruthy();
             const afterRenameLink = (
               await engine.findNotes({ fname: "has-link", vault: vaults[0] })
@@ -211,7 +211,7 @@ suite("RenameNote", function () {
                   "[[Lorem ipsum dolor amet|has-header#lorem-ipsum-dolor-amet]]",
                   "[[has-header#foo-bar]]",
                 ],
-              })
+              }),
             ).toBeTruthy();
             done();
           } finally {
@@ -248,7 +248,7 @@ suite("RenameNote", function () {
             .returns(Promise.resolve("Foo Bar"));
           try {
             await new RenameHeaderCommand(ExtensionProvider.getExtension()).run(
-              {}
+              {},
             );
 
             const afterRename = (
@@ -259,7 +259,7 @@ suite("RenameNote", function () {
                 body: afterRename!.body,
                 match: ["## Foo Bar", "## Maxime Distinctio Officia"],
                 nomatch: ["Lorem", "ipsum", "dolor", "amet"],
-              })
+              }),
             ).toBeTruthy();
             const afterRenameLink = (
               await engine.findNotes({ fname: "has-link", vault: vaults[0] })
@@ -269,7 +269,7 @@ suite("RenameNote", function () {
                 body: afterRenameLink!.body,
                 match: ["[[has-header#maxime-distinctio-officia]]"],
                 nomatch: ["[[has-header#foo-bar]]"],
-              })
+              }),
             ).toBeTruthy();
             done();
           } finally {
@@ -304,7 +304,7 @@ suite("RenameNote", function () {
             .returns(Promise.resolve("Foo Bar"));
           try {
             await new RenameHeaderCommand(ExtensionProvider.getExtension()).run(
-              {}
+              {},
             );
 
             const afterRename = (
@@ -357,7 +357,7 @@ suite("RenameNote", function () {
             .returns(Promise.resolve("Foo Bar"));
           try {
             await new RenameHeaderCommand(ExtensionProvider.getExtension()).run(
-              {}
+              {},
             );
 
             const afterRename = (
@@ -368,7 +368,7 @@ suite("RenameNote", function () {
                 body: afterRename!.body,
                 match: ["## Foo Bar ^anchor"],
                 nomatch: ["Lorem", "ipsum", "dolor", "amet"],
-              })
+              }),
             ).toBeTruthy();
             const afterRenameLink = (
               await engine.findNotes({ fname: "has-link", vault: vaults[0] })
@@ -378,7 +378,7 @@ suite("RenameNote", function () {
                 body: afterRenameLink!.body,
                 match: ["[[has-header#foo-bar]]"],
                 nomatch: ["[[has-header#lorem-ipsum-dolor-amet]]"],
-              })
+              }),
             ).toBeTruthy();
             done();
           } finally {
@@ -415,7 +415,7 @@ suite("RenameNote", function () {
             .returns(Promise.resolve("Foo Bar"));
           try {
             await new RenameHeaderCommand(ExtensionProvider.getExtension()).run(
-              {}
+              {},
             );
 
             const afterRename = (
@@ -426,7 +426,7 @@ suite("RenameNote", function () {
                 body: afterRename!.body,
                 match: ["## Foo Bar ^anchor"],
                 nomatch: ["Lorem", "ipsum", "dolor", "amet"],
-              })
+              }),
             ).toBeTruthy();
             const afterRenameLink = (
               await engine.findNotes({ fname: "has-link", vault: vaults[0] })
@@ -436,7 +436,7 @@ suite("RenameNote", function () {
                 body: afterRenameLink!.body,
                 match: ["[[has-header#foo-bar]]"],
                 nomatch: ["[[has-header#lorem-ipsum-dolor-amet]]"],
-              })
+              }),
             ).toBeTruthy();
             done();
           } finally {
@@ -473,7 +473,7 @@ suite("RenameNote", function () {
             .returns(Promise.resolve("Foo [[Bar|note.bar]] Baz"));
           try {
             await new RenameHeaderCommand(ExtensionProvider.getExtension()).run(
-              {}
+              {},
             );
 
             const afterRename = (
@@ -484,7 +484,7 @@ suite("RenameNote", function () {
                 body: afterRename!.body,
                 match: ["## Foo [[Bar|note.bar]] Baz ^anchor"],
                 nomatch: ["Lorem", "ipsum", "dolor", "amet"],
-              })
+              }),
             ).toBeTruthy();
             const afterRenameLink = (
               await engine.findNotes({ fname: "has-link", vault: vaults[0] })
@@ -494,7 +494,7 @@ suite("RenameNote", function () {
                 body: afterRenameLink!.body,
                 match: ["[[has-header#foo-bar-baz]]"],
                 nomatch: ["[[has-header#lorem-ipsum-dolor-amet]]"],
-              })
+              }),
             ).toBeTruthy();
             done();
           } finally {
@@ -531,7 +531,7 @@ suite("RenameNote", function () {
             .returns(Promise.resolve("Foo Bar"));
           try {
             await new RenameHeaderCommand(ExtensionProvider.getExtension()).run(
-              {}
+              {},
             );
 
             const afterRename = (
@@ -542,7 +542,7 @@ suite("RenameNote", function () {
                 body: afterRename!.body,
                 match: ["## Foo Bar"],
                 nomatch: ["Lorem", "ipsum", "dolor", "amet"],
-              })
+              }),
             ).toBeTruthy();
             const afterRenameLink = (
               await engine.findNotes({ fname: "has-link", vault: vaults[0] })
@@ -552,7 +552,7 @@ suite("RenameNote", function () {
                 body: afterRenameLink!.body,
                 match: ["![[has-header#foo-bar]]"],
                 nomatch: ["![[has-header#lorem-ipsum-dolor-amet]]"],
-              })
+              }),
             ).toBeTruthy();
             done();
           } finally {
@@ -595,7 +595,7 @@ suite("RenameNote", function () {
             .returns(Promise.resolve("Foo Bar"));
           try {
             await new RenameHeaderCommand(ExtensionProvider.getExtension()).run(
-              {}
+              {},
             );
 
             const afterRename = (
@@ -606,7 +606,7 @@ suite("RenameNote", function () {
                 body: afterRename!.body,
                 match: ["## Foo Bar"],
                 nomatch: ["Lorem", "ipsum", "dolor", "amet"],
-              })
+              }),
             ).toBeTruthy();
             const afterRenameLink = (
               await engine.findNotes({ fname: "has-link", vault: vaults[0] })
@@ -619,7 +619,7 @@ suite("RenameNote", function () {
                   "![[has-header#lorem-ipsum-dolor-amet:#end]]",
                   "![[has-header#foo-bar]]",
                 ],
-              })
+              }),
             ).toBeTruthy();
             done();
           } finally {
@@ -664,7 +664,7 @@ suite("RenameNote", function () {
             .returns(Promise.resolve("Foo Bar"));
           try {
             await new RenameHeaderCommand(ExtensionProvider.getExtension()).run(
-              {}
+              {},
             );
 
             const afterRename = (
@@ -675,7 +675,7 @@ suite("RenameNote", function () {
                 body: afterRename!.body,
                 match: ["## Foo Bar"],
                 nomatch: ["Lorem", "ipsum", "dolor", "amet"],
-              })
+              }),
             ).toBeTruthy();
             const afterRenameLink = (
               await engine.findNotes({ fname: "has-link", vault: vaults[0] })
@@ -689,7 +689,7 @@ suite("RenameNote", function () {
                   "![[has-header#foo-bar]]",
                   "![[has-header#start]]",
                 ],
-              })
+              }),
             ).toBeTruthy();
             done();
           } finally {
@@ -734,7 +734,7 @@ suite("RenameNote", function () {
             .returns(Promise.resolve("Foo Bar"));
           try {
             await new RenameHeaderCommand(ExtensionProvider.getExtension()).run(
-              {}
+              {},
             );
 
             const afterRename = (
@@ -745,7 +745,7 @@ suite("RenameNote", function () {
                 body: afterRename!.body,
                 match: ["## Foo Bar"],
                 nomatch: ["Lorem", "ipsum", "dolor", "amet"],
-              })
+              }),
             ).toBeTruthy();
             const afterRenameLink = (
               await engine.findNotes({ fname: "has-link", vault: vaults[0] })
@@ -758,7 +758,7 @@ suite("RenameNote", function () {
                   "![[has-header#foo-bar:#end]]",
                   "![[has-header#foo-bar]]",
                 ],
-              })
+              }),
             ).toBeTruthy();
             done();
           } finally {

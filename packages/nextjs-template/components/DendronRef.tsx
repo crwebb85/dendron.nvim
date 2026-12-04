@@ -14,7 +14,7 @@ export function DendronRef(props: IDendronRefProps) {
       <Head>
         <base target="_top" />
       </Head>
-      {/* eslint-disable-next-line react/no-danger */}
+      {}
       <div dangerouslySetInnerHTML={{ __html: body }} />
     </div>
   );

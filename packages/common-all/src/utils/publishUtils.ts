@@ -1,6 +1,11 @@
 import path from "path";
 import { ConfigUtils } from ".";
-import { DendronConfig, DendronSiteFM, NoteProps, SEOProps } from "../types";
+import type {
+  DendronConfig,
+  DendronSiteFM,
+  NoteProps,
+  SEOProps,
+} from "../types";
 
 export class PublishUtils {
   static getPublishFM(note: NoteProps): DendronSiteFM {

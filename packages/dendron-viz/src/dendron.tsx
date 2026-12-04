@@ -2,11 +2,10 @@
 
 import { VaultUtils } from "@dendronhq/common-all";
 import fs from "fs-extra";
-import React from "react";
 import ReactDOMServer from "react-dom/server";
 import { processDir } from "./processDendronNotes";
 import { createTree } from "./Tree";
-import { InputArgs, VisualizationInput } from "./types";
+import type { InputArgs, VisualizationInput } from "./types";
 import path from "path";
 
 function collectInput(args: InputArgs) {
@@ -42,7 +41,7 @@ export async function generateSVG(args: VisualizationInput) {
           maxDepth={+maxDepth}
           colorEncoding={colorEncoding as any}
           customFileColors={customFileColors}
-        />
+        />,
       );
       const vaultName = VaultUtils.getName(vault);
       if (args.out) {
@@ -50,10 +49,10 @@ export async function generateSVG(args: VisualizationInput) {
       }
       const outputFile = path.join(
         args.out || args.wsRoot,
-        `diagram-${vaultName}.svg`
+        `diagram-${vaultName}.svg`,
       );
 
       await fs.writeFile(outputFile, componentCodeString);
-    })
+    }),
   );
 }

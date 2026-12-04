@@ -6,7 +6,7 @@ import {
 } from "@dendronhq/common-all";
 import _ from "lodash";
 import { injectable } from "tsyringe";
-import { Disposable, TextEditor, TreeView, window } from "vscode";
+import { Disposable, type TextEditor, type TreeView, window } from "vscode";
 import { EngineNoteProvider } from "./EngineNoteProvider";
 import { TreeNote } from "./TreeNote";
 import * as vscode from "vscode";
@@ -29,7 +29,7 @@ export class NativeTreeView implements Disposable {
 
   constructor(
     private _provider: EngineNoteProvider,
-    private wsUtils: WSUtilsWeb
+    private wsUtils: WSUtilsWeb,
   ) {}
 
   dispose() {
@@ -50,7 +50,7 @@ export class NativeTreeView implements Disposable {
   async show() {
     this._updateLabelTypeHandler = _.bind(
       this._provider.updateLabelType,
-      this._provider
+      this._provider,
     );
 
     this.treeView = window.createTreeView(DendronTreeViewKey.TREE_VIEW, {
@@ -66,7 +66,7 @@ export class NativeTreeView implements Disposable {
 
     this._handler = window.onDidChangeActiveTextEditor(
       this.onOpenTextDocument,
-      this
+      this,
     );
   }
 

@@ -7,11 +7,10 @@ import { DENDRON_COMMANDS } from "../constants";
 import { Logger } from "../logger";
 import { BasicCommand } from "./base";
 import {
-  CommandOutput as NoteLookupOutput,
+  type CommandOutput as NoteLookupOutput,
   NoteLookupCommand,
 } from "./NoteLookupCommand";
 import { ExtensionProvider } from "../ExtensionProvider";
-import { maybeSendMeetingNoteTelemetry } from "../utils/MeetingTelemHelper";
 
 type CommandOpts = {};
 
@@ -20,7 +19,7 @@ type CommandOutput = {
   addBehavior: NoteAddBehaviorEnum;
 };
 
-export { CommandOpts as CreateTaskOpts };
+export type { CommandOpts as CreateTaskOpts };
 
 export class CreateTaskCommand extends BasicCommand<
   CommandOpts,
@@ -41,20 +40,12 @@ export class CreateTaskCommand extends BasicCommand<
     const { createTaskSelectionType, addBehavior } =
       ConfigUtils.getTask(config);
 
-    maybeSendMeetingNoteTelemetry("task");
-
     return {
       lookup: new NoteLookupCommand().run({
         noteType: LookupNoteTypeEnum.task,
         selectionType: createTaskSelectionType,
       }),
       addBehavior,
-    };
-  }
-
-  addAnalyticsPayload(_opts: CommandOpts, res: CommandOutput) {
-    return {
-      addBehavior: res.addBehavior,
     };
   }
 }

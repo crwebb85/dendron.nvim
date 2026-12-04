@@ -1,5 +1,3 @@
-// TODO: remove this disable once we deprecate old site config.
-/* eslint-disable camelcase */
 import GithubSlugger from "github-slugger";
 import _ from "lodash";
 import minimatch from "minimatch";
@@ -8,7 +6,7 @@ import normalizePath from "normalize-path";
 import querystring from "querystring";
 import semver from "semver";
 import type { Result } from "neverthrow";
-import { DateTime, LruCache, NotePropsMeta, VaultUtils } from "..";
+import { DateTime, LruCache, type NotePropsMeta, VaultUtils } from "..";
 import { parse, z, schemaForType } from "../parse";
 import { COLORS_LIST } from "../colors";
 import SparkMD5 from "spark-md5";
@@ -18,34 +16,34 @@ import {
   ERROR_SEVERITY,
 } from "../constants";
 import { DENDRON_CONFIG } from "../constants/configs/dendronConfig";
-import { DendronError, ErrorMessages, IDendronError } from "../error";
-import { DHookDict, NoteChangeEntry, NoteProps } from "../types";
-import { GithubConfig } from "../types/configs/publishing/github";
+import { DendronError, ErrorMessages, type IDendronError } from "../error";
+import type { DHookDict, NoteChangeEntry, NoteProps } from "../types";
+import { type GithubConfig } from "../types/configs/publishing/github";
 import {
-  DendronPublishingConfig,
-  DuplicateNoteBehavior,
+  type DendronPublishingConfig,
+  type DuplicateNoteBehavior,
   genDefaultPublishingConfig,
   publishingSchema,
-  HierarchyConfig,
+  type HierarchyConfig,
   SearchMode,
 } from "../types/configs/publishing/publishing";
-import { TaskConfig } from "../types/configs/workspace/task";
+import type { TaskConfig } from "../types/configs/workspace/task";
 import { isWebUri } from "../util/regex";
-import { DVault } from "../types/DVault";
+import type { DVault } from "../types/DVault";
 import {
-  DendronConfig,
-  DendronCommandConfig,
-  DendronPreviewConfig,
-  DendronWorkspaceConfig,
+  type DendronConfig,
+  type DendronCommandConfig,
+  type DendronPreviewConfig,
+  type DendronWorkspaceConfig,
   genDefaultCommandConfig,
   genDefaultPreviewConfig,
   genDefaultWorkspaceConfig,
-  GiscusConfig,
-  JournalConfig,
-  LookupConfig,
-  NonNoteFileLinkAnchorType,
-  NoteLookupConfig,
-  ScratchConfig,
+  type GiscusConfig,
+  type JournalConfig,
+  type LookupConfig,
+  type NonNoteFileLinkAnchorType,
+  type NoteLookupConfig,
+  type ScratchConfig,
 } from "../types/configs";
 
 export {
@@ -86,7 +84,6 @@ export const getSlugger = () => {
  * @returns boolean
  */
 export const isNumeric = (n: any) => {
-  // eslint-disable-next-line no-restricted-globals, radix
   return !isNaN(parseInt(n)) && isFinite(n);
 };
 
@@ -138,15 +135,13 @@ export function isFalsy(u: any): boolean {
  * Originally released under CC0 1.0 Universal (CC0 1.0) Public Domain Dedication.
  */
 function basicStringHash(text: string) {
-  // eslint-disable-next-line no-bitwise
   return (
-    // eslint-disable-next-line no-bitwise
     _.reduce(
       text,
       (prev, curr) => {
         return prev + curr.charCodeAt(0);
       },
-      5381
+      5381,
     ) >>>
     // JavaScript does bitwise operations (like XOR, above) on 32-bit signed
     // integers. Since we want the results to be always positive, convert the
@@ -264,7 +259,7 @@ export class FIFOQueue<T> {
 /** Similar to lodash `_.groupBy`, except not limited to string keys. */
 export function groupBy<K, V>(
   collection: V[],
-  iteratee: (value: V, index: number) => K
+  iteratee: (value: V, index: number) => K,
 ): Map<K, V[]> {
   const map = new Map<K, V[]>();
   collection.forEach((value, index) => {
@@ -281,7 +276,7 @@ export function groupBy<K, V>(
 
 export function mapValues<K, I, O>(
   inMap: Map<K, I>,
-  applyFn: (valueIn: I) => O
+  applyFn: (valueIn: I) => O,
 ): Map<K, O> {
   const outMap = new Map<K, O>();
   for (const [key, value] of inMap.entries()) {
@@ -521,14 +516,14 @@ export class ConfigUtils {
         preview: genDefaultPreviewConfig(),
         publishing: mergedPublishingConfig,
       } as DendronConfig,
-      defaults
+      defaults,
     );
   }
 
   // get
   static getProp<K extends keyof DendronConfig>(
     config: DendronConfig,
-    key: K
+    key: K,
   ): DendronConfig[K] {
     const defaultConfig = ConfigUtils.genDefaultConfig();
     const configWithDefaults = _.defaultsDeep(config, defaultConfig);
@@ -582,7 +577,7 @@ export class ConfigUtils {
 
   static getEnableFMTitle(
     config: DendronConfig,
-    shouldApplyPublishRules?: boolean
+    shouldApplyPublishRules?: boolean,
   ): boolean | undefined {
     const publishRule = ConfigUtils.getPublishing(config).enableFMTitle;
 
@@ -593,7 +588,7 @@ export class ConfigUtils {
 
   static getEnableNoteTitleForLink(
     config: DendronConfig,
-    shouldApplyPublishRules?: boolean
+    shouldApplyPublishRules?: boolean,
   ): boolean | undefined {
     const publishRule =
       ConfigUtils.getPublishing(config).enableNoteTitleForLink;
@@ -605,7 +600,7 @@ export class ConfigUtils {
 
   static getEnableKatex(
     config: DendronConfig,
-    shouldApplyPublishRules?: boolean
+    shouldApplyPublishRules?: boolean,
   ): boolean | undefined {
     const publishRule = ConfigUtils.getPublishing(config).enableKatex;
 
@@ -615,7 +610,7 @@ export class ConfigUtils {
   }
 
   static getHierarchyConfig(
-    config: DendronConfig
+    config: DendronConfig,
   ): { [key: string]: HierarchyConfig } | undefined {
     return ConfigUtils.getPublishing(config).hierarchy;
   }
@@ -637,7 +632,7 @@ export class ConfigUtils {
   }
 
   static getEnableRandomlyColoredTags(
-    config: DendronConfig
+    config: DendronConfig,
   ): boolean | undefined {
     return ConfigUtils.getPublishing(config).enableRandomlyColoredTags;
   }
@@ -672,10 +667,6 @@ export class ConfigUtils {
     return ConfigUtils.getPublishing(config).enablePrettyLinks;
   }
 
-  static getGATracking(config: DendronConfig): string | undefined {
-    return ConfigUtils.getPublishing(config).ga?.tracking;
-  }
-
   static getSiteLastModified(config: DendronConfig): boolean | undefined {
     return ConfigUtils.getPublishing(config).enableSiteLastModified;
   }
@@ -703,7 +694,7 @@ export class ConfigUtils {
     opts?: {
       note?: NotePropsMeta;
       shouldApplyPublishRules?: boolean;
-    }
+    },
   ): boolean | undefined {
     const override = opts?.note?.config?.global?.enablePrettyRefs;
     if (override !== undefined) return override;
@@ -721,7 +712,7 @@ export class ConfigUtils {
    */
   static getEnableChildLinks(
     _config: DendronConfig,
-    opts?: { note?: NotePropsMeta }
+    opts?: { note?: NotePropsMeta },
   ): boolean {
     if (
       opts &&
@@ -736,7 +727,7 @@ export class ConfigUtils {
   }
   static getEnableBackLinks(
     _config: DendronConfig,
-    opts?: { note?: NotePropsMeta; shouldApplyPublishingRules?: boolean }
+    opts?: { note?: NotePropsMeta; shouldApplyPublishingRules?: boolean },
   ): boolean {
     // check if note has override. takes precedence
     if (
@@ -791,7 +782,7 @@ export class ConfigUtils {
   static setProp<K extends keyof DendronConfig>(
     config: DendronConfig,
     key: K,
-    value: DendronConfig[K]
+    value: DendronConfig[K],
   ): void {
     _.set(config, key, value);
   }
@@ -799,7 +790,7 @@ export class ConfigUtils {
   static setCommandsProp<K extends keyof DendronCommandConfig>(
     config: DendronConfig,
     key: K,
-    value: DendronCommandConfig[K]
+    value: DendronCommandConfig[K],
   ) {
     const path = `commands.${key}`;
     _.set(config, path, value);
@@ -808,7 +799,7 @@ export class ConfigUtils {
   static setWorkspaceProp<K extends keyof DendronWorkspaceConfig>(
     config: DendronConfig,
     key: K,
-    value: DendronWorkspaceConfig[K]
+    value: DendronWorkspaceConfig[K],
   ) {
     const path = `workspace.${key}`;
     _.set(config, path, value);
@@ -817,7 +808,7 @@ export class ConfigUtils {
   static setPublishProp<K extends keyof DendronPublishingConfig>(
     config: DendronConfig,
     key: K,
-    value: DendronPublishingConfig[K]
+    value: DendronPublishingConfig[K],
   ) {
     const path = `publishing.${key}`;
     _.set(config, path, value);
@@ -829,21 +820,21 @@ export class ConfigUtils {
   static setGithubProp<K extends keyof GithubConfig>(
     config: DendronConfig,
     key: K,
-    value: GithubConfig[K]
+    value: GithubConfig[K],
   ) {
     const path = `publishing.github.${key}`;
     _.set(config, path, value);
   }
 
   static isDendronPublishingConfig(
-    config: unknown
+    config: unknown,
   ): config is DendronPublishingConfig {
     return _.has(config, "enableBackLinks");
   }
 
   static overridePublishingConfig(
     config: DendronConfig,
-    value: DendronPublishingConfig
+    value: DendronPublishingConfig,
   ) {
     return {
       ...config,
@@ -853,14 +844,14 @@ export class ConfigUtils {
 
   static unsetProp<K extends keyof DendronConfig>(
     config: DendronConfig,
-    key: K
+    key: K,
   ) {
     _.unset(config, key);
   }
 
   static unsetPublishProp<K extends keyof DendronPublishingConfig>(
     config: DendronConfig,
-    key: K
+    key: K,
   ) {
     const path = `publishing.${key}`;
     _.unset(config, path);
@@ -868,12 +859,12 @@ export class ConfigUtils {
 
   static setDuplicateNoteBehavior(
     config: DendronConfig,
-    value: DuplicateNoteBehavior
+    value: DuplicateNoteBehavior,
   ): void {
     ConfigUtils.setPublishProp(
       config,
       "duplicateNoteBehavior",
-      value as DuplicateNoteBehavior
+      value as DuplicateNoteBehavior,
     );
   }
 
@@ -889,7 +880,7 @@ export class ConfigUtils {
   static updateVault(
     config: DendronConfig,
     vaultToUpdate: DVault,
-    updateCb: (vault: DVault) => DVault
+    updateCb: (vault: DVault) => DVault,
   ): void {
     ConfigUtils.setVaults(
       config,
@@ -897,14 +888,14 @@ export class ConfigUtils {
         if (!VaultUtils.isEqualV2(vaultToUpdate, configVault))
           return configVault;
         return updateCb(configVault);
-      })
+      }),
     );
   }
 
   static setNoteLookupProps<K extends keyof NoteLookupConfig>(
     config: DendronConfig,
     key: K,
-    value: NoteLookupConfig[K]
+    value: NoteLookupConfig[K],
   ) {
     const path = `commands.lookup.note.${key}`;
     _.set(config, path, value);
@@ -913,7 +904,7 @@ export class ConfigUtils {
   static setJournalProps<K extends keyof JournalConfig>(
     config: DendronConfig,
     key: K,
-    value: JournalConfig[K]
+    value: JournalConfig[K],
   ) {
     const path = `workspace.journal.${key}`;
     _.set(config, path, value);
@@ -922,7 +913,7 @@ export class ConfigUtils {
   static setScratchProps<K extends keyof ScratchConfig>(
     config: DendronConfig,
     key: K,
-    value: ScratchConfig[K]
+    value: ScratchConfig[K],
   ) {
     const path = `workspace.scratch.${key}`;
     _.set(config, path, value);
@@ -935,7 +926,7 @@ export class ConfigUtils {
   static setPreviewProps<K extends keyof DendronPreviewConfig>(
     config: DendronConfig,
     key: K,
-    value: DendronPreviewConfig[K]
+    value: DendronPreviewConfig[K],
   ) {
     const path = `preview.${key}`;
     _.set(config, path, value);
@@ -943,7 +934,7 @@ export class ConfigUtils {
 
   static setNonNoteLinkAnchorType(
     config: DendronConfig,
-    value: NonNoteFileLinkAnchorType
+    value: NonNoteFileLinkAnchorType,
   ) {
     _.set(config, "commands.copyNoteLink.nonNoteFile.anchorType", value);
   }
@@ -972,7 +963,7 @@ export class ConfigUtils {
     if (_.isUndefined(minCompatClientVersion)) {
       throw new DendronError({
         message: ErrorMessages.formatShouldNeverOccurMsg(
-          "Cannot find minimum compatible client version."
+          "Cannot find minimum compatible client version.",
         ),
         severity: ERROR_SEVERITY.FATAL,
       });
@@ -982,13 +973,13 @@ export class ConfigUtils {
       CONFIG_TO_MINIMUM_COMPAT_MAPPING,
       (ent) => {
         return semver.lte(ent.clientVersion, clientVersion);
-      }
+      },
     );
 
     if (_.isUndefined(minCompatConfigVersion)) {
       throw new DendronError({
         message: ErrorMessages.formatShouldNeverOccurMsg(
-          "cannot find minimum compatible config version."
+          "cannot find minimum compatible config version.",
         ),
         severity: ERROR_SEVERITY.FATAL,
       });
@@ -996,7 +987,7 @@ export class ConfigUtils {
 
     const clientVersionCompatible = semver.lte(
       minCompatClientVersion,
-      clientVersion
+      clientVersion,
     );
 
     const isSoftMapping = CompatUtils.isSoftMapping({
@@ -1047,7 +1038,7 @@ export class ConfigUtils {
   }): string[] {
     const { config, deprecatedPaths } = opts;
     const foundDeprecatedPaths = deprecatedPaths.filter((path) =>
-      _.has(config, path)
+      _.has(config, path),
     );
 
     if (foundDeprecatedPaths.length === 0) {
@@ -1139,7 +1130,7 @@ export class ConfigUtils {
     const diff = _.differenceWith(
       flatConfigObject,
       flatDefaultConfigObject,
-      _.isEqual
+      _.isEqual,
     );
     return diff;
   }
@@ -1161,14 +1152,14 @@ export class ConfigUtils {
           publishing: publishingSchema,
           global: z.object({}).passthrough().optional(), // TODO DendronGlobalConfig;
         })
-        .passthrough()
+        .passthrough(),
     );
 
     return parse(schema, input, "Invalid Dendron Config").map((value) => {
       // TODO remove once all properties are defined in the schema, because that the parse will have set all default values for us already.
       return _.defaultsDeep(
         value,
-        ConfigUtils.genDefaultConfig()
+        ConfigUtils.genDefaultConfig(),
       ) as DendronConfig;
     });
   }
@@ -1221,7 +1212,7 @@ export class Wrap {
  */
 export function getJournalTitle(
   noteName: string,
-  dateFormat: string
+  dateFormat: string,
 ): string | undefined {
   let title = noteName.split(".");
 
@@ -1246,14 +1237,14 @@ export function getJournalTitle(
  */
 export function extractNoteChangeEntriesByType(
   entries: NoteChangeEntry[],
-  status: "create" | "delete" | "update"
+  status: "create" | "delete" | "update",
 ): NoteChangeEntry[] {
   return entries.filter((entry) => entry.status === status);
 }
 
 export function extractNoteChangeEntryCountByType(
   entries: NoteChangeEntry[],
-  status: "create" | "delete" | "update"
+  status: "create" | "delete" | "update",
 ): number {
   return extractNoteChangeEntriesByType(entries, status).length;
 }

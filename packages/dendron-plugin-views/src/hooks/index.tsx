@@ -1,23 +1,18 @@
-import { NoteProps } from "@dendronhq/common-all";
-import {
-  createLogger,
-  engineHooks,
-  engineSlice,
-} from "@dendronhq/common-frontend";
-import { Mermaid } from "mermaid";
+import type { NoteProps } from "@dendronhq/common-all";
+import { engineHooks, engineSlice } from "@dendronhq/common-frontend";
 import React from "react";
-import { DendronProps, WorkspaceProps } from "../types";
+import type { DendronProps, WorkspaceProps } from "../types";
+import { createLogger } from "@dendronhq/common-server";
 
 export const useCurrentTheme = () => {
   const [currentTheme, setCurrentTheme] = React.useState<"light" | "dark">(
-    "light"
+    "light",
   );
   React.useEffect(() => {
     if (window.currentTheme) {
       setCurrentTheme(window.currentTheme);
     }
     // @ts-ignore
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [window.currentTheme]);
   return { currentTheme, setCurrentTheme };
 };
@@ -76,12 +71,10 @@ export const useRenderedNoteBody = ({
     ) {
       renderedNoteContentHash.current = contentHash;
       dispatch(
-        engineSlice.renderNote({ ...workspace, id: noteId, note: noteProps })
+        engineSlice.renderNote({ ...workspace, id: noteId, note: noteProps }),
       );
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [noteId, contentHash]);
-  // }, [noteId, contentHash, dispatch, noteContent, workspace]);
 
   return [noteContent];
 };
@@ -98,7 +91,7 @@ export const useMermaid = ({
   noteRenderedBody,
 }: {
   themeType: "light" | "dark";
-  mermaid: Mermaid;
+  mermaid: any; //TODO fix types
   noteRenderedBody?: string;
 }) => {
   React.useEffect(() => {
@@ -117,8 +110,6 @@ export const useMermaid = ({
     // @ts-ignore
     mermaid.init();
     logger.info({ msg: "init mermaid library", themeType });
-
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [noteRenderedBody, themeType]);
 };
 

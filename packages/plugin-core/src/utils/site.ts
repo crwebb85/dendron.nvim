@@ -1,16 +1,16 @@
 import {
   assertUnreachable,
   ConfigUtils,
-  DendronPublishingConfig,
+  type DendronPublishingConfig,
   getStage,
 } from "@dendronhq/common-all";
 import { DConfig } from "@dendronhq/common-server";
 import {
-  NextjsExportConfig,
+  type NextjsExportConfig,
   NextjsExportPod,
   NextjsExportPodUtils,
   podClassEntryToPodItemV4,
-  PodItemV4,
+  type PodItemV4,
   PublishTarget,
 } from "@dendronhq/pods-core";
 import fs from "fs-extra";
@@ -49,11 +49,10 @@ export class NextJSPublishUtils {
         title:
           "Would you like to configure the export behavior or use the default behavior?",
         ignoreFocusOut: true,
-      }
+      },
     );
     let enrichedOpts:
-      | { podChoice: PodItemV4; config: NextjsExportConfig }
-      | undefined;
+      { podChoice: PodItemV4; config: NextjsExportConfig } | undefined;
     if (configPromptOut === "Use config") {
       enrichedOpts = await cmd.enrichInputs({ podChoice });
       if (enrichedOpts?.config.dest) {
@@ -69,7 +68,7 @@ export class NextJSPublishUtils {
         _.set(
           enrichedOpts.config.overrides as Partial<DendronPublishingConfig>,
           "siteUrl",
-          "localhost:3000"
+          "localhost:3000",
         );
       }
     }
@@ -89,7 +88,7 @@ export class NextJSPublishUtils {
           wsRoot,
         });
         return out;
-      }
+      },
     );
     return out;
   }
@@ -106,7 +105,7 @@ export class NextJSPublishUtils {
           nextPath,
         });
         return out;
-      }
+      },
     );
   }
 
@@ -122,7 +121,7 @@ export class NextJSPublishUtils {
           nextPath,
         });
         return out;
-      }
+      },
     );
   }
 
@@ -138,7 +137,7 @@ export class NextJSPublishUtils {
           nextPath,
         });
         return out;
-      }
+      },
     );
   }
 
@@ -150,7 +149,7 @@ export class NextJSPublishUtils {
   static async build(
     cmd: ExportPodCommand,
     podChoice: PodItemV4,
-    podConfig: NextjsExportConfig
+    podConfig: NextjsExportConfig,
   ) {
     // todo: handle override.
     await window.withProgress(
@@ -162,7 +161,7 @@ export class NextJSPublishUtils {
       async () => {
         const out = cmd.execute({ podChoice, config: podConfig, quiet: true });
         return out;
-      }
+      },
     );
   }
 
@@ -172,7 +171,7 @@ export class NextJSPublishUtils {
       {
         title: "Would you like to skip the build process?",
         ignoreFocusOut: true,
-      }
+      },
     );
     return skipBuildPromptOut === "Skip";
   }
@@ -190,7 +189,7 @@ export class NextJSPublishUtils {
           quiet: true,
         });
         return out;
-      }
+      },
     );
   }
 
@@ -207,7 +206,7 @@ export class NextJSPublishUtils {
           quiet: true,
         });
         return out;
-      }
+      },
     );
     return out;
   }
@@ -215,7 +214,7 @@ export class NextJSPublishUtils {
   static async handlePublishTarget(
     target: PublishTarget,
     nextPath: string,
-    wsRoot: string
+    wsRoot: string,
   ) {
     switch (target) {
       case PublishTarget.GITHUB: {
@@ -235,7 +234,7 @@ export class NextJSPublishUtils {
                 {
                   title: "Docs folder already exists. Remove and continue??",
                   ignoreFocusOut: true,
-                }
+                },
               );
               if (docsRemovePromptOut === "Don't remove") {
                 window.showInformationMessage("Exiting.");
@@ -246,10 +245,10 @@ export class NextJSPublishUtils {
             }
             fs.moveSync(outPath, docsPath);
             fs.ensureFileSync(path.join(docsPath, ".nojekyll"));
-          }
+          },
         );
         window.showInformationMessage(
-          `Done exporting. files available at ${docsPath}`
+          `Done exporting. files available at ${docsPath}`,
         );
         return;
       }

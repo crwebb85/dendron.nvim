@@ -1,20 +1,20 @@
 import {
   DendronError,
-  DNoteRefData,
-  DNoteRefLink,
+  type DNoteRefData,
+  type DNoteRefLink,
   getSlugger,
   isBlockAnchor,
-  NotePropsMeta,
+  type NotePropsMeta,
   NoteUtils,
   VaultUtils,
 } from "@dendronhq/common-all";
 import { refLink2Stringv2 } from "@dendronhq/engine-server";
 import _ from "lodash";
-import { Position, Range, Selection, TextEditor, window } from "vscode";
+import { Position, Range, Selection, type TextEditor, window } from "vscode";
 import { DendronClientUtilsV2 } from "../clientUtils";
 import { PickerUtilsV2 } from "../components/lookup/utils";
 import { DENDRON_COMMANDS } from "../constants";
-import { IDendronExtension } from "../dendronExtensionInterface";
+import type { IDendronExtension } from "../dendronExtensionInterface";
 import { ExtensionProvider } from "../ExtensionProvider";
 import { clipboard } from "../utils";
 import { EditorUtils } from "../utils/EditorUtils";
@@ -55,8 +55,8 @@ export class CopyNoteRefCommand extends BasicCommand<
     const text = editor.document.getText(
       new Range(
         new Position(lineEndForSelection + 1, 0),
-        new Position(lineEndForDoc, 0)
-      )
+        new Position(lineEndForDoc, 0),
+      ),
     );
     return !_.isNull(text.match(/^#+\s/m));
   }

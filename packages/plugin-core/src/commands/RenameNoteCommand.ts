@@ -1,13 +1,11 @@
-import { extractNoteChangeEntryCounts } from "@dendronhq/common-all";
 import _ from "lodash";
 import { DENDRON_COMMANDS } from "../constants";
-import { IDendronExtension } from "../dendronExtensionInterface";
-import { ProxyMetricUtils } from "../utils/ProxyMetricUtils";
+import { type IDendronExtension } from "../dendronExtensionInterface";
 import { BasicCommand } from "./base";
 import {
   MoveNoteCommand,
-  CommandOpts as MoveNoteCommandOpts,
-  CommandOutput as MoveNoteCommandOutput,
+  type CommandOpts as MoveNoteCommandOpts,
+  type CommandOutput as MoveNoteCommandOutput,
 } from "./MoveNoteCommand";
 
 type CommandOpts = MoveNoteCommandOpts;
@@ -51,49 +49,6 @@ export class RenameNoteCommand extends BasicCommand<
 
   async gatherInputs(opts: CommandOpts): Promise<CommandInput | undefined> {
     return this._moveNoteCommand.gatherInputs(this.populateCommandOpts(opts));
-  }
-
-  trackProxyMetrics({
-    noteChangeEntryCounts,
-  }: {
-    noteChangeEntryCounts: {
-      createdCount: number;
-      deletedCount: number;
-      updatedCount: number;
-    };
-  }) {
-    if (this._moveNoteCommand._proxyMetricPayload === undefined) {
-      return;
-    }
-
-    const { extra, ...props } = this._moveNoteCommand._proxyMetricPayload;
-
-    ProxyMetricUtils.trackRefactoringProxyMetric({
-      props: {
-        command: this.key,
-        ..._.omit(props, "command"),
-      },
-      extra: {
-        ...noteChangeEntryCounts,
-      },
-    });
-  }
-
-  addAnalyticsPayload(_opts: CommandOpts, out: CommandOutput) {
-    const noteChangeEntryCounts =
-      out !== undefined
-        ? { ...extractNoteChangeEntryCounts(out.changed) }
-        : {
-            createdCount: 0,
-            updatedCount: 0,
-            deletedCount: 0,
-          };
-    try {
-      this.trackProxyMetrics({ noteChangeEntryCounts });
-    } catch (error) {
-      this.L.error({ error });
-    }
-    return noteChangeEntryCounts;
   }
 
   async execute(opts: CommandOpts): Promise<CommandOutput> {

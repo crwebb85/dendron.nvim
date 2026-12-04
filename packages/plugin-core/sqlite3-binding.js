@@ -1,6 +1,3 @@
-/* eslint-disable no-multi-assign */
-/* eslint-disable import/no-dynamic-require */
-
 /**
  * This is an override for the native module binding in the sqlite3 package. It
  * is only used for webpack bundled versions of Dendron Local ext. This binding

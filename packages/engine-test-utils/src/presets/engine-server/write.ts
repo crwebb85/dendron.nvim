@@ -1,7 +1,7 @@
 import {
   CONSTANTS,
   DNodeUtils,
-  NoteChangeUpdateEntry,
+  type NoteChangeUpdateEntry,
   NoteUtils,
   SchemaUtils,
   extractNoteChangeEntriesByType,
@@ -48,7 +48,7 @@ const SCHEMAS = {
     },
     {
       preSetupHook: setupBasic,
-    }
+    },
   ),
   ADD_NEW_MODULE_NO_CHILD: new TestPresetEntryV4(
     async ({ wsRoot, vaults, engine }) => {
@@ -71,7 +71,7 @@ const SCHEMAS = {
     },
     {
       preSetupHook: setupBasic,
-    }
+    },
   ),
   ADD_NEW_MODULE: new TestPresetEntryV4(
     async ({ wsRoot, vaults, engine }) => {
@@ -98,7 +98,7 @@ const SCHEMAS = {
     },
     {
       preSetupHook: setupBasic,
-    }
+    },
   ),
 };
 
@@ -109,7 +109,7 @@ const NOTES = {
       const logger = (engine as DendronEngineClient).logger;
       const cachePath = path.join(
         vault2Path({ wsRoot, vault }),
-        CONSTANTS.DENDRON_CACHE_FILE
+        CONSTANTS.DENDRON_CACHE_FILE,
       );
       const notesCache = new NotesFileSystemCache({ cachePath, logger });
       const keySet = notesCache.getCacheEntryKeys();
@@ -156,7 +156,7 @@ const NOTES = {
       preSetupHook: async ({ vaults, wsRoot }) => {
         await NOTE_PRESETS_V4.NOTE_SIMPLE.create({ wsRoot, vault: vaults[0] });
       },
-    }
+    },
   ),
   NOTE_UPDATE_CHILDREN: new TestPresetEntryV4(
     async ({ vaults, wsRoot, engine }) => {
@@ -164,7 +164,7 @@ const NOTES = {
       const logger = (engine as DendronEngineClient).logger;
       const cachePath = path.join(
         vault2Path({ wsRoot, vault }),
-        CONSTANTS.DENDRON_CACHE_FILE
+        CONSTANTS.DENDRON_CACHE_FILE,
       );
       const notesCache = new NotesFileSystemCache({ cachePath, logger });
       const keySet = notesCache.getCacheEntryKeys();
@@ -210,7 +210,7 @@ const NOTES = {
     },
     {
       preSetupHook: setupBasic,
-    }
+    },
   ),
   NOTE_WITH_TARGET: new TestPresetEntryV4(
     async ({ vaults, wsRoot, engine }) => {
@@ -218,7 +218,7 @@ const NOTES = {
       const notesInVaultBefore = await engine.findNotesMeta({ vault });
       const betaNoteBefore = await engine.getNoteMeta("beta");
       const betaBackLinksBefore = betaNoteBefore.data!.links.filter(
-        (link) => link.type === "backlink"
+        (link) => link.type === "backlink",
       );
       const note = await NOTE_PRESETS_V4.NOTE_WITH_TARGET.create({
         wsRoot,
@@ -230,7 +230,7 @@ const NOTES = {
       const notesInVaultAfter = await engine.findNotesMeta({ vault });
       const betaNoteAfter = await engine.getNoteMeta("beta");
       const betaBackLinksAfter = betaNoteAfter.data!.links.filter(
-        (link) => link.type === "backlink"
+        (link) => link.type === "backlink",
       );
       return [
         { actual: betaNoteBefore.data?.links.length, expected: 1 },
@@ -248,7 +248,7 @@ const NOTES = {
           vault: vaults[0],
         });
       },
-    }
+    },
   ),
   UPDATE_NOTE_ADD_BACKLINK: new TestPresetEntryV4(
     async ({ vaults, engine }) => {
@@ -256,7 +256,7 @@ const NOTES = {
       const notesInVaultBefore = await engine.findNotesMeta({ vault });
       const betaNoteBefore = await engine.getNoteMeta("beta");
       const betaBackLinksBefore = betaNoteBefore.data!.links.filter(
-        (link) => link.type === "backlink"
+        (link) => link.type === "backlink",
       );
       const fooNote = (await engine.getNote("foo")).data!;
       fooNote.body = "[[beta]]";
@@ -266,7 +266,7 @@ const NOTES = {
       const notesInVaultAfter = await engine.findNotesMeta({ vault });
       const betaNoteAfter = await engine.getNoteMeta("beta");
       const betaBackLinksAfter = betaNoteAfter.data!.links.filter(
-        (link) => link.type === "backlink"
+        (link) => link.type === "backlink",
       );
       return [
         { actual: betaNoteBefore.data?.links.length, expected: 2 },
@@ -293,7 +293,7 @@ const NOTES = {
           wsRoot,
         });
       },
-    }
+    },
   ),
   UPDATE_NOTE_REMOVE_BACKLINK: new TestPresetEntryV4(
     async ({ vaults, engine }) => {
@@ -301,7 +301,7 @@ const NOTES = {
       const notesInVaultBefore = await engine.findNotesMeta({ vault });
       const betaNoteBefore = await engine.getNoteMeta("beta");
       const betaBackLinksBefore = betaNoteBefore.data!.links.filter(
-        (link) => link.type === "backlink"
+        (link) => link.type === "backlink",
       );
       const alphaNote = (await engine.getNote("alpha")).data!;
       alphaNote.body = "test";
@@ -311,7 +311,7 @@ const NOTES = {
       const notesInVaultAfter = await engine.findNotesMeta({ vault });
       const betaNoteAfter = await engine.getNoteMeta("beta");
       const betaBackLinksAfter = betaNoteAfter.data!.links.filter(
-        (link) => link.type === "backlink"
+        (link) => link.type === "backlink",
       );
       return [
         { actual: betaNoteBefore.data?.links.length, expected: 2 },
@@ -338,7 +338,7 @@ const NOTES = {
           wsRoot,
         });
       },
-    }
+    },
   ),
   UPDATE_NOTE_UPDATE_BACKLINK: new TestPresetEntryV4(
     async ({ vaults, engine }) => {
@@ -346,11 +346,11 @@ const NOTES = {
       const notesInVaultBefore = await engine.findNotesMeta({ vault });
       const betaNoteBefore = await engine.getNoteMeta("beta");
       const betaBackLinksBefore = betaNoteBefore.data!.links.filter(
-        (link) => link.type === "backlink"
+        (link) => link.type === "backlink",
       );
       const fooNoteBefore = await engine.getNoteMeta("foo");
       const fooBackLinksBefore = fooNoteBefore.data!.links.filter(
-        (link) => link.type === "backlink"
+        (link) => link.type === "backlink",
       );
       const alphaNote = (await engine.getNote("alpha")).data!;
       alphaNote.body = "[[foo]]";
@@ -360,11 +360,11 @@ const NOTES = {
       const notesInVaultAfter = await engine.findNotesMeta({ vault });
       const betaNoteAfter = await engine.getNoteMeta("beta");
       const betaBackLinksAfter = betaNoteAfter.data!.links.filter(
-        (link) => link.type === "backlink"
+        (link) => link.type === "backlink",
       );
       const fooNoteAfter = await engine.getNoteMeta("foo");
       const fooBackLinksAfter = fooNoteAfter.data!.links.filter(
-        (link) => link.type === "backlink"
+        (link) => link.type === "backlink",
       );
       return [
         { actual: betaNoteBefore.data?.links.length, expected: 2 },
@@ -395,14 +395,14 @@ const NOTES = {
           wsRoot,
         });
       },
-    }
+    },
   ),
   CUSTOM_ATT: new TestPresetEntryV4(async ({ wsRoot, vaults, engine }) => {
     const vault = vaults[0];
     const logger = (engine as DendronEngineClient).logger;
     const cachePath = path.join(
       vault2Path({ wsRoot, vault }),
-      CONSTANTS.DENDRON_CACHE_FILE
+      CONSTANTS.DENDRON_CACHE_FILE,
     );
     const notesCache = new NotesFileSystemCache({ cachePath, logger });
     const keySet = notesCache.getCacheEntryKeys();
@@ -472,7 +472,7 @@ const NOTES = {
           wsRoot,
         });
       },
-    }
+    },
   ),
   NEW_DOMAIN: new TestPresetEntryV4(async ({ vaults, engine }) => {
     const vault = vaults[0];
@@ -500,7 +500,7 @@ const NOTES = {
       },
       {
         actual: DNodeUtils.isRoot(
-          (await engine.getNoteMeta(note.parent as string)).data!
+          (await engine.getNoteMeta(note.parent as string)).data!,
         ),
         expected: true,
       },
@@ -548,7 +548,7 @@ const NOTES = {
           },
         });
       },
-    }
+    },
   ),
   MATCH_SCHEMA_UPDATE_NOTE: new TestPresetEntryV4(
     async ({ vaults, engine }) => {
@@ -608,7 +608,7 @@ const NOTES = {
           wsRoot,
         });
       },
-    }
+    },
   ),
   DOMAIN_STUB: new TestPresetEntryV4(async ({ engine, vaults, wsRoot }) => {
     const note = await NoteTestUtilsV4.createNote({
@@ -676,7 +676,7 @@ const NOTES = {
           expected: true,
         },
       ];
-    }
+    },
   ),
   CHILD_OF_DOMAIN: new TestPresetEntryV4(
     async ({ vaults, wsRoot, engine }) => {
@@ -705,7 +705,7 @@ const NOTES = {
           wsRoot,
         });
       },
-    }
+    },
   ),
   GRANDCHILD_OF_DOMAIN_AND_CHILD_IS_STUB: new TestPresetEntryV4(
     async ({ vaults, wsRoot, engine }) => {
@@ -735,7 +735,7 @@ const NOTES = {
           wsRoot,
         });
       },
-    }
+    },
   ),
   TITLE_MATCHES_TITLE_CASE: new TestPresetEntryV4(
     async ({ vaults, wsRoot, engine }) => {
@@ -787,7 +787,7 @@ const NOTES = {
           expected: "lower Upper",
         },
       ];
-    }
+    },
   ),
   TITLE_WITH_DASH: new TestPresetEntryV4(async ({ vaults, wsRoot, engine }) => {
     const vault = vaults[0];
@@ -853,7 +853,7 @@ const NOTES_MULTI = {
       },
       {
         actual: DNodeUtils.isRoot(
-          (await engine.getNoteMeta(note.parent as string)).data!
+          (await engine.getNoteMeta(note.parent as string)).data!,
         ),
         expected: true,
       },
@@ -887,12 +887,12 @@ const NOTES_MULTI = {
         },
         {
           actual: DNodeUtils.isRoot(
-            (await engine.getNoteMeta(note.parent as string)).data!
+            (await engine.getNoteMeta(note.parent as string)).data!,
           ),
           expected: true,
         },
       ];
-    }
+    },
   ),
   ID_UPDATED: new TestPresetEntryV4(
     async ({ engine }) => {
@@ -907,24 +907,24 @@ const NOTES_MULTI = {
       const newFooNote = (await engine.getNoteMeta("updatedID")).data;
       const createEntries = extractNoteChangeEntriesByType(
         changes.data!,
-        "create"
+        "create",
       );
 
       const deleteEntries = extractNoteChangeEntriesByType(
         changes.data!,
-        "delete"
+        "delete",
       );
 
       const updateEntries = extractNoteChangeEntriesByType(
         changes.data!,
-        "update"
+        "update",
       ) as NoteChangeUpdateEntry[];
 
       const updatedParent = updateEntries.find(
-        (entry) => entry.note.fname === "root"
+        (entry) => entry.note.fname === "root",
       );
       const updatedChild = updateEntries.find(
-        (entry) => entry.note.fname === "foo.ch1"
+        (entry) => entry.note.fname === "foo.ch1",
       );
       return [
         {
@@ -986,7 +986,7 @@ const NOTES_MULTI = {
     },
     {
       preSetupHook: setupBasic,
-    }
+    },
   ),
   BODY_UPDATED: new TestPresetEntryV4(
     async ({ engine }) => {
@@ -996,17 +996,17 @@ const NOTES_MULTI = {
       const changes = await engine.writeNote(fooUpdated);
       const createEntries = extractNoteChangeEntriesByType(
         changes.data!,
-        "create"
+        "create",
       );
 
       const deleteEntries = extractNoteChangeEntriesByType(
         changes.data!,
-        "delete"
+        "delete",
       );
 
       const updateEntries = extractNoteChangeEntriesByType(
         changes.data!,
-        "update"
+        "update",
       ) as NoteChangeUpdateEntry[];
 
       return [
@@ -1039,7 +1039,7 @@ const NOTES_MULTI = {
     },
     {
       preSetupHook: setupBasic,
-    }
+    },
   ),
 };
 

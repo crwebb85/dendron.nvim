@@ -1,18 +1,17 @@
 import Fuse from "fuse.js";
-import _, { ListIterator, NotVoid } from "lodash";
-import {
-  ConfigUtils,
+import type { ListIterator, NotVoid } from "lodash";
+import _ from "lodash";
+import { ConfigUtils, DNodeUtils, SchemaUtils } from ".";
+import type {
   DEngineMode,
-  DNodeUtils,
   NoteProps,
   NotePropsByIdDict,
   SchemaModuleDict,
   SchemaModuleProps,
   SchemaProps,
-  SchemaUtils,
 } from ".";
-import { NoteChangeEntry } from "./types";
-import { DVault } from "./types/DVault";
+import type { NoteChangeEntry } from "./types";
+import type { DVault } from "./types/DVault";
 import { levenshteinDistance } from "./util/stringUtil";
 
 export type NoteIndexProps = {
@@ -34,7 +33,7 @@ function createFuse<T>(
   opts: Fuse.IFuseOptions<T> & {
     preset: "schema" | "note";
   },
-  index?: Fuse.FuseIndex<T>
+  index?: Fuse.FuseIndex<T>,
 ) {
   const options: Fuse.IFuseOptions<T> = {
     shouldSort: true,
@@ -61,7 +60,7 @@ function createFuse<T>(
 export function createFuseNote(
   publishedNotes: NotePropsByIdDict | NoteProps[],
   overrideOpts?: Partial<Fuse.IFuseOptions<NoteProps>>,
-  index?: Fuse.FuseIndex<NoteProps>
+  index?: Fuse.FuseIndex<NoteProps>,
 ) {
   let notes: NoteProps[];
   if (_.isArray(publishedNotes)) notes = publishedNotes;
@@ -77,13 +76,13 @@ export function createFuseNote(
       useExtendedSearch: true,
       ...overrideOpts,
     },
-    index
+    index,
   );
 }
 
 export function createSerializedFuseNoteIndex(
   publishedNotes: NotePropsByIdDict | NoteProps[],
-  overrideOpts?: Partial<Parameters<typeof createFuse>[1]>
+  overrideOpts?: Partial<Parameters<typeof createFuse>[1]>,
 ) {
   return createFuseNote(publishedNotes, overrideOpts).getIndex().toJSON();
 }
@@ -166,7 +165,7 @@ export class FuseEngine {
       items = this.schemaIndex._docs;
     } else {
       let results = this.schemaIndex.search(
-        FuseEngine.formatQueryForFuse({ qs })
+        FuseEngine.formatQueryForFuse({ qs }),
       );
 
       results = this.filterByThreshold(results);
@@ -198,7 +197,7 @@ export class FuseEngine {
       const results = this.notesIndex.search("root");
       items = _.map(
         _.filter(results, (ent) => ent.item.fname === "root"),
-        (ent) => ent.item
+        (ent) => ent.item,
       );
       /// seearch eveyrthing
     } else if (qs === "*") {
@@ -247,7 +246,7 @@ export class FuseEngine {
 
   async replaceSchemaIndex(schemas: SchemaModuleDict) {
     this.schemaIndex.setCollection(
-      _.map(_.values(schemas), (ent) => SchemaUtils.getModuleRoot(ent))
+      _.map(_.values(schemas), (ent) => SchemaUtils.getModuleRoot(ent)),
     );
   }
 
@@ -260,7 +259,7 @@ export class FuseEngine {
         vault,
         updated,
         stub,
-      }))
+      })),
     );
   }
 
@@ -284,7 +283,7 @@ export class FuseEngine {
             break;
         }
         return;
-      })
+      }),
     );
   }
 
@@ -389,7 +388,7 @@ export class FuseEngine {
         levenshteinDist: levenshteinDistance(res.item.fname, originalQS),
       })),
       sortOrder.map((v) => v.orderBy),
-      sortOrder.map((v) => v.order)
+      sortOrder.map((v) => v.order),
     );
 
     // Pull up exact match if it exists.
@@ -437,7 +436,7 @@ export class FuseEngine {
       results = results.filter(
         (r) =>
           r.item.fname.length > queryString.length ||
-          r.item.fname.toLowerCase() === lowerCaseQueryString
+          r.item.fname.toLowerCase() === lowerCaseQueryString,
       );
     }
 

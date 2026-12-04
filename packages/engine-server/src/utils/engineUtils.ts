@@ -5,10 +5,10 @@ import {
   DendronError,
   ErrorFactory,
   ERROR_SEVERITY,
-  DendronConfig,
-  NoteProps,
-  ReducedDEngine,
-  RespV3,
+  type DendronConfig,
+  type NoteProps,
+  type ReducedDEngine,
+  type RespV3,
   VaultUtils,
 } from "@dendronhq/common-all";
 import fs from "fs-extra";
@@ -106,7 +106,7 @@ export class EngineUtils {
   }): Promise<void> {
     const maxNoteLength = Math.min(
       ConfigUtils.getWorkspace(config).maxNoteLength,
-      CONSTANTS.DENDRON_DEFAULT_MAX_NOTE_LENGTH
+      CONSTANTS.DENDRON_DEFAULT_MAX_NOTE_LENGTH,
     );
     if (note.body.length > maxNoteLength) {
       if (silent) {
@@ -116,7 +116,7 @@ export class EngineUtils {
       throw new DendronError({
         message:
           `Note "${note.fname}" in vault "${VaultUtils.getName(
-            note.vault
+            note.vault,
           )}" is longer than ${maxNoteLength} characters, some features like backlinks may not work correctly for it. ` +
           `You may increase "maxNoteLength" in "dendron.yml" to override this warning.`,
         severity: ERROR_SEVERITY.MINOR,

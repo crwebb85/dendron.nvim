@@ -1,10 +1,10 @@
 import _ from "lodash";
-import ogs from "open-graph-scraper";
 import { Selection, window } from "vscode";
 import { DENDRON_COMMANDS } from "../constants";
 import { clipboard, getOpenGraphMetadata } from "../utils";
 import { VSCodeUtils } from "../vsCodeUtils";
 import { BasicCommand } from "./base";
+import type { SuccessResult } from "open-graph-scraper/types";
 
 type CommandOpts = {
   link?: string;
@@ -27,8 +27,8 @@ export class PasteLinkCommand extends BasicCommand<CommandOpts, CommandOutput> {
   }
 
   getFormattedLinkFromOpenGraphResult(
-    result: ogs.SuccessResult["result"],
-    url: string
+    result: SuccessResult["result"],
+    url: string,
   ) {
     // Check whichever field has non falsy info
     const title = (
@@ -64,12 +64,12 @@ export class PasteLinkCommand extends BasicCommand<CommandOpts, CommandOutput> {
       if (!data.error) {
         formattedLink = this.getFormattedLinkFromOpenGraphResult(
           data.result,
-          url
+          url,
         );
       }
     } catch (err) {
       this.L.debug(
-        "Your clipboard did not contain a valid web address, or your internet connection may not be working"
+        "Your clipboard did not contain a valid web address, or your internet connection may not be working",
       );
       this.L.error({ err });
     }

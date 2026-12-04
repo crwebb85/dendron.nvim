@@ -1,13 +1,11 @@
-import { DEngineClient, DNoteLoc } from "@dendronhq/common-all";
-import { Heading } from "mdast";
-import {
+import type { DEngineClient, DNoteLoc } from "@dendronhq/common-all";
+import type {
   Literal as UnistLiteral,
   Node as UnistNode,
   Parent as UnistParent,
 } from "unist";
-export { DEngineClient };
-export { Heading };
-export { UnistNode as Node };
+export type { DEngineClient };
+export type { UnistNode as Node };
 
 export type ReplaceLinkOpts = { from: DNoteLoc; to: DNoteLoc };
 
@@ -89,12 +87,7 @@ export interface Element extends Parent {
  */
 export interface Properties {
   [PropertyName: string]:
-    | boolean
-    | number
-    | string
-    | null
-    | undefined
-    | Array<string | number>;
+    boolean | number | string | null | undefined | Array<string | number>;
 }
 
 /**

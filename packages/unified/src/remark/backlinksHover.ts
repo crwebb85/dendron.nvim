@@ -1,8 +1,8 @@
-import { HTML, Paragraph } from "mdast";
-import Unified, { Transformer } from "unified";
-import { Node, Position } from "unist";
+import type { HTML, Paragraph } from "mdast";
+import Unified, { type Transformer } from "unified";
+import type { Node, Position } from "unist";
 import visit from "unist-util-visit";
-import { VFile } from "vfile";
+import type { VFile } from "vfile";
 import { DendronASTTypes } from "../types";
 import { RemarkUtils } from "./utils";
 
@@ -37,7 +37,7 @@ export type BacklinkOpts = {
  */
 export function backlinksHover(
   this: Unified.Processor,
-  _opts?: BacklinkOpts
+  _opts?: BacklinkOpts,
 ): Transformer {
   function transformer(tree: Node, _file: VFile) {
     if (!_opts) {
@@ -68,7 +68,7 @@ export function backlinksHover(
             documentBodyStartLine = node.children[0].position?.end.line ?? 0;
           }
         }
-      }
+      },
     );
 
     // In the second visit, modify the wikilink/ref/candidate that is the
@@ -99,7 +99,7 @@ export function backlinksHover(
           node.value = lines
             .slice(
               Math.max(0, lowerLineLimit - node.position.start.line - 2), // Adjust an offset to account for the code block ``` lines
-              lines.length - 1
+              lines.length - 1,
             )
             .join("\n");
         }
@@ -109,7 +109,7 @@ export function backlinksHover(
           node.value = lines
             .slice(
               0,
-              upperLineLimit - node.position.end.line + 1 // Adjust an offset of 1 to account for the code block ``` line
+              upperLineLimit - node.position.end.line + 1, // Adjust an offset of 1 to account for the code block ``` line
             )
             .join("\n");
         }
@@ -130,7 +130,7 @@ export function backlinksHover(
 
           (node as Node).type = DendronASTTypes.HTML;
           (node as unknown as HTML).value = getHTMLToHighlightText(
-            `[[${wiklinkText}]]`
+            `[[${wiklinkText}]]`,
           );
         }
       } else if (RemarkUtils.isNoteRefV2(node)) {
@@ -150,7 +150,7 @@ export function backlinksHover(
 
           (node as Node).type = DendronASTTypes.HTML;
           (node as unknown as HTML).value = getHTMLToHighlightText(
-            `![[${noteRefText}]]`
+            `![[${noteRefText}]]`,
           );
         }
       } else if (RemarkUtils.isText(node)) {
@@ -169,16 +169,16 @@ export function backlinksHover(
 
           const candidate = contents.substring(
             _opts.location.start.column - 1,
-            _opts.location.end.column - 1
+            _opts.location.end.column - 1,
           );
           const suffix = contents.substring(
             _opts.location.end.column - 1,
-            contents.length
+            contents.length,
           );
 
           (node as Node).type = DendronASTTypes.HTML;
           (node as unknown as HTML).value = `${prefix}${getHTMLToHighlightText(
-            candidate
+            candidate,
           )}${suffix}`;
 
           return index;
@@ -237,7 +237,7 @@ export function backlinksHover(
         };
 
         node.children.push(upperBoundParagraph);
-      }
+      },
     );
   }
   return transformer;

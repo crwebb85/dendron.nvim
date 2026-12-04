@@ -1,4 +1,4 @@
-import { ConfigUtils, DendronConfig } from "@dendronhq/common-all";
+import { ConfigUtils, type DendronConfig } from "@dendronhq/common-all";
 import { DConfig, LocalConfigScope } from "@dendronhq/common-server";
 import _ from "lodash";
 import Sinon from "sinon";
@@ -60,7 +60,7 @@ function testScope(configScope: LocalConfigScope) {
           DConfig.readConfigAndApplyLocalOverrideSync(wsRoot);
         const _defaultConfig = getDefaultConfig();
         _defaultConfig.workspace.vaults = localVaults.concat(
-          defaultConfig.workspace.vaults
+          defaultConfig.workspace.vaults,
         );
         expect(config).toEqual(_defaultConfig);
       });

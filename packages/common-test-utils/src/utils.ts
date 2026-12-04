@@ -1,4 +1,4 @@
-import {
+import type {
   DEngineClient,
   DEngineInitResp,
   NotePropsByIdDict,
@@ -6,10 +6,10 @@ import {
 } from "@dendronhq/common-all";
 import assert from "assert";
 import _ from "lodash";
-import { SetupHookFunction, TestResult } from "./types";
+import type { SetupHookFunction, TestResult } from "./types";
 
-export const toPlainObject = <R>(value: unknown): R =>
-  value !== undefined ? JSON.parse(JSON.stringify(value)) : value;
+export const toPlainObject = <R>(value: unknown): R | undefined =>
+  value !== undefined ? JSON.parse(JSON.stringify(value)) : undefined;
 
 export class AssertUtils {
   static async assertInString({
@@ -63,33 +63,33 @@ export class AssertUtils {
         const foundCount = countMatches(match);
         if (foundCount != count) {
           throw Error(
-            `${match} found ${foundCount} times, expected equal to ${count} in ${body}`
+            `${match} found ${foundCount} times, expected equal to ${count} in ${body}`,
           );
         }
         return true;
-      })
+      }),
     );
     await Promise.all(
       (fewerThan || []).map(([count, match]) => {
         const foundCount = countMatches(match);
         if (foundCount >= count) {
           throw Error(
-            `${match} found ${foundCount} times, expected fewer than ${count} in ${body}`
+            `${match} found ${foundCount} times, expected fewer than ${count} in ${body}`,
           );
         }
         return true;
-      })
+      }),
     );
     await Promise.all(
       (moreThan || []).map(([count, match]) => {
         const foundCount = countMatches(match);
         if (foundCount <= count) {
           throw Error(
-            `${match} found ${foundCount} times, expected more than ${count} in ${body}`
+            `${match} found ${foundCount} times, expected more than ${count} in ${body}`,
           );
         }
         return true;
-      })
+      }),
     );
     return true;
   }
@@ -98,7 +98,7 @@ export class AssertUtils {
 export class TestPresetEntry<
   TBeforeOpts,
   TAfterOpts = any,
-  TResultsOpts = any
+  TResultsOpts = any,
 > {
   public label: string;
   public beforeTestResults: (_opts: TBeforeOpts) => Promise<any>;
@@ -144,7 +144,7 @@ export class TestPresetEntry<
 
 export async function runMochaHarness<TOpts>(results: any, opts?: TOpts) {
   return _.map(await results(opts), (ent) =>
-    assert.deepStrictEqual(ent.actual, ent.expected)
+    assert.deepStrictEqual(ent.actual, ent.expected),
   );
 }
 
@@ -164,7 +164,7 @@ export type RunEngineTestFunctionOpts = {
 } & WorkspaceOpts;
 
 export type RunEngineTestFunction = (
-  opts: RunEngineTestFunctionOpts
+  opts: RunEngineTestFunctionOpts,
 ) => Promise<any>;
 
 /**
@@ -174,15 +174,15 @@ export type RunEngineTestFunction = (
  * your current test runner
  */
 export type RunEngineTestFunctionV4<T = any, TExtra = any> = (
-  opts: RunEngineTestFunctionOpts & { extra?: TExtra }
+  opts: RunEngineTestFunctionOpts & { extra?: TExtra },
 ) => Promise<TestResult[] | void | T>;
 
 export type SetupTestFunctionV4 = (
-  opts: RunEngineTestFunctionOpts & { extra?: any }
+  opts: RunEngineTestFunctionOpts & { extra?: any },
 ) => Promise<any>;
 
 export type GenTestResults = (
-  opts: RunEngineTestFunctionOpts & { extra?: any }
+  opts: RunEngineTestFunctionOpts & { extra?: any },
 ) => Promise<TestResult[]>;
 
 export type CreateEngineFunction = (opts: WorkspaceOpts) => DEngineClient;

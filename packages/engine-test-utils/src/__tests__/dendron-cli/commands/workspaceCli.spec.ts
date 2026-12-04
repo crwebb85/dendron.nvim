@@ -1,7 +1,7 @@
 import { tmpDir, vault2Path } from "@dendronhq/common-server";
 import {
   WorkspaceCLICommand,
-  WorkspaceCLICommandOpts,
+  type WorkspaceCLICommandOpts,
   WorkspaceCommands,
 } from "@dendronhq/dendron-cli";
 import { getCachePath } from "@dendronhq/engine-server";
@@ -93,10 +93,10 @@ describe("GIVEN workspace", () => {
             Promise.all(
               vaults.map((vault) => {
                 return fs.pathExists(
-                  getCachePath(vault2Path({ wsRoot, vault }))
+                  getCachePath(vault2Path({ wsRoot, vault })),
                 );
-              })
-            )
+              }),
+            ),
           ).toBeTruthy();
           await runCmd({
             wsRoot,
@@ -107,16 +107,16 @@ describe("GIVEN workspace", () => {
             Promise.all(
               vaults.map((vault) => {
                 return !fs.pathExists(
-                  getCachePath(vault2Path({ wsRoot, vault }))
+                  getCachePath(vault2Path({ wsRoot, vault })),
                 );
-              })
-            )
+              }),
+            ),
           ).toBeTruthy();
         },
         {
           createEngine: createEngineFromServer,
           expect,
-        }
+        },
       );
     });
   });

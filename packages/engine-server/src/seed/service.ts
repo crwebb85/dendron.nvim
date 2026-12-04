@@ -3,20 +3,21 @@ import {
   CONSTANTS,
   DendronError,
   ERROR_STATUS,
-  SeedConfig,
-  SeedEntry,
+  type SeedConfig,
+  type SeedEntry,
   VaultUtils,
   WorkspaceType,
   ConfigUtils,
-  SeedVault,
+  type SeedVault,
 } from "@dendronhq/common-all";
-import { DConfig, simpleGit, writeYAML } from "@dendronhq/common-server";
+import { DConfig, writeYAML } from "@dendronhq/common-server";
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
 import { WorkspaceService, WorkspaceUtils } from "../workspace";
 import { SeedRegistry } from "./registry";
 import { SeedUtils } from "./utils";
+import { simpleGit } from "simple-git";
 
 export enum SeedInitMode {
   CREATE_WORKSPACE = "create_workspace",
@@ -56,9 +57,9 @@ export class SeedService {
   }
 
   protected async getSeedOrErrorFromId(
-    id: string
+    id: string,
   ): Promise<SeedConfig | DendronError> {
-    const maybeSeed = await this.registry.info({ id });
+    const maybeSeed = this.registry.info({ id });
     if (!maybeSeed) {
       return DendronError.createFromStatus({
         status: ERROR_STATUS.DOES_NOT_EXIST,

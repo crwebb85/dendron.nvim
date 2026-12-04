@@ -2,7 +2,7 @@ import {
   ConfigUtils,
   ErrorUtils,
   VaultUtils,
-  WorkspaceOpts,
+  type WorkspaceOpts,
 } from "@dendronhq/common-all";
 import {
   BackupService,
@@ -12,7 +12,10 @@ import {
 } from "@dendronhq/common-server";
 import { DoctorActionsEnum } from "@dendronhq/engine-server";
 import { AssertUtils, NoteTestUtilsV4 } from "@dendronhq/common-test-utils";
-import { DoctorCLICommand, DoctorCLICommandOpts } from "@dendronhq/dendron-cli";
+import {
+  DoctorCLICommand,
+  type DoctorCLICommandOpts,
+} from "@dendronhq/dendron-cli";
 import path from "path";
 import fs from "fs-extra";
 import { createEngineFromServer, runEngineTestV5 } from "../../../engine";
@@ -163,7 +166,7 @@ describe("h1 to h2", () => {
             const fpath = path.join(
               wsRoot,
               vault.fsPath,
-              `${nm.toLowerCase()}.md`
+              `${nm.toLowerCase()}.md`,
             );
             const resp = file2Note(fpath, vault);
             if (ErrorUtils.isErrorResp(resp)) {
@@ -175,16 +178,16 @@ describe("h1 to h2", () => {
               await AssertUtils.assertInString({
                 body: note.body,
                 match: [`## ${nm} Header`],
-              })
+              }),
             ).toBeTruthy();
-          })
+          }),
         );
       },
       {
         createEngine: createEngineFromServer,
         expect,
         preSetupHook: setupBasic,
-      }
+      },
     );
   });
 
@@ -216,7 +219,7 @@ describe("h1 to h2", () => {
           await AssertUtils.assertInString({
             body: noteFoo.body,
             match: [`## Foo Header`],
-          })
+          }),
         ).toBeTruthy();
 
         // bar.md should be untouched.
@@ -231,14 +234,14 @@ describe("h1 to h2", () => {
           await AssertUtils.assertInString({
             body: note.body,
             match: [`# Bar Header`],
-          })
+          }),
         ).toBeTruthy();
       },
       {
         createEngine: createEngineFromServer,
         expect,
         preSetupHook: setupBasic,
-      }
+      },
     );
   });
 
@@ -258,7 +261,7 @@ describe("h1 to h2", () => {
             const fpath = path.join(
               wsRoot,
               vault.fsPath,
-              `${nm.toLowerCase()}.md`
+              `${nm.toLowerCase()}.md`,
             );
             const resp = file2Note(fpath, vault);
             if (ErrorUtils.isErrorResp(resp)) {
@@ -270,16 +273,16 @@ describe("h1 to h2", () => {
               await AssertUtils.assertInString({
                 body: note.body,
                 nomatch: [`## ${nm} Header`],
-              })
+              }),
             ).toBeTruthy();
-          })
+          }),
         );
       },
       {
         createEngine: createEngineFromServer,
         expect,
         preSetupHook: setupBasic,
-      }
+      },
     );
   });
 });
@@ -301,7 +304,7 @@ describe("H1_TO_TITLE", () => {
             const fpath = path.join(
               wsRoot,
               vault.fsPath,
-              `${nm.toLowerCase()}.md`
+              `${nm.toLowerCase()}.md`,
             );
             const resp = file2Note(fpath, vault);
             if (ErrorUtils.isErrorResp(resp)) {
@@ -310,14 +313,14 @@ describe("H1_TO_TITLE", () => {
             const note = resp.data;
             expect(note).toMatchSnapshot();
             expect(note.title).toEqual(`${nm} Header`);
-          })
+          }),
         );
       },
       {
         createEngine: createEngineFromServer,
         expect,
         preSetupHook: setupBasic,
-      }
+      },
     );
   });
 
@@ -359,7 +362,7 @@ describe("H1_TO_TITLE", () => {
         createEngine: createEngineFromServer,
         expect,
         preSetupHook: setupBasic,
-      }
+      },
     );
   });
 });
@@ -376,12 +379,12 @@ describe("CREATE_MISSING_LINKED_NOTES", () => {
           action,
         });
         const fileExists = await fs.pathExists(
-          path.join(wsRoot, vault.fsPath, "fake.link.md")
+          path.join(wsRoot, vault.fsPath, "fake.link.md"),
         );
         expect(fileExists).toBeTruthy();
 
         const shouldNotExist = !(await fs.pathExists(
-          path.join(wsRoot, vault.fsPath, "fake.link2.md")
+          path.join(wsRoot, vault.fsPath, "fake.link2.md"),
         ));
         expect(shouldNotExist).toBeTruthy();
       },
@@ -389,7 +392,7 @@ describe("CREATE_MISSING_LINKED_NOTES", () => {
         createEngine: createEngineFromServer,
         expect,
         preSetupHook: setupWithWikilink,
-      }
+      },
     );
   });
 
@@ -403,7 +406,7 @@ describe("CREATE_MISSING_LINKED_NOTES", () => {
           action,
         });
         const fileExists = await fs.pathExists(
-          path.join(wsRoot, vault.fsPath, "foo.bar.md")
+          path.join(wsRoot, vault.fsPath, "foo.bar.md"),
         );
         expect(fileExists).toBeTruthy();
       },
@@ -412,7 +415,7 @@ describe("CREATE_MISSING_LINKED_NOTES", () => {
         expect,
         vaults: [{ fsPath: "vault1" }],
         preSetupHook: setupSingleWithWikilink,
-      }
+      },
     );
   });
 
@@ -433,7 +436,7 @@ describe("CREATE_MISSING_LINKED_NOTES", () => {
           action,
         });
         const fileExists = await fs.pathExists(
-          path.join(wsRoot, vault.fsPath, "fake.link.md")
+          path.join(wsRoot, vault.fsPath, "fake.link.md"),
         );
         expect(fileExists).toBeFalsy();
       },
@@ -441,7 +444,7 @@ describe("CREATE_MISSING_LINKED_NOTES", () => {
         createEngine: createEngineFromServer,
         expect,
         preSetupHook: setupWithWikilink,
-      }
+      },
     );
   });
 
@@ -456,7 +459,7 @@ describe("CREATE_MISSING_LINKED_NOTES", () => {
           dryRun: true,
         });
         const fileExists = await fs.pathExists(
-          path.join(wsRoot, vault.fsPath, "fake.link.md")
+          path.join(wsRoot, vault.fsPath, "fake.link.md"),
         );
         expect(fileExists).toBeFalsy();
       },
@@ -464,7 +467,7 @@ describe("CREATE_MISSING_LINKED_NOTES", () => {
         createEngine: createEngineFromServer,
         expect,
         preSetupHook: setupWithWikilink,
-      }
+      },
     );
   });
 
@@ -486,7 +489,7 @@ describe("CREATE_MISSING_LINKED_NOTES", () => {
           dryRun: true,
         });
         const fileExists = await fs.pathExists(
-          path.join(wsRoot, vault.fsPath, "fake.link.md")
+          path.join(wsRoot, vault.fsPath, "fake.link.md"),
         );
         expect(fileExists).toBeFalsy();
       },
@@ -494,7 +497,7 @@ describe("CREATE_MISSING_LINKED_NOTES", () => {
         createEngine: createEngineFromServer,
         expect,
         preSetupHook: setupWithWikilink,
-      }
+      },
     );
   });
 
@@ -510,7 +513,7 @@ describe("CREATE_MISSING_LINKED_NOTES", () => {
         const fileNames = ["foo.bar.md", "foo.baz.md"];
         _.forEach(fileNames, async (fileName) => {
           const fileExists = await fs.pathExists(
-            path.join(wsRoot, vault.fsPath, fileName)
+            path.join(wsRoot, vault.fsPath, fileName),
           );
           expect(fileExists).toBeTruthy();
         });
@@ -519,7 +522,7 @@ describe("CREATE_MISSING_LINKED_NOTES", () => {
         createEngine: createEngineFromServer,
         expect,
         preSetupHook: setupWithAliasedWikilink,
-      }
+      },
     );
   });
 
@@ -540,11 +543,11 @@ describe("CREATE_MISSING_LINKED_NOTES", () => {
           action,
         });
         const fileExists = await fs.pathExists(
-          path.join(wsRoot, vault.fsPath, "foo.bar.md")
+          path.join(wsRoot, vault.fsPath, "foo.bar.md"),
         );
         expect(fileExists).toBeTruthy();
         const fileDoesntExist = await fs.pathExists(
-          path.join(wsRoot, vault.fsPath, "foo.baz.md")
+          path.join(wsRoot, vault.fsPath, "foo.baz.md"),
         );
         expect(fileDoesntExist).toBeTruthy();
       },
@@ -552,7 +555,7 @@ describe("CREATE_MISSING_LINKED_NOTES", () => {
         createEngine: createEngineFromServer,
         expect,
         preSetupHook: setupWithAliasedWikilink,
-      }
+      },
     );
   });
 
@@ -567,11 +570,11 @@ describe("CREATE_MISSING_LINKED_NOTES", () => {
           action,
         });
         const fileExistsVault1 = await fs.pathExists(
-          path.join(wsRoot, vault1.fsPath, "fake.link.md")
+          path.join(wsRoot, vault1.fsPath, "fake.link.md"),
         );
         expect(fileExistsVault1).toBeTruthy();
         const fileExistsVault2 = await fs.pathExists(
-          path.join(wsRoot, vault2.fsPath, "fake.md")
+          path.join(wsRoot, vault2.fsPath, "fake.md"),
         );
         expect(fileExistsVault2).toBeTruthy();
       },
@@ -579,7 +582,7 @@ describe("CREATE_MISSING_LINKED_NOTES", () => {
         createEngine: createEngineFromServer,
         expect,
         preSetupHook: setupMultiWithWikilink,
-      }
+      },
     );
   });
 
@@ -594,13 +597,13 @@ describe("CREATE_MISSING_LINKED_NOTES", () => {
           action,
         });
         const fileExistsVault1 = await fs.pathExists(
-          path.join(wsRoot, vault1.fsPath, "bar.md")
+          path.join(wsRoot, vault1.fsPath, "bar.md"),
         );
         expect(fileExistsVault1).toBeFalsy();
         const fileNames = ["bar.md", "baz.md", "qaaaz.md"];
         _.forEach(fileNames, async (fileName) => {
           const fileExistsVault2 = await fs.pathExists(
-            path.join(wsRoot, vault2.fsPath, fileName)
+            path.join(wsRoot, vault2.fsPath, fileName),
           );
           expect(fileExistsVault2).toBeTruthy();
         });
@@ -609,7 +612,7 @@ describe("CREATE_MISSING_LINKED_NOTES", () => {
         createEngine: createEngineFromServer,
         expect,
         preSetupHook: setupWithXVaultWikilink,
-      }
+      },
     );
   });
 
@@ -641,20 +644,20 @@ describe("CREATE_MISSING_LINKED_NOTES", () => {
           action,
         });
         const fileExistsVault1 = await fs.pathExists(
-          path.join(wsRoot, vault1.fsPath, "bar.md")
+          path.join(wsRoot, vault1.fsPath, "bar.md"),
         );
         expect(fileExistsVault1).toBeFalsy();
         const fileNames = ["bar.md", "baz.md", "qaaaz.md"];
         _.forEach(fileNames, async (fileName) => {
           const fileExistsVault2 = await fs.pathExists(
-            path.join(wsRoot, vault2.fsPath, fileName)
+            path.join(wsRoot, vault2.fsPath, fileName),
           );
           expect(fileExistsVault2).toBeTruthy();
         });
         const fileNames2 = ["bar2.md", "baz2.md", "qaaaz2.md"];
         _.forEach(fileNames2, async (fileName) => {
           const fileExistsVault2 = await fs.pathExists(
-            path.join(wsRoot, vault2.fsPath, fileName)
+            path.join(wsRoot, vault2.fsPath, fileName),
           );
           expect(fileExistsVault2).toBeFalsy();
         });
@@ -663,7 +666,7 @@ describe("CREATE_MISSING_LINKED_NOTES", () => {
         createEngine: createEngineFromServer,
         expect,
         preSetupHook: setupWithXVaultWikilink,
-      }
+      },
     );
   });
 
@@ -677,12 +680,12 @@ describe("CREATE_MISSING_LINKED_NOTES", () => {
           action,
         });
         const userTag = await fs.pathExists(
-          path.join(wsRoot, vault.fsPath, "user.nostrum.md")
+          path.join(wsRoot, vault.fsPath, "user.nostrum.md"),
         );
         expect(userTag).toBeTruthy();
 
         const hashTag = await fs.pathExists(
-          path.join(wsRoot, vault.fsPath, "tags.reiciendis.md")
+          path.join(wsRoot, vault.fsPath, "tags.reiciendis.md"),
         );
         expect(hashTag).toBeTruthy();
       },
@@ -691,7 +694,7 @@ describe("CREATE_MISSING_LINKED_NOTES", () => {
         expect,
         vaults: [{ fsPath: "vault1" }],
         preSetupHook: setupWithTags,
-      }
+      },
     );
   });
 
@@ -706,12 +709,12 @@ describe("CREATE_MISSING_LINKED_NOTES", () => {
             action,
           });
           const userTag = await fs.pathExists(
-            path.join(wsRoot, vault.fsPath, "user.nostrum.md")
+            path.join(wsRoot, vault.fsPath, "user.nostrum.md"),
           );
           expect(userTag).toBeFalsy();
 
           const hashtag = await fs.pathExists(
-            path.join(wsRoot, vault.fsPath, "tags.reiciendis.md")
+            path.join(wsRoot, vault.fsPath, "tags.reiciendis.md"),
           );
           expect(hashtag).toBeFalsy();
         },
@@ -725,7 +728,7 @@ describe("CREATE_MISSING_LINKED_NOTES", () => {
             config.workspace!.enableUserTags = false;
             return config;
           },
-        }
+        },
       );
     });
   });
@@ -761,7 +764,7 @@ describe("FIND_BROKEN_LINKS", () => {
           createEngine: createEngineFromServer,
           expect,
           preSetupHook: setupMultiWithWikilink,
-        }
+        },
       );
     });
   });
@@ -798,7 +801,7 @@ describe("GIVEN fixRemoteVaults", () => {
           },
           {
             expect,
-          }
+          },
         );
       });
     });
@@ -824,7 +827,7 @@ describe("GIVEN fixRemoteVaults", () => {
           });
           expect(vaultAfter?.remote).toBeFalsy();
         },
-        { expect }
+        { expect },
       );
     });
   });
@@ -850,7 +853,7 @@ describe("GIVEN fixRemoteVaults", () => {
           });
           expect(vaultAfter?.remote).toBeFalsy();
         },
-        { expect }
+        { expect },
       );
     });
   });
@@ -875,7 +878,7 @@ describe("GIVEN addMissingDefaultConfigs", () => {
           const rawConfig = DConfig.getRaw(wsRoot);
           const defaultConfig = ConfigUtils.genDefaultConfig();
           expect(rawConfig.workspace?.workspaceVaultSyncMode).toEqual(
-            defaultConfig.workspace.workspaceVaultSyncMode
+            defaultConfig.workspace.workspaceVaultSyncMode,
           );
         },
         {
@@ -885,7 +888,7 @@ describe("GIVEN addMissingDefaultConfigs", () => {
             delete config.workspace.workspaceVaultSyncMode;
             return config;
           },
-        }
+        },
       );
     });
   });
@@ -896,7 +899,7 @@ describe("GIVEN addMissingDefaultConfigs", () => {
         async ({ wsRoot, engine }) => {
           const rawConfigBefore = DConfig.getRaw(wsRoot);
           expect(
-            rawConfigBefore.workspace?.workspaceVaultSyncMode
+            rawConfigBefore.workspace?.workspaceVaultSyncMode,
           ).toBeTruthy();
           const out = await runDoctor({
             wsRoot,
@@ -919,7 +922,7 @@ describe("GIVEN addMissingDefaultConfigs", () => {
         },
         {
           expect,
-        }
+        },
       );
     });
   });
@@ -951,7 +954,7 @@ describe("GIVEN removeDeprecatedConfigs", () => {
             config.dev = { enableWebUI: true };
             return config;
           },
-        }
+        },
       );
     });
   });
@@ -983,7 +986,7 @@ describe("GIVEN removeDeprecatedConfigs", () => {
         },
         {
           expect,
-        }
+        },
       );
     });
   });
@@ -1007,7 +1010,7 @@ describe("GIVEN fixInvalidFilenames", () => {
         {
           preSetupHook: setupWithInvalidFilename,
           expect,
-        }
+        },
       );
     });
   });

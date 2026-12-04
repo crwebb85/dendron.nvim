@@ -1,4 +1,4 @@
-import { DVault, VaultUtils } from "@dendronhq/common-all";
+import { type DVault, VaultUtils } from "@dendronhq/common-all";
 import { ExtensionProvider } from "./ExtensionProvider";
 
 /**

@@ -1,23 +1,23 @@
 import {
-  DVault,
-  EngineEventEmitter,
+  type DVault,
+  type EngineEventEmitter,
   genUUID,
-  IDataStore,
-  IFileStore,
-  INoteStore,
-  ReducedDEngine,
+  type IDataStore,
+  type IFileStore,
+  type INoteStore,
+  type ReducedDEngine,
   NoteMetadataStore,
-  NoteProps,
-  NotePropsMeta,
+  type NoteProps,
+  type NotePropsMeta,
   NoteStore,
   NoteUtils,
 } from "@dendronhq/common-all";
 import { container, Lifecycle } from "tsyringe";
-import { ILookupProvider } from "../../commands/lookup/ILookupProvider";
+import type { ILookupProvider } from "../../commands/lookup/ILookupProvider";
 import { NoteLookupProvider } from "../../commands/lookup/NoteLookupProvider";
 import { DendronEngineV3Web } from "../../engine/DendronEngineV3Web";
 import { VSCodeFileStore } from "../../engine/store/VSCodeFileStore";
-import { ITreeViewConfig } from "../../../views/common/treeview/ITreeViewConfig";
+import type { ITreeViewConfig } from "../../../views/common/treeview/ITreeViewConfig";
 import { TreeViewDummyConfig } from "../../../views/common/treeview/TreeViewDummyConfig";
 
 import _ from "lodash";
@@ -52,7 +52,7 @@ export async function setupTestEngineContainer() {
     {
       useClass: DendronEngineV3Web,
     },
-    { lifecycle: Lifecycle.Singleton }
+    { lifecycle: Lifecycle.Singleton },
   );
 
   container.register<IFileStore>("IFileStore", {
@@ -64,7 +64,7 @@ export async function setupTestEngineContainer() {
     {
       useClass: NoteMetadataStore,
     },
-    { lifecycle: Lifecycle.Singleton }
+    { lifecycle: Lifecycle.Singleton },
   );
 
   container.register("wsRoot", { useValue: wsRoot });
@@ -132,7 +132,7 @@ async function setupHierarchyForLookupTests(vaults: DVault[], wsRoot: URI) {
   return Promise.all(
     fnames.map((fname) => {
       return createNote({ ...opts, fname });
-    })
+    }),
   );
 }
 

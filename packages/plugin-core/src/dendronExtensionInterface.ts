@@ -1,21 +1,22 @@
 import {
   DefaultMap,
-  DWorkspaceV2,
-  WorkspaceSettings,
+  type DWorkspaceV2,
+  type WorkspaceSettings,
   WorkspaceType,
 } from "@dendronhq/common-all";
-import { execa, IWorkspaceService } from "@dendronhq/engine-server";
-import vscode, { CommentController } from "vscode";
-import { ILookupControllerV3Factory } from "./components/lookup/LookupControllerV3Interface";
-import {
+import type { IWorkspaceService } from "@dendronhq/engine-server";
+import vscode, { type CommentController } from "vscode";
+import type { ILookupControllerV3Factory } from "./components/lookup/LookupControllerV3Interface";
+import type {
   INoteLookupProviderFactory,
   ISchemaLookupProviderFactory,
 } from "./components/lookup/LookupProviderV3Interface";
 import { FileWatcher } from "./fileWatcher";
-import { IEngineAPIService } from "./services/EngineAPIServiceInterface";
-import { NoteTraitService } from "./services/NoteTraitService";
-import { ISchemaSyncService } from "./services/SchemaSyncServiceInterface";
-import { IWSUtilsV2 } from "./WSUtilsV2Interface";
+import type { IEngineAPIService } from "./services/EngineAPIServiceInterface";
+import type { NoteTraitService } from "./services/NoteTraitService";
+import type { ISchemaSyncService } from "./services/SchemaSyncServiceInterface";
+import type { IWSUtilsV2 } from "./WSUtilsV2Interface";
+import type { ResultPromise } from "execa";
 
 export type DendronWorkspaceSettings = Partial<{
   "dendron.dailyJournalDomain": string;
@@ -58,7 +59,7 @@ export interface IDendronExtension {
   /**
    * If set, the server sub process that spawned the engine
    */
-  serverProcess?: execa.ExecaChildProcess<string>;
+  serverProcess?: ResultPromise;
   context: vscode.ExtensionContext;
   serverWatcher?: vscode.FileSystemWatcher;
   fileWatcher?: FileWatcher;
@@ -129,7 +130,7 @@ export interface IDendronExtension {
    * There is no need to read the configuration from the extension, it doesn't depend on the extension itself.
    */
   getWorkspaceConfig(
-    section?: string | undefined
+    section?: string | undefined,
   ): vscode.WorkspaceConfiguration;
 
   /**

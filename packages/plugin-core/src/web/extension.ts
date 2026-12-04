@@ -1,11 +1,10 @@
 import "reflect-metadata"; // This needs to be the topmost import for tsyringe to work
 
-import { TreeViewItemLabelTypeEnum, VSCodeEvents } from "@dendronhq/common-all";
+import { TreeViewItemLabelTypeEnum } from "@dendronhq/common-all";
 import { container } from "tsyringe";
 import * as vscode from "vscode";
 import { NoteLookupAutoCompleteCommand } from "../commands/common/NoteLookupAutoCompleteCommand";
 import { DENDRON_COMMANDS } from "../constants";
-import { ITelemetryClient } from "../telemetry/common/ITelemetryClient";
 import { NativeTreeView } from "../views/common/treeview/NativeTreeView";
 import { CopyNoteURLCmd } from "./commands/CopyNoteURLCmd";
 import { NoteLookupCmd } from "./commands/NoteLookupCmd";
@@ -24,13 +23,11 @@ export async function activate(context: vscode.ExtensionContext) {
     setupCommands(context);
 
     setupViews(context);
-
-    reportActivationTelemetry();
   } catch (error) {
     // TODO: properly detect if we're in a Dendron workspace or not (instead of
     // relying on getWSRoot throwing).
     vscode.window.showErrorMessage(
-      `Something went wrong during initialization.`
+      `Something went wrong during initialization.`,
     );
   }
 
@@ -50,11 +47,11 @@ async function setupCommands(context: vscode.ExtensionContext) {
     context.subscriptions.push(
       vscode.commands.registerCommand(key, async (_args: any) => {
         await noteLookupCmd.run();
-      })
+      }),
     );
 
   const noteLookupAutoCompleteCommand = container.resolve(
-    NoteLookupAutoCompleteCommand
+    NoteLookupAutoCompleteCommand,
   );
 
   const noteLookupAutoCompleteCommandKey =
@@ -63,7 +60,7 @@ async function setupCommands(context: vscode.ExtensionContext) {
     context.subscriptions.push(
       vscode.commands.registerCommand(noteLookupAutoCompleteCommandKey, () => {
         noteLookupAutoCompleteCommand.run();
-      })
+      }),
     );
 
   const togglePreviewCmd = container.resolve(TogglePreviewCmd);
@@ -75,8 +72,8 @@ async function setupCommands(context: vscode.ExtensionContext) {
         togglePreviewCmdKey,
         async (_args: any) => {
           await togglePreviewCmd.run();
-        }
-      )
+        },
+      ),
     );
 
   if (!existingCommands.includes(CopyNoteURLCmd.key)) {
@@ -85,8 +82,8 @@ async function setupCommands(context: vscode.ExtensionContext) {
         CopyNoteURLCmd.key,
         async (_args: any) => {
           await container.resolve(CopyNoteURLCmd).run();
-        }
-      )
+        },
+      ),
     );
   }
   if (!existingCommands.includes(DENDRON_COMMANDS.TREEVIEW_CREATE_NOTE.key)) {
@@ -95,8 +92,8 @@ async function setupCommands(context: vscode.ExtensionContext) {
         DENDRON_COMMANDS.TREEVIEW_CREATE_NOTE.key,
         async (_args: any) => {
           await container.resolve(NoteLookupCmd).run();
-        }
-      )
+        },
+      ),
     );
   }
   /**
@@ -109,8 +106,8 @@ async function setupCommands(context: vscode.ExtensionContext) {
         DENDRON_COMMANDS.TREEVIEW_GOTO_NOTE.key,
         async (_args: any) => {
           await container.resolve(NoteLookupCmd).run();
-        }
-      )
+        },
+      ),
     );
   }
 }
@@ -132,7 +129,7 @@ async function setupTreeView(context: vscode.ExtensionContext) {
       treeView.updateLabelType({
         labelType: TreeViewItemLabelTypeEnum.title,
       });
-    }
+    },
   );
 
   vscode.commands.registerCommand(
@@ -141,21 +138,12 @@ async function setupTreeView(context: vscode.ExtensionContext) {
       treeView.updateLabelType({
         labelType: TreeViewItemLabelTypeEnum.filename,
       });
-    }
+    },
   );
   vscode.commands.registerCommand(
     DENDRON_COMMANDS.TREEVIEW_EXPAND_STUB.key,
     async (id: string) => {
       await treeView.expandTreeItem(id);
-    }
+    },
   );
-}
-
-async function reportActivationTelemetry() {
-  const telemetryClient =
-    container.resolve<ITelemetryClient>("ITelemetryClient");
-
-  await telemetryClient.identify();
-  // TODO: Add workspace properties later.
-  await telemetryClient.track(VSCodeEvents.InitializeWorkspace);
 }

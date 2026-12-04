@@ -1,5 +1,5 @@
 import { ExtensionProvider } from "../ExtensionProvider";
-import { PreviewProxy } from "../components/views/PreviewProxy";
+import type { PreviewProxy } from "../components/views/PreviewProxy";
 import { DENDRON_COMMANDS } from "../constants";
 import { BasicCommand } from "./base";
 

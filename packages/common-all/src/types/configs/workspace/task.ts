@@ -1,7 +1,10 @@
 import _ from "lodash";
-import { LookupSelectionType, LookupSelectionTypeEnum } from "../../lookup";
-import { NoteProps, NotePropsMeta } from "../../foundation";
-import { JournalConfig } from "./journal";
+import {
+  type LookupSelectionType,
+  LookupSelectionTypeEnum,
+} from "../../lookup";
+import type { NoteProps, NotePropsMeta } from "../../foundation";
+import type { JournalConfig } from "./journal";
 import { NoteAddBehaviorEnum } from "./types";
 
 /**
@@ -70,7 +73,7 @@ export type TaskNoteProps = {
 
 export class TaskNoteUtils {
   static isTaskNote(
-    note: NotePropsMeta
+    note: NotePropsMeta,
   ): note is NotePropsMeta & TaskNoteProps {
     for (const prop of TASK_NOTE_PROP_KEYS) {
       if (note.custom !== undefined && note.custom[prop] !== undefined)
@@ -81,7 +84,7 @@ export class TaskNoteUtils {
 
   static genDefaultTaskNoteProps(
     note: NoteProps,
-    config: TaskConfig
+    config: TaskConfig,
   ): TaskNoteProps {
     const props: TaskNoteProps = {
       custom: {

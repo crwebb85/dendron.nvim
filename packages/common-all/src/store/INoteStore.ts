@@ -1,4 +1,4 @@
-import {
+import type {
   Disposable,
   DNoteLoc,
   NoteProps,
@@ -7,7 +7,7 @@ import {
   WriteNoteMetaOpts,
   WriteNoteOpts,
 } from "../types";
-import { FindNoteOpts } from "../types/FindNoteOpts";
+import type { FindNoteOpts } from "../types/FindNoteOpts";
 
 /**
  * Interface responsible for interacting with NoteProps storage layer

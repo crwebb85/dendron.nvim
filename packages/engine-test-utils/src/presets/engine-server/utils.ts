@@ -1,9 +1,9 @@
-import { NoteProps, SchemaUtils } from "@dendronhq/common-all";
+import { type NoteProps, SchemaUtils } from "@dendronhq/common-all";
 import {
   CreateNoteFactory,
   NOTE_PRESETS_V4,
   NoteTestUtilsV4,
-  PreSetupHookFunction,
+  type PreSetupHookFunction,
   SCHEMA_PRESETS_V4,
 } from "@dendronhq/common-test-utils";
 import _ from "lodash";
@@ -118,7 +118,7 @@ export const setupJournals: PreSetupHookFunction = async ({
         vault,
         fname,
       });
-    })
+    }),
   );
 };
 
@@ -203,7 +203,7 @@ export const setupNoteRefRecursive: PreSetupHookFunction = async ({
     vault,
     fname: "foo.one",
     body: ["# Foo.One", `![[foo.two]]`, `Regular wikilink: [[foo.two]]`].join(
-      "\n"
+      "\n",
     ),
     wsRoot,
     props: {
@@ -227,7 +227,7 @@ export const setupNoteRefRecursive: PreSetupHookFunction = async ({
  *    gch
  * */
 export const setupSchemaWithDiamondGrandchildren: PreSetupHookFunction = async (
-  opts
+  opts,
 ) => {
   await setupBasic(opts);
   const { wsRoot, vaults } = opts;
@@ -341,7 +341,7 @@ export const setupSchemaWithDiamondAndParentNamespace: PreSetupHookFunction =
 
     const withDiamond = path.join(
       resolvePath(vault1.fsPath, wsRoot),
-      "withDiamond.schema.yml"
+      "withDiamond.schema.yml",
     );
     fs.writeFileSync(
       withDiamond,
@@ -363,7 +363,7 @@ schemas:
       - gch
   - id: gch
     template: template.test
-`
+`,
     );
 
     await NoteTestUtilsV4.createNote({
@@ -379,7 +379,7 @@ schemas:
  *
  * */
 export const setupSchemaWithIncludeOfDiamond: PreSetupHookFunction = async (
-  opts
+  opts,
 ) => {
   await setupBasic(opts);
   const { wsRoot, vaults } = opts;
@@ -387,7 +387,7 @@ export const setupSchemaWithIncludeOfDiamond: PreSetupHookFunction = async (
 
   const withDiamond = path.join(
     resolvePath(vault1.fsPath, wsRoot),
-    "withDiamond.schema.yml"
+    "withDiamond.schema.yml",
   );
   fs.writeFileSync(
     withDiamond,
@@ -408,12 +408,12 @@ schemas:
       - gch
   - id: gch
     template: template.test
-`
+`,
   );
 
   const includesDiamondPath = path.join(
     resolvePath(vault1.fsPath, wsRoot),
-    "includesDiamond.schema.yml"
+    "includesDiamond.schema.yml",
   );
   fs.writeFileSync(
     includesDiamondPath,
@@ -436,7 +436,7 @@ schemas:
   - id: a-ch2
     children:
       - withDiamond.gch
-`
+`,
   );
 
   await NoteTestUtilsV4.createNote({
@@ -456,7 +456,7 @@ export const setupSchemaWithExpansion: PreSetupHookFunction = async (opts) => {
 
   const withExpansion = path.join(
     resolvePath(vault1.fsPath, wsRoot),
-    "withExpansion.schema.yml"
+    "withExpansion.schema.yml",
   );
   fs.writeFileSync(
     withExpansion,
@@ -475,12 +475,12 @@ schemas:
     id: proj
   - <<: *projects
     id: op
-`
+`,
   );
 
   const inlineSchemaPath = path.join(
     resolvePath(vault1.fsPath, wsRoot),
-    "includesExpansion.schema.yml"
+    "includesExpansion.schema.yml",
   );
   fs.writeFileSync(
     inlineSchemaPath,
@@ -496,7 +496,7 @@ schemas:
     namespace: true
     children:
       - withExpansion.proj
-`
+`,
   );
 
   await NoteTestUtilsV4.createNote({
@@ -514,7 +514,7 @@ export const setupInlineSchema: PreSetupHookFunction = async (opts) => {
 
   const inlineSchemaPath = path.join(
     resolvePath(vault1.fsPath, wsRoot),
-    "inlined.schema.yml"
+    "inlined.schema.yml",
   );
   fs.writeFileSync(
     inlineSchemaPath,
@@ -553,7 +553,7 @@ schemas:
         template: templates.untyped
   - id: plain_schema_child
     template: templates.example
-`
+`,
   );
 
   await NoteTestUtilsV4.createNote({

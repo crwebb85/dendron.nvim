@@ -1,5 +1,5 @@
 import {
-  DNodePropsQuickInputV2,
+  type DNodePropsQuickInputV2,
   LookupNoteTypeEnum,
   LookupSelectionTypeEnum,
 } from "@dendronhq/common-all";
@@ -19,15 +19,15 @@ import {
   TaskBtn,
   VaultSelectButton,
 } from "../../../../../src/components/lookup/buttons";
-import { ILookupViewModel } from "../../../../../src/components/lookup/LookupViewModel";
+import type { ILookupViewModel } from "../../../../../src/components/lookup/LookupViewModel";
 import { LookupV3QuickPickView } from "../../../../../src/components/views/LookupV3QuickPickView";
 import { TwoWayBinding } from "../../../../utils/TwoWayBinding";
 import {
-  ButtonType,
+  type ButtonType,
   DendronBtn,
 } from "../../../../components/lookup/ButtonTypes";
 import {
-  DendronQuickPickerV2,
+  type DendronQuickPickerV2,
   VaultSelectionMode,
 } from "../../../../components/lookup/types";
 import { expect } from "../../../testUtilsv2";
@@ -63,16 +63,16 @@ describe(`GIVEN a LookupV3QuickPick`, () => {
 
   const viewModel: ILookupViewModel = {
     selectionState: new TwoWayBinding<LookupSelectionTypeEnum>(
-      LookupSelectionTypeEnum.none
+      LookupSelectionTypeEnum.none,
     ),
     vaultSelectionMode: new TwoWayBinding<VaultSelectionMode>(
-      VaultSelectionMode.auto
+      VaultSelectionMode.auto,
     ),
     isMultiSelectEnabled: new TwoWayBinding<boolean>(false),
     isCopyNoteLinkEnabled: new TwoWayBinding<boolean>(false),
     isApplyDirectChildFilter: new TwoWayBinding<boolean>(false),
     nameModifierMode: new TwoWayBinding<LookupNoteTypeEnum>(
-      LookupNoteTypeEnum.none
+      LookupNoteTypeEnum.none,
     ),
     isSplitHorizontally: new TwoWayBinding<boolean>(false),
   };
@@ -214,10 +214,10 @@ describe(`GIVEN a LookupV3QuickPick`, () => {
     it(`THEN journal button checked and scratch and task buttons unchecked`, () => {
       viewModel.nameModifierMode.value = LookupNoteTypeEnum.journal;
       expect(
-        isButtonPressed(LookupNoteTypeEnum.journal, qp.buttons)
+        isButtonPressed(LookupNoteTypeEnum.journal, qp.buttons),
       ).toBeTruthy();
       expect(
-        isButtonPressed(LookupNoteTypeEnum.scratch, qp.buttons)
+        isButtonPressed(LookupNoteTypeEnum.scratch, qp.buttons),
       ).toBeFalsy();
       expect(isButtonPressed(LookupNoteTypeEnum.task, qp.buttons)).toBeFalsy();
     });
@@ -227,10 +227,10 @@ describe(`GIVEN a LookupV3QuickPick`, () => {
     it(`THEN scratch button checked and journal and task buttons unchecked`, () => {
       viewModel.nameModifierMode.value = LookupNoteTypeEnum.scratch;
       expect(
-        isButtonPressed(LookupNoteTypeEnum.journal, qp.buttons)
+        isButtonPressed(LookupNoteTypeEnum.journal, qp.buttons),
       ).toBeFalsy();
       expect(
-        isButtonPressed(LookupNoteTypeEnum.scratch, qp.buttons)
+        isButtonPressed(LookupNoteTypeEnum.scratch, qp.buttons),
       ).toBeTruthy();
       expect(isButtonPressed(LookupNoteTypeEnum.task, qp.buttons)).toBeFalsy();
     });
@@ -240,10 +240,10 @@ describe(`GIVEN a LookupV3QuickPick`, () => {
     it(`THEN task button checked and journal and scratch buttons unchecked`, () => {
       viewModel.nameModifierMode.value = LookupNoteTypeEnum.task;
       expect(
-        isButtonPressed(LookupNoteTypeEnum.journal, qp.buttons)
+        isButtonPressed(LookupNoteTypeEnum.journal, qp.buttons),
       ).toBeFalsy();
       expect(
-        isButtonPressed(LookupNoteTypeEnum.scratch, qp.buttons)
+        isButtonPressed(LookupNoteTypeEnum.scratch, qp.buttons),
       ).toBeFalsy();
       expect(isButtonPressed(LookupNoteTypeEnum.task, qp.buttons)).toBeTruthy();
     });
@@ -253,10 +253,10 @@ describe(`GIVEN a LookupV3QuickPick`, () => {
     it(`THEN journal, scratch, task buttons all unchecked`, () => {
       viewModel.nameModifierMode.value = LookupNoteTypeEnum.none;
       expect(
-        isButtonPressed(LookupNoteTypeEnum.journal, qp.buttons)
+        isButtonPressed(LookupNoteTypeEnum.journal, qp.buttons),
       ).toBeFalsy();
       expect(
-        isButtonPressed(LookupNoteTypeEnum.scratch, qp.buttons)
+        isButtonPressed(LookupNoteTypeEnum.scratch, qp.buttons),
       ).toBeFalsy();
       expect(isButtonPressed(LookupNoteTypeEnum.task, qp.buttons)).toBeFalsy();
     });

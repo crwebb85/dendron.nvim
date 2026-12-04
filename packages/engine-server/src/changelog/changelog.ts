@@ -1,7 +1,7 @@
-import { asyncLoopOneAtATime, DEngineClient } from "@dendronhq/common-all";
+import { asyncLoopOneAtATime, type DEngineClient } from "@dendronhq/common-all";
 import { DConfig } from "@dendronhq/common-server";
 import * as Diff2Html from "diff2html";
-import execa from "execa";
+import { execa } from "execa";
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
@@ -34,7 +34,7 @@ async function getLastCommit(wsRoot: string) {
   const { stdout } = await execa(
     "git",
     [`log`, `--pretty=format:'%h'`, `-n`, `1`],
-    { cwd: wsRoot }
+    { cwd: wsRoot },
   );
   // use slice as there are quotes around the commit hash
   return stdout.slice(1, -1);
@@ -63,7 +63,7 @@ async function canShowDiff(opts: {
       } else {
         return false;
       }
-    })
+    }),
   );
   return canPublishChecks.includes(true);
 }
@@ -98,7 +98,7 @@ export async function generateChangelog(engine: DEngineClient) {
         engine,
         commitHash,
       });
-    })
+    }),
   );
   fs.writeJSONSync(changesPath, { commits: changes });
 }
@@ -144,11 +144,11 @@ async function getChanges(opts: { commitHash: string; engine: DEngineClient }) {
       const { stdout } = await execa(
         "git",
         ["show", commitHash, "--", change.fname],
-        { cwd: wsRoot, shell: true }
+        { cwd: wsRoot, shell: true },
       );
       change.diff = Diff2Html.html(stdout);
       return Diff2Html.html(stdout);
-    })
+    }),
   );
 
   // get date of last commit
@@ -158,7 +158,7 @@ async function getChanges(opts: { commitHash: string; engine: DEngineClient }) {
     {
       cwd: wsRoot,
       shell: true,
-    }
+    },
   );
   const date = stdOut2.split(/\s+/).slice(1, 5);
   const day = date[0];

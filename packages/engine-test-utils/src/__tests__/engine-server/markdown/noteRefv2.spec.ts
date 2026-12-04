@@ -1,16 +1,16 @@
 import {
   ConfigUtils,
   DendronASTDest,
-  DendronConfig,
+  type DendronConfig,
   NoteDictsUtils,
-  NoteProps,
+  type NoteProps,
   ProcFlavor,
-  WorkspaceOpts,
+  type WorkspaceOpts,
 } from "@dendronhq/common-all";
 import {
   AssertUtils,
   NoteTestUtilsV4,
-  PreSetupHookFunction,
+  type PreSetupHookFunction,
   TestPresetEntryV4,
 } from "@dendronhq/common-test-utils";
 import { DConfig } from "@dendronhq/common-server";
@@ -27,7 +27,7 @@ import {
   generateVerifyFunction,
   processNote,
   processTextV2,
-  ProcTests,
+  type ProcTests,
 } from "./utils";
 import { getOpts, runTestCases } from "./v5/utils";
 
@@ -41,7 +41,7 @@ function runAllTests(opts: {
   const _describe = opts["only"] ? describe["only"] : describe;
   _describe(name, () => {
     test.each(
-      testCases.map((ent) => [`${ent.dest}: ${ent.name}`, ent.testCase])
+      testCases.map((ent) => [`${ent.dest}: ${ent.name}`, ent.testCase]),
       // @ts-ignore
     )("%p", async (_key, testCase: TestPresetEntryV4) => {
       await runEngineTestV5(testCase.testFunc, {
@@ -55,11 +55,11 @@ function runAllTests(opts: {
 export const modifyNote = async (
   opts: WorkspaceOpts,
   fname: string,
-  cb: (note: NoteProps) => NoteProps
+  cb: (note: NoteProps) => NoteProps,
 ) => {
   await NoteTestUtilsV4.modifyNoteByPath(
     { wsRoot: opts.wsRoot, vault: opts.vaults[0], fname },
-    cb
+    cb,
   );
 };
 
@@ -130,7 +130,7 @@ describe("noteRefV2", () => {
             },
           },
           preSetupHook: preSetupHookForHeaders,
-        })
+        }),
       );
     });
 
@@ -161,7 +161,7 @@ describe("noteRefV2", () => {
             },
           },
           preSetupHook: preSetupHookForHeaders,
-        })
+        }),
       );
     });
 
@@ -192,7 +192,7 @@ describe("noteRefV2", () => {
             },
           },
           preSetupHook: preSetupHookForHeaders,
-        })
+        }),
       );
     });
   });
@@ -243,7 +243,7 @@ describe("noteRefV2", () => {
             },
           },
           preSetupHook: preSetupHookForHeaders,
-        })
+        }),
       );
     });
 
@@ -280,7 +280,7 @@ describe("noteRefV2", () => {
               return note;
             });
           },
-        })
+        }),
       );
     });
 
@@ -322,7 +322,7 @@ describe("noteRefV2", () => {
               return note;
             });
           },
-        })
+        }),
       );
     });
   });
@@ -365,13 +365,13 @@ describe("noteRefV2", () => {
                 const { resp } = extra;
                 await checkVFile(
                   resp,
-                  "the '^end' anchor cannot be used as the starting anchor"
+                  "the '^end' anchor cannot be used as the starting anchor",
                 );
               },
             },
           },
           preSetupHook: preSetupHookForHeaders,
-        })
+        }),
       );
     });
 
@@ -397,7 +397,7 @@ describe("noteRefV2", () => {
           },
           preSetupHook: preSetupHookForHeaders,
           parsingDependenciesByFname: ["foo"],
-        })
+        }),
       );
     });
 
@@ -440,7 +440,7 @@ describe("noteRefV2", () => {
             });
           },
           parsingDependenciesByFname: ["foo"],
-        })
+        }),
       );
     });
   });
@@ -459,7 +459,7 @@ describe("noteRefV2", () => {
           noteToRender,
           engine,
           config,
-          vaults
+          vaults,
         );
         NoteDictsUtils.add(noteToRender, noteCacheForRenderDict);
         const proc2 = MDUtilsV5.procRemarkFull({
@@ -482,7 +482,7 @@ describe("noteRefV2", () => {
             await AssertUtils.assertInString({
               body: resp.contents,
               match: [linkWithNoExtension],
-            })
+            }),
           ).toBeTruthy();
         },
         [DendronASTDest.MD_REGULAR]: async ({ extra }) => {
@@ -503,7 +503,7 @@ describe("noteRefV2", () => {
           expect(resp).toMatchSnapshot();
           await checkVFile(
             resp,
-            `<a href="foo" class="portal-arrow">Go to text <span class="right-arrow">`
+            `<a href="foo" class="portal-arrow">Go to text <span class="right-arrow">`,
           );
           return [];
         },
@@ -556,7 +556,7 @@ describe("noteRefV2", () => {
             await AssertUtils.assertInString({
               body: resp.toString(),
               match: ["![[foo#header2]]"],
-            })
+            }),
           ).toBeTruthy();
         },
         ...generateVerifyFunction({
@@ -675,7 +675,7 @@ describe("noteRefV2", () => {
                 [2, "task2"],
                 [1, "task1"],
               ],
-            })
+            }),
           ).toBeTruthy();
         },
         [DendronASTDest.HTML]: async ({ extra }) => {
@@ -687,7 +687,7 @@ describe("noteRefV2", () => {
                 [2, "task2"],
                 [1, "task1"],
               ],
-            })
+            }),
           ).toBeTruthy();
         },
       },
@@ -714,7 +714,7 @@ describe("noteRefV2", () => {
             await AssertUtils.assertInString({
               body: resp.toString(),
               match: ["badheader not found"],
-            })
+            }),
           ).toBeTruthy();
         },
         [DendronASTDest.MD_DENDRON]: async ({ extra }) => {
@@ -723,7 +723,7 @@ describe("noteRefV2", () => {
             await AssertUtils.assertInString({
               body: resp.toString(),
               match: ["![[foo#badheader]]"],
-            })
+            }),
           ).toBeTruthy();
         },
         ...generateVerifyFunction({
@@ -754,7 +754,7 @@ describe("noteRefV2", () => {
             await AssertUtils.assertInString({
               body: resp.toString(),
               match: ["badheader not found"],
-            })
+            }),
           ).toBeTruthy();
         },
         [DendronASTDest.MD_DENDRON]: async ({ extra }) => {
@@ -763,7 +763,7 @@ describe("noteRefV2", () => {
             await AssertUtils.assertInString({
               body: resp.toString(),
               match: ["![[foo#header1:#badheader]]"],
-            })
+            }),
           ).toBeTruthy();
         },
         ...generateVerifyFunction({
@@ -794,7 +794,7 @@ describe("noteRefV2", () => {
             await AssertUtils.assertInString({
               body: resp.toString(),
               match: ["[[foo#header2,1]]"],
-            })
+            }),
           ).toBeTruthy();
         },
         [DendronASTDest.MD_REGULAR]: async ({ extra }) => {
@@ -804,7 +804,7 @@ describe("noteRefV2", () => {
               body: resp.toString(),
               match: ["task2"],
               nomatch: ["Header2", "task1"],
-            })
+            }),
           ).toBeTruthy();
         },
         ...generateVerifyFunction({
@@ -854,7 +854,7 @@ describe("noteRefV2", () => {
             await AssertUtils.assertInString({
               body: resp.toString(),
               match: ["# header", "![[target#head-1:#head-2]]"],
-            })
+            }),
           ).toBeTruthy();
         },
         [DendronASTDest.MD_REGULAR]: async ({ extra }) => {
@@ -864,7 +864,7 @@ describe("noteRefV2", () => {
               body: resp.toString(),
               match: ["content 1.1"],
               nomatch: ["head 2"],
-            })
+            }),
           ).toBeTruthy();
         },
         ...generateVerifyFunction({
@@ -914,7 +914,7 @@ describe("noteRefV2", () => {
             await AssertUtils.assertInString({
               body: resp.toString(),
               match: ["# header", "![[target#head-1:#*]]"],
-            })
+            }),
           ).toBeTruthy();
         },
         [DendronASTDest.MD_REGULAR]: async ({ extra }) => {
@@ -924,7 +924,7 @@ describe("noteRefV2", () => {
               body: resp.toString(),
               match: ["content 1"],
               nomatch: ["head 1.1"],
-            })
+            }),
           ).toBeTruthy();
         },
         ...generateVerifyFunction({
@@ -945,15 +945,15 @@ describe("noteRefV2", () => {
           noteToRender,
           engine,
           config,
-          vaults
+          vaults,
         );
         NoteDictsUtils.add(
           (await engine.getNote("foo.one-id")).data!,
-          noteCacheForRenderDict
+          noteCacheForRenderDict,
         );
         NoteDictsUtils.add(
           (await engine.getNote("foo.two")).data!,
-          noteCacheForRenderDict
+          noteCacheForRenderDict,
         );
         const resp = await MDUtilsV5.procRemarkFull({
           noteToRender,
@@ -973,7 +973,7 @@ describe("noteRefV2", () => {
             await AssertUtils.assertInString({
               body: resp.contents,
               match: [linkWithNoExtension],
-            })
+            }),
           ).toBeTruthy();
         },
         [DendronASTDest.MD_REGULAR]: async ({ extra }) => {
@@ -1025,18 +1025,18 @@ describe("noteRefV2", () => {
           noteToRender,
           engine,
           config,
-          vaults
+          vaults,
         );
         NoteDictsUtils.add(noteToRender, noteCacheForRenderDict);
         NoteDictsUtils.add(
           (await engine.findNotes({ fname: "journal", vault: vaults[0] }))[0],
-          noteCacheForRenderDict
+          noteCacheForRenderDict,
         );
         NoteDictsUtils.add(
           (
             await engine.findNotes({ fname: "journal.2020", vault: vaults[0] })
           )[0],
-          noteCacheForRenderDict
+          noteCacheForRenderDict,
         );
         NoteDictsUtils.add(
           (
@@ -1045,7 +1045,7 @@ describe("noteRefV2", () => {
               vault: vaults[0],
             })
           )[0],
-          noteCacheForRenderDict
+          noteCacheForRenderDict,
         );
         NoteDictsUtils.add(
           (
@@ -1054,7 +1054,7 @@ describe("noteRefV2", () => {
               vault: vaults[0],
             })
           )[0],
-          noteCacheForRenderDict
+          noteCacheForRenderDict,
         );
         NoteDictsUtils.add(
           (
@@ -1063,7 +1063,7 @@ describe("noteRefV2", () => {
               vault: vaults[0],
             })
           )[0],
-          noteCacheForRenderDict
+          noteCacheForRenderDict,
         );
         NoteDictsUtils.add(
           (
@@ -1072,7 +1072,7 @@ describe("noteRefV2", () => {
               vault: vaults[0],
             })
           )[0],
-          noteCacheForRenderDict
+          noteCacheForRenderDict,
         );
         NoteDictsUtils.add(
           (
@@ -1081,7 +1081,7 @@ describe("noteRefV2", () => {
               vault: vaults[0],
             })
           )[0],
-          noteCacheForRenderDict
+          noteCacheForRenderDict,
         );
         NoteDictsUtils.add(
           (
@@ -1090,7 +1090,7 @@ describe("noteRefV2", () => {
               vault: vaults[0],
             })
           )[0],
-          noteCacheForRenderDict
+          noteCacheForRenderDict,
         );
         const resp = await MDUtilsV5.procRemarkFull({
           noteToRender,
@@ -1121,7 +1121,7 @@ describe("noteRefV2", () => {
             await AssertUtils.assertInString({
               body: resp.contents,
               match: [note.body],
-            })
+            }),
           ).toBeTruthy();
         },
         [DendronASTDest.MD_REGULAR]: async ({ extra, engine }) => {
@@ -1149,7 +1149,7 @@ describe("noteRefV2", () => {
           note,
           engine,
           config,
-          vaults
+          vaults,
         );
         const resp = await MDUtilsV5.procRemarkFull({
           noteToRender: note,
@@ -1170,7 +1170,7 @@ describe("noteRefV2", () => {
             await AssertUtils.assertInString({
               body: resp.contents,
               match: [note.body],
-            })
+            }),
           ).toBeTruthy();
         },
         [DendronASTDest.MD_REGULAR]: async ({ extra }) => {
@@ -1181,7 +1181,7 @@ describe("noteRefV2", () => {
             await AssertUtils.assertInString({
               body: resp.contents,
               match: ["two content"],
-            })
+            }),
           ).toBeTruthy();
         },
         [DendronASTDest.HTML]: async ({ extra }) => {
@@ -1191,7 +1191,7 @@ describe("noteRefV2", () => {
             await AssertUtils.assertInString({
               body: resp.contents,
               match: ["two content"],
-            })
+            }),
           ).toBeTruthy();
         },
       },
@@ -1225,7 +1225,7 @@ describe("noteRefV2", () => {
           noteToRender,
           engine,
           config,
-          vaults
+          vaults,
         );
         const resp = await MDUtilsV5.procRemarkFull({
           noteToRender,
@@ -1246,7 +1246,7 @@ describe("noteRefV2", () => {
             await AssertUtils.assertInString({
               body: resp.contents,
               match: [note.body],
-            })
+            }),
           ).toBeTruthy();
         },
         [DendronASTDest.HTML]: async ({ extra }) => {
@@ -1257,7 +1257,7 @@ describe("noteRefV2", () => {
             await AssertUtils.assertInString({
               body: resp.contents,
               nomatch: ['href="bar.md"'],
-            })
+            }),
           ).toBeTruthy();
         },
       },
@@ -1268,7 +1268,7 @@ describe("noteRefV2", () => {
             ConfigUtils.setPublishProp(config, "siteHierarchies", ["foo"]);
             return config;
           },
-          { wsRoot }
+          { wsRoot },
         );
         await NoteTestUtilsV4.createNote({
           fname: "foo",
@@ -1418,13 +1418,13 @@ describe("noteRefV2", () => {
           await checkVFile(
             resp,
             "Reprehenderit doloribus.",
-            "Sint minus fuga omnis non."
+            "Sint minus fuga omnis non.",
           );
           await checkNotInVFile(
             resp,
             "Sapiente sed accusamus eum.",
             "Ullam optio est quia.",
-            "Soluta ex qui."
+            "Soluta ex qui.",
           );
         },
       },
@@ -1465,13 +1465,13 @@ describe("noteRefV2", () => {
           await checkVFile(
             resp,
             "Reprehenderit doloribus.",
-            "Sint minus fuga omnis non."
+            "Sint minus fuga omnis non.",
           );
           await checkNotInVFile(
             resp,
             "Sapiente sed accusamus eum.",
             "Ullam optio est quia.",
-            "Soluta ex qui."
+            "Soluta ex qui.",
           );
         },
       },
@@ -1513,13 +1513,13 @@ describe("noteRefV2", () => {
           await checkVFile(
             resp,
             "Reprehenderit doloribus.",
-            "Sint minus fuga omnis non."
+            "Sint minus fuga omnis non.",
           );
           await checkNotInVFile(
             resp,
             "Sapiente sed accusamus eum.",
             "Ullam optio est quia.",
-            "Soluta ex qui."
+            "Soluta ex qui.",
           );
         },
       },
@@ -1559,7 +1559,7 @@ describe("noteRefV2", () => {
             resp,
             "Sapiente sed accusamus eum.",
             "Ullam optio est quia.",
-            "Sint minus fuga omnis non."
+            "Sint minus fuga omnis non.",
           );
         },
       },
@@ -1602,7 +1602,7 @@ describe("noteRefV2", () => {
             "Ullam optio est quia.",
             "Laborum libero quia ducimus.",
             "Iure neque alias dolorem.",
-            "Sint minus fuga omnis non."
+            "Sint minus fuga omnis non.",
           );
         },
       },
@@ -1644,7 +1644,7 @@ describe("noteRefV2", () => {
             "Reprehenderit doloribus.",
             "Laborum libero quia ducimus.",
             "Iure neque alias dolorem.",
-            "Sint minus fuga omnis non."
+            "Sint minus fuga omnis non.",
           );
         },
       },
@@ -1688,7 +1688,7 @@ describe("noteRefV2", () => {
             "Ullam optio est quia.",
             "Laborum libero quia ducimus.",
             "Iure neque alias dolorem.",
-            "Sint minus fuga omnis non."
+            "Sint minus fuga omnis non.",
           );
         },
       },
@@ -1730,7 +1730,7 @@ describe("noteRefV2", () => {
             resp,
             "Sapiente sed accusamus eum.",
             "Ullam optio est quia.",
-            "Reprehenderit doloribus."
+            "Reprehenderit doloribus.",
           );
         },
       },
@@ -1771,12 +1771,12 @@ describe("noteRefV2", () => {
             resp,
             "Ullam optio est quia.",
             "Reprehenderit doloribus.",
-            "Sint minus fuga omnis non."
+            "Sint minus fuga omnis non.",
           );
           await checkNotInVFile(
             resp,
             "Sapiente sed accusamus eum.",
-            "Iure neque alias dolorem."
+            "Iure neque alias dolorem.",
           );
         },
       },
@@ -1819,12 +1819,12 @@ describe("noteRefV2", () => {
             "Sapiente sed accusamus eum.",
             "Ullam optio est quia.",
             "Reprehenderit doloribus.",
-            "Sint minus fuga omnis non."
+            "Sint minus fuga omnis non.",
           );
           await checkNotInVFile(
             resp,
             "Aut id architecto quia.",
-            "Iure neque alias dolorem."
+            "Iure neque alias dolorem.",
           );
         },
       },
@@ -1868,12 +1868,12 @@ describe("noteRefV2", () => {
             "Ullam optio est quia.",
             "Reprehenderit doloribus.",
             "Sapiente sed accusamus eum.",
-            "Sint minus fuga omnis non."
+            "Sint minus fuga omnis non.",
           );
           await checkNotInVFile(
             resp,
             "Aut id architecto quia.",
-            "Iure neque alias dolorem."
+            "Iure neque alias dolorem.",
           );
         },
       },
@@ -1916,12 +1916,12 @@ describe("noteRefV2", () => {
           await checkVFile(
             resp,
             "Sapiente sed accusamus eum.",
-            "Ullam optio est quia."
+            "Ullam optio est quia.",
           );
           await checkNotInVFile(
             resp,
             "Laborum libero quia ducimus.",
-            "Iure neque alias dolorem."
+            "Iure neque alias dolorem.",
           );
         },
       },
@@ -1964,7 +1964,7 @@ describe("noteRefV2", () => {
             "Aut id architecto quia.",
             "Ullam optio est quia.",
             "Sint minus fuga omnis non.",
-            "Iure neque alias dolorem."
+            "Iure neque alias dolorem.",
           );
         },
       },
@@ -2007,7 +2007,7 @@ describe("noteRefV2", () => {
             "Aut id architecto quia.",
             "Ullam optio est quia.",
             "Sint minus fuga omnis non.",
-            "Iure neque alias dolorem."
+            "Iure neque alias dolorem.",
           );
         },
       },
@@ -2055,12 +2055,12 @@ describe("noteRefV2", () => {
             "Ullam optio est quia.",
             "Reprehenderit doloribus.",
             "Aut id architecto quia.",
-            "Sapiente sed accusamus eum."
+            "Sapiente sed accusamus eum.",
           );
           checkNotInVFile(
             resp,
             "Iure neque alias dolorem.",
-            "Sint minus fuga omnis non."
+            "Sint minus fuga omnis non.",
           );
         },
       },
@@ -2108,12 +2108,12 @@ describe("noteRefV2", () => {
             "Ullam optio est quia.",
             "Reprehenderit doloribus.",
             "Aut id architecto quia.",
-            "Sapiente sed accusamus eum."
+            "Sapiente sed accusamus eum.",
           );
           checkNotInVFile(
             resp,
             "Iure neque alias dolorem.",
-            "Sint minus fuga omnis non."
+            "Sint minus fuga omnis non.",
           );
         },
       },
@@ -2157,12 +2157,12 @@ describe("noteRefV2", () => {
             "Ullam optio est quia.",
             "Reprehenderit doloribus.",
             "Sapiente sed accusamus eum.",
-            "Sint minus fuga omnis non."
+            "Sint minus fuga omnis non.",
           );
           await checkNotInVFile(
             resp,
             "Aut id architecto quia.",
-            "Iure neque alias dolorem."
+            "Iure neque alias dolorem.",
           );
         },
       },
@@ -2208,13 +2208,13 @@ describe("noteRefV2", () => {
             "Ullam optio est quia.",
             "Reprehenderit doloribus.",
             "Sapiente sed accusamus eum.",
-            "Sint minus fuga omnis non."
+            "Sint minus fuga omnis non.",
           );
           await checkNotInVFile(
             resp,
             "Maxime aut modi.",
             "Aut id architecto quia.",
-            "Iure neque alias dolorem."
+            "Iure neque alias dolorem.",
           );
         },
       },
@@ -2256,12 +2256,12 @@ describe("noteRefV2", () => {
             resp,
             "start",
             "Sapiente sed accusamus eum.",
-            "Sint minus fuga omnis non."
+            "Sint minus fuga omnis non.",
           );
           await checkNotInVFile(
             resp,
             "Aut id architecto quia.",
-            "Iure neque alias dolorem."
+            "Iure neque alias dolorem.",
           );
         },
       },
@@ -2303,12 +2303,12 @@ describe("noteRefV2", () => {
           await checkVFile(
             resp,
             "Sapiente sed accusamus eum.",
-            "Sint minus fuga omnis non."
+            "Sint minus fuga omnis non.",
           );
           await checkNotInVFile(
             resp,
             "Aut id architecto quia.",
-            "Iure neque alias dolorem."
+            "Iure neque alias dolorem.",
           );
         },
       },
@@ -2355,12 +2355,12 @@ describe("noteRefV2", () => {
             "Laborum",
             "libero",
             "Ullam",
-            "optio"
+            "optio",
           );
           await checkNotInVFile(
             resp,
             "Minima expedita vero.",
-            "Iure neque alias dolorem."
+            "Iure neque alias dolorem.",
           );
         },
       },
@@ -2408,12 +2408,12 @@ describe("noteRefV2", () => {
             "Laborum",
             "libero",
             "Ullam",
-            "optio"
+            "optio",
           );
           await checkNotInVFile(
             resp,
             "Minima expedita vero.",
-            "Iure neque alias dolorem."
+            "Iure neque alias dolorem.",
           );
         },
       },
@@ -2462,12 +2462,12 @@ describe("noteRefV2", () => {
             "Laborum",
             "libero",
             "Ullam",
-            "optio"
+            "optio",
           );
           await checkNotInVFile(
             resp,
             "Minima expedita vero.",
-            "Iure neque alias dolorem."
+            "Iure neque alias dolorem.",
           );
         },
       },
@@ -2520,11 +2520,11 @@ describe("noteRefV2", () => {
           await checkVFile(
             resp,
             "Id et velit ducimus quo ut.",
-            "Et porro minus facilis qui."
+            "Et porro minus facilis qui.",
           );
           await checkNotInVFile(
             resp,
-            "In eos et aperiam hic necessitatibus aperiam."
+            "In eos et aperiam hic necessitatibus aperiam.",
           );
         },
       },
@@ -2584,7 +2584,7 @@ describe("noteRefV2", () => {
         preSetupHook: async (opts) => {
           await ENGINE_HOOKS.setupBasic({ ...opts, extra: { idv2: true } });
         },
-      })
+      }),
     );
   });
 
@@ -2611,7 +2611,7 @@ describe("noteRefV2", () => {
               expect(resp).toMatchSnapshot();
               await checkString(
                 resp.contents,
-                '<iframe class="noteref-iframe" src="/some-prefix/refs/bar---0"'
+                '<iframe class="noteref-iframe" src="/some-prefix/refs/bar---0"',
               );
             },
           },
@@ -2623,7 +2623,7 @@ describe("noteRefV2", () => {
               ConfigUtils.setPublishProp(
                 config,
                 "assetsPrefix",
-                "/some-prefix"
+                "/some-prefix",
               );
               config.dev = {
                 ...config.dev,
@@ -2631,10 +2631,10 @@ describe("noteRefV2", () => {
               };
               return config;
             },
-            { wsRoot: opts.wsRoot }
+            { wsRoot: opts.wsRoot },
           );
         },
-      })
+      }),
     );
   });
 
@@ -2664,12 +2664,12 @@ describe("noteRefV2", () => {
                 // should have id for link
                 `<a href="alpha-id"`,
                 // html quoted
-                `<p><a href="bar">bar</a></p>`
+                `<p><a href="bar">bar</a></p>`,
               );
               await checkNotInString(
                 resp.contents,
                 // should not have title
-                `Alpha<h1>`
+                `Alpha<h1>`,
               );
             },
             [ProcFlavor.PREVIEW]: ProcFlavor.REGULAR,
@@ -2678,7 +2678,7 @@ describe("noteRefV2", () => {
               expect(resp).toMatchSnapshot();
               await checkString(
                 resp.contents,
-                `<iframe class="noteref-iframe" src="/refs/alpha-id---0"`
+                `<iframe class="noteref-iframe" src="/refs/alpha-id---0"`,
               );
             },
           },
@@ -2701,10 +2701,10 @@ describe("noteRefV2", () => {
               };
               return config;
             },
-            { wsRoot: opts.wsRoot }
+            { wsRoot: opts.wsRoot },
           );
         },
-      })
+      }),
     );
   });
 });

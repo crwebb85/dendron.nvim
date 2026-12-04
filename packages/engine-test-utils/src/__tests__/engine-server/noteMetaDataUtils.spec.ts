@@ -1,10 +1,15 @@
-import { DLink, NoteProps, NoteUtils, RespV3 } from "@dendronhq/common-all";
+import {
+  type DLink,
+  type NoteProps,
+  NoteUtils,
+  type RespV3,
+} from "@dendronhq/common-all";
 import {
   NoteTestUtilsV4,
-  SetupHookFunction,
+  type SetupHookFunction,
 } from "@dendronhq/common-test-utils";
 import {
-  NotemetadataExtractScalarProps,
+  type NotemetadataExtractScalarProps,
   NoteMetadataUtils,
 } from "@dendronhq/engine-server";
 import { runEngineTestV5 } from "../../engine";
@@ -53,9 +58,9 @@ describe("extract scalar", () => {
           expect(extract({ note, key: `a${_type}`, strictNullChecks })).toEqual(
             {
               data: undefined,
-            }
+            },
           );
-        }
+        },
       );
     });
 
@@ -71,9 +76,9 @@ describe("extract scalar", () => {
             required: true,
           }).error;
           expect(
-            checkString(error?.message || "", "is wrong type")
+            checkString(error?.message || "", "is wrong type"),
           ).toBeTruthy();
-        }
+        },
       );
     });
   });
@@ -95,7 +100,7 @@ describe("extract scalar", () => {
         expect(extract({ note, key: `a${_type}` })).toEqual({
           data: note[`a${_type}` as keyof NoteProps],
         });
-      }
+      },
     );
   });
 });
@@ -114,7 +119,7 @@ describe("WHEN extracting links", () => {
             filters: ["gamma"],
           });
         },
-        { expect, preSetupHook }
+        { expect, preSetupHook },
       );
     });
     test("THEN extract one link", () => {
@@ -186,7 +191,7 @@ describe("when extracting tags", () => {
           filters,
         });
       },
-      { expect, preSetupHook }
+      { expect, preSetupHook },
     );
     return links;
   };
@@ -201,7 +206,7 @@ describe("when extracting tags", () => {
           filters,
         });
       },
-      { expect, preSetupHook }
+      { expect, preSetupHook },
     );
     // @ts-ignore
     return resp;
@@ -226,7 +231,7 @@ describe("when extracting tags", () => {
 
     test("THEN show error", () => {
       expect(resp.error!.message).toEqual(
-        "singleTag field has multiple values. note: foo, tags: #alpha, #beta"
+        "singleTag field has multiple values. note: foo, tags: #alpha, #beta",
       );
     });
   });

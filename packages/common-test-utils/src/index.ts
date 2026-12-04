@@ -1,16 +1,16 @@
 import {
   DNodeUtils,
-  DVault,
-  NoteOpts,
-  NoteProps,
-  NotePropsByIdDict,
+  type DVault,
+  type NoteOpts,
+  type NoteProps,
+  type NotePropsByIdDict,
   NoteUtils,
-  SchemaModuleOpts,
-  SchemaModuleProps,
-  SchemaProps,
+  type SchemaModuleOpts,
+  type SchemaModuleProps,
+  type SchemaProps,
   SchemaUtils,
-  WorkspaceOpts,
-  WorkspaceVault,
+  type WorkspaceOpts,
+  type WorkspaceVault,
 } from "@dendronhq/common-all";
 import {
   note2File,
@@ -23,7 +23,7 @@ import {
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
-import { PreSetupHookFunctionV4 } from "./types";
+import type { PreSetupHookFunctionV4 } from "./types";
 import { AssertUtils } from "./utils";
 export * from "./fileUtils";
 export * from "./noteUtils";
@@ -92,7 +92,7 @@ export class EngineTestUtilsV4 {
     opts?: { wsRoot?: string } & {
       setupVaultsOpts?: SetupVaultsOptsV4[];
       singleVault?: boolean;
-    }
+    },
   ): Promise<WorkspaceOpts> {
     const wsRoot = opts?.wsRoot || tmpDir().name;
     const defaultVaults = opts?.singleVault
@@ -113,7 +113,7 @@ export class EngineTestUtilsV4 {
           });
           await schemaModuleOpts2File(rootModule, vpath, "root");
 
-          const rootNote = await NoteUtils.createRoot({
+          const rootNote = NoteUtils.createRoot({
             created: 1,
             updated: 1,
             vault,
@@ -125,7 +125,7 @@ export class EngineTestUtilsV4 {
     const vaults = await Promise.all(
       setupVaultsOpts.flatMap((ent) => {
         return this.setupVault({ ...ent, wsRoot });
-      })
+      }),
     );
     vaults.map((ent) => {
       if (_.isUndefined(ent.name)) {
@@ -151,7 +151,7 @@ export class EngineTestUtilsV4 {
    * @returns
    */
   static checkVault(
-    opts: WorkspaceVault & { match?: string[]; nomatch?: string[] }
+    opts: WorkspaceVault & { match?: string[]; nomatch?: string[] },
   ) {
     const { match, nomatch } = opts;
     const vpath = vault2Path(opts);
@@ -201,7 +201,7 @@ export class EngineTestUtilsV3 {
           vaultDir: path.join(opts.wsRoot, fsPath),
           initDirCb: cb[idx],
         });
-      })
+      }),
     );
     return vaults;
   }
@@ -213,8 +213,8 @@ export class EngineTestUtilsV2 {
       withAssets: true,
       withGit: true,
     });
-    let wsRoot = opts.wsRoot ? opts.wsRoot : tmpDir().name;
-    let vaultDir = opts.vaultDir ? opts.vaultDir : path.join(wsRoot, "vault");
+    const wsRoot = opts.wsRoot ? opts.wsRoot : tmpDir().name;
+    const vaultDir = opts.vaultDir ? opts.vaultDir : path.join(wsRoot, "vault");
     await fs.ensureDir(vaultDir);
     await EngineTestUtilsV2.setupVault({
       vaultDir,
@@ -222,7 +222,7 @@ export class EngineTestUtilsV2 {
       withAssets,
       withGit,
     });
-    let vaults = [vaultDir];
+    const vaults = [vaultDir];
     return {
       wsRoot,
       vaults,
@@ -230,9 +230,9 @@ export class EngineTestUtilsV2 {
   }
   static async setupVault(opts: SetupVaultOpts): Promise<string> {
     const { withAssets, withGit } = opts;
-    let vaultDir = opts.vaultDir ? opts.vaultDir : tmpDir().name;
+    const vaultDir = opts.vaultDir ? opts.vaultDir : tmpDir().name;
     if (opts?.initDirCb) {
-      await opts.initDirCb(vaultDir);
+      opts.initDirCb(vaultDir);
     }
     if (withAssets) {
       const assetsDir = path.join(vaultDir, "assets");
@@ -325,7 +325,7 @@ export class NodeTestUtilsV2 {
       created: 1,
       updated: 1,
     };
-    const rootNote = await NoteUtils.createRoot({
+    const rootNote = NoteUtils.createRoot({
       ...defaultOpts,
       vault,
     });
@@ -346,7 +346,7 @@ export class NodeTestUtilsV2 {
         }
         out[_n.id] = _n;
         return;
-      })
+      }),
     );
     await note2File({
       note: rootNote,
@@ -394,7 +394,7 @@ export class NodeTestUtilsV2 {
         if (vaultPath) {
           await schemaModuleOpts2File(module, vaultPath, fname);
         }
-      })
+      }),
     );
   };
 
@@ -436,7 +436,7 @@ export class NodeTestUtilsV2 {
       schemaModuleProps.map((ent) => {
         const [module, fname] = ent;
         return schemaModuleOpts2File(module, vaultDir, fname);
-      })
+      }),
     );
     return schemaModuleProps[0][0];
   };
@@ -449,7 +449,7 @@ export class NodeTestUtilsV2 {
   }
 
   static normalizeNotes(
-    notes: NoteProps[] | NotePropsByIdDict
+    notes: NoteProps[] | NotePropsByIdDict,
   ): Partial<NoteProps>[] {
     if (!_.isArray(notes)) {
       notes = _.values(notes);

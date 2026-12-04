@@ -1,12 +1,12 @@
 import {
   ConfigUtils,
-  DendronConfig,
+  type DendronConfig,
   LookupNoteTypeEnum,
-  NoteTrait,
+  type NoteTrait,
   NoteUtils,
-  OnCreateContext,
-  onCreateProps,
-  SetNameModifierResp,
+  type OnCreateContext,
+  type onCreateProps,
+  type SetNameModifierResp,
 } from "@dendronhq/common-all";
 import { DendronClientUtilsV2 } from "../clientUtils";
 
@@ -31,7 +31,7 @@ export class JournalNote implements NoteTrait {
           LookupNoteTypeEnum.journal,
           {
             overrides: { domain: dailyJournalDomain },
-          }
+          },
         );
 
         return { name: fname, promptUserForModification: false };

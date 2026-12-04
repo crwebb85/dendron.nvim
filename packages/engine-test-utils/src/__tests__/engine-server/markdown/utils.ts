@@ -1,25 +1,25 @@
 import {
-  DendronConfig,
-  DEngineClient,
-  DVault,
+  type DendronConfig,
+  type DEngineClient,
+  type DVault,
   NoteDictsUtils,
-  NoteProps,
+  type NoteProps,
 } from "@dendronhq/common-all";
 import { DConfig } from "@dendronhq/common-server";
 import {
   AssertUtils,
-  RunEngineTestFunctionV4,
+  type RunEngineTestFunctionV4,
   TestPresetEntryV4,
 } from "@dendronhq/common-test-utils";
 import {
-  DendronASTData,
+  type DendronASTData,
   DendronASTDest,
   getParsingDependencyDicts,
   MDUtilsV5,
-  ProcDataFullOptsV5,
-  Processor,
+  type ProcDataFullOptsV5,
+  type Processor,
   ProcFlavor,
-  VFile,
+  type VFile,
 } from "@dendronhq/unified";
 import fs from "fs-extra";
 import _ from "lodash";
@@ -45,7 +45,7 @@ export async function checkVFile(resp: VFile, ...match: string[]) {
     await AssertUtils.assertInString({
       body: resp.toString(),
       match,
-    })
+    }),
   ).toBeTruthy();
 }
 
@@ -55,7 +55,7 @@ export async function checkNotInVFile(resp: VFile, ...nomatch: string[]) {
     await AssertUtils.assertInString({
       body: resp.toString(),
       nomatch,
-    })
+    }),
   ).toBeTruthy();
 }
 
@@ -82,7 +82,7 @@ export const createProcForTest = async (opts: {
     noteToRender,
     engine,
     config,
-    engine.vaults
+    engine.vaults,
   );
   if (parsingDependenciesByFname) {
     await Promise.all(
@@ -90,7 +90,7 @@ export const createProcForTest = async (opts: {
         (await engine.findNotes({ fname: dep })).forEach((noteProps) => {
           NoteDictsUtils.add(noteProps, noteCacheForRenderDict);
         });
-      })
+      }),
     );
   }
 
@@ -181,7 +181,7 @@ export const createProcTests = (opts: {
               });
               return verifyFunc({ ...presetOpts, extra });
             },
-            { preSetupHook: opts.preSetupHook }
+            { preSetupHook: opts.preSetupHook },
           ),
         };
       })
@@ -237,12 +237,12 @@ export const createProcCompileTests = (opts: {
             const maybeFunc = verifyFuncsByFlavor[funcOrFlavor];
             if (_.isUndefined(maybeFunc)) {
               throw new Error(
-                `test ${name} -> ${dest} -> ${flavor} points to ${funcOrFlavor} which is undefined`
+                `test ${name} -> ${dest} -> ${flavor} points to ${funcOrFlavor} which is undefined`,
               );
             }
             if (_.isString(maybeFunc)) {
               throw new Error(
-                `test ${name} -> ${dest} -> ${flavor} points to ${funcOrFlavor} which is also a string`
+                `test ${name} -> ${dest} -> ${flavor} points to ${funcOrFlavor} which is also a string`,
               );
             }
             verifyFunc = maybeFunc;
@@ -265,7 +265,7 @@ export const createProcCompileTests = (opts: {
                   noteToRender,
                   engine,
                   config,
-                  vaults
+                  vaults,
                 );
 
                 if (opts.parsingDependenciesByFname) {
@@ -273,9 +273,9 @@ export const createProcCompileTests = (opts: {
                     opts.parsingDependenciesByFname.map(async (dep) => {
                       NoteDictsUtils.add(
                         (await engine.getNote(dep)).data!,
-                        noteCacheForRenderDict
+                        noteCacheForRenderDict,
                       );
-                    })
+                    }),
                   );
                 }
 
@@ -297,7 +297,7 @@ export const createProcCompileTests = (opts: {
                         vaults,
                         wsRoot,
                       },
-                      { flavor: flavor as ProcFlavor }
+                      { flavor: flavor as ProcFlavor },
                     );
                     break;
                   default:
@@ -313,7 +313,7 @@ export const createProcCompileTests = (opts: {
                         wsRoot,
                         ...opts.procOpts,
                       },
-                      { flavor: flavor as ProcFlavor }
+                      { flavor: flavor as ProcFlavor },
                     );
                 }
                 const extra = await setupFunc({
@@ -322,7 +322,7 @@ export const createProcCompileTests = (opts: {
                 });
                 return verifyFunc({ ...presetOpts, extra });
               },
-              { preSetupHook: opts.preSetupHook }
+              { preSetupHook: opts.preSetupHook },
             ),
           };
         });
@@ -349,7 +349,7 @@ export const dupNote = (payload: DVault | string[]) => {
 };
 
 export function genDendronData(
-  opts?: Partial<DendronASTData>
+  opts?: Partial<DendronASTData>,
 ): DendronASTData & { fname: string } {
   return { ...opts } as any;
 }
@@ -388,16 +388,16 @@ export const processTextV2 = async (opts: ProcessTextV2Opts) => {
     noteToRender,
     engine,
     config,
-    engine.vaults
+    engine.vaults,
   );
   if (opts.parsingDependenciesByFname) {
     await Promise.all(
       opts.parsingDependenciesByFname.map(async (dep) => {
         NoteDictsUtils.add(
           (await engine.getNote(dep)).data!,
-          noteCacheForRenderDict
+          noteCacheForRenderDict,
         );
-      })
+      }),
     );
   }
 

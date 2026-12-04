@@ -1,17 +1,12 @@
 import {
-  CURRENT_TUTORIAL_TEST,
   DendronError,
-  DWorkspaceV2,
+  type DWorkspaceV2,
   ErrorUtils,
   getStage,
-  isABTest,
   MAIN_TUTORIAL_TYPE_NAME,
-  QuickstartTutorialTestGroups,
-  TutorialEvents,
-  TutorialNoteViewedPayload,
   VaultUtils,
 } from "@dendronhq/common-all";
-import { file2Note, SegmentClient, vault2Path } from "@dendronhq/common-server";
+import { file2Note, vault2Path } from "@dendronhq/common-server";
 import {
   InitialSurveyStatusEnum,
   MetadataService,
@@ -27,11 +22,10 @@ import { Logger } from "../logger";
 import { FeatureShowcaseToaster } from "../showcase/FeatureShowcaseToaster";
 import { ObsidianImportTip } from "../showcase/ObsidianImportTip";
 import { SurveyUtils } from "../survey";
-import { AnalyticsUtils } from "../utils/analytics";
 import { VSCodeUtils } from "../vsCodeUtils";
 import { DendronExtension } from "../workspace";
 import { BlankInitializer } from "./blankInitializer";
-import {
+import type {
   OnWorkspaceCreationOpts,
   WorkspaceInitializer,
 } from "./workspaceInitializer";
@@ -46,23 +40,14 @@ export class TutorialInitializer
   implements WorkspaceInitializer
 {
   static getTutorialType() {
-    if (isABTest(CURRENT_TUTORIAL_TEST)) {
-      // NOTE: to force a tutorial group, uncomment the below code
-      // return QuickstartTutorialTestGroups.
-
-      return CURRENT_TUTORIAL_TEST.getUserGroup(
-        SegmentClient.instance().anonymousId
-      );
-    } else {
-      return MAIN_TUTORIAL_TYPE_NAME;
-    }
+    return MAIN_TUTORIAL_TYPE_NAME;
   }
 
   async onWorkspaceCreation(opts: OnWorkspaceCreationOpts): Promise<void> {
     super.onWorkspaceCreation(opts);
 
     MetadataService.instance().setActivationContext(
-      WorkspaceActivationContext.tutorial
+      WorkspaceActivationContext.tutorial,
     );
 
     const assetUri = VSCodeUtils.getAssetUri(DendronExtension.context());
@@ -77,39 +62,18 @@ export class TutorialInitializer
         dendronWSTemplate.fsPath,
         "tutorial",
         "treatments",
-        tutorialDir
+        tutorialDir,
       ),
-      vpath
+      vpath,
     );
 
     // 3 minutes after setup, try to show this toast if we haven't already tried
-    setTimeout(() => {
-      this.tryShowImportNotesFeatureToaster();
-    }, 1000 * 60 * 3);
-  }
-
-  private getAnalyticsPayloadFromDocument(opts: {
-    document: vscode.TextDocument;
-    ws: DWorkspaceV2;
-  }): TutorialNoteViewedPayload {
-    const { document, ws } = opts;
-    const tutorialType = TutorialInitializer.getTutorialType();
-    const fsPath = document.uri.fsPath;
-    const { vaults, wsRoot } = ws;
-    const vault = VaultUtils.getVaultByFilePath({ vaults, wsRoot, fsPath });
-    const resp = file2Note(fsPath, vault);
-    if (ErrorUtils.isErrorResp(resp)) {
-      throw resp.error;
-    }
-    const note = resp.data;
-    const { fname, custom } = note;
-    const { currentStep, totalSteps } = custom;
-    return {
-      tutorialType,
-      fname,
-      currentStep,
-      totalSteps,
-    };
+    setTimeout(
+      () => {
+        this.tryShowImportNotesFeatureToaster();
+      },
+      1000 * 60 * 3,
+    );
   }
 
   async onWorkspaceOpen(opts: { ws: DWorkspaceV2 }): Promise<void> {
@@ -123,16 +87,25 @@ export class TutorialInitializer
 
       if (document !== undefined) {
         try {
-          const payload = this.getAnalyticsPayloadFromDocument({
-            document,
-            ws: opts.ws,
+          const { ws } = opts;
+          const fsPath = document.uri.fsPath;
+          const { vaults, wsRoot } = ws;
+          const vault = VaultUtils.getVaultByFilePath({
+            vaults,
+            wsRoot,
+            fsPath,
           });
-          const { fname } = payload;
-          if (fname.includes("tutorial")) {
-            AnalyticsUtils.track(TutorialEvents.TutorialNoteViewed, payload);
+          const resp = file2Note(fsPath, vault);
+          if (ErrorUtils.isErrorResp(resp)) {
+            throw resp.error;
+          }
+          const note = resp.data;
+          const { fname, custom } = note;
+          const { currentStep, totalSteps } = custom;
 
+          if (fname.includes("tutorial")) {
             // Show import notes tip when they're on the final page of the tutorial.
-            if (payload.currentStep === payload.totalSteps) {
+            if (currentStep === totalSteps) {
               this.tryShowImportNotesFeatureToaster();
             }
           }
@@ -147,7 +120,7 @@ export class TutorialInitializer
     const { wsRoot, vaults } = opts.ws;
     const vaultRelPath = VaultUtils.getRelPath(vaults[0]);
     const rootUri = vscode.Uri.file(
-      path.join(wsRoot, vaultRelPath, "tutorial.md")
+      path.join(wsRoot, vaultRelPath, "tutorial.md"),
     );
     if (fs.pathExistsSync(rootUri.fsPath)) {
       // Set the view to have the tutorial page showing with the preview opened to the side.
@@ -155,18 +128,12 @@ export class TutorialInitializer
 
       if (getStage() !== "test") {
         const preview = PreviewPanelFactory.create(
-          ExtensionProvider.getExtension()
+          ExtensionProvider.getExtension(),
         );
         // TODO: HACK to wait for existing preview to be ready
         setTimeout(async () => {
           await new TogglePreviewCommand(preview).execute();
-          if (
-            CURRENT_TUTORIAL_TEST?.getUserGroup(
-              SegmentClient.instance().anonymousId
-            ) === QuickstartTutorialTestGroups["quickstart-with-lock"]
-          ) {
-            await new TogglePreviewLockCommand(preview).execute();
-          }
+          await new TogglePreviewLockCommand(preview).execute();
         }, 1000);
       }
     } else {
@@ -177,7 +144,7 @@ export class TutorialInitializer
     }
 
     MetadataService.instance().setActivationContext(
-      WorkspaceActivationContext.normal
+      WorkspaceActivationContext.normal,
     );
 
     const metaData = MetadataService.instance().getMeta();

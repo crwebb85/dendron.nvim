@@ -1,4 +1,4 @@
-import { NoteProps } from "@dendronhq/common-all";
+import type { NoteProps } from "@dendronhq/common-all";
 import { NoteTestUtilsV4, TestNoteFactory } from "@dendronhq/common-test-utils";
 import { ENGINE_HOOKS, TestEngineUtils } from "@dendronhq/engine-test-utils";
 import _ from "lodash";
@@ -28,7 +28,7 @@ suite("LookupProviderV3 utility methods:", () => {
 
       it(`AND bubble up is omitted THEN bubble up`, () => {
         expect(
-          shouldBubbleUpCreateNew({ querystring, numberOfExactMatches })
+          shouldBubbleUpCreateNew({ querystring, numberOfExactMatches }),
         ).toBeTruthy();
 
         expect(
@@ -36,7 +36,7 @@ suite("LookupProviderV3 utility methods:", () => {
             querystring,
             numberOfExactMatches,
             bubbleUpCreateNew: undefined,
-          })
+          }),
         ).toBeTruthy();
       });
 
@@ -182,17 +182,17 @@ suite("selection2Items", () => {
         ];
 
         expect(
-          _.isUndefined(gatherOut.quickpick.itemsFromSelection)
+          _.isUndefined(gatherOut.quickpick.itemsFromSelection),
         ).toBeTruthy();
 
         const actualItemLabels = enrichOut?.selectedItems.map(
-          (item) => item.label
+          (item) => item.label,
         );
         expect(expectedItemLabels.sort()).toEqual(actualItemLabels?.sort());
 
         cmd.cleanUp();
       });
-    }
+    },
   );
 });
 
@@ -231,7 +231,7 @@ suite("onAccept", () => {
         expect(out.shouldReject).toBeFalsy();
         cmd.cleanUp();
       });
-    }
+    },
   );
   describeMultiWS(
     "GIVEN a new item with invalid name",
@@ -262,6 +262,6 @@ suite("onAccept", () => {
         expect(out.reason).toBeTruthy();
         cmd.cleanUp();
       });
-    }
+    },
   );
 });

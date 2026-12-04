@@ -1,6 +1,6 @@
 import { DendronError, ConfigUtils } from "@dendronhq/common-all";
 import _ from "lodash";
-import { Migrations } from "./types";
+import type { Migrations } from "./types";
 import { MigrationUtils, PATH_MAP } from "./utils";
 import { DEPRECATED_PATHS } from ".";
 import { DConfig } from "@dendronhq/common-server";
@@ -35,7 +35,7 @@ export const CONFIG_MIGRATIONS: Migrations = {
         // remove all null properties
         const cleanDendronConfig = MigrationUtils.deepCleanObjBy(
           rawDendronConfig,
-          _.isNull
+          _.isNull,
         );
 
         if (_.isUndefined(cleanDendronConfig.commands)) {
@@ -107,7 +107,7 @@ export const CONFIG_MIGRATIONS: Migrations = {
         // recursively populate missing defaults
         const migratedConfig = _.defaultsDeep(
           cleanDendronConfig,
-          defaultV5Config
+          defaultV5Config,
         );
 
         return { data: { dendronConfig: migratedConfig, wsConfig } };

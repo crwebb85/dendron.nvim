@@ -1,22 +1,22 @@
 import {
   DendronCompositeError,
   DendronError,
-  DEngineClient,
-  IDendronError,
-  NoteProps,
+  type DEngineClient,
+  type IDendronError,
+  type NoteProps,
   ResponseUtil,
-  RespV2,
+  type RespV2,
 } from "@dendronhq/common-all";
 import { markdownToBlocks } from "@instantish/martian";
-import { JSONSchemaType } from "ajv";
+import type { JSONSchemaType } from "ajv";
 import { RateLimiter } from "limiter";
 import _ from "lodash";
 import {
   Client,
   ConfigFileUtils,
-  ExportPodV2,
-  NotionV2PodConfig,
-  RunnableNotionV2PodConfig,
+  type ExportPodV2,
+  type NotionV2PodConfig,
+  type RunnableNotionV2PodConfig,
 } from "../../..";
 
 export type NotionExportReturnType = RespV2<{
@@ -53,7 +53,7 @@ export class NotionExportPodV2 implements ExportPodV2<NotionExportReturnType> {
     const blockPagesArray = this.convertMdToNotionBlock(notes, parentPageId);
     const { data, errors } = await this.createPagesInNotion(blockPagesArray);
     const createdNotes = data.filter(
-      (ent): ent is NotionFields => !_.isUndefined(ent)
+      (ent): ent is NotionFields => !_.isUndefined(ent),
     );
 
     if (errors.length > 0) {
@@ -98,7 +98,7 @@ export class NotionExportPodV2 implements ExportPodV2<NotionExportReturnType> {
    * Method to create pages in Notion
    */
   createPagesInNotion = async (
-    blockPagesArray: any
+    blockPagesArray: any,
   ): Promise<{
     data: NotionFields[];
     errors: IDendronError[];
@@ -121,7 +121,7 @@ export class NotionExportPodV2 implements ExportPodV2<NotionExportReturnType> {
           errors.push(error as DendronError);
           return;
         }
-      })
+      }),
     );
     return {
       data: out,
@@ -149,7 +149,7 @@ export class NotionExportPodV2 implements ExportPodV2<NotionExportReturnType> {
 export class NotionUtils {
   static updateNotionIdForNewlyCreatedNotes = async (
     records: NotionFields[],
-    engine: DEngineClient
+    engine: DEngineClient,
   ) => {
     await Promise.all(
       records.map(async (record) => {
@@ -165,7 +165,7 @@ export class NotionUtils {
           };
           await engine.writeNote(note, { metaOnly: true });
         }
-      })
+      }),
     );
   };
 }

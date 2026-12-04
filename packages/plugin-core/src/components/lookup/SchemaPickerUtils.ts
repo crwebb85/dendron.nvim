@@ -1,10 +1,14 @@
-import { DNodeUtils, SchemaProps, SchemaUtils } from "@dendronhq/common-all";
+import {
+  DNodeUtils,
+  type SchemaProps,
+  SchemaUtils,
+} from "@dendronhq/common-all";
 import { getDurationMilliseconds } from "@dendronhq/common-server";
 import { ExtensionProvider } from "../../ExtensionProvider";
 import { Logger } from "../../logger";
 import { CREATE_NEW_SCHEMA_DETAIL } from "./constants";
 import { NotePickerUtils, PAGINATE_LIMIT } from "./NotePickerUtils";
-import { DendronQuickPickerV2 } from "./types";
+import type { DendronQuickPickerV2 } from "./types";
 import { PickerUtilsV2 } from "./utils";
 
 export class SchemaPickerUtils {
@@ -66,14 +70,12 @@ export class SchemaPickerUtils {
           wsRoot,
           props: ent,
           schema: ent.schema
-            ? (
-                await engine.getSchema(ent.schema.moduleId)
-              ).data
+            ? (await engine.getSchema(ent.schema.moduleId)).data
             : undefined,
           vaults,
           alwaysShow: picker.alwaysShowAll,
-        })
-      )
+        }),
+      ),
     );
     const profile = getDurationMilliseconds(start);
     Logger.info({ ctx, msg: "engine.querySchema", profile });

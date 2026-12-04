@@ -1,14 +1,13 @@
-/* eslint-disable camelcase */
 import {
   ConfigUtils,
-  DendronConfig,
-  DendronDevConfig,
+  type DendronConfig,
+  type DendronDevConfig,
   DendronError,
-  DHookDict,
-  DVault,
+  type DHookDict,
+  type DVault,
   DVaultSync,
-  HierarchyConfig,
-  WorkspaceSettings,
+  type HierarchyConfig,
+  type WorkspaceSettings,
 } from "@dendronhq/common-all";
 import _ from "lodash";
 
@@ -38,18 +37,6 @@ class MigrationUtils {
       }
     });
     return out;
-  }
-
-  static getMigrationAnalyticProps({
-    data: { changeName, status, version },
-  }: MigrationChangeSetStatus) {
-    return {
-      data: {
-        changeName,
-        status,
-        version,
-      },
-    };
   }
 }
 
@@ -182,7 +169,6 @@ export const PATH_MAP = new Map<string, mappedConfigPath>([
   ["workspace.graph", { target: "graph", iteratee: "skip" }],
   ["workspace.graph.zoomSpeed", { target: "graph.zoomSpeed" }],
 
-  ["workspace.disableTelemetry", { target: "noTelemetry" }],
   [
     "workspace.enableAutoCreateOnDefinition",
     { target: "noAutoCreateOnDefinition", iteratee: FLIP },
@@ -230,7 +216,6 @@ export const PATH_MAP = new Map<string, mappedConfigPath>([
   ["publishing.copyAssets", { target: "site.copyAssets" }],
   ["publishing.canonicalBaseUrl", { target: "site.canonicalBaseUrl" }],
   ["publishing.customHeaderPath", { target: "site.customHeaderPath" }],
-  ["publishing.ga.tracking", { target: "site.ga_tracking" }],
   ["publishing.logoPath", { target: "site.logo" }],
   ["publishing.siteFaviconPath", { target: "site.siteFaviconPath" }],
   ["publishing.siteIndex", { target: "site.siteIndex" }],
@@ -293,10 +278,6 @@ type DendronConfigV4 = {
    *  When set this value must be greater than 0. */
   maxPreviewsCached?: number;
 
-  /**
-   * Disable telemetry
-   */
-  noTelemetry?: boolean;
   /**
    * Dendron version. Setup by plugin
    @deprecated
@@ -478,16 +459,16 @@ type DendronConfigV4 = {
 };
 
 enum LegacyNoteAddBehavior {
-  "childOfDomain" = "childOfDomain",
-  "childOfDomainNamespace" = "childOfDomainNamespace",
-  "childOfCurrent" = "childOfCurrent",
-  "asOwnDomain" = "asOwnDomain",
+  childOfDomain = "childOfDomain",
+  childOfDomainNamespace = "childOfDomainNamespace",
+  childOfCurrent = "childOfCurrent",
+  asOwnDomain = "asOwnDomain",
 }
 
 enum LegacyLookupSelectionType {
-  "selection2link" = "selection2link",
-  "selectionExtract" = "selectionExtract",
-  "none" = "none",
+  selection2link = "selection2link",
+  selectionExtract = "selectionExtract",
+  none = "none",
 }
 
 type LegacyNoteLookupConfig = {
@@ -500,11 +481,11 @@ type LegacyLookupConfig = {
 };
 
 enum LegacyInsertNoteLinkAliasMode {
-  "snippet" = "snippet",
-  "selection" = "selection",
-  "title" = "title",
-  "prompt" = "prompt",
-  "none" = "none",
+  snippet = "snippet",
+  selection = "selection",
+  title = "title",
+  prompt = "prompt",
+  none = "none",
 }
 
 type LegacyInsertNoteLinkConfig = {
@@ -570,11 +551,6 @@ type DendronSiteConfig = {
    * If set, path to a custom header to include in published sites
    */
   customHeaderPath?: string;
-
-  /**
-   * If set, use google analytics to track users
-   */
-  ga_tracking?: string;
 
   /**
    * Path to favicon. Relative to workspace.
@@ -788,7 +764,7 @@ const v4ToV5 = ({ legacyConfig }: { legacyConfig: any }) => {
   // remove all null properties
   const cleanDendronConfig = MigrationUtils.deepCleanObjBy(
     rawDendronConfig,
-    _.isNull
+    _.isNull,
   );
 
   if (_.isUndefined(cleanDendronConfig.commands)) {

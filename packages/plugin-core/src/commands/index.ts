@@ -1,7 +1,7 @@
 import { AddAndCommit } from "./AddAndCommit";
 import { ApplyTemplateCommand } from "./ApplyTemplateCommand";
 import { ArchiveHierarchyCommand } from "./ArchiveHierarchy";
-import { CodeCommandConstructor } from "./base";
+import type { CodeCommandConstructor } from "./base";
 import { BrowseNoteCommand } from "./BrowseNoteCommand";
 import { ChangeWorkspaceCommand } from "./ChangeWorkspace";
 import { ConfigureCommand } from "./ConfigureCommand";
@@ -28,9 +28,7 @@ import { DeleteHookCommand } from "./DeleteHookCommand";
 import { DeleteCommand } from "./DeleteCommand";
 import { DevTriggerCommand } from "./DevTriggerCommand";
 import { DiagnosticsReportCommand } from "./DiagnosticsReport";
-import { DisableTelemetryCommand } from "./DisableTelemetry";
 import { DoctorCommand } from "./Doctor";
-import { EnableTelemetryCommand } from "./EnableTelemetry";
 import { ExportPodCommand } from "./ExportPod";
 import { GoDownCommand } from "./GoDownCommand";
 import { GotoCommand } from "./Goto";
@@ -117,9 +115,7 @@ const ALL_COMMANDS = [
   DeleteHookCommand,
   DeleteCommand,
   DiagnosticsReportCommand,
-  DisableTelemetryCommand,
   DevTriggerCommand,
-  EnableTelemetryCommand,
   DoctorCommand,
   ExportPodCommand,
   ExportPodV2Command,

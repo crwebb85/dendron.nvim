@@ -1,12 +1,12 @@
 import {
   ConfigUtils,
   DendronError,
-  DLogger,
-  NoteProps,
+  type DLogger,
+  type NoteProps,
 } from "@dendronhq/common-all";
 import { ExtensionProvider } from "../../ExtensionProvider";
 import { NoteLookupProviderUtils } from "./NoteLookupProviderUtils";
-import { HistoryEvent } from "@dendronhq/engine-server";
+import type { HistoryEvent } from "@dendronhq/engine-server";
 import { Logger } from "../../logger";
 import * as vscode from "vscode";
 import { Disposable } from "vscode";
@@ -88,7 +88,7 @@ export class QuickPickTemplateSelector {
       disposable = AutoCompletableRegistrar.OnAutoComplete(() => {
         if (controller.quickPick) {
           controller.quickPick.value = AutoCompleter.getAutoCompletedValue(
-            controller.quickPick
+            controller.quickPick,
           );
 
           controller.provider.onUpdatePickerItems({

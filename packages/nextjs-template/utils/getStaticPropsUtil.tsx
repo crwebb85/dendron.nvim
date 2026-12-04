@@ -1,6 +1,6 @@
-import { GetStaticProps } from "next";
+import type { GetStaticProps } from "next";
 import { prepChildrenForCollection } from "../components/DendronCollection";
-import { DendronNotePageProps } from "../components/DendronNotePage";
+import type { DendronNotePageProps } from "../components/DendronNotePage";
 import { getConfig, getCustomHead, getNoteBody, getNotes } from "./build";
 
 export const getStaticProps: GetStaticProps = async () => {

@@ -1,16 +1,16 @@
-import { DVault, NoteProps } from "@dendronhq/common-all";
+import type { DVault, NoteProps } from "@dendronhq/common-all";
 import {
   AirtableConnection,
-  AirtableV2PodConfig,
-  ExportPodV2,
-  JSONSchemaType,
+  type AirtableV2PodConfig,
+  type ExportPodV2,
+  type JSONSchemaType,
   PodExportScope,
-  RunnablePodConfigV2,
+  type RunnablePodConfigV2,
 } from "@dendronhq/pods-core";
-import { HierarchySelector } from "../../../../../src/components/lookup/HierarchySelector";
+import type { HierarchySelector } from "../../../../../src/components/lookup/HierarchySelector";
 import { BaseExportPodCommand } from "../../../../../src/commands/pods/BaseExportPodCommand";
 import { ExtensionProvider } from "../../../../ExtensionProvider";
-import { IDendronExtension } from "../../../../dendronExtensionInterface";
+import type { IDendronExtension } from "../../../../dendronExtensionInterface";
 
 /**
  * Test implementation of BaseExportPodCommand. For testing purposes only.
@@ -30,7 +30,7 @@ export class TestExportPodCommand extends BaseExportPodCommand<
         (resolve) => {
           const { vaults } = ExtensionProvider.getDWorkspace();
           resolve({ hierarchy: "foo", vault: vaults[0] });
-        }
+        },
       );
     },
   };
@@ -66,7 +66,7 @@ export class TestExportPodCommand extends BaseExportPodCommand<
   }
 
   async gatherInputs(
-    _opts?: Partial<AirtableV2PodConfig & AirtableConnection>
+    _opts?: Partial<AirtableV2PodConfig & AirtableConnection>,
   ): Promise<RunnablePodConfigV2 | undefined> {
     return {
       exportScope: PodExportScope.Note,

@@ -1,4 +1,4 @@
-import { SinonStubbedFn } from "@dendronhq/common-test-utils";
+import type { SinonStubbedFn } from "@dendronhq/common-test-utils";
 import sinon from "sinon";
 import { window } from "vscode";
 import {
@@ -13,9 +13,9 @@ import { expect } from "../testUtilsv2";
 import {
   ConfigUtils,
   CONSTANTS,
-  DVault,
+  type DVault,
   FOLDERS,
-  DendronConfig,
+  type DendronConfig,
   VaultUtils,
 } from "@dendronhq/common-all";
 import fs from "fs-extra";
@@ -27,8 +27,8 @@ function stubMigrateQuickPick(
   vaultSelect: string,
   continueOption:
     | MigrateVaultContinueOption
-    | undefined = MigrateVaultContinueOption.continue
-): SinonStubbedFn<typeof VSCodeUtils["showQuickPick"]> {
+    | undefined = MigrateVaultContinueOption.continue,
+): SinonStubbedFn<(typeof VSCodeUtils)["showQuickPick"]> {
   const stub = sinon.stub(VSCodeUtils, "showQuickPick");
   stub.onFirstCall().resolves({
     label: vaultSelect,
@@ -42,13 +42,13 @@ suite("GIVEN the MigrateSelfContainedVault command", () => {
     "WHEN the vault prompt is cancelled",
     { selfContained: false },
     () => {
-      let showErrorMessage: SinonStubbedFn<typeof window["showErrorMessage"]>;
-      let reloadWindow: SinonStubbedFn<typeof VSCodeUtils["reloadWindow"]>;
-      let showQuickPick: SinonStubbedFn<typeof VSCodeUtils["showQuickPick"]>;
+      let showErrorMessage: SinonStubbedFn<(typeof window)["showErrorMessage"]>;
+      let reloadWindow: SinonStubbedFn<(typeof VSCodeUtils)["reloadWindow"]>;
+      let showQuickPick: SinonStubbedFn<(typeof VSCodeUtils)["showQuickPick"]>;
 
       before(async () => {
         const cmd = new MigrateSelfContainedVaultCommand(
-          ExtensionProvider.getExtension()
+          ExtensionProvider.getExtension(),
         );
 
         showErrorMessage = sinon.stub(window, "showErrorMessage");
@@ -61,7 +61,7 @@ suite("GIVEN the MigrateSelfContainedVault command", () => {
       });
       after(() => {
         [showErrorMessage, reloadWindow, showQuickPick].forEach((stub) =>
-          stub.restore()
+          stub.restore(),
         );
       });
 
@@ -72,23 +72,23 @@ suite("GIVEN the MigrateSelfContainedVault command", () => {
       test("THEN the vault should not have migrated", async () => {
         const { wsRoot, vaults } = ExtensionProvider.getDWorkspace();
         expect(
-          await verifyVaultNotMigrated({ wsRoot, vault: vaults[0] })
+          await verifyVaultNotMigrated({ wsRoot, vault: vaults[0] }),
         ).toBeTruthy();
       });
-    }
+    },
   );
 
   describeSingleWS(
     "WHEN the backup prompt is cancelled",
     { selfContained: false },
     () => {
-      let showErrorMessage: SinonStubbedFn<typeof window["showErrorMessage"]>;
-      let reloadWindow: SinonStubbedFn<typeof VSCodeUtils["reloadWindow"]>;
-      let showQuickPick: SinonStubbedFn<typeof VSCodeUtils["showQuickPick"]>;
+      let showErrorMessage: SinonStubbedFn<(typeof window)["showErrorMessage"]>;
+      let reloadWindow: SinonStubbedFn<(typeof VSCodeUtils)["reloadWindow"]>;
+      let showQuickPick: SinonStubbedFn<(typeof VSCodeUtils)["showQuickPick"]>;
 
       before(async () => {
         const cmd = new MigrateSelfContainedVaultCommand(
-          ExtensionProvider.getExtension()
+          ExtensionProvider.getExtension(),
         );
 
         showErrorMessage = sinon.stub(window, "showErrorMessage");
@@ -96,14 +96,14 @@ suite("GIVEN the MigrateSelfContainedVault command", () => {
         const { vaults } = ExtensionProvider.getDWorkspace();
         showQuickPick = stubMigrateQuickPick(
           VaultUtils.getName(vaults[0]),
-          MigrateVaultContinueOption.cancel
+          MigrateVaultContinueOption.cancel,
         );
 
         await cmd.run();
       });
       after(() => {
         [showErrorMessage, reloadWindow, showQuickPick].forEach((stub) =>
-          stub.restore()
+          stub.restore(),
         );
       });
 
@@ -114,23 +114,23 @@ suite("GIVEN the MigrateSelfContainedVault command", () => {
       test("THEN the vault should not have migrated", async () => {
         const { wsRoot, vaults } = ExtensionProvider.getDWorkspace();
         expect(
-          await verifyVaultNotMigrated({ wsRoot, vault: vaults[0] })
+          await verifyVaultNotMigrated({ wsRoot, vault: vaults[0] }),
         ).toBeTruthy();
       });
-    }
+    },
   );
 
   describeSingleWS(
     "WHEN there's only a single vault, and it's self contained",
     { selfContained: true },
     () => {
-      let showErrorMessage: SinonStubbedFn<typeof window["showErrorMessage"]>;
-      let reloadWindow: SinonStubbedFn<typeof VSCodeUtils["reloadWindow"]>;
-      let showQuickPick: SinonStubbedFn<typeof VSCodeUtils["showQuickPick"]>;
+      let showErrorMessage: SinonStubbedFn<(typeof window)["showErrorMessage"]>;
+      let reloadWindow: SinonStubbedFn<(typeof VSCodeUtils)["reloadWindow"]>;
+      let showQuickPick: SinonStubbedFn<(typeof VSCodeUtils)["showQuickPick"]>;
 
       before(async () => {
         const cmd = new MigrateSelfContainedVaultCommand(
-          ExtensionProvider.getExtension()
+          ExtensionProvider.getExtension(),
         );
 
         showErrorMessage = sinon.stub(window, "showErrorMessage");
@@ -141,7 +141,7 @@ suite("GIVEN the MigrateSelfContainedVault command", () => {
       });
       after(() => {
         [showErrorMessage, reloadWindow, showQuickPick].forEach((stub) =>
-          stub.restore()
+          stub.restore(),
         );
       });
 
@@ -157,7 +157,7 @@ suite("GIVEN the MigrateSelfContainedVault command", () => {
       test("THEN the workspace did not reload since there was no migration", () => {
         expect(reloadWindow.called).toBeFalsy();
       });
-    }
+    },
   );
 
   describeSingleWS(
@@ -170,7 +170,7 @@ suite("GIVEN the MigrateSelfContainedVault command", () => {
         ConfigUtils.setPublishProp(
           config,
           "logoPath",
-          `${vault.fsPath}/assets/image.png`
+          `${vault.fsPath}/assets/image.png`,
         );
         return config;
       },
@@ -185,13 +185,13 @@ suite("GIVEN the MigrateSelfContainedVault command", () => {
       },
     },
     () => {
-      let reloadWindow: SinonStubbedFn<typeof VSCodeUtils["reloadWindow"]>;
-      let showQuickPick: SinonStubbedFn<typeof VSCodeUtils["showQuickPick"]>;
+      let reloadWindow: SinonStubbedFn<(typeof VSCodeUtils)["reloadWindow"]>;
+      let showQuickPick: SinonStubbedFn<(typeof VSCodeUtils)["showQuickPick"]>;
 
       before(async () => {
         const { vaults } = ExtensionProvider.getDWorkspace();
         const cmd = new MigrateSelfContainedVaultCommand(
-          ExtensionProvider.getExtension()
+          ExtensionProvider.getExtension(),
         );
 
         reloadWindow = sinon.stub(VSCodeUtils, "reloadWindow");
@@ -214,7 +214,7 @@ suite("GIVEN the MigrateSelfContainedVault command", () => {
       test("THEN the vault is migrated", async () => {
         const { wsRoot, vaults } = ExtensionProvider.getDWorkspace();
         expect(
-          await verifyVaultHasMigrated({ wsRoot, vault: vaults[0] })
+          await verifyVaultHasMigrated({ wsRoot, vault: vaults[0] }),
         ).toBeTruthy();
       });
 
@@ -224,7 +224,7 @@ suite("GIVEN the MigrateSelfContainedVault command", () => {
         expect(logoPath).toBeTruthy();
         // If the logoPath was not updated, then we won't find the asset file there
         expect(
-          await fs.pathExists(path.join(wsRoot, path.normalize(logoPath!)))
+          await fs.pathExists(path.join(wsRoot, path.normalize(logoPath!))),
         ).toBeTruthy();
       });
 
@@ -232,19 +232,19 @@ suite("GIVEN the MigrateSelfContainedVault command", () => {
         const { wsRoot, vaults } = ExtensionProvider.getDWorkspace();
         expect(
           await fs.pathExists(
-            path.join(pathForVaultRoot({ vault: vaults[0], wsRoot }), ".git")
-          )
+            path.join(pathForVaultRoot({ vault: vaults[0], wsRoot }), ".git"),
+          ),
         ).toBeTruthy();
         expect(
           await fs.pathExists(
             path.join(
               pathForVaultRoot({ vault: vaults[0], wsRoot }),
-              ".gitignore"
-            )
-          )
+              ".gitignore",
+            ),
+          ),
         ).toBeTruthy();
       });
-    }
+    },
   );
 
   describeSingleWS(
@@ -273,13 +273,13 @@ suite("GIVEN the MigrateSelfContainedVault command", () => {
       },
     },
     () => {
-      let reloadWindow: SinonStubbedFn<typeof VSCodeUtils["reloadWindow"]>;
-      let showQuickPick: SinonStubbedFn<typeof VSCodeUtils["showQuickPick"]>;
+      let reloadWindow: SinonStubbedFn<(typeof VSCodeUtils)["reloadWindow"]>;
+      let showQuickPick: SinonStubbedFn<(typeof VSCodeUtils)["showQuickPick"]>;
 
       before(async () => {
         const { vaults } = ExtensionProvider.getDWorkspace();
         const cmd = new MigrateSelfContainedVaultCommand(
-          ExtensionProvider.getExtension()
+          ExtensionProvider.getExtension(),
         );
 
         reloadWindow = sinon.stub(VSCodeUtils, "reloadWindow");
@@ -302,23 +302,23 @@ suite("GIVEN the MigrateSelfContainedVault command", () => {
       test("THEN the vault is migrated", async () => {
         const { wsRoot, vaults } = ExtensionProvider.getDWorkspace();
         expect(
-          await verifyVaultHasMigrated({ wsRoot, vault: vaults[0] })
+          await verifyVaultHasMigrated({ wsRoot, vault: vaults[0] }),
         ).toBeTruthy();
       });
-    }
+    },
   );
 
   describeMultiWS(
     "WHEN there are multiple vaults",
     { selfContained: false },
     () => {
-      let reloadWindow: SinonStubbedFn<typeof VSCodeUtils["reloadWindow"]>;
-      let showQuickPick: SinonStubbedFn<typeof VSCodeUtils["showQuickPick"]>;
+      let reloadWindow: SinonStubbedFn<(typeof VSCodeUtils)["reloadWindow"]>;
+      let showQuickPick: SinonStubbedFn<(typeof VSCodeUtils)["showQuickPick"]>;
 
       before(async () => {
         const { vaults } = ExtensionProvider.getDWorkspace();
         const cmd = new MigrateSelfContainedVaultCommand(
-          ExtensionProvider.getExtension()
+          ExtensionProvider.getExtension(),
         );
 
         reloadWindow = sinon.stub(VSCodeUtils, "reloadWindow");
@@ -341,10 +341,10 @@ suite("GIVEN the MigrateSelfContainedVault command", () => {
       test("THEN the vault is migrated", async () => {
         const { wsRoot, vaults } = ExtensionProvider.getDWorkspace();
         expect(
-          await verifyVaultHasMigrated({ wsRoot, vault: vaults[0] })
+          await verifyVaultHasMigrated({ wsRoot, vault: vaults[0] }),
         ).toBeTruthy();
       });
-    }
+    },
   );
 });
 
@@ -358,10 +358,10 @@ async function verifyVaultNotMigrated({
   const vaultFolder = path.join(wsRoot, vault.fsPath);
   // No config files inside the vault
   expect(
-    await fs.pathExists(path.join(vaultFolder, CONSTANTS.DENDRON_CONFIG_FILE))
+    await fs.pathExists(path.join(vaultFolder, CONSTANTS.DENDRON_CONFIG_FILE)),
   ).toBeFalsy();
   expect(
-    await fs.pathExists(path.join(vaultFolder, CONSTANTS.DENDRON_WS_NAME))
+    await fs.pathExists(path.join(vaultFolder, CONSTANTS.DENDRON_WS_NAME)),
   ).toBeFalsy();
   // No notes folder
   const notesFolder = path.join(vaultFolder, FOLDERS.NOTES);
@@ -369,7 +369,7 @@ async function verifyVaultNotMigrated({
   // and the vault should NOT be marked as self contained in the config
   const config = DConfig.getRaw(wsRoot) as DendronConfig;
   const newVault = ConfigUtils.getVaults(config).find(
-    (newVault) => newVault.fsPath === vault.fsPath
+    (newVault) => newVault.fsPath === vault.fsPath,
   );
   expect(newVault?.selfContained).toBeFalsy();
 
@@ -387,24 +387,24 @@ async function verifyVaultHasMigrated({
   expect(await fs.pathExists(vaultFolder)).toBeTruthy();
   // If it is migrated, then it should have config files inside it
   expect(
-    await fs.pathExists(path.join(vaultFolder, CONSTANTS.DENDRON_CONFIG_FILE))
+    await fs.pathExists(path.join(vaultFolder, CONSTANTS.DENDRON_CONFIG_FILE)),
   ).toBeTruthy();
   expect(
-    await fs.pathExists(path.join(vaultFolder, CONSTANTS.DENDRON_WS_NAME))
+    await fs.pathExists(path.join(vaultFolder, CONSTANTS.DENDRON_WS_NAME)),
   ).toBeTruthy();
   // If it is migrated, the notes should be inside `notes` now
   const notesFolder = path.join(vaultFolder, FOLDERS.NOTES);
   expect(await fs.pathExists(notesFolder)).toBeTruthy();
   expect(await fs.pathExists(path.join(notesFolder, "root.md"))).toBeTruthy();
   expect(
-    await fs.pathExists(path.join(notesFolder, "root.schema.yml"))
+    await fs.pathExists(path.join(notesFolder, "root.schema.yml")),
   ).toBeTruthy();
   // and there should be no notes outside the notes folder
   expect(await fs.pathExists(path.join(vaultFolder, "root.md"))).toBeFalsy();
   // and the vault should be marked as self contained in the config
   const config = DConfig.getRaw(wsRoot) as DendronConfig;
   const newVault = ConfigUtils.getVaults(config).find(
-    (newVault) => newVault.fsPath === vault.fsPath
+    (newVault) => newVault.fsPath === vault.fsPath,
   );
   expect(newVault?.selfContained).toBeTruthy();
   return true;

@@ -1,17 +1,17 @@
-import { Server } from "@dendronhq/api-server";
+import type { Server } from "@dendronhq/api-server";
 import { createLogger, resolvePath } from "@dendronhq/common-server";
 import {
   DendronEngineV2,
   DendronEngineV3,
-  DEngineClient,
+  type DEngineClient,
   EngineConnector,
-  EngineConnectorTarget,
+  type EngineConnectorTarget,
 } from "@dendronhq/engine-server";
 import _ from "lodash";
 import { Socket } from "net";
 import yargs from "yargs";
 import {
-  LaunchEngineServerCLIOpts,
+  type LaunchEngineServerCLIOpts,
   LaunchEngineServerCommand,
 } from "./launchEngineServer";
 
@@ -55,13 +55,13 @@ const createDummyServer = (closeServer?: () => Promise<void>) =>
         return cb();
       }
     },
-  } as Server);
+  }) as Server;
 
 /**
  * Setup an engine based on CLI args
  */
 export async function setupEngine(
-  opts: SetupEngineCLIOpts
+  opts: SetupEngineCLIOpts,
 ): Promise<SetupEngineResp> {
   const logger = createLogger();
   const { enginePort, init, useLocalEngine, newEngine } = _.defaults(opts, {
@@ -83,7 +83,6 @@ export async function setupEngine(
       : DendronEngineV2.create({ wsRoot, logger });
     const out = await engine.init();
     if (out.error) {
-      // eslint-disable-next-line no-console
       console.error(out.error);
     }
     return {
@@ -153,7 +152,6 @@ export async function setupEngine(
   ({ engine, port, server, serverSockets } = resp.data);
   if (init) {
     const out = await engine.init();
-    // eslint-disable-next-line no-console
     if (out.error) console.error(out.error);
   }
   return { wsRoot, engine, port, server, serverSockets };

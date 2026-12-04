@@ -8,8 +8,8 @@ import {
   DendronASTTypes,
   MDUtilsV5,
   RemarkUtils,
-  UnistNode,
-  WikiLinkNoteV4,
+  type UnistNode,
+  type WikiLinkNoteV4,
 } from "@dendronhq/unified";
 import _ from "lodash";
 import { runEngineTestV5 } from "../../../engine";
@@ -19,7 +19,7 @@ import { checkVFile, createProcForTest, createProcTests } from "./utils";
 function proc() {
   return MDUtilsV5.procRemarkParseNoData(
     {},
-    { dest: DendronASTDest.MD_REGULAR, fname: "placeholder" }
+    { dest: DendronASTDest.MD_REGULAR, fname: "placeholder" },
   );
 }
 
@@ -342,14 +342,14 @@ describe("wikiLinks", () => {
           const { resp } = extra;
           await checkVFile(
             resp,
-            "[Coulomb's Constant](kb.note.20211011124050)"
+            "[Coulomb's Constant](kb.note.20211011124050)",
           );
         },
         [DendronASTDest.HTML]: async ({ extra }) => {
           const { resp } = extra;
           await checkVFile(
             resp,
-            '<a href="kb.note.20211011124050">Coulomb\'s Constant</a>'
+            '<a href="kb.note.20211011124050">Coulomb\'s Constant</a>',
           );
         },
       },
@@ -537,7 +537,7 @@ describe("wikiLinks", () => {
     ];
 
     test.each(
-      ALL_TEST_CASES.map((ent) => [`${ent.dest}: ${ent.name}`, ent.testCase])
+      ALL_TEST_CASES.map((ent) => [`${ent.dest}: ${ent.name}`, ent.testCase]),
       // @ts-ignore
     )("%p", async (_key, testCase: TestPresetEntryV4) => {
       await runEngineTestV5(testCase.testFunc, {

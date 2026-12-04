@@ -3,7 +3,7 @@ import { URI, Utils } from "vscode-uri";
 import { ERROR_SEVERITY, ERROR_STATUS } from "../constants";
 import { NoteUtils } from "../dnode";
 import { DendronError } from "../error";
-import {
+import type {
   DNoteLoc,
   NoteProps,
   NotePropsMeta,
@@ -11,12 +11,12 @@ import {
   WriteNoteMetaOpts,
   WriteNoteOpts,
 } from "../types";
-import { FindNoteOpts } from "../types/FindNoteOpts";
+import type { FindNoteOpts } from "../types/FindNoteOpts";
 import { genHash, isNotUndefined } from "../utils";
 import { VaultUtils } from "../vault";
-import { IDataStore } from "./IDataStore";
-import { IFileStore } from "./IFileStore";
-import { INoteStore } from "./INoteStore";
+import type { IDataStore } from "./IDataStore";
+import type { IFileStore } from "./IFileStore";
+import type { INoteStore } from "./INoteStore";
 
 /**
  * Responsible for storing NoteProps non-metadata and NoteProps metadata
@@ -29,7 +29,7 @@ export class NoteStore implements INoteStore<string> {
   constructor(
     fileStore: IFileStore,
     dataStore: IDataStore<string, NotePropsMeta>,
-    wsRoot: URI
+    wsRoot: URI,
   ) {
     this._fileStore = fileStore;
     this._metadataStore = dataStore;
@@ -59,7 +59,7 @@ export class NoteStore implements INoteStore<string> {
     // need to slice the absolute portion off to correctly resolve.
     // if a relative path comes in, this will do nothing and work as intended
     const processedVault = metadata.data.vault.fsPath.startsWith(
-      this._wsRoot.fsPath
+      this._wsRoot.fsPath,
     )
       ? {
           ...metadata.data.vault,
@@ -72,7 +72,7 @@ export class NoteStore implements INoteStore<string> {
       VaultUtils.getRelPath({
         ...processedVault,
       }),
-      metadata.data.fname + ".md"
+      metadata.data.fname + ".md",
     );
 
     const nonMetadata = await this._fileStore.read(uri);
@@ -132,7 +132,7 @@ export class NoteStore implements INoteStore<string> {
     }
 
     const responses = await Promise.all(
-      noteMetadata.data.map((noteMetadata) => this.get(noteMetadata.id))
+      noteMetadata.data.map((noteMetadata) => this.get(noteMetadata.id)),
     );
     return {
       data: responses.map((resp) => resp.data).filter(isNotUndefined),
@@ -167,7 +167,7 @@ export class NoteStore implements INoteStore<string> {
       const uri = Utils.joinPath(
         this._wsRoot,
         VaultUtils.getRelPath(note.vault),
-        note.fname + ".md"
+        note.fname + ".md",
       );
       const writeResp = await this._fileStore.write(uri, content);
       if (writeResp.error) {
@@ -182,7 +182,7 @@ export class NoteStore implements INoteStore<string> {
    * See {@link INoteStore.writeMetadata}
    */
   async writeMetadata(
-    opts: WriteNoteMetaOpts<string>
+    opts: WriteNoteMetaOpts<string>,
   ): Promise<RespV3<string>> {
     const { key, noteMeta } = opts;
 
@@ -203,12 +203,12 @@ export class NoteStore implements INoteStore<string> {
    * See {@link INoteStore.bulkWriteMetadata}
    */
   async bulkWriteMetadata(
-    opts: WriteNoteMetaOpts<string>[]
+    opts: WriteNoteMetaOpts<string>[],
   ): Promise<RespV3<string>[]> {
     return Promise.all(
       opts.map((writeMetaOpt) => {
         return this.writeMetadata(writeMetaOpt);
-      })
+      }),
     );
   }
 
@@ -230,7 +230,7 @@ export class NoteStore implements INoteStore<string> {
       const uri = Utils.joinPath(
         this._wsRoot,
         VaultUtils.getRelPath(metadata.data.vault),
-        metadata.data.fname + ".md"
+        metadata.data.fname + ".md",
       );
       const deleteResp = await this._fileStore.delete(uri);
       if (deleteResp.error) {

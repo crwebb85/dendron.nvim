@@ -1,5 +1,9 @@
-import { NoteProps, IProgressStep, IProgress } from "@dendronhq/common-all";
-import { RunnablePodConfigV2 } from "..";
+import type {
+  NoteProps,
+  IProgressStep,
+  IProgress,
+} from "@dendronhq/common-all";
+import type { RunnablePodConfigV2 } from "..";
 
 /**
  * Interface for constructing ExportPodV2's.
@@ -22,6 +26,6 @@ export interface ExportPodV2<R> {
    */
   exportNotes(
     input: NoteProps[],
-    progress?: IProgress<IProgressStep>
+    progress?: IProgress<IProgressStep>,
   ): Promise<R>;
 }

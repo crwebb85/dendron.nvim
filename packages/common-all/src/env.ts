@@ -1,6 +1,6 @@
 import _ from "lodash";
-import { config, ConfigKey } from "./config";
-import { Stage } from "./types";
+import { config, type ConfigKey } from "./config";
+import type { Stage } from "./types";
 
 let overrideStage: string | undefined;
 
@@ -59,7 +59,7 @@ export function getStage(): Stage {
 export function getOrThrow<T = any>(
   obj: T,
   k: keyof T,
-  opts?: { shouldThrow?: boolean }
+  opts?: { shouldThrow?: boolean },
 ) {
   opts = _.defaults(opts, { shouldThrow: true });
   const maybeValue = obj[k];

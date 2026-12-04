@@ -1,4 +1,4 @@
-import {
+import type {
   ILookupProviderOptsV3,
   ILookupProviderV3,
   INoteLookupProviderFactory,
@@ -6,7 +6,7 @@ import {
 } from "./LookupProviderV3Interface";
 import { SchemaLookupProvider } from "./SchemaLookupProvider";
 import { NoteLookupProvider } from "./NoteLookupProvider";
-import { IDendronExtension } from "../../dendronExtensionInterface";
+import type { IDendronExtension } from "../../dendronExtensionInterface";
 
 export class NoteLookupProviderFactory implements INoteLookupProviderFactory {
   private extension: IDendronExtension;
@@ -20,9 +20,7 @@ export class NoteLookupProviderFactory implements INoteLookupProviderFactory {
   }
 }
 
-export class SchemaLookupProviderFactory
-  implements ISchemaLookupProviderFactory
-{
+export class SchemaLookupProviderFactory implements ISchemaLookupProviderFactory {
   private extension: IDendronExtension;
 
   constructor(extension: IDendronExtension) {

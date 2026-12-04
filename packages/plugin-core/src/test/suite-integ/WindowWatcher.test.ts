@@ -1,4 +1,8 @@
-import { ConfigUtils, VaultUtils, WorkspaceOpts } from "@dendronhq/common-all";
+import {
+  ConfigUtils,
+  VaultUtils,
+  type WorkspaceOpts,
+} from "@dendronhq/common-all";
 import { NoteTestUtilsV4 } from "@dendronhq/common-test-utils";
 import { describe } from "mocha";
 import path from "path";
@@ -62,7 +66,7 @@ suite("WindowWatcher: GIVEN the dendron extension is running", function () {
           const editor = await VSCodeUtils.openFileInEditor(uri);
           await watcher.triggerUpdateDecorations(editor!);
         });
-      }
+      },
     );
 
     describeSingleWS(
@@ -74,7 +78,7 @@ suite("WindowWatcher: GIVEN the dendron extension is running", function () {
           ConfigUtils.setPreviewProps(
             config,
             "automaticallyShowPreview",
-            false
+            false,
           );
           return config;
         },
@@ -104,7 +108,7 @@ suite("WindowWatcher: GIVEN the dendron extension is running", function () {
           await VSCodeUtils.openFileInEditor(uri);
           expect(previewProxy.isOpen()).toBeFalsy();
         });
-      }
+      },
     );
 
     describeSingleWS(
@@ -145,7 +149,7 @@ suite("WindowWatcher: GIVEN the dendron extension is running", function () {
 
           expect(previewProxy.isOpen()).toBeTruthy();
         });
-      }
+      },
     );
   });
 
@@ -187,7 +191,7 @@ suite("WindowWatcher: GIVEN the dendron extension is running", function () {
                 fname: "root",
                 vault: vaults[0],
               })
-            )[0]
+            )[0],
           );
           // The selection should have been moved to after the frontmatter
           checkPosition(7);
@@ -233,7 +237,7 @@ suite("WindowWatcher: GIVEN the dendron extension is running", function () {
           const editor = VSCodeUtils.getActiveTextEditorOrThrow();
           editor.selection = new vscode.Selection(
             new vscode.Position(3, 0),
-            new vscode.Position(3, 0)
+            new vscode.Position(3, 0),
           );
           checkPosition(3);
           // Switch to another note

@@ -1,12 +1,12 @@
 import { assertUnreachable, DendronError } from "@dendronhq/common-all";
 import {
-  ExportPodConfigurationV2,
+  type ExportPodConfigurationV2,
   PodExportScope,
   PodV2ConfigManager,
   PodV2Types,
 } from "@dendronhq/pods-core";
 import path from "path";
-import { CodeCommandInstance } from "../../commands/base";
+import type { CodeCommandInstance } from "../../commands/base";
 import { AirtableExportPodCommand } from "../../commands/pods/AirtableExportPodCommand";
 import { GoogleDocsExportPodCommand } from "../../commands/pods/GoogleDocsExportPodCommand";
 import { JSONExportPodCommand } from "../../commands/pods/JSONExportPodCommand";
@@ -134,7 +134,7 @@ export class PodCommandFactory {
    * @returns
    */
   public static createPodCommandForPodType(
-    podType: PodV2Types
+    podType: PodV2Types,
   ): CodeCommandInstance {
     const extension = ExtensionProvider.getExtension();
     switch (podType) {

@@ -9,7 +9,11 @@ if (!dataDir) {
 }
 
 // check if `tree.json` is formated correctly
-const treeInput = fs.readJSONSync(path.join(dataDir, "tree.json"));
+const treePath = path.join(dataDir, "tree.json");
+if (!fs.existsSync(treePath)) {
+  return;
+}
+const treeInput = fs.readJSONSync(treePath);
 const treeMenuResp = parse(treeMenuSchema, treeInput);
 if (treeMenuResp.error) {
   throw new Error(

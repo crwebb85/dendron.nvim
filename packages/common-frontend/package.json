@@ -2,61 +2,39 @@
   "name": "@dendronhq/common-frontend",
   "version": "0.124.0",
   "description": "common-frontend",
-  "license": "Apache 2.0",
   "repository": {
     "type": "git",
-    "url": "ssh://git@github.com/dendronhq/dendron.git",
+    "url": "ssh://git@github.com/crwebb85/dendron.nvim.git",
     "directory": "packages/common-frontend"
   },
-  "author": {
-    "name": "Kevin Lin",
-    "email": "kevin@thence.io",
-    "url": "https://kevinslin.com"
-  },
-  "keywords": [
-    "common"
-  ],
+  "license": "Apache 2.0",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
   "files": [
     "lib"
   ],
-  "main": "lib/index.js",
-  "types": "lib/index.d.ts",
   "scripts": {
-    "clean": "rimraf lib && rimraf coverage",
-    "format": "echo nop",
-    "lint": "echo stub",
-    "prepublishOnly": "yarn build",
-    "prebuild": "yarn clean && yarn format && yarn lint && echo Using TypeScript && tsc --version",
-    "build": "yarn compile",
-    "buildCI": "yarn compile",
+    "prebuild": "npm run clean && npm run lint && echo Using TypeScript && tsc --version",
+    "build": "npm run compile",
+    "buildCI": "npm run compile",
+    "clean": "rimraf lib && rimraf coverage && rimraf tsconfig.build.tsbuildinfo",
     "compile": "tsc -p tsconfig.build.json ",
-    "watch": "yarn compile --watch"
+    "lint": "echo stub",
+    "prepublishOnly": "npm run build",
+    "watch": "npm run compile -- --watch"
   },
   "dependencies": {
-    "@aws-amplify/core": "^4.0.2",
     "@dendronhq/common-all": "^0.124.0",
-    "@reduxjs/toolkit": "^1.5.1",
-    "lodash": "^4.17.20",
+    "@reduxjs/toolkit": "^2.16.0",
     "querystring": "^0.2.1",
-    "react": "^17.0.2",
-    "react-dom": "^17.0.2",
-    "react-redux": "^7.2.3",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0",
+    "react-redux": "^9.3.2",
     "redux-logger": "^3.0.6"
   },
   "devDependencies": {
-    "@types/lodash": "^4.14.161",
-    "@types/node": "^14.11.2",
-    "@types/react": "^17.0.5",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
     "@types/redux-logger": "^3.0.9"
-  },
-  "nohoist": [
-    "**/common-all",
-    "**/common-all/**"
-  ],
-  "engines": {
-    "node": ">=12.0.0"
-  },
-  "publishConfig": {
-    "access": "public"
   }
 }

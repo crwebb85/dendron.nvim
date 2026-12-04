@@ -1,5 +1,4 @@
-/* eslint-disable global-require */
-import {
+import type {
   NoteTrait,
   onCreateProps,
   onWillCreateProps,
@@ -60,7 +59,7 @@ export class UserDefinedTraitV1 implements NoteTrait {
    * @returns
    */
   private wrapFnWithRequiredModules(
-    fn: (args?: any) => any
+    fn: (args?: any) => any,
   ): (args?: any) => any {
     return function (args: any) {
       const objectPrototype = Object.prototype as any;

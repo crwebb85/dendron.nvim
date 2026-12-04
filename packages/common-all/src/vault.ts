@@ -3,9 +3,9 @@ import path from "path";
 import { FOLDERS, normalizeUnixPath } from ".";
 import { CONSTANTS } from "./constants";
 import { DendronError } from "./error";
-import { WorkspaceFolderRaw } from "./types";
-import { DVault } from "./types/DVault";
-import { NonOptional } from "./utils";
+import type { WorkspaceFolderRaw } from "./types";
+import type { DVault } from "./types/DVault";
+import type { NonOptional } from "./utils";
 
 export type SelfContainedVault = Omit<DVault, "selfContained"> & {
   selfContained: true;
@@ -24,7 +24,7 @@ export class VaultUtils {
   static isEqual(
     vaultSrc: DVault | string,
     vaultCmp: DVault | string,
-    wsRoot: string
+    wsRoot: string,
   ) {
     if (_.isString(vaultSrc)) {
       vaultSrc = { fsPath: vaultSrc };
@@ -262,7 +262,7 @@ export class VaultUtils {
     wsRoot: string;
   }): DVault {
     const normalizedPath = normalizeUnixPath(
-      path.dirname(path.relative(wsRoot, filePath))
+      path.dirname(path.relative(wsRoot, filePath)),
     );
     return {
       fsPath: normalizedPath,

@@ -1,25 +1,25 @@
 import { Logger } from "../logger";
 import { DENDRON_COMMANDS } from "../constants";
 import { BasicCommand } from "./base";
-import { LookupControllerV3CreateOpts } from "../components/lookup/LookupControllerV3";
-import { ILookupControllerV3 } from "../components/lookup/LookupControllerV3Interface";
+import type { LookupControllerV3CreateOpts } from "../components/lookup/LookupControllerV3";
+import type { ILookupControllerV3 } from "../components/lookup/LookupControllerV3Interface";
 import {
   CopyNoteLinkBtn,
   HorizontalSplitBtn,
   JournalBtn,
 } from "../components/lookup/buttons";
 import {
-  CommandRunOpts as NoteLookupRunOpts,
+  type CommandRunOpts as NoteLookupRunOpts,
   NoteLookupCommand,
 } from "./NoteLookupCommand";
-import { IDendronExtension } from "../dendronExtensionInterface";
+import type { IDendronExtension } from "../dendronExtensionInterface";
 import { ConfigUtils } from "@dendronhq/common-all";
 import { VaultSelectionModeConfigUtils } from "../components/lookup/vaultSelectionModeConfigUtils";
 
 type CommandOpts = NoteLookupRunOpts;
 type CommandOutput = void;
 
-export { CommandOpts as CreateJournalNoteOpts };
+export type { CommandOpts as CreateJournalNoteOpts };
 
 export class CreateJournalNoteCommand extends BasicCommand<
   CommandOpts,
@@ -35,7 +35,7 @@ export class CreateJournalNoteCommand extends BasicCommand<
 
   createLookupController(): ILookupControllerV3 {
     const commandConfig = ConfigUtils.getCommands(
-      this.extension.getDWorkspace().config
+      this.extension.getDWorkspace().config,
     );
     const confirmVaultOnCreate = commandConfig.lookup.note.confirmVaultOnCreate;
     const vaultButtonPressed =

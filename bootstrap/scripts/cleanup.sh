@@ -2,6 +2,6 @@
 
 # Remove all compiled assets
 
-npx lerna run clean --parallel --scope "@dendronhq/{dendron-plugin-views,plugin-core,nextjs-template}"
+npm run clean --workspace=@dendronhq/dendron-plugin-views --workspace=@dendronhq/plugin-core --workspace=@dendronhq/nextjs-template
 find packages -name "node_modules" -type d -prune -exec rm -rf '{}' +
 # rm -rf node_modules

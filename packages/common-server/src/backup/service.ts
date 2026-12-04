@@ -1,17 +1,17 @@
 import {
   asyncLoop,
   DendronError,
-  Disposable,
-  DLogger,
+  type Disposable,
+  type DLogger,
   ERROR_STATUS,
-  RespV3,
+  type RespV3,
   Time,
 } from "@dendronhq/common-all";
 import fs from "fs-extra";
 import path from "path";
 import { GitUtils } from "../git";
 import { createDisposableLogger } from "../logger";
-import { IBackupService } from "./backupServiceInterface";
+import type { IBackupService } from "./backupServiceInterface";
 
 export type BackupServiceOpts = {
   wsRoot: string;
@@ -134,7 +134,7 @@ export class BackupService implements Disposable, IBackupService {
       nameOverride ||
       path.join(
         backupDir,
-        this.generateBackupFileName({ fileName, timestamp, infix })
+        this.generateBackupFileName({ fileName, timestamp, infix }),
       );
     this.logger.info({ msg: "creating backup", backupPath, pathToBackup });
     await this.ensureBackupDir();

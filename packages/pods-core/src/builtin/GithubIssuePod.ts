@@ -1,23 +1,27 @@
 import {
   ImportPod,
-  ImportPodConfig,
-  ImportPodPlantOpts,
+  type ImportPodConfig,
+  type ImportPodPlantOpts,
   PublishPod,
-  PublishPodConfig,
-  PublishPodPlantOpts,
+  type PublishPodConfig,
+  type PublishPodPlantOpts,
 } from "../basev3";
-import { JSONSchemaType } from "ajv";
-import { GithubIssueUtilMethods, PodUtils, ShowMessageTypes } from "../utils";
+import type { JSONSchemaType } from "ajv";
+import {
+  type GithubIssueUtilMethods,
+  PodUtils,
+  type ShowMessageTypes,
+} from "../utils";
 import { graphql } from "@octokit/graphql";
 import _ from "lodash";
 import {
   DendronError,
-  DVault,
-  NoteProps,
+  type DVault,
+  type NoteProps,
   NoteUtils,
   stringifyError,
   Time,
-  DEngineClient,
+  type DEngineClient,
   ERROR_SEVERITY,
   getSlugger,
   asyncLoopOneAtATime,
@@ -176,7 +180,7 @@ export class GithubIssueImportPod extends ImportPod<GithubIssueImportPodConfig> 
     entries: any,
     opts: Pick<ImportPodConfig, "concatenate" | "destName" | "fnameAsId"> & {
       vault: DVault;
-    }
+    },
   ): Promise<NoteProps[]> {
     const { vault } = opts;
     const notes = _.map(entries, (ent) => {
@@ -193,7 +197,7 @@ export class GithubIssueImportPod extends ImportPod<GithubIssueImportPodConfig> 
     if (opts.concatenate) {
       if (!opts.destName) {
         throw Error(
-          "destname needs to be specified if concatenate is set to true"
+          "destname needs to be specified if concatenate is set to true",
         );
       }
       const acc: string[] = [""];
@@ -220,7 +224,7 @@ export class GithubIssueImportPod extends ImportPod<GithubIssueImportPodConfig> 
   addFrontMatterToData = (
     data: any,
     fname: string,
-    config: ImportPodConfig
+    config: ImportPodConfig,
   ) => {
     const slugger = getSlugger();
     return data.map((d: any) => {
@@ -230,10 +234,7 @@ export class GithubIssueImportPod extends ImportPod<GithubIssueImportPodConfig> 
         tags = labels.map((label: any) => label.node.name);
       }
       d.node.title = slugger.slug(
-        d.node.title.replace(
-          /[`~!@#$%^&*()_|+\-=?;:'",.<>\{\}\[\]\\\/]/gi, // eslint-disable-line
-          ""
-        )
+        d.node.title.replace(/[`~!@#$%^&*()_|+\-=?;:'",.<>\{\}\[\]\\\/]/gi, ""),
       );
       d.node = {
         body: d.node.body,
@@ -258,7 +259,7 @@ export class GithubIssueImportPod extends ImportPod<GithubIssueImportPodConfig> 
     const engineNotes = await Promise.all(
       notes.map(async (note) => {
         return (await engine.findNotesMeta({ fname: note.fname, vault }))[0];
-      })
+      }),
     );
     const engineSet = new Set(engineNotes);
     return notes.filter((note) => !engineSet.has(note));
@@ -270,7 +271,7 @@ export class GithubIssueImportPod extends ImportPod<GithubIssueImportPodConfig> 
   private async getUpdatedNotes(
     notes: NoteProps[],
     engine: DEngineClient,
-    vault: DVault
+    vault: DVault,
   ) {
     let updatedNotes: NoteProps[] = [];
 
@@ -318,7 +319,6 @@ export class GithubIssueImportPod extends ImportPod<GithubIssueImportPodConfig> 
     }
 
     while (hasNextPage) {
-      // eslint-disable-next-line no-await-in-loop
       const result: any = await this.getDataFromGithub({
         owner,
         repository,
@@ -678,8 +678,8 @@ export class GithubIssuePublishPod extends PublishPod<GithubIssuePublishPodConfi
       createIssue(input: {repositoryId : $repositoryId , title: $title, body: $body, ${
         labelSize > 0 ? `labelIds: $labelIDs` : ""
       }, ${milestoneId ? `milestoneId: $milestoneId` : ""}, ${
-      assigneesSize > 0 ? `assigneeIds: $assigneeIds` : ""
-    }}){
+        assigneesSize > 0 ? `assigneeIds: $assigneeIds` : ""
+      }}){
                 issue {
                       id
                       url

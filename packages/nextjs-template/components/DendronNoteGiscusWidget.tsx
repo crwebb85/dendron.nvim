@@ -1,5 +1,9 @@
-import { ConfigUtils, DendronConfig, NoteProps } from "@dendronhq/common-all";
-import Giscus, { GiscusProps, Repo } from "@giscus/react";
+import {
+  ConfigUtils,
+  type DendronConfig,
+  type NoteProps,
+} from "@dendronhq/common-all";
+import Giscus, { type GiscusProps, type Repo } from "@giscus/react";
 import _ from "lodash";
 
 function isRepo(repoString: string): repoString is Repo {

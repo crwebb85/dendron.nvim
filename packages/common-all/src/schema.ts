@@ -1,6 +1,6 @@
 import YAML from "js-yaml";
 import _ from "lodash";
-import { SchemaData, SchemaTemplate } from "./types";
+import type { SchemaData, SchemaTemplate } from "./types";
 
 export type SchemaInMaking = {
   id?: string;
@@ -45,7 +45,7 @@ export class SchemaCreationUtils {
           // There is already our pattern in the schema schema hierarchy, so we should
           // not double add it, find the matching element and assign it as parent for next iteration.
           currParent = currParent.children?.filter(
-            (ch) => ch.pattern === currPattern.pattern
+            (ch) => ch.pattern === currPattern.pattern,
           )[0];
         } else {
           let curr: SchemaInMaking;

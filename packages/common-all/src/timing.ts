@@ -1,5 +1,5 @@
 import { ErrorFactory } from "./error";
-import { RespV3 } from "./types";
+import type { RespV3 } from "./types";
 
 const NANOS_IN_SECOND = 1000000000;
 const NANOS_IN_MILLI_SEC = 1000000;
@@ -33,7 +33,7 @@ export class TimeUtils {
 
   static async awaitWithLimit<T>(
     opts: { limitMs: number },
-    cb: () => Promise<T>
+    cb: () => Promise<T>,
   ): Promise<RespV3<T>> {
     let timeout = false;
     const resp = await Promise.race([

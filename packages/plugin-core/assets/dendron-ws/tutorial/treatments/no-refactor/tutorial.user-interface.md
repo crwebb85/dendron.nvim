@@ -13,8 +13,6 @@ Let's do a brief overview on how to navigate the Dendron User Interace (UI), whi
 
 > 💡 **TIP:** If you're unfamiliar with VS Code, the [command palette](https://code.visualstudio.com/docs/getstarted/userinterface#_command-palette) is used to quickly run commands, including Dendron commands. To bring up the command palette, use `Ctrl+Shift+P` / `Cmd+Shift+P` and start typing the command. If you see instructions telling you to run a command, remember to bring up the command palette and type the command name to run it.
 
-![Tutorial Dendron Layout Dark](https://org-dendron-public-assets.s3.amazonaws.com/images/tutorial-layout-2-dark.png)
-
 > 💡 **TIP:** VS Code lets you re-position any of these windows, so feel free to rearrange the windows to work best for you! Refer to [VS Code documentation for more information on the VS Code UI](https://code.visualstudio.com/docs/getstarted/userinterface).
 
 ## 1. Editor View
@@ -43,19 +41,13 @@ Shows an outline of the currently opened note by listing the headers for navigat
 
 Shows days where you've created a **[Details](https://wiki.dendron.so/notes/ogIUqY5VDCJP28G3cAJhd)** entry. If no journal entry exists for a given day, clicking on the date in the calendar will automatically create it.
 
-![Create Daily Journal from Calendar](https://org-dendron-public-assets.s3.amazonaws.com/images/create-daily-journal-calendar.gif)
-
 ## 6. Tree View Pane
 
 This shows a hierarchical view of your notes, similar to how a folder structure would appear in your filesystem. You can click here to navigate around your notes.
 
-![Tree View Dark](https://org-dendron-public-assets.s3.amazonaws.com/images/tutorial-tree-view-dark.png)
-
 ## 7. Backlinks Pane
 
 This shows a list of other notes that have links to the current note opened in the editor view.
-
-![Backlinks Dark](https://org-dendron-public-assets.s3.amazonaws.com/images/tutorial-backlinks-dark.png)
 
 ## Next Steps
 

@@ -1,6 +1,6 @@
-import { IDendronExtension } from "../../dendronExtensionInterface";
+import type { IDendronExtension } from "../../dendronExtensionInterface";
 import { PreviewLinkHandler } from "./PreviewLinkHandler";
-import { PreviewProxy } from "./PreviewProxy";
+import type { PreviewProxy } from "./PreviewProxy";
 import { PreviewPanel } from "./PreviewPanel";
 import { TextDocumentServiceFactory } from "../../services/TextDocumentServiceFactory";
 

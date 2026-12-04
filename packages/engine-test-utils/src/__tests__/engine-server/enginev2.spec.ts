@@ -1,4 +1,4 @@
-import { CONSTANTS, DVault, VaultUtils } from "@dendronhq/common-all";
+import { CONSTANTS, type DVault, VaultUtils } from "@dendronhq/common-all";
 import { vault2Path } from "@dendronhq/common-server";
 import { FileTestUtils, NoteTestUtilsV4 } from "@dendronhq/common-test-utils";
 import {
@@ -27,7 +27,7 @@ describe("engine, schemas/", () => {
         test.each(
           _.map(presetByNodeType, (v, k) => {
             return [k, v];
-          })
+          }),
         )("%p", async (_key, TestCase) => {
           const { testFunc, ...opts } = TestCase;
           await runEngineTestV5(testFunc, { ...opts, expect });
@@ -45,7 +45,7 @@ describe("engine, cache", () => {
         vaults.map((vault) => {
           const cachePath = path.join(
             vault2Path({ wsRoot, vault }),
-            CONSTANTS.DENDRON_CACHE_FILE
+            CONSTANTS.DENDRON_CACHE_FILE,
           );
           const notesCache = new NotesFileSystemCache({
             cachePath,
@@ -61,7 +61,7 @@ describe("engine, cache", () => {
         preSetupHook: async (opts) => {
           await ENGINE_HOOKS.setupBasic(opts);
         },
-      }
+      },
     );
   });
 
@@ -70,7 +70,7 @@ describe("engine, cache", () => {
       async ({ wsRoot, vaults, engine }) => {
         const cachePath = path.join(
           vault2Path({ wsRoot, vault: vaults[0] }),
-          CONSTANTS.DENDRON_CACHE_FILE
+          CONSTANTS.DENDRON_CACHE_FILE,
         );
         const notesCache = new NotesFileSystemCache({
           cachePath,
@@ -79,13 +79,13 @@ describe("engine, cache", () => {
         const alpha = (await engine.getNote("alpha")).data!;
         const omitKeys = ["body", "links", "parent", "children"];
         expect(_.omit(notesCache.get("alpha")!.data, ...omitKeys)).toEqual(
-          _.omit(alpha, ...omitKeys)
+          _.omit(alpha, ...omitKeys),
         );
         expect(
           _.filter(
             notesCache.get("alpha")!.data.links,
-            (l) => l.type !== "backlink"
-          )
+            (l) => l.type !== "backlink",
+          ),
         ).toEqual(_.filter(alpha.links, (l) => l.type !== "backlink"));
         await engine.init();
         const alpha2 = (await engine.getNote("alpha")).data!;
@@ -96,7 +96,7 @@ describe("engine, cache", () => {
         preSetupHook: async (opts) => {
           await ENGINE_HOOKS.setupLinks(opts);
         },
-      }
+      },
     );
   });
 
@@ -119,8 +119,8 @@ describe("engine, cache", () => {
         expect(
           _.uniqBy(
             _.map(_.values(engineNotes), (ent) => ent.vault),
-            "fsPath"
-          )
+            "fsPath",
+          ),
         ).toEqual([newVault]);
       },
       {
@@ -132,7 +132,7 @@ describe("engine, cache", () => {
             fname: "gamma.bar",
           });
         },
-      }
+      },
     );
   });
 });
@@ -146,7 +146,7 @@ describe("engine, notes/", () => {
       test.each(
         _.map(presets[nodeType], (v, k) => {
           return [k, v];
-        })
+        }),
       )("%p", async (_key, TestCase) => {
         // @ts-ignore
         const { testFunc, ...opts } = TestCase;
@@ -165,7 +165,7 @@ describe("engine, notes/multi/", () => {
       test.each(
         _.map(presets[nodeType], (v, k) => {
           return [k, v];
-        })
+        }),
       )("%p", async (_key, TestCase) => {
         // @ts-ignore
         const { testFunc, ...opts } = TestCase;
@@ -181,7 +181,7 @@ describe("engine, config/", () => {
       test.each(
         _.map(presets, (v, k) => {
           return [k, v];
-        })
+        }),
       )("%p", async (_key, TestCase) => {
         // @ts-ignore
         const { testFunc, ...opts } = TestCase;

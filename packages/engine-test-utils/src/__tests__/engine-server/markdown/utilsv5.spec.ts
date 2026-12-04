@@ -2,7 +2,7 @@ import { TestPresetEntryV4 } from "@dendronhq/common-test-utils";
 import {
   AnchorUtils,
   DendronASTDest,
-  Processor,
+  type Processor,
   ProcFlavor,
 } from "@dendronhq/unified";
 import path from "path";
@@ -33,7 +33,7 @@ describe("MDUtils.proc", () => {
           } = cleanVerifyOpts(opts);
           await checkString(
             resp.contents,
-            `<img src="/assets/foo.jpg" alt="foo alt txt">`
+            `<img src="/assets/foo.jpg" alt="foo alt txt">`,
           );
         },
         [ProcFlavor.PREVIEW]: ProcFlavor.REGULAR,
@@ -49,8 +49,8 @@ describe("MDUtils.proc", () => {
             `![foo alt txt](${path.join(
               opts.wsRoot,
               opts.vaults[0].fsPath,
-              "/assets/foo.jpg"
-            )})`.toLowerCase()
+              "/assets/foo.jpg",
+            )})`.toLowerCase(),
           );
         },
       },
@@ -75,7 +75,7 @@ describe("MDUtils.proc", () => {
           } = cleanVerifyOpts(opts);
           await checkString(
             resp.contents,
-            `<img src="/assets/foo.jpg" alt="foo alt txt">`
+            `<img src="/assets/foo.jpg" alt="foo alt txt">`,
           );
         },
         [ProcFlavor.PREVIEW]: ProcFlavor.REGULAR,
@@ -91,8 +91,8 @@ describe("MDUtils.proc", () => {
             `![foo alt txt](${path.join(
               opts.wsRoot,
               opts.vaults[0].fsPath,
-              "/assets/foo.jpg"
-            )})`.toLowerCase()
+              "/assets/foo.jpg",
+            )})`.toLowerCase(),
           );
         },
       },
@@ -116,7 +116,7 @@ describe("MDUtils.proc", () => {
           const { resp } = extra;
           await checkString(
             resp.contents,
-            "Error rendering note reference. There are no matches for"
+            "Error rendering note reference. There are no matches for",
           );
         },
         [ProcFlavor.PREVIEW]: ProcFlavor.REGULAR,
@@ -146,7 +146,7 @@ describe("MDUtils.proc", () => {
           const { resp } = extra;
           await checkString(
             resp.contents,
-            `Here is the footnote.<a class="fn" href="#fnref-1">˄</a>`
+            `Here is the footnote.<a class="fn" href="#fnref-1">˄</a>`,
           );
         },
         [ProcFlavor.PREVIEW]: ProcFlavor.REGULAR,
@@ -189,8 +189,8 @@ describe("MDUtils.proc", () => {
           await checkString(
             resp.contents,
             `[alias](command:dendron.gotoNote?${encodeURIComponent(
-              JSON.stringify(goToNoteCommandOpts)
-            )})`
+              JSON.stringify(goToNoteCommandOpts),
+            )})`,
           );
         },
       },
@@ -230,8 +230,8 @@ describe("MDUtils.proc", () => {
           await checkString(
             resp.contents,
             `[@johndoe](command:dendron.gotoNote?${encodeURIComponent(
-              JSON.stringify(goToNoteCommandOpts)
-            )})`
+              JSON.stringify(goToNoteCommandOpts),
+            )})`,
           );
         },
       },
@@ -271,8 +271,8 @@ describe("MDUtils.proc", () => {
           await checkString(
             resp.contents,
             `[#sample](command:dendron.gotoNote?${encodeURIComponent(
-              JSON.stringify(goToNoteCommandOpts)
-            )})`
+              JSON.stringify(goToNoteCommandOpts),
+            )})`,
           );
         },
       },
@@ -296,7 +296,7 @@ describe("MDUtils.proc", () => {
     ALL_TEST_CASES.map((ent) => [
       `${ent.dest}: ${ent.name}: ${ent.flavor}`,
       ent.testCase,
-    ])
+    ]),
     // @ts-ignore
   )("%p", async (_key, testCase: TestPresetEntryV4) => {
     await runEngineTestV5(testCase.testFunc, {

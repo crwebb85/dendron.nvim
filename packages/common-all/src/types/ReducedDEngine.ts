@@ -1,4 +1,4 @@
-import { DEngine } from "./typesv2";
+import type { DEngine } from "./typesv2";
 
 /**
  * Subset of DEngine capabilities designed to support Dendron as a Web Extension

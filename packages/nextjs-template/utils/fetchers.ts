@@ -1,10 +1,10 @@
-import {
+import type {
   DendronConfig,
   SerializedFuseIndex,
   TreeMenu,
 } from "@dendronhq/common-all";
 import { getAssetUrl } from "./links";
-import { NoteData } from "./types";
+import { type NoteData } from "./types";
 import Fuse from "fuse.js";
 
 export async function fetchNotes() {

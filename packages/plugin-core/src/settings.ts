@@ -1,10 +1,10 @@
 import { pathForVaultRoot } from "@dendronhq/common-server";
 import {
-  CodeConfigChanges,
-  ConfigChanges,
-  ConfigUpdateChangeSet,
+  type CodeConfigChanges,
+  type ConfigChanges,
+  type ConfigUpdateChangeSet,
   Settings as EngineSettings,
-  SettingsUpgradeOpts,
+  type SettingsUpgradeOpts,
   Snippets,
   WorkspaceConfig as EngineWorkspaceConfig,
   Extensions as EngineExtension,
@@ -15,7 +15,7 @@ import path from "path";
 import {
   ConfigurationTarget,
   extensions,
-  WorkspaceConfiguration,
+  type WorkspaceConfiguration,
 } from "vscode";
 import { CONFIG } from "./constants";
 import { ExtensionProvider } from "./ExtensionProvider";
@@ -66,7 +66,7 @@ export class Settings extends EngineSettings {
   static async upgrade(
     src: WorkspaceConfiguration,
     target: ConfigUpdateChangeSet,
-    opts?: SettingsUpgradeOpts
+    opts?: SettingsUpgradeOpts,
   ): Promise<ConfigChanges> {
     const cleanOpts = _.defaults(opts, { force: false });
     const add: any = {};
@@ -89,7 +89,7 @@ export class Settings extends EngineSettings {
                 item?.workspaceFolderValue,
                 item?.workspaceValue,
               ],
-              _.isUndefined
+              _.isUndefined,
             ) ||
             cleanOpts.force
           ) {
@@ -103,8 +103,8 @@ export class Settings extends EngineSettings {
             }
           }
           return;
-        }
-      )
+        },
+      ),
     );
     return { add, errors };
   }

@@ -1,4 +1,4 @@
-import { NoteProps, NotePropsMeta } from "@dendronhq/common-all";
+import type { NoteProps, NotePropsMeta } from "@dendronhq/common-all";
 import { vault2Path } from "@dendronhq/common-server";
 import { NoteTestUtilsV4 } from "@dendronhq/common-test-utils";
 import _ from "lodash";
@@ -83,7 +83,7 @@ async function getFullTree(opts: {
         extra: opts.extra,
       });
       return tree;
-    })
+    }),
   );
   const engine = ExtensionProvider.getEngine();
   const rootNote = (await engine.getNote(root)).data!;
@@ -130,12 +130,12 @@ suite("NativeTreeView tests", function () {
           const vaultOneRootPropsBefore = propsBefore[0];
 
           const childrenBefore = await (provider.getChildren(
-            vaultOneRootPropsBefore
+            vaultOneRootPropsBefore,
           ) as string[]);
           const resp = await Promise.all(
             childrenBefore.map(
-              async (child) => (await engine.getNote(child)).data?.fname
-            )
+              async (child) => (await engine.getNote(child)).data?.fname,
+            ),
           );
           expect(resp).toEqual(["foo"]);
 
@@ -145,16 +145,16 @@ suite("NativeTreeView tests", function () {
           });
 
           const childrenAfter = await (provider.getChildren(
-            vaultOneRootPropsBefore
+            vaultOneRootPropsBefore,
           ) as string[]);
           const result = await Promise.all(
             childrenAfter.map(
-              async (child) => (await engine.getNote(child)).data?.fname
-            )
+              async (child) => (await engine.getNote(child)).data?.fname,
+            ),
           );
           expect(result).toEqual(["fooz"]);
         });
-      }
+      },
     );
 
     describeMultiWS(
@@ -182,22 +182,22 @@ suite("NativeTreeView tests", function () {
           const engine = ExtensionProvider.getEngine();
 
           const childrenBefore = await (provider.getChildren(
-            vaultOneRootPropsBefore
+            vaultOneRootPropsBefore,
           ) as Promise<string[]>);
           const resp1 = await Promise.all(
             childrenBefore.map(
-              async (child) => (await engine.getNote(child)).data?.fname
-            )
+              async (child) => (await engine.getNote(child)).data?.fname,
+            ),
           );
           expect(resp1).toEqual(["foo"]);
 
           const grandChildrenBefore = await (provider.getChildren(
-            childrenBefore[0]
+            childrenBefore[0],
           ) as Promise<string[]>);
           const resp2 = await Promise.all(
             grandChildrenBefore.map(
-              async (gchild) => (await engine.getNote(gchild)).data?.fname
-            )
+              async (gchild) => (await engine.getNote(gchild)).data?.fname,
+            ),
           );
           expect(resp2).toEqual(["foo.bar"]);
 
@@ -209,26 +209,26 @@ suite("NativeTreeView tests", function () {
           const vault1RootPropsAfter = (await engine.getNote(vaultOneRootId))
             .data!;
           const childrenAfter = await (provider.getChildren(
-            vault1RootPropsAfter?.id
+            vault1RootPropsAfter?.id,
           ) as Promise<string[]>);
           const resp3 = await Promise.all(
             childrenAfter.map(
-              async (child) => (await engine.getNote(child)).data?.fname
-            )
+              async (child) => (await engine.getNote(child)).data?.fname,
+            ),
           );
           expect(resp3).toEqual(["foo"]);
 
           const grandChildrenAfter = await (provider.getChildren(
-            childrenAfter[0]
+            childrenAfter[0],
           ) as Promise<string[]>);
           const resp4 = await Promise.all(
             grandChildrenAfter.map(
-              async (gchild) => (await engine.getNote(gchild)).data?.fname
-            )
+              async (gchild) => (await engine.getNote(gchild)).data?.fname,
+            ),
           );
           expect(resp4).toEqual(["foo.baz"]);
         });
-      }
+      },
     );
 
     describeMultiWS(
@@ -327,7 +327,7 @@ suite("NativeTreeView tests", function () {
             ],
           });
         });
-      }
+      },
     );
 
     describeMultiWS(
@@ -427,7 +427,7 @@ suite("NativeTreeView tests", function () {
             ],
           });
         });
-      }
+      },
     );
 
     describeMultiWS(
@@ -461,22 +461,22 @@ suite("NativeTreeView tests", function () {
           const vaultOneRootId = propsBefore[0];
 
           const childrenBefore = await (provider.getChildren(
-            vaultOneRootPropsBefore
+            vaultOneRootPropsBefore,
           ) as string[]);
           const resp = await Promise.all(
             childrenBefore.map(
-              async (child) => (await engine.getNote(child)).data?.fname
-            )
+              async (child) => (await engine.getNote(child)).data?.fname,
+            ),
           );
           expect(resp).toEqual(["foo"]);
 
           const grandChildrenBefore = await (provider.getChildren(
-            childrenBefore[0]
+            childrenBefore[0],
           ) as Promise<string[]>);
           const resp2 = await Promise.all(
             grandChildrenBefore.map(
-              async (gchild) => (await engine.getNote(gchild)).data?.fname
-            )
+              async (gchild) => (await engine.getNote(gchild)).data?.fname,
+            ),
           );
           expect(resp2).toEqual(["foo.bar"]);
 
@@ -488,26 +488,26 @@ suite("NativeTreeView tests", function () {
           const vault1RootPropsAfter = (await engine.getNote(vaultOneRootId))
             .data!;
           const childrenAfter = await (provider.getChildren(
-            vault1RootPropsAfter?.id
+            vault1RootPropsAfter?.id,
           ) as Promise<string[]>);
           const resp3 = await Promise.all(
             childrenAfter.map(
-              async (child) => (await engine.getNote(child)).data?.fname
-            )
+              async (child) => (await engine.getNote(child)).data?.fname,
+            ),
           );
           expect(resp3).toEqual(["foo"]);
 
           const grandChildrenAfter = await (provider.getChildren(
-            childrenAfter[0]
+            childrenAfter[0],
           ) as Promise<string[]>);
           const resp4 = await Promise.all(
             grandChildrenAfter.map(
-              async (gchild) => (await engine.getNote(gchild)).data?.fname
-            )
+              async (gchild) => (await engine.getNote(gchild)).data?.fname,
+            ),
           );
           expect(resp4).toEqual(["foo.baz"]);
         });
-      }
+      },
     );
 
     describeMultiWS(
@@ -541,33 +541,33 @@ suite("NativeTreeView tests", function () {
           const vaultOneRootId = propsBefore[0];
 
           const childrenBefore = await (provider.getChildren(
-            vaultOneRootPropsBefore
+            vaultOneRootPropsBefore,
           ) as Promise<string[]>);
           const resp1 = await Promise.all(
             childrenBefore.map(
-              async (child) => (await engine.getNote(child)).data?.fname
-            )
+              async (child) => (await engine.getNote(child)).data?.fname,
+            ),
           );
           expect(resp1).toEqual(["foo"]);
 
           const grandChildrenBefore = await (provider.getChildren(
-            childrenBefore[0]
+            childrenBefore[0],
           ) as Promise<string[]>);
           const resp2 = await Promise.all(
             grandChildrenBefore.map(
-              async (gchild) => (await engine.getNote(gchild)).data?.fname
-            )
+              async (gchild) => (await engine.getNote(gchild)).data?.fname,
+            ),
           );
           expect(resp2).toEqual(["foo.bar"]);
 
           const greatGrandChildrenBefore = await (provider.getChildren(
-            grandChildrenBefore[0]
+            grandChildrenBefore[0],
           ) as Promise<string[]>);
 
           const resp3 = await Promise.all(
             greatGrandChildrenBefore.map(
-              async (ggchild) => (await engine.getNote(ggchild)).data?.fname
-            )
+              async (ggchild) => (await engine.getNote(ggchild)).data?.fname,
+            ),
           );
           expect(resp3).toEqual(["foo.bar.egg"]);
 
@@ -579,14 +579,14 @@ suite("NativeTreeView tests", function () {
           const vault1RootPropsAfter = (await engine.getNote(vaultOneRootId))
             .data!;
           const childrenAfter = await (provider.getChildren(
-            vault1RootPropsAfter?.id
+            vault1RootPropsAfter?.id,
           ) as Promise<string[]>);
 
           const resp4 = await Promise.all(
             childrenAfter.map(async (child) => {
               const data = (await engine.getNote(child)).data;
               return { fname: data?.fname, stub: data?.stub };
-            })
+            }),
           );
 
           expect(resp4).toEqual([
@@ -595,28 +595,28 @@ suite("NativeTreeView tests", function () {
           ]);
 
           const grandChildrenAfter = await (provider.getChildren(
-            childrenAfter[0]
+            childrenAfter[0],
           ) as Promise<string[]>);
           const resp5 = await Promise.all(
             grandChildrenAfter.map(
-              async (gchild) => (await engine.getNote(gchild)).data?.fname
-            )
+              async (gchild) => (await engine.getNote(gchild)).data?.fname,
+            ),
           );
 
           expect(resp5).toEqual(["foo.bar"]);
 
           const greatGrandChildrenAfter = await (provider.getChildren(
-            grandChildrenAfter[0]
+            grandChildrenAfter[0],
           ) as Promise<string[]>);
 
           const resp6 = await Promise.all(
             greatGrandChildrenAfter.map(
-              async (ggchild) => (await engine.getNote(ggchild)).data?.fname
-            )
+              async (ggchild) => (await engine.getNote(ggchild)).data?.fname,
+            ),
           );
           expect(resp6).toEqual(["foo.bar.egg"]);
         });
-      }
+      },
     );
 
     describeMultiWS(
@@ -656,23 +656,23 @@ suite("NativeTreeView tests", function () {
           const vaultOneRootId = propsBefore[0];
 
           const childrenBefore = await (provider.getChildren(
-            vaultOneRootPropsBefore
+            vaultOneRootPropsBefore,
           ) as Promise<string[]>);
           const resp1 = await Promise.all(
             childrenBefore.map(
-              async (child) => (await engine.getNote(child)).data?.fname
-            )
+              async (child) => (await engine.getNote(child)).data?.fname,
+            ),
           );
           expect(resp1).toEqual(["foo"]);
 
           const grandChildrenBefore = await (provider.getChildren(
-            childrenBefore[0]
+            childrenBefore[0],
           ) as Promise<string[]>);
 
           const resp2 = await Promise.all(
             grandChildrenBefore.map(
-              async (gchild) => (await engine.getNote(gchild)).data?.fname
-            )
+              async (gchild) => (await engine.getNote(gchild)).data?.fname,
+            ),
           );
 
           expect(resp2).toEqual(["foo.bar", "foo.baz"]);
@@ -685,14 +685,14 @@ suite("NativeTreeView tests", function () {
           const vault1RootPropsAfter = (await engine.getNote(vaultOneRootId))
             .data!;
           const childrenAfter = await (provider.getChildren(
-            vault1RootPropsAfter?.id
+            vault1RootPropsAfter?.id,
           ) as Promise<string[]>);
 
           const resp4 = await Promise.all(
             childrenAfter.map(async (child) => {
               const data = (await engine.getNote(child)).data;
               return { fname: data?.fname, stub: data?.stub };
-            })
+            }),
           );
 
           expect(resp4).toEqual([
@@ -701,16 +701,16 @@ suite("NativeTreeView tests", function () {
           ]);
 
           const grandChildrenAfter = await (provider.getChildren(
-            childrenAfter[0]
+            childrenAfter[0],
           ) as Promise<string[]>);
           const resp5 = await Promise.all(
             grandChildrenAfter.map(
-              async (gchild) => (await engine.getNote(gchild)).data?.fname
-            )
+              async (gchild) => (await engine.getNote(gchild)).data?.fname,
+            ),
           );
           expect(resp5).toEqual(["foo.bar", "foo.baz"]);
         });
-      }
+      },
     );
 
     describeMultiWS(
@@ -785,7 +785,7 @@ suite("NativeTreeView tests", function () {
             ],
           });
         });
-      }
+      },
     );
 
     describeMultiWS(
@@ -861,7 +861,7 @@ suite("NativeTreeView tests", function () {
             ],
           });
         });
-      }
+      },
     );
 
     describeMultiWS(
@@ -954,7 +954,7 @@ suite("NativeTreeView tests", function () {
           const foo = (await engine.getNoteMeta("foo")).data!;
           expect(foo.stub).toBeFalsy();
         });
-      }
+      },
     );
   });
 
@@ -1010,7 +1010,7 @@ suite("NativeTreeView tests", function () {
             childNodes: [],
           });
         });
-      }
+      },
     );
 
     describeMultiWS(
@@ -1072,7 +1072,7 @@ suite("NativeTreeView tests", function () {
             childNodes: [],
           });
         });
-      }
+      },
     );
 
     describeMultiWS(
@@ -1143,7 +1143,7 @@ suite("NativeTreeView tests", function () {
             ],
           });
         });
-      }
+      },
     );
 
     describeMultiWS(
@@ -1232,7 +1232,7 @@ suite("NativeTreeView tests", function () {
             ],
           });
         });
-      }
+      },
     );
 
     describeMultiWS(
@@ -1322,7 +1322,7 @@ suite("NativeTreeView tests", function () {
             ],
           });
         });
-      }
+      },
     );
     describeMultiWS(
       "WHEN deleting note with chain of ancestors that are only stubs",
@@ -1395,7 +1395,7 @@ suite("NativeTreeView tests", function () {
             childNodes: [],
           });
         });
-      }
+      },
     );
 
     describeMultiWS(
@@ -1467,7 +1467,7 @@ suite("NativeTreeView tests", function () {
             });
           });
         });
-      }
+      },
     );
 
     describe("AND created note also creates stub parent", () => {

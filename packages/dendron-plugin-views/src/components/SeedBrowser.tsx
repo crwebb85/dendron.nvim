@@ -1,8 +1,8 @@
-import { SeedConfig, SEED_REGISTRY } from "@dendronhq/common-all";
+import { type SeedConfig, SEED_REGISTRY } from "@dendronhq/common-all";
 import { Avatar, Card, Layout, List, PageHeader } from "antd";
 import _ from "lodash";
 import seedStyles from "../styles/scss/seeds.module.scss";
-import { DendronComponent } from "../types";
+import type { DendronComponent } from "../types";
 import { AddToWorkspaceButton, GoToSiteButton } from "./Seeds";
 
 const SeedBrowser: DendronComponent = (props) => {
@@ -59,9 +59,11 @@ const SeedBrowser: DendronComponent = (props) => {
                         <GoToSiteButton
                           url={item!.site ? item!.site.url : undefined}
                           inVscode={!browser}
+                          key={item?.id!}
                         />,
                         <AddToWorkspaceButton
                           seedId={item?.id!}
+                          key={item?.id!}
                           existsInWorkspace={
                             item ? item.seedInWorkspace : false
                           }

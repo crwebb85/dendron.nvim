@@ -1,13 +1,13 @@
 import {
-  DEngineClient,
-  DNodeProps,
-  DNodePropsQuickInputV2,
+  type DEngineClient,
+  type DNodeProps,
+  type DNodePropsQuickInputV2,
   DNodeUtils,
   LabelUtils,
   NoteLookupUtils,
-  NoteProps,
-  NoteQuickInput,
-  TransformedQueryString,
+  type NoteProps,
+  type NoteQuickInput,
+  type TransformedQueryString,
 } from "@dendronhq/common-all";
 import { getDurationMilliseconds } from "@dendronhq/common-server";
 import { LinkUtils } from "@dendronhq/unified";
@@ -22,7 +22,7 @@ import {
   CREATE_NEW_WITH_TEMPLATE_LABEL,
   CREATE_NEW_NOTE_WITH_TEMPLATE_DETAIL,
 } from "./constants";
-import { DendronQuickPickerV2 } from "./types";
+import type { DendronQuickPickerV2 } from "./types";
 import { filterPickerResults, PickerUtilsV2 } from "./utils";
 
 export const PAGINATE_LIMIT = 50;
@@ -60,14 +60,12 @@ export class NotePickerUtils {
         DNodeUtils.enhancePropForQuickInputV3({
           props: note,
           schema: note.schema
-            ? (
-                await engine.getSchema(note.schema.moduleId)
-              ).data
+            ? (await engine.getSchema(note.schema.moduleId)).data
             : undefined,
           vaults,
           wsRoot,
-        })
-      )
+        }),
+      ),
     );
     return pickerItemsFromSelection;
   }
@@ -127,7 +125,7 @@ export class NotePickerUtils {
   static getInitialValueFromOpenEditor() {
     const initialValue = path.basename(
       VSCodeUtils.getActiveTextEditor()?.document.uri.fsPath || "",
-      ".md"
+      ".md",
     );
     return initialValue;
   }
@@ -153,7 +151,7 @@ export class NotePickerUtils {
             : undefined,
           vaults,
         });
-      })
+      }),
     );
   };
 
@@ -243,14 +241,12 @@ export class NotePickerUtils {
           wsRoot,
           props: ent,
           schema: ent.schema
-            ? (
-                await engine.getSchema(ent.schema.moduleId)
-              ).data
+            ? (await engine.getSchema(ent.schema.moduleId)).data
             : undefined,
           vaults,
           alwaysShow: picker.alwaysShowAll,
-        })
-      )
+        }),
+      ),
     );
 
     const profile = getDurationMilliseconds(start);

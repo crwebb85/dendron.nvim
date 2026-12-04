@@ -2,7 +2,7 @@ import {
   GitUtils,
   ConfigUtils,
   NoteUtils,
-  DVault,
+  type DVault,
   GithubEditViewModeEnum,
 } from "@dendronhq/common-all";
 
@@ -26,7 +26,7 @@ describe("GIVEN GitUtils", () => {
 
     test("THEN `getGithubEditUrl` should return github edit url", () => {
       expect(GitUtils.getGithubEditUrl({ config, note })).toEqual(
-        "/tree/main/fooVault/foo.md"
+        "/tree/main/fooVault/foo.md",
       );
     });
   });
@@ -52,7 +52,7 @@ describe("GIVEN GitUtils", () => {
 
     test("THEN `getGithubEditUrl` should return github edit url", () => {
       expect(GitUtils.getGithubEditUrl({ config, note })).toEqual(
-        "https://github.com/kevinslin/dendron-11ty-test/edit/main/fooVault/foo.md"
+        "https://github.com/kevinslin/dendron-11ty-test/edit/main/fooVault/foo.md",
       );
     });
 
@@ -71,7 +71,7 @@ describe("GIVEN GitUtils", () => {
 
   test("THEN `git2Github` conversion", () => {
     expect(
-      GitUtils.git2Github("git@github.com:kevinslin/dendron-vault.git")
+      GitUtils.git2Github("git@github.com:kevinslin/dendron-vault.git"),
     ).toEqual("https://github.com/kevinslin/dendron-vault");
   });
 
@@ -80,9 +80,9 @@ describe("GIVEN GitUtils", () => {
       GitUtils.getGithubAccessTokenUrl({
         remotePath: "https://github.com/kevinslin/dendron-11ty-test",
         accessToken: "abc",
-      })
+      }),
     ).toEqual(
-      "https://abc:x-oauth-basic@github.com/kevinslin/dendron-11ty-test"
+      "https://abc:x-oauth-basic@github.com/kevinslin/dendron-11ty-test",
     );
   });
 });

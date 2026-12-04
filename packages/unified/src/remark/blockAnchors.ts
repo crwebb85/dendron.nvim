@@ -1,10 +1,10 @@
 import _ from "lodash";
 import { DendronError } from "@dendronhq/common-all";
-import { Eat } from "remark-parse";
-import Unified, { Plugin } from "unified";
-import { BlockAnchor, DendronASTDest } from "../types";
-import { Element } from "hast";
-import { html } from "mdast-builder";
+import type { Eat } from "remark-parse";
+import Unified, { type Plugin } from "unified";
+import { type BlockAnchor, DendronASTDest } from "../types";
+import type { Element } from "hast";
+import u from "unist-builder";
 import { MDUtilsV5 } from "..";
 
 // Letters, digits, dashes, and underscores.
@@ -21,10 +21,10 @@ export const BLOCK_LINK_REGEX_LOOSE = /\^([\w-]+)/;
  */
 export const matchBlockAnchor = (
   text: string,
-  matchLoose: boolean = true
+  matchLoose: boolean = true,
 ): string | undefined => {
   const match = (matchLoose ? BLOCK_LINK_REGEX_LOOSE : BLOCK_LINK_REGEX).exec(
-    text
+    text,
   );
   if (match && match.length == 1) return match[1];
   return undefined;
@@ -37,7 +37,7 @@ type PluginOpts = {
 
 const plugin: Plugin<[PluginOpts?]> = function (
   this: Unified.Processor,
-  opts?: PluginOpts
+  opts?: PluginOpts,
 ) {
   attachParser(this);
   if (this.Compiler != null) {
@@ -103,8 +103,8 @@ export function blockAnchor2htmlRaw(node: BlockAnchor, _opts?: PluginOpts) {
 }
 
 export function blockAnchor2html(node: BlockAnchor, opts?: PluginOpts) {
-  return html(blockAnchor2htmlRaw(node, opts));
+  return u("html", blockAnchor2htmlRaw(node, opts));
 }
 
 export { plugin as blockAnchors };
-export { PluginOpts as BlockAnchorOpts };
+export type { PluginOpts as BlockAnchorOpts };

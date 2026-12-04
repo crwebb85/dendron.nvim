@@ -1,5 +1,5 @@
 import {
-  DendronConfigEntry,
+  type DendronConfigEntry,
   VaultSyncModeEnum,
 } from "../../types/configs/base";
 

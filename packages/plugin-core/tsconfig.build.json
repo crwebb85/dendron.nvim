@@ -1,11 +1,18 @@
 {
-  "extends": "../../tsconfig.build.json",
+  "extends": "./tsconfig.json",
   "compilerOptions": {
-    "outDir": "out",
-    "rootDirs": ["src", "scripts"],
-    "declaration": false,
-    "skipLibCheck": true,
-    "strictNullChecks": true
+    "outDir": "./out",
+    "rootDirs": ["./src", "./scripts"]
   },
-  "exclude": ["node_modules", "lib", "local", ".vscode-test", "out", "dist"]
+  "include": ["src/**/*", "scripts/*"],
+  "exclude": ["node_modules", "lib", "local", "out", "dist"],
+  "references": [
+    { "path": "../api-server" },
+    { "path": "../common-all" },
+    { "path": "../common-server" },
+    { "path": "../engine-server" },
+    { "path": "../pods-core" },
+    { "path": "../common-test-utils" },
+    { "path": "../engine-test-utils" }
+  ]
 }

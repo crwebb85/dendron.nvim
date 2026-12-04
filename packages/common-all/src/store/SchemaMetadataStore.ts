@@ -1,12 +1,13 @@
 import _ from "lodash";
 import { ERROR_SEVERITY, ERROR_STATUS } from "../constants";
 import { DendronError } from "../error";
-import { RespV3, SchemaModuleProps } from "../types";
-import { IDataStore } from "./IDataStore";
+import type { RespV3, SchemaModuleProps } from "../types";
+import type { IDataStore } from "./IDataStore";
 
-export class SchemaMetadataStore
-  implements IDataStore<string, SchemaModuleProps>
-{
+export class SchemaMetadataStore implements IDataStore<
+  string,
+  SchemaModuleProps
+> {
   /**
    * Map of schema root id -> SchemaModuleProps
    */

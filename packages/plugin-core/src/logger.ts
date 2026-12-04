@@ -1,18 +1,17 @@
 import {
   error2PlainObject,
-  IDendronError,
+  type IDendronError,
   setEnv,
 } from "@dendronhq/common-all";
 import { createLogger } from "@dendronhq/common-server";
-import * as Sentry from "@sentry/node";
 
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
 import * as vscode from "vscode";
 import {
-  ExtensionContext,
-  OutputChannel,
+  type ExtensionContext,
+  type OutputChannel,
   Uri,
   window,
   workspace,
@@ -28,7 +27,7 @@ export type LogPayload = Partial<{
   msg: string;
 }>;
 
-export const UNKNOWN_ERROR_MSG = `You found a bug! We didn't think this could happen but you proved us wrong. Please file the bug here -->  https://github.com/dendronhq/dendron/issues/new?assignees=&labels=&template=bug_report.md&title= We will put our best bug exterminators on this right away!`;
+export const UNKNOWN_ERROR_MSG = `You found a bug! We didn't think this could happen but you proved us wrong.`;
 
 // TODO: this is extracted from ./src/utils.ts
 // The reason is because `logger` is used in `utils` and importing `VSCodeUtils` inside logger causes a circular dependency
@@ -36,7 +35,7 @@ const openFileInEditor = async (
   fileItemOrURI: FileItem | vscode.Uri,
   opts?: Partial<{
     column: vscode.ViewColumn;
-  }>
+  }>,
 ): Promise<vscode.TextEditor | undefined> => {
   let textDocument;
   if (fileItemOrURI instanceof FileItem) {
@@ -127,7 +126,6 @@ export class Logger {
 
   /** Log an error.
    *
-   * If an `error` is attached to log payload, the error is also sent to Sentry.
    * This should be used for internal Dendron errors that we can fix, or for
    * problems we assume should never happen.
    *
@@ -137,45 +135,21 @@ export class Logger {
    * If the error is unexpected, but also not something we could fix (i.e. the
    * user misconfigured something), you'll probably want to use
    * {@link Logger.warn} instead. That way we can debug the issue in a bug
-   * report by looking at the logs, but it doesn't clog up Sentry.
+   * report by looking at the logs
    */
   static error(payload: LogPayload) {
     Logger.log(payload, "error");
-
-    if (payload.error) {
-      // if we log an error, also report it to sentry ^sf0k4z8hnvjo
-      Sentry.captureException(payload.error, {
-        extra: {
-          ctx: payload.ctx,
-          name: payload.error.name,
-          message: payload.error.message,
-          payload: payload.error.payload,
-          severity: payload.error.severity?.toString(),
-          code: payload.error.code,
-          status: payload.error.status,
-        },
-      });
-    } else {
-      const cleanMsg = payload.msg || customStringify(payload);
-      Sentry.captureMessage(cleanMsg, { extra: { ctx: payload.ctx } });
-    }
   }
 
   static info(payload: any, show?: boolean): void {
     Logger.log(payload, "info", { show });
-
-    Sentry.addBreadcrumb({
-      category: "plugin",
-      message: customStringify(payload),
-      level: "info",
-    });
   }
 
   static debug(payload: any) {
     Logger.log(payload, "debug");
   }
 
-  /** Use this to log an error without submitting it to Sentry.
+  /** Use this to log an error
    *
    * This should be used for errors related to users setup etc., where
    * we wouldn't be able to do anything on our part to fix the problem.
@@ -187,7 +161,7 @@ export class Logger {
   static log = (
     payload: LogPayload,
     lvl: TraceLevel,
-    _opts?: { show?: boolean }
+    _opts?: { show?: boolean },
   ) => {
     if (Logger.cmpLevel(lvl)) {
       let stringMsg: string;

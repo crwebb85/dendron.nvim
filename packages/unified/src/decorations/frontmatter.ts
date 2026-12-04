@@ -1,13 +1,13 @@
 import {
-  IDendronError,
+  type IDendronError,
   isNotUndefined,
   NoteUtils,
   point2VSCodePosition,
   TAGS_HIERARCHY,
 } from "@dendronhq/common-all";
-import { FrontmatterContent } from "mdast";
-import { decorateTag, DecorationHashTag } from "./hashTags";
-import { Decoration, DECORATION_TYPES, Decorator } from "./utils";
+import type { FrontmatterContent } from "mdast";
+import { decorateTag, type DecorationHashTag } from "./hashTags";
+import { type Decoration, DECORATION_TYPES, type Decorator } from "./utils";
 import _ from "lodash";
 import { getFrontmatterTags, parseFrontmatter } from "../yaml";
 
@@ -17,8 +17,7 @@ export type DecorationTimestamp = Decoration & {
 };
 
 type DecorationsForDecorateFrontmatter =
-  | DecorationTimestamp
-  | DecorationHashTag;
+  DecorationTimestamp | DecorationHashTag;
 
 export const decorateFrontmatter: Decorator<
   FrontmatterContent,
@@ -75,7 +74,7 @@ export const decorateFrontmatter: Decorator<
       });
       tagDecorations.push(...decorations);
       errors.push(...errors);
-    })
+    }),
   );
   const decorations: DecorationsForDecorateFrontmatter[] = [
     ...tagDecorations,

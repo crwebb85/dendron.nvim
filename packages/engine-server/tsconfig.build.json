@@ -1,10 +1,15 @@
 {
-  "extends": "../../tsconfig.build.json",
+  "extends": "./tsconfig.json",
   "compilerOptions": {
     "outDir": "./lib",
-    "rootDir": "src",
-    "skipLibCheck": true
+    "rootDir": "./src",
+    "composite": true
   },
   "include": ["src/**/*"],
-  "exclude": ["node_modules", "**/*-spec.ts", "lib"]
+  "exclude": ["node_modules", "**/*-spec.ts", "lib"],
+  "references": [
+    { "path": "../common-all" },
+    { "path": "../common-server" },
+    { "path": "../unified" }
+  ]
 }

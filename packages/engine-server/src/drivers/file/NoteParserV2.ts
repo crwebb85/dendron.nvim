@@ -1,33 +1,32 @@
-/* eslint-disable no-await-in-loop */
 import {
   DendronError,
-  DEngineClient,
+  type DEngineClient,
   DNodeUtils,
   DuplicateNoteError,
-  DVault,
+  type DVault,
   ErrorFactory,
   ErrorUtils,
   ERROR_SEVERITY,
   ERROR_STATUS,
-  IDendronError,
+  type IDendronError,
   NoteDictsUtils,
-  NoteProps,
-  NotePropsByFnameDict,
-  NotePropsByIdDict,
-  NoteDicts,
+  type NoteProps,
+  type NotePropsByFnameDict,
+  type NotePropsByIdDict,
+  type NoteDicts,
   NoteUtils,
   stringifyError,
-  NoteChangeEntry,
+  type NoteChangeEntry,
   genHash,
-  RespV2,
+  type RespV2,
   SchemaUtils,
   string2Note,
   globMatch,
-  DendronConfig,
+  type DendronConfig,
   asyncLoopOneAtATime,
-  SchemaModuleDict,
+  type SchemaModuleDict,
 } from "@dendronhq/common-all";
-import { DConfig, DLogger, vault2Path } from "@dendronhq/common-server";
+import { DConfig, type DLogger, vault2Path } from "@dendronhq/common-server";
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
@@ -70,7 +69,7 @@ export class NoteParserV2 {
       cache: NotesFileSystemCache;
       engine: DEngineClient;
       logger: DLogger;
-    }
+    },
   ) {
     this.cache = opts.cache;
     this.engine = opts.engine;
@@ -90,7 +89,7 @@ export class NoteParserV2 {
   async parseFiles(
     allPaths: string[],
     vault: DVault,
-    schemas: SchemaModuleDict
+    schemas: SchemaModuleDict,
   ): Promise<{ noteDicts: NoteDicts; errors: IDendronError[] }> {
     const ctx = "parseFiles";
     const fileMetaDict: FileMetaDict = getFileMeta(allPaths);
@@ -183,7 +182,7 @@ export class NoteParserV2 {
                 new DuplicateNoteError({
                   noteA: duplicate,
                   noteB: parsedNote,
-                })
+                }),
               );
             }
             // Update in-memory note dict
@@ -197,7 +196,7 @@ export class NoteParserV2 {
             `Failed to read ${ent.fpath} in ${vault.fsPath}: ` + error.message;
           errors.push(error);
         }
-      }
+      },
     );
 
     this.logger.info({ ctx, msg: "post:parseDomainNotes" });
@@ -239,7 +238,7 @@ export class NoteParserV2 {
                     new DuplicateNoteError({
                       noteA: duplicate,
                       noteB: note,
-                    })
+                    }),
                   );
                 }
 
@@ -255,7 +254,7 @@ export class NoteParserV2 {
               dendronError.message;
             errors.push(dendronError);
           }
-        }
+        },
       );
       lvl += 1;
     }
@@ -263,7 +262,7 @@ export class NoteParserV2 {
 
     // Add schemas
     const domains = notesById[rootNote.id].children.map(
-      (ent) => notesById[ent]
+      (ent) => notesById[ent],
     );
     domains.map((domain) => {
       SchemaUtils.matchDomain(domain, notesById, schemas);
@@ -425,7 +424,7 @@ export class NoteParserV2 {
       createCacheEntry({
         noteProps: note,
         hash: note.contentHash,
-      })
+      }),
     );
     this.cache.incrementCacheMiss();
     return { data: note, error };

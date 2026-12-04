@@ -1,6 +1,5 @@
 import {
   ConfigUtils,
-  ContextualUIEvents,
   DNodeUtils,
   ErrorUtils,
   NoteUtils,
@@ -12,31 +11,29 @@ import {
 import { file2Note, vault2Path } from "@dendronhq/common-server";
 import { WorkspaceUtils } from "@dendronhq/engine-server";
 import { RemarkUtils } from "@dendronhq/unified";
-import * as Sentry from "@sentry/node";
 import fs from "fs";
 import _ from "lodash";
 import path from "path";
 import {
-  ExtensionContext,
-  FileRenameEvent,
-  FileWillRenameEvent,
+  type ExtensionContext,
+  type FileRenameEvent,
+  type FileWillRenameEvent,
   Range,
   Selection,
-  TextDocument,
-  TextDocumentChangeEvent,
+  type TextDocument,
+  type TextDocumentChangeEvent,
   TextDocumentSaveReason,
-  TextDocumentWillSaveEvent,
+  type TextDocumentWillSaveEvent,
   TextEdit,
-  TextEditor,
+  type TextEditor,
   window,
   workspace,
 } from "vscode";
 import { DoctorUtils } from "./components/doctor/utils";
-import { IDendronExtension } from "./dendronExtensionInterface";
+import type { IDendronExtension } from "./dendronExtensionInterface";
 import { Logger } from "./logger";
 import { TextDocumentService } from "./services/node/TextDocumentService";
-import { ISchemaSyncService } from "./services/SchemaSyncServiceInterface";
-import { AnalyticsUtils, sentryReportingCallback } from "./utils/analytics";
+import type { ISchemaSyncService } from "./services/SchemaSyncServiceInterface";
 import { VSCodeUtils } from "./vsCodeUtils";
 import { WindowWatcher } from "./windowWatcher";
 
@@ -101,13 +98,12 @@ export class WorkspaceWatcher {
     this._openedDocuments = new Map();
     this._quickDebouncedOnDidChangeTextDocument = _.debounce(
       this.quickOnDidChangeTextDocument,
-      50
+      50,
     );
     this._extension = extension;
     this._windowWatcher = windowWatcher;
   }
 
-  // eslint-disable-next-line camelcase
   __DO_NOT_USE_IN_PROD_exposePropsForTesting() {
     return {
       onFirstOpen: _.bind(this.onFirstOpen, this),
@@ -119,16 +115,16 @@ export class WorkspaceWatcher {
       workspace.onWillSaveTextDocument(
         this.onWillSaveTextDocument,
         this,
-        context.subscriptions
-      )
+        context.subscriptions,
+      ),
     );
 
     this._extension.addDisposable(
       workspace.onDidSaveTextDocument(
         this.onDidSaveTextDocument,
         this,
-        context.subscriptions
-      )
+        context.subscriptions,
+      ),
     );
 
     // NOTE: currently, this is only used for logging purposes
@@ -137,8 +133,8 @@ export class WorkspaceWatcher {
         workspace.onDidOpenTextDocument(
           this.onDidOpenTextDocument,
           this,
-          context.subscriptions
-        )
+          context.subscriptions,
+        ),
       );
     }
 
@@ -146,31 +142,31 @@ export class WorkspaceWatcher {
       workspace.onWillRenameFiles(
         this.onWillRenameFiles,
         this,
-        context.subscriptions
-      )
+        context.subscriptions,
+      ),
     );
 
     this._extension.addDisposable(
       workspace.onDidRenameFiles(
         this.onDidRenameFiles,
         this,
-        context.subscriptions
-      )
+        context.subscriptions,
+      ),
     );
 
     this._extension.addDisposable(
       window.onDidChangeActiveTextEditor(
-        sentryReportingCallback((editor: TextEditor | undefined) => {
+        (editor: TextEditor | undefined) => {
           if (
             editor?.document &&
             this.getNewlyOpenedDocument(editor.document)
           ) {
             this.onFirstOpen(editor);
           }
-        }),
+        },
         this,
-        context.subscriptions
-      )
+        context.subscriptions,
+      ),
     );
 
     if (this._extension.getDWorkspace().config.workspace.enablePerfMode) {
@@ -181,8 +177,8 @@ export class WorkspaceWatcher {
       workspace.onDidChangeTextDocument(
         this._quickDebouncedOnDidChangeTextDocument,
         this,
-        context.subscriptions
-      )
+        context.subscriptions,
+      ),
     );
   }
 
@@ -231,7 +227,6 @@ export class WorkspaceWatcher {
       Logger.debug({ ...ctx, state: "exit" });
       return;
     } catch (error) {
-      Sentry.captureException(error);
       throw error;
     }
   }
@@ -245,11 +240,10 @@ export class WorkspaceWatcher {
       });
       DoctorUtils.findDuplicateNoteAndPromptIfNecessary(
         document,
-        "onDidOpenTextDocument"
+        "onDidOpenTextDocument",
       );
       DoctorUtils.validateFilenameFromDocumentAndPromptIfNecessary(document);
     } catch (error) {
-      Sentry.captureException(error);
       throw error;
     }
   }
@@ -292,7 +286,6 @@ export class WorkspaceWatcher {
         return { changes: [] };
       }
     } catch (error) {
-      Sentry.captureException(error);
       throw error;
     }
   }
@@ -314,7 +307,6 @@ export class WorkspaceWatcher {
     const fname = path.basename(uri.fsPath, ".md");
     const now = Time.now().toMillis();
     let changes: TextEdit[] = [];
-    // eslint-disable-next-line  no-async-promise-executor
     const promise = new Promise(async (resolve) => {
       const note = (
         await engine.findNotes({
@@ -324,7 +316,7 @@ export class WorkspaceWatcher {
       )[0];
       // If we can't find the note, don't do anything
       if (!note) {
-        // Log at info level and not error level for now to reduce Sentry noise
+        // Log at info level and not error level for now to reduce noise
         Logger.info({
           ctx,
           msg: `Note with fname ${fname} not found in engine! Skipping updated field FM modification.`,
@@ -358,7 +350,7 @@ export class WorkspaceWatcher {
     // check and prompt duplicate warning.
     await DoctorUtils.findDuplicateNoteAndPromptIfNecessary(
       document,
-      "onDidSaveNote"
+      "onDidSaveNote",
     );
 
     const fname = path.basename(document.uri.fsPath, ".md");
@@ -366,7 +358,7 @@ export class WorkspaceWatcher {
     const config = this._extension.getDWorkspace().config;
     const { enablePersistentHistory, mainVault } = ConfigUtils.getProp(
       config,
-      "workspace"
+      "workspace",
     );
 
     if (
@@ -380,7 +372,7 @@ export class WorkspaceWatcher {
       // check if file exists
       // format line
       const maybeVault = engine.vaults.find(
-        (vault) => VaultUtils.getName(vault) === mainVault
+        (vault) => VaultUtils.getName(vault) === mainVault,
       );
       if (!maybeVault) {
         Logger.error({
@@ -476,12 +468,10 @@ export class WorkspaceWatcher {
         },
         metaOnly: true,
       };
-      AnalyticsUtils.track(ContextualUIEvents.ContextualUIRename);
       const engine = this._extension.getEngine();
       const updateNoteReferences = engine.renameNote(opts);
       args.waitUntil(updateNoteReferences);
     } catch (error: any) {
-      Sentry.captureException(error);
       throw error;
     }
   }
@@ -529,7 +519,6 @@ export class WorkspaceWatcher {
       newNote.title = NoteUtils.genTitle(fname);
       await engine.writeNote(newNote);
     } catch (error: any) {
-      Sentry.captureException(error);
       throw error;
     }
   }
@@ -569,7 +558,7 @@ export class WorkspaceWatcher {
   static moveCursorPastFrontmatter(editor: TextEditor) {
     const ctx = "moveCursorPastFrontmatter";
     const nodePosition = RemarkUtils.getNodePositionPastFrontmatter(
-      editor.document.getText()
+      editor.document.getText(),
     );
     const startFsPath = editor.document.uri.fsPath;
     if (!_.isUndefined(nodePosition)) {

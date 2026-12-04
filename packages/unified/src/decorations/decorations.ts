@@ -1,34 +1,34 @@
 import {
   ConfigUtils,
   DendronError,
-  DEngine,
-  Diagnostic,
-  GetDecorationsOpts,
-  IDendronError,
-  DendronConfig,
-  NonOptional,
-  NoteProps,
+  type DEngine,
+  type Diagnostic,
+  type GetDecorationsOpts,
+  type IDendronError,
+  type DendronConfig,
+  type NonOptional,
+  type NoteProps,
   offsetRange,
 } from "@dendronhq/common-all";
 import { decorateUserTag } from "./userTags";
 import {
   DendronASTDest,
-  DendronASTNode,
+  type DendronASTNode,
   DendronASTTypes,
-  UserTag,
-  BlockAnchor,
-  HashTag,
-  NoteRefNoteV4,
-  WikiLinkNoteV4,
+  type UserTag,
+  type BlockAnchor,
+  type HashTag,
+  type NoteRefNoteV4,
+  type WikiLinkNoteV4,
 } from "../types";
 import { decorateHashTag } from "./hashTags";
 import { decorateReference } from "./references";
-import { Decoration, DecoratorIn, DecoratorOut } from "./utils";
+import type { Decoration, DecoratorIn, DecoratorOut } from "./utils";
 import { decorateWikilink } from "./wikilinks";
 import { decorateFrontmatter } from "./frontmatter";
 import { decorateBlockAnchor } from "./blockAnchors";
 import { MDUtilsV5, ProcMode } from "../utilsv5";
-import { FrontmatterContent } from "mdast";
+import type { FrontmatterContent } from "mdast";
 import {
   checkAndWarnBadFrontmatter,
   warnMissingFrontmatter,
@@ -39,7 +39,7 @@ import { MdastUtils } from "..";
 
 /** Dispatches the correct decorator based on the type of AST node. */
 function runDecorator(
-  opts: DecoratorIn
+  opts: DecoratorIn,
 ): DecoratorOut | Promise<DecoratorOut> | undefined {
   const { node } = opts;
   switch (node.type) {
@@ -66,7 +66,7 @@ export async function runAllDecorators(
     note: NoteProps;
     engine: DEngine;
     config: DendronConfig;
-  }
+  },
 ) {
   const { note, ranges, config } = opts;
 
@@ -84,7 +84,7 @@ export async function runAllDecorators(
       vault: note.vault,
       fname: note.fname,
       config,
-    }
+    },
   );
   const maxNoteLength = ConfigUtils.getWorkspace(config).maxNoteLength;
 
@@ -101,7 +101,6 @@ export async function runAllDecorators(
     }
     const tree = proc.parse(text);
 
-    // eslint-disable-next-line no-await-in-loop
     await MdastUtils.visitAsync(tree, [], async (nodeIn) => {
       // This was parsed, it must have a position
       const node = nodeIn as NonOptional<DendronASTNode, "position">;
@@ -122,7 +121,7 @@ export async function runAllDecorators(
               line: range.start.line,
             });
             return decoration;
-          })
+          }),
         );
         if (errors) allErrors.push(...errors);
       }
@@ -141,7 +140,7 @@ export async function runAllDecorators(
   } else {
     const { diagnostics, errors } = checkAndWarnBadFrontmatter(
       note,
-      frontmatter
+      frontmatter,
     );
     allDiagnostics.push(...diagnostics);
     if (errors) allErrors.push(...errors);

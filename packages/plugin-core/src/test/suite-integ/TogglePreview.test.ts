@@ -1,4 +1,4 @@
-import { NoteProps, NoteUtils } from "@dendronhq/common-all";
+import { type NoteProps, NoteUtils } from "@dendronhq/common-all";
 import { NoteTestUtilsV4 } from "@dendronhq/common-test-utils";
 import fs from "fs-extra";
 import { afterEach, before, beforeEach, test } from "mocha";
@@ -16,7 +16,7 @@ suite("GIVEN TogglePreview", function () {
 
   beforeEach(() => {
     cmd = new TogglePreviewCommand(
-      PreviewPanelFactory.create(ExtensionProvider.getExtension())
+      PreviewPanelFactory.create(ExtensionProvider.getExtension()),
     );
   });
 
@@ -76,7 +76,7 @@ suite("GIVEN TogglePreview", function () {
         expect(out!.note!.id).toEqual(note.id);
         expect(out!.note!.fname).toEqual(note.fname);
       });
-    }
+    },
   );
 
   describeSingleWS(
@@ -104,7 +104,7 @@ suite("GIVEN TogglePreview", function () {
         expect(out!.note!.id).toEqual(note.id);
         expect(out!.note!.fname).toEqual(note.fname);
       });
-    }
+    },
   );
   // });
 
@@ -126,7 +126,7 @@ suite("GIVEN TogglePreview", function () {
         const out = await cmd.run(path);
         expect(out?.fsPath).toEqual(fsPath);
       });
-    }
+    },
   );
 
   describeSingleWS(
@@ -146,7 +146,7 @@ suite("GIVEN TogglePreview", function () {
         const out = await cmd.run();
         expect(out?.fsPath).toEqual(fsPath);
       });
-    }
+    },
   );
 
   describeSingleWS(
@@ -181,7 +181,7 @@ suite("GIVEN TogglePreview", function () {
         const links = out!.note!.links;
         expect(links[0].value).toEqual("lorem.ipsum.mdone.first");
       });
-    }
+    },
   );
 
   describeSingleWS("WHEN preview panel is already open", {}, () => {

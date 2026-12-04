@@ -1,6 +1,6 @@
 import {
   ConfigUtils,
-  NoteProps,
+  type NoteProps,
   NoteUtils,
   VaultUtils,
 } from "@dendronhq/common-all";
@@ -33,7 +33,7 @@ suite("CopyNoteLink", function () {
   let copyNoteLinkCommand: CopyNoteLinkCommand;
   beforeEach(() => {
     copyNoteLinkCommand = new CopyNoteLinkCommand(
-      ExtensionProvider.getExtension()
+      ExtensionProvider.getExtension(),
     );
   });
 
@@ -47,7 +47,7 @@ suite("CopyNoteLink", function () {
         const { wsRoot, vaults } = ExtensionProvider.getDWorkspace();
         const notePath = path.join(
           vault2Path({ vault: vaults[0], wsRoot }),
-          "foo.md"
+          "foo.md",
         );
         await VSCodeUtils.openFileInEditor(vscode.Uri.file(notePath));
         const link = (await copyNoteLinkCommand.run())?.link;
@@ -65,11 +65,11 @@ suite("CopyNoteLink", function () {
           (textDocument) => {
             testAssertsInsideCallback(() => {
               expect(
-                textDocument.getText().includes("id: barbar")
+                textDocument.getText().includes("id: barbar"),
               ).toBeTruthy();
               disposable.dispose();
             }, done);
-          }
+          },
         );
 
         ExtensionProvider.getWSUtils()
@@ -83,7 +83,7 @@ suite("CopyNoteLink", function () {
 
                 editBuilder.replace(
                   new vscode.Range(startPos, endPos),
-                  "barbar"
+                  "barbar",
                 );
               })
               .then(async () => {
@@ -128,7 +128,7 @@ suite("CopyNoteLink", function () {
         // generate a wikilink for it
         const link = (await copyNoteLinkCommand.run())?.link;
         expect(link).toEqual(
-          `[[Lörem Foo：Bar🙂Baz Ipsum|testUnicode#lörem-foobarbaz-ipsum]]`
+          `[[Lörem Foo：Bar🙂Baz Ipsum|testUnicode#lörem-foobarbaz-ipsum]]`,
         );
       });
 
@@ -158,7 +158,7 @@ suite("CopyNoteLink", function () {
         editor = await openNote(noteWithTarget);
         editor.selection = new vscode.Selection(
           LocationTestUtils.getPresetWikiLinkPosition({ line: 8 }),
-          LocationTestUtils.getPresetWikiLinkPosition({ line: 8, char: 12 })
+          LocationTestUtils.getPresetWikiLinkPosition({ line: 8, char: 12 }),
         );
         const link2 = (await copyNoteLinkCommand.run())?.link;
         expect(link2).toEqual(`[[H2|${noteWithTarget.fname}#h2]]`);
@@ -176,7 +176,7 @@ suite("CopyNoteLink", function () {
         const editor = await openNote(note);
         editor.selection = new vscode.Selection(
           LocationTestUtils.getPresetWikiLinkPosition({ line: 10 }),
-          LocationTestUtils.getPresetWikiLinkPosition({ line: 10, char: 10 })
+          LocationTestUtils.getPresetWikiLinkPosition({ line: 10, char: 10 }),
         );
         const link = (await copyNoteLinkCommand.execute({}))?.link;
         const body = editor.document.getText();
@@ -204,7 +204,7 @@ suite("CopyNoteLink", function () {
         const editor = await openNote(note);
         editor.selection = new vscode.Selection(
           LocationTestUtils.getPresetWikiLinkPosition(),
-          LocationTestUtils.getPresetWikiLinkPosition({ char: 10 })
+          LocationTestUtils.getPresetWikiLinkPosition({ char: 10 }),
         );
         const link = (await copyNoteLinkCommand.execute({}))?.link;
         const body = editor.document.getText();
@@ -233,7 +233,7 @@ suite("CopyNoteLink", function () {
         const editor = await openNote(note);
         editor.selection = new vscode.Selection(
           LocationTestUtils.getPresetWikiLinkPosition({ line: 8 }),
-          LocationTestUtils.getPresetWikiLinkPosition({ line: 12, char: 12 })
+          LocationTestUtils.getPresetWikiLinkPosition({ line: 12, char: 12 }),
         );
         const link = (await copyNoteLinkCommand.execute({}))?.link;
         const body = editor.document.getText();
@@ -266,7 +266,7 @@ suite("CopyNoteLink", function () {
         const link = (await copyNoteLinkCommand.run())?.link;
         expect(link).toEqual(`#foo.bar`);
       });
-    }
+    },
   );
 
   describeSingleWS(
@@ -283,13 +283,13 @@ suite("CopyNoteLink", function () {
         const { wsRoot, vaults } = ExtensionProvider.getDWorkspace();
         const notePath = path.join(
           vault2Path({ vault: vaults[0], wsRoot }),
-          "foo.md"
+          "foo.md",
         );
         await VSCodeUtils.openFileInEditor(vscode.Uri.file(notePath));
         const link = (await copyNoteLinkCommand.run())?.link;
         expect(link).toEqual("[[foo]]");
       });
-    }
+    },
   );
 
   describeMultiWS(
@@ -306,7 +306,7 @@ suite("CopyNoteLink", function () {
         const { wsRoot, vaults } = ExtensionProvider.getDWorkspace();
         const notePath = path.join(
           vault2Path({ vault: vaults[0], wsRoot }),
-          "foo.md"
+          "foo.md",
         );
         await VSCodeUtils.openFileInEditor(vscode.Uri.file(notePath));
         const link = (await copyNoteLinkCommand.run())?.link;
@@ -324,11 +324,11 @@ suite("CopyNoteLink", function () {
           (textDocument) => {
             testAssertsInsideCallback(() => {
               expect(
-                textDocument.getText().includes("id: barbar")
+                textDocument.getText().includes("id: barbar"),
               ).toBeTruthy();
               disposable.dispose();
             }, done);
-          }
+          },
         );
 
         ExtensionProvider.getWSUtils()
@@ -342,7 +342,7 @@ suite("CopyNoteLink", function () {
 
                 editBuilder.replace(
                   new vscode.Range(startPos, endPos),
-                  "barbar"
+                  "barbar",
                 );
               })
               .then(async () => {
@@ -374,23 +374,23 @@ suite("CopyNoteLink", function () {
         editor.selection = new vscode.Selection(pos, pos2);
         const link = (await copyNoteLinkCommand.run())?.link;
         expect(link).toEqual(
-          `[[H1|dendron://vault1/${noteWithTarget.fname}#h1]]`
+          `[[H1|dendron://vault1/${noteWithTarget.fname}#h1]]`,
         );
 
         editor = await openNote(noteWithTarget);
         editor.selection = new vscode.Selection(
           LocationTestUtils.getPresetWikiLinkPosition({ line: 8 }),
-          LocationTestUtils.getPresetWikiLinkPosition({ line: 8, char: 12 })
+          LocationTestUtils.getPresetWikiLinkPosition({ line: 8, char: 12 }),
         );
         const link2 = (await copyNoteLinkCommand.run())?.link;
         expect(link2).toEqual(
-          `[[H2|dendron://vault1/${noteWithTarget.fname}#h2]]`
+          `[[H2|dendron://vault1/${noteWithTarget.fname}#h2]]`,
         );
 
         await openNote(noteWithAnchor);
         const link3 = (await copyNoteLinkCommand.run())?.link;
         expect(link3).toEqual(
-          `[[Beta|dendron://vault2/${noteWithAnchor.fname}]]`
+          `[[Beta|dendron://vault2/${noteWithAnchor.fname}]]`,
         );
       });
 
@@ -406,14 +406,14 @@ suite("CopyNoteLink", function () {
         const editor = await openNote(note);
         editor.selection = new vscode.Selection(
           LocationTestUtils.getPresetWikiLinkPosition({ line: 10 }),
-          LocationTestUtils.getPresetWikiLinkPosition({ line: 10, char: 10 })
+          LocationTestUtils.getPresetWikiLinkPosition({ line: 10, char: 10 }),
         );
         const link = (await copyNoteLinkCommand.execute({}))?.link;
         const body = editor.document.getText();
 
         // check that the link looks like what we expect
         expect(link).toEqual(
-          "[[Anchor Target|dendron://vault1/anchor-target#^block-id]]"
+          "[[Anchor Target|dendron://vault1/anchor-target#^block-id]]",
         );
 
         // should not have inserted any more anchors into the note
@@ -436,7 +436,7 @@ suite("CopyNoteLink", function () {
         const editor = await openNote(note);
         editor.selection = new vscode.Selection(
           LocationTestUtils.getPresetWikiLinkPosition({ line: 10 }),
-          LocationTestUtils.getPresetWikiLinkPosition({ line: 10, char: 12 })
+          LocationTestUtils.getPresetWikiLinkPosition({ line: 10, char: 12 }),
         );
         const link = (await copyNoteLinkCommand.execute({}))?.link;
         const body = editor.document.getText();
@@ -444,7 +444,7 @@ suite("CopyNoteLink", function () {
         // check that the link looks like what we expect
         const anchor = getAnchorFromLink(link!);
         expect(
-          link!.startsWith(`[[${note.fname}|dendron://vault1/${note.fname}#^`)
+          link!.startsWith(`[[${note.fname}|dendron://vault1/${note.fname}#^`),
         ).toBeTruthy();
 
         // check that the anchor has been inserted into the note
@@ -453,7 +453,7 @@ suite("CopyNoteLink", function () {
           match: [[1, anchor]],
         });
       });
-    }
+    },
   );
 
   describeSingleWS("WHEN in a non-note file", {}, () => {
@@ -462,7 +462,7 @@ suite("CopyNoteLink", function () {
       const fsPath = path.join(wsRoot, "test.js");
       await fs.writeFile(
         fsPath,
-        "const x = 'Pariatur officiis voluptatem molestiae.'"
+        "const x = 'Pariatur officiis voluptatem molestiae.'",
       );
       await VSCodeUtils.openFileInEditor(vscode.Uri.file(fsPath));
       const link = (await copyNoteLinkCommand.run())?.link;
@@ -486,13 +486,13 @@ suite("CopyNoteLink", function () {
         const dirPath = path.join(
           wsRoot,
           VaultUtils.getRelPath(vaults[0]),
-          "assets"
+          "assets",
         );
         await fs.ensureDir(dirPath);
         const fsPath = path.join(dirPath, "test.py");
         await fs.writeFile(
           fsPath,
-          "x = 'Pariatur officiis voluptatem molestiae.'"
+          "x = 'Pariatur officiis voluptatem molestiae.'",
         );
         await VSCodeUtils.openFileInEditor(vscode.Uri.file(fsPath));
         const link = (await copyNoteLinkCommand.run())?.link;
@@ -544,11 +544,11 @@ suite("CopyNoteLink", function () {
               "block",
               ["src", "test.hs"],
               link,
-              "^my-block-anchor"
-            )
+              "^my-block-anchor",
+            ),
           ).toBeTruthy();
         });
-      }
+      },
     );
 
     describeSingleWS(
@@ -565,10 +565,10 @@ suite("CopyNoteLink", function () {
           const link = (await copyNoteLinkCommand.run())?.link;
           // Link should contain an anchor
           expect(
-            await linkHasAnchor("line", ["src", "test.hs"], link)
+            await linkHasAnchor("line", ["src", "test.hs"], link),
           ).toBeTruthy();
         });
-      }
+      },
     );
 
     describeSingleWS(
@@ -584,10 +584,10 @@ suite("CopyNoteLink", function () {
           await prepFileAndSelection();
           const link = (await copyNoteLinkCommand.run())?.link;
           expect(
-            await linkHasAnchor("block", ["src", "test.hs"], link)
+            await linkHasAnchor("block", ["src", "test.hs"], link),
           ).toBeTruthy();
         });
-      }
+      },
     );
 
     describeSingleWS("AND config is set unset", {}, () => {
@@ -595,7 +595,7 @@ suite("CopyNoteLink", function () {
         await prepFileAndSelection();
         const link = (await copyNoteLinkCommand.run())?.link;
         expect(
-          await linkHasAnchor("block", ["src", "test.hs"], link)
+          await linkHasAnchor("block", ["src", "test.hs"], link),
         ).toBeTruthy();
       });
     });
@@ -617,10 +617,10 @@ suite("CopyNoteLink", function () {
           const link = (await copyNoteLinkCommand.run())?.link;
           expect(pick.calledOnce).toBeTruthy();
           expect(
-            await linkHasAnchor("line", ["src", "test.hs"], link)
+            await linkHasAnchor("line", ["src", "test.hs"], link),
           ).toBeTruthy();
         });
-      }
+      },
     );
 
     describeSingleWS(
@@ -640,10 +640,10 @@ suite("CopyNoteLink", function () {
           const link = (await copyNoteLinkCommand.run())?.link;
           expect(pick.calledOnce).toBeTruthy();
           expect(
-            await linkHasAnchor("block", ["src", "test.hs"], link)
+            await linkHasAnchor("block", ["src", "test.hs"], link),
           ).toBeTruthy();
         });
-      }
+      },
     );
 
     describeSingleWS(
@@ -663,10 +663,10 @@ suite("CopyNoteLink", function () {
           const link = (await copyNoteLinkCommand.run())?.link;
           expect(pick.calledOnce).toBeTruthy();
           expect(
-            await linkHasAnchor("line", ["src", "test.hs"], link)
+            await linkHasAnchor("line", ["src", "test.hs"], link),
           ).toBeTruthy();
         });
-      }
+      },
     );
   });
 });
@@ -686,7 +686,7 @@ async function prepFileAndSelection(appendText?: string) {
   const fsPath = path.join(dirPath, "test.hs");
   await fs.writeFile(
     fsPath,
-    "fibs = 0 : 1 : zipWith (+) fibs (tail fibs)".concat(appendText || "")
+    "fibs = 0 : 1 : zipWith (+) fibs (tail fibs)".concat(appendText || ""),
   );
   await VSCodeUtils.openFileInEditor(vscode.Uri.file(fsPath));
   // Select a range
@@ -694,7 +694,7 @@ async function prepFileAndSelection(appendText?: string) {
     0,
     0,
     0,
-    10
+    10,
   );
 }
 
@@ -702,7 +702,7 @@ async function linkHasAnchor(
   type: "block" | "line",
   expectedPath: string[],
   link: string | undefined,
-  expectedAnchor?: string
+  expectedAnchor?: string,
 ) {
   const { expected, unexpected } =
     type === "block"
@@ -714,7 +714,7 @@ async function linkHasAnchor(
       body: link!,
       match: [...expectedPath, `#${expected}`, "]]"],
       nomatch: [`#${unexpected}`],
-    })
+    }),
   ).toBeTruthy();
   // Get the anchor from `^` or `L` to `]]`
   const anchor = link!.slice(link!.indexOf(expected), -2);
@@ -726,7 +726,7 @@ async function linkHasAnchor(
       await AssertUtils.assertInString({
         body: VSCodeUtils.getActiveTextEditorOrThrow().document.getText(),
         match: [anchor],
-      })
+      }),
     ).toBeTruthy();
   return true;
 }

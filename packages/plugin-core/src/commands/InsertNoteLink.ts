@@ -1,11 +1,11 @@
 import {
   ConfigUtils,
-  InsertNoteLinkAliasMode,
+  type InsertNoteLinkAliasMode,
   InsertNoteLinkAliasModeEnum,
-  NoteProps,
+  type NoteProps,
   NoteUtils,
 } from "@dendronhq/common-all";
-import { HistoryEvent } from "@dendronhq/engine-server";
+import type { HistoryEvent } from "@dendronhq/engine-server";
 import _ from "lodash";
 import * as vscode from "vscode";
 import { MultiSelectBtn } from "../components/lookup/buttons";
@@ -14,7 +14,7 @@ import { DendronContext, DENDRON_COMMANDS } from "../constants";
 import { VSCodeUtils } from "../vsCodeUtils";
 import { BasicCommand } from "./base";
 import { ExtensionProvider } from "../ExtensionProvider";
-import { NoteLookupProviderSuccessResp } from "../components/lookup/LookupProviderV3Interface";
+import type { NoteLookupProviderSuccessResp } from "../components/lookup/LookupProviderV3Interface";
 import { Disposable } from "vscode";
 import { AutoCompleter } from "../utils/autoCompleter";
 import { AutoCompletableRegistrar } from "../utils/registers/AutoCompletableRegistrar";
@@ -58,6 +58,7 @@ export class InsertNoteLinkCommand extends BasicCommand<
     });
 
     return new Promise((resolve) => {
+      // eslint-disable-next-line prefer-const
       let disposable: Disposable;
       NoteLookupProviderUtils.subscribe({
         id: this.key,
@@ -80,7 +81,7 @@ export class InsertNoteLinkCommand extends BasicCommand<
       disposable = AutoCompletableRegistrar.OnAutoComplete(() => {
         if (lc.quickPick) {
           lc.quickPick.value = AutoCompleter.getAutoCompletedValue(
-            lc.quickPick
+            lc.quickPick,
           );
 
           lc.provider.onUpdatePickerItems({
@@ -109,7 +110,7 @@ export class InsertNoteLinkCommand extends BasicCommand<
     const editor = VSCodeUtils.getActiveTextEditor();
     if (!editor) {
       vscode.window.showErrorMessage(
-        "You need to have a note open to insert note links."
+        "You need to have a note open to insert note links.",
       );
       return opts;
     }
@@ -136,7 +137,7 @@ export class InsertNoteLinkCommand extends BasicCommand<
           await VSCodeUtils.deleteRange(editor.document, range as vscode.Range);
         } else {
           vscode.window.showWarningMessage(
-            "Selection doesn't contain any text. Ignoring aliases."
+            "Selection doesn't contain any text. Ignoring aliases.",
           );
         }
         links = opts.notes.map((note) => {
@@ -149,18 +150,17 @@ export class InsertNoteLinkCommand extends BasicCommand<
       }
       case InsertNoteLinkAliasModeEnum.prompt: {
         for (const note of opts.notes) {
-          // eslint-disable-next-line no-await-in-loop
           const value = await this.promptForAlias(note);
           if (value !== "") {
             links.push(
               NoteUtils.createWikiLink({
                 note,
                 alias: { mode: "value", value },
-              })
+              }),
             );
           } else {
             links.push(
-              NoteUtils.createWikiLink({ note, alias: { mode: "none" } })
+              NoteUtils.createWikiLink({ note, alias: { mode: "none" } }),
             );
           }
         }

@@ -1,11 +1,11 @@
-import { DVault, FOLDERS, VaultUtils } from "@dendronhq/common-all";
+import { type DVault, FOLDERS, VaultUtils } from "@dendronhq/common-all";
 import { WorkspaceService, WorkspaceUtils } from "@dendronhq/engine-server";
 import _ from "lodash";
 import path from "path";
-import { commands, OpenDialogOptions, Uri, window } from "vscode";
+import { commands, type OpenDialogOptions, Uri, window } from "vscode";
 import { PickerUtilsV2 } from "../components/lookup/utils";
 import { DENDRON_COMMANDS } from "../constants";
-import { IDendronExtension } from "../dendronExtensionInterface";
+import type { IDendronExtension } from "../dendronExtensionInterface";
 import { Logger } from "../logger";
 import { VSCodeUtils } from "../vsCodeUtils";
 import { BasicCommand } from "./base";
@@ -19,7 +19,7 @@ type CommandOpts = {
 
 type CommandOutput = { vaults: DVault[] };
 
-export { CommandOpts as VaultAddCommandOpts };
+export type { CommandOpts as VaultAddCommandOpts };
 
 export class CreateNewVaultCommand extends BasicCommand<
   CommandOpts,
@@ -77,7 +77,7 @@ export class CreateNewVaultCommand extends BasicCommand<
         this._ext.getDWorkspace().wsRoot,
         FOLDERS.DEPENDENCIES,
         FOLDERS.LOCAL_DEPENDENCY,
-        vaultName
+        vaultName,
       ),
       isSelfContained: true,
     };

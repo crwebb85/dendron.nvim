@@ -3,8 +3,8 @@ import { describe, it } from "mocha";
 import { expect } from "../expect";
 import { VSCodeUtils } from "../../vsCodeUtils";
 import { TestNoteFactory } from "@dendronhq/common-test-utils";
-import { DNodePropsQuickInputV2 } from "@dendronhq/common-all";
-import { DendronQuickPickerV2 } from "../../components/lookup/types";
+import type { DNodePropsQuickInputV2 } from "@dendronhq/common-all";
+import type { DendronQuickPickerV2 } from "../../components/lookup/types";
 
 const LANGUAGE_FNAMES = [
   "languages.python.data",
@@ -28,9 +28,8 @@ describe(`Auto Completer tests.`, () => {
       it("THEN we should do partial completion", async () => {
         const quickPick =
           VSCodeUtils.createQuickPick<DNodePropsQuickInputV2>() as DendronQuickPickerV2;
-        const items = await noteFactory.createNoteInputWithFNames(
-          LANGUAGE_FNAMES
-        );
+        const items =
+          await noteFactory.createNoteInputWithFNames(LANGUAGE_FNAMES);
 
         quickPick.items = items;
         quickPick.activeItems = [items[0]];
@@ -68,9 +67,8 @@ describe(`Auto Completer tests.`, () => {
       it("THEN we should do full completion", async () => {
         const quickPick =
           VSCodeUtils.createQuickPick<DNodePropsQuickInputV2>() as DendronQuickPickerV2;
-        const items = await noteFactory.createNoteInputWithFNames(
-          LANGUAGE_FNAMES
-        );
+        const items =
+          await noteFactory.createNoteInputWithFNames(LANGUAGE_FNAMES);
 
         quickPick.items = items;
         quickPick.activeItems = [items[2]];
@@ -88,7 +86,7 @@ describe(`Auto Completer tests.`, () => {
       function testWithLanguageInput(
         input: string,
         expected: string,
-        activeItemValue?: string
+        activeItemValue?: string,
       ) {
         if (activeItemValue === undefined) {
           activeItemValue = input;
@@ -96,7 +94,7 @@ describe(`Auto Completer tests.`, () => {
         const actual = AutoCompleter.autoCompleteNoteLookup(
           input,
           activeItemValue,
-          LANGUAGE_FNAMES
+          LANGUAGE_FNAMES,
         );
         expect(actual).toEqual(expected);
       }
@@ -106,7 +104,7 @@ describe(`Auto Completer tests.`, () => {
           testWithLanguageInput(
             "mach",
             "languages.python.machine-learning.pandas",
-            "languages.python.machine-learning.pandas"
+            "languages.python.machine-learning.pandas",
           );
         });
 
@@ -114,7 +112,7 @@ describe(`Auto Completer tests.`, () => {
           testWithLanguageInput(
             "data",
             "languages.python.machine-learning.pandas",
-            "languages.python.machine-learning.pandas"
+            "languages.python.machine-learning.pandas",
           );
         });
       });
@@ -161,7 +159,7 @@ describe(`Auto Completer tests.`, () => {
     describe(`GIVEN empty file name input`, () => {
       it(`WHEN auto complete is used with empty file names THEN return current value`, () => {
         expect(
-          AutoCompleter.autoCompleteNoteLookup("hello", "hello", [])
+          AutoCompleter.autoCompleteNoteLookup("hello", "hello", []),
         ).toEqual("hello");
       });
     });

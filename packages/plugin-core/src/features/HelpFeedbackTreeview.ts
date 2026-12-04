@@ -1,14 +1,10 @@
-import {
-  assertUnreachable,
-  DendronTreeViewKey,
-  VSCodeEvents,
-} from "@dendronhq/common-all";
+import { assertUnreachable, DendronTreeViewKey } from "@dendronhq/common-all";
 import * as vscode from "vscode";
 import {
-  Event,
-  ProviderResult,
+  type Event,
+  type ProviderResult,
   ThemeIcon,
-  TreeDataProvider,
+  type TreeDataProvider,
   TreeItem,
   TreeItemCollapsibleState,
 } from "vscode";
@@ -80,10 +76,6 @@ class HelpFeedbackTreeDataProvider implements TreeDataProvider<MenuItem> {
         title: "Help and Feedback",
         command: "vscode.open",
         arguments: [url],
-      },
-      event: VSCodeEvents.HelpAndFeedbackItemClicked,
-      customProps: {
-        menuItem: element,
       },
     });
 

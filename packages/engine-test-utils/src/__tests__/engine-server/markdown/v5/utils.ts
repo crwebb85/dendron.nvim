@@ -1,15 +1,15 @@
-import { NoteProps } from "@dendronhq/common-all";
+import type { NoteProps } from "@dendronhq/common-all";
 import {
   NoteTestUtilsV4,
   TestPresetEntryV4,
 } from "@dendronhq/common-test-utils";
-import { DendronASTDest, Processor } from "@dendronhq/unified";
+import { DendronASTDest, type Processor } from "@dendronhq/unified";
 import {
   createEngineFromServer,
   runEngineTestV5,
-  WorkspaceOpts,
+  type WorkspaceOpts,
 } from "../../../../engine";
-import { ProcTests } from "../utils";
+import type { ProcTests } from "../utils";
 
 export const getOpts = (opts: any) => {
   const _copts = opts.extra as { proc: Processor; dest: DendronASTDest };
@@ -18,11 +18,11 @@ export const getOpts = (opts: any) => {
 
 export const modifyFooInVaultOne = async (
   opts: WorkspaceOpts,
-  cb: (note: NoteProps) => NoteProps
+  cb: (note: NoteProps) => NoteProps,
 ) => {
   await NoteTestUtilsV4.modifyNoteByPath(
     { wsRoot: opts.wsRoot, vault: opts.vaults[0], fname: "foo" },
-    cb
+    cb,
   );
 };
 
@@ -34,7 +34,7 @@ export const runTestCases = (testCases: ProcTests[]) => {
     testCases.map((ent) => [
       `${ent.dest}: ${ent.name}: ${ent.flavor}`,
       ent.testCase,
-    ])
+    ]),
     // @ts-ignore
   )("%p", async (_key, testCase: TestPresetEntryV4) => {
     await runEngineTestV5(testCase.testFunc, {

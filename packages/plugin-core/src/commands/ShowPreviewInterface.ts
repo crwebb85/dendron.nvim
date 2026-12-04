@@ -1,4 +1,4 @@
-import { NoteProps } from "@dendronhq/common-all";
+import type { NoteProps } from "@dendronhq/common-all";
 import { Uri } from "vscode";
 
 export type TogglePreviewCommandOpts = Uri;

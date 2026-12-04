@@ -1,4 +1,9 @@
-import { assert, DVault, NoteProps, NoteUtils } from "@dendronhq/common-all";
+import {
+  assert,
+  type DVault,
+  type NoteProps,
+  NoteUtils,
+} from "@dendronhq/common-all";
 import { vault2Path } from "@dendronhq/common-server";
 import {
   NoteTestUtilsV4,
@@ -38,13 +43,13 @@ suite("BaseExportPodCommand", function () {
       () => {
         test("THEN note prop should be in the export payload", async () => {
           const cmd = new TestExportPodCommand(
-            ExtensionProvider.getExtension()
+            ExtensionProvider.getExtension(),
           );
           const { wsRoot, vaults } = ExtensionProvider.getDWorkspace();
 
           const notePath = path.join(
             vault2Path({ vault: vaults[0], wsRoot }),
-            "root.md"
+            "root.md",
           );
           await VSCodeUtils.openFileInEditor(vscode.Uri.file(notePath));
 
@@ -57,7 +62,7 @@ suite("BaseExportPodCommand", function () {
 
         test("AND note is dirty, THEN a onDidSaveTextDocument should be fired", (done) => {
           const cmd = new TestExportPodCommand(
-            ExtensionProvider.getExtension()
+            ExtensionProvider.getExtension(),
           );
 
           const { vaults } = ExtensionProvider.getDWorkspace();
@@ -71,13 +76,13 @@ suite("BaseExportPodCommand", function () {
             (textDocument) => {
               testAssertsInsideCallback(() => {
                 expect(
-                  textDocument.getText().includes(textToAppend)
+                  textDocument.getText().includes(textToAppend),
                 ).toBeTruthy();
                 expect(textDocument.fileName.endsWith("foo.md")).toBeTruthy();
                 disposable.dispose();
                 cmd.dispose();
               }, done);
-            }
+            },
           );
 
           ExtensionProvider.getWSUtils()
@@ -88,7 +93,7 @@ suite("BaseExportPodCommand", function () {
                   const line = editor.document.getText().split("\n").length;
                   editBuilder.insert(
                     new vscode.Position(line, 0),
-                    textToAppend
+                    textToAppend,
                   );
                 })
                 .then(async () => {
@@ -99,7 +104,7 @@ suite("BaseExportPodCommand", function () {
 
         test("AND note is clean, THEN a onDidSaveTextDocument should not be fired", (done) => {
           const cmd = new TestExportPodCommand(
-            ExtensionProvider.getExtension()
+            ExtensionProvider.getExtension(),
           );
 
           const { vaults } = ExtensionProvider.getDWorkspace();
@@ -123,7 +128,7 @@ suite("BaseExportPodCommand", function () {
             done();
           });
         });
-      }
+      },
     );
 
     describeMultiWS(
@@ -141,7 +146,7 @@ suite("BaseExportPodCommand", function () {
       () => {
         test("THEN hierarchy note props should be in the export payload AND a note with a hierarchy match but in a different vault should not appear", async () => {
           const cmd = new TestExportPodCommand(
-            ExtensionProvider.getExtension()
+            ExtensionProvider.getExtension(),
           );
           const payload = await cmd.enrichInputs({
             exportScope: PodExportScope.Hierarchy,
@@ -154,7 +159,7 @@ suite("BaseExportPodCommand", function () {
         after(() => {
           sinon.restore();
         });
-      }
+      },
     );
 
     describeMultiWS(
@@ -165,7 +170,7 @@ suite("BaseExportPodCommand", function () {
       () => {
         test("THEN workspace note props should be in the export payload", async () => {
           const cmd = new TestExportPodCommand(
-            ExtensionProvider.getExtension()
+            ExtensionProvider.getExtension(),
           );
           const payload = await cmd.enrichInputs({
             exportScope: PodExportScope.Workspace,
@@ -173,7 +178,7 @@ suite("BaseExportPodCommand", function () {
 
           expect(payload?.payload.length).toEqual(6);
         });
-      }
+      },
     );
 
     describeMultiWS(
@@ -206,7 +211,7 @@ suite("BaseExportPodCommand", function () {
 
         test("THEN lookup is prompted and lookup result should be the export payload", async () => {
           const cmd = new TestExportPodCommand(
-            ExtensionProvider.getExtension()
+            ExtensionProvider.getExtension(),
           );
           const engine = ExtensionProvider.getEngine();
           const { vaults } = engine;
@@ -245,7 +250,7 @@ suite("BaseExportPodCommand", function () {
 
           expect(lookupStub.calledTwice).toBeTruthy();
         });
-      }
+      },
     );
 
     describeMultiWS(
@@ -256,7 +261,7 @@ suite("BaseExportPodCommand", function () {
       () => {
         test("THEN quickpick is prompted and selected vault's notes shoul be export payload", async () => {
           const cmd = new TestExportPodCommand(
-            ExtensionProvider.getExtension()
+            ExtensionProvider.getExtension(),
           );
           const engine = ExtensionProvider.getEngine();
           const { vaults } = engine;
@@ -266,7 +271,7 @@ suite("BaseExportPodCommand", function () {
           });
           expect(payload?.payload.length).toEqual(4);
         });
-      }
+      },
     );
 
     describeSingleWS(
@@ -277,15 +282,15 @@ suite("BaseExportPodCommand", function () {
       () => {
         test("THEN export payload must contain the selection as note body", async () => {
           const cmd = new TestExportPodCommand(
-            ExtensionProvider.getExtension()
+            ExtensionProvider.getExtension(),
           );
           const { wsRoot, vaults } = ExtensionProvider.getDWorkspace();
           const notePath = path.join(
             vault2Path({ vault: vaults[0], wsRoot }),
-            "root.md"
+            "root.md",
           );
           const editor = await VSCodeUtils.openFileInEditor(
-            vscode.Uri.file(notePath)
+            vscode.Uri.file(notePath),
           );
           if (editor) {
             editor.selection = new vscode.Selection(7, 0, 8, 0);
@@ -298,7 +303,7 @@ suite("BaseExportPodCommand", function () {
           expect((payload?.payload as NoteProps[]).length).toEqual(1);
           expect(payload?.payload[0].body).toEqual("# Welcome to Dendron");
         });
-      }
+      },
     );
   });
 });

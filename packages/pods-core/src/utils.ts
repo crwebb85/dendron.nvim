@@ -4,16 +4,16 @@ import {
   genUUIDInsecure,
   ERROR_SEVERITY,
   stringifyError,
-  RespV3,
+  type RespV3,
   ErrorFactory,
 } from "@dendronhq/common-all";
 import { readYAML } from "@dendronhq/common-server";
-import Ajv, { JSONSchemaType } from "ajv";
+import Ajv, { type JSONSchemaType } from "ajv";
 import addFormats from "ajv-formats";
 import fs, { ensureDirSync, writeFileSync } from "fs-extra";
 import _ from "lodash";
 import path from "path";
-import { PodClassEntryV4, PodItemV4 } from "./types";
+import type { PodClassEntryV4, PodItemV4 } from "./types";
 import { docs_v1 as docsV1 } from "googleapis";
 import download from "image-downloader";
 import axios from "axios";
@@ -205,7 +205,6 @@ export class PodUtils {
   }) {
     const podConfigPath = PodUtils.getConfigPath({ podsDir, podClass });
     ensureDirSync(path.dirname(podConfigPath));
-    // eslint-disable-next-line new-cap
     const pod = new podClass();
     const required = pod.config.required;
     const podConfig = pod.config.properties;
@@ -261,19 +260,6 @@ export class PodUtils {
     return hasReqOpts;
   }
 
-  static getAnalyticsPayload(opts?: { config: any; podChoice: PodItemV4 }) {
-    if (!opts || !opts.config) {
-      return {
-        configured: false,
-      };
-    }
-
-    return {
-      configured: true,
-      podId: opts.podChoice.id,
-    };
-  }
-
   static readPodConfigFromDisk<T>(podConfigPath: string): RespV3<T> {
     if (!fs.existsSync(podConfigPath)) {
       return {
@@ -292,7 +278,7 @@ export class PodUtils {
    */
   static googleDocsToMarkdown = (
     file: docsV1.Schema$Document,
-    assetDir: string
+    assetDir: string,
   ) => {
     let text = "";
     //map of all embedded images
@@ -350,8 +336,8 @@ export class PodUtils {
                 paragraph?.elements?.map((element: any) =>
                   PodUtils.styleElement(element, styleType)
                     ?.replace(/\s+/g, "")
-                    .trim()
-                )
+                    .trim(),
+                ),
               );
             });
           });
@@ -414,12 +400,11 @@ export class PodUtils {
           // for inline images
           if (element.inlineObjectElement) {
             const imageUrl = imagesMap.get(
-              element.inlineObjectElement.inlineObjectId
+              element.inlineObjectElement.inlineObjectId,
             );
             text = PodUtils.downloadImage(imageUrl, assetDir, text);
           }
         });
-        // eslint-disable-next-line no-nested-ternary
         text += bullet?.listId
           ? (text.split("\n").pop() || "").trim().endsWith("\n")
             ? ""
@@ -454,7 +439,7 @@ export class PodUtils {
    */
   static styleElement = (
     element: docsV1.Schema$ParagraphElement,
-    styleType?: string
+    styleType?: string,
   ): string | undefined => {
     if (styleType === "TITLE") {
       return `# ${PodUtils.content(element)}`;
@@ -487,7 +472,7 @@ export class PodUtils {
   };
 
   static content = (
-    element: docsV1.Schema$ParagraphElement
+    element: docsV1.Schema$ParagraphElement,
   ): string | undefined => {
     const textRun = element?.textRun;
     const text = textRun?.content;
@@ -502,7 +487,7 @@ export class PodUtils {
   static downloadImage = (
     imageUrl: string | undefined,
     assetDir: string,
-    text: string
+    text: string,
   ): string => {
     fs.ensureDirSync(assetDir);
     if (imageUrl) {
@@ -528,7 +513,7 @@ export class PodUtils {
   static async refreshGoogleAccessToken(
     refreshToken: string,
     port: number,
-    connectionId?: string
+    connectionId?: string,
   ) {
     try {
       const result = await axios.get(
@@ -539,7 +524,7 @@ export class PodUtils {
             service: "google",
             connectionId,
           },
-        }
+        },
       );
       return result.data as string;
     } catch (err: any) {
@@ -569,7 +554,7 @@ export class PodUtils {
     return path.join(
       podsDir,
       "service-connections",
-      `svcconfig.${connectionId}.yml`
+      `svcconfig.${connectionId}.yml`,
     );
   };
 }

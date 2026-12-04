@@ -1,4 +1,4 @@
-import {
+import type {
   DendronConfig,
   NoteTrait,
   OnCreateContext,
@@ -6,7 +6,7 @@ import {
   SetNameModifierResp,
 } from "@dendronhq/common-all";
 import { DendronClientUtilsV2 } from "../clientUtils";
-import { IDendronExtension } from "../dendronExtensionInterface";
+import type { IDendronExtension } from "../dendronExtensionInterface";
 
 export class MeetingNote implements NoteTrait {
   id: string = "meetingNote";
@@ -19,7 +19,7 @@ export class MeetingNote implements NoteTrait {
   constructor(
     config: DendronConfig,
     ext: IDendronExtension,
-    noConfirm?: boolean
+    noConfirm?: boolean,
   ) {
     this._config = config;
     this._ext = ext;

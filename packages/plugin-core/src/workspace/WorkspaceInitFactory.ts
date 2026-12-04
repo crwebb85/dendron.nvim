@@ -5,7 +5,7 @@ import {
 import { BlankInitializer } from "./blankInitializer";
 import { SeedBrowserInitializer } from "./seedBrowserInitializer";
 import { TutorialInitializer } from "./tutorialInitializer";
-import { WorkspaceInitializer } from "./workspaceInitializer";
+import type { WorkspaceInitializer } from "./workspaceInitializer";
 
 /**
  * Factory class for creating WorkspaceInitializer types

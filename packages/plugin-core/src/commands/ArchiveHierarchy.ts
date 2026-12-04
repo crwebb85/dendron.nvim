@@ -1,7 +1,6 @@
 import {
-  extractNoteChangeEntryCounts,
   NoteUtils,
-  RefactoringCommandUsedPayload,
+  type RefactoringCommandUsedPayload,
 } from "@dendronhq/common-all";
 import _ from "lodash";
 import { DENDRON_COMMANDS } from "../constants";
@@ -10,7 +9,7 @@ import { VSCodeUtils } from "../vsCodeUtils";
 import { BasicCommand } from "./base";
 import {
   RefactorHierarchyCommandV2,
-  CommandOutput as RefactorHierarchyV2CommandOutput,
+  type CommandOutput as RefactorHierarchyV2CommandOutput,
 } from "./RefactorHierarchyV2";
 
 type CommandOpts = {
@@ -29,7 +28,6 @@ export class ArchiveHierarchyCommand extends BasicCommand<
 > {
   key = DENDRON_COMMANDS.ARCHIVE_HIERARCHY.key;
   private refactorCmd: RefactorHierarchyCommandV2;
-  private trackProxyMetrics;
   private prepareProxyMetricPayload;
   _proxyMetricPayload:
     | (RefactoringCommandUsedPayload & {
@@ -42,7 +40,6 @@ export class ArchiveHierarchyCommand extends BasicCommand<
   constructor(name?: string) {
     super(name);
     this.refactorCmd = new RefactorHierarchyCommandV2();
-    this.trackProxyMetrics = this.refactorCmd.trackProxyMetrics.bind(this);
     this.prepareProxyMetricPayload =
       this.refactorCmd.prepareProxyMetricPayload.bind(this);
   }
@@ -77,24 +74,5 @@ export class ArchiveHierarchyCommand extends BasicCommand<
 
   async showResponse(res: CommandOutput) {
     return this.refactorCmd.showResponse(res);
-  }
-
-  addAnalyticsPayload(_opts: CommandOpts, out: CommandOutput) {
-    const noteChangeEntryCounts =
-      out !== undefined
-        ? { ...extractNoteChangeEntryCounts(out.changed) }
-        : {
-            createdCount: 0,
-            updatedCount: 0,
-            deletedCount: 0,
-          };
-    try {
-      this.trackProxyMetrics({
-        noteChangeEntryCounts,
-      });
-    } catch (error) {
-      this.L.error({ error });
-    }
-    return noteChangeEntryCounts;
   }
 }

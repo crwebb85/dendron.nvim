@@ -1,16 +1,16 @@
 import {
   ConfigUtils,
-  DendronPublishingConfig,
-  DEngineClient,
-  DVault,
+  type DendronPublishingConfig,
+  type DEngineClient,
+  type DVault,
   DVaultVisibility,
   PublishUtils,
   VaultUtils,
-  WorkspaceOpts,
+  type WorkspaceOpts,
 } from "@dendronhq/common-all";
 import { tmpDir } from "@dendronhq/common-server";
 import { NoteTestUtilsV4 } from "@dendronhq/common-test-utils";
-import { NextjsExportConfig, NextjsExportPod } from "@dendronhq/pods-core";
+import { type NextjsExportConfig, NextjsExportPod } from "@dendronhq/pods-core";
 import path from "path";
 import { TestConfigUtils } from "../../config";
 import { runEngineTestV5 } from "../../engine";
@@ -28,7 +28,7 @@ async function setupExport(
   opts: WorkspaceOpts & {
     engine: DEngineClient;
     podConfig?: Partial<NextjsExportConfig>;
-  }
+  },
 ) {
   const { wsRoot, vaults, engine, podConfig } = opts;
   const dest = tmpDir().name;
@@ -54,7 +54,7 @@ async function verifyExport(dest: string) {
     "notes",
     "refs",
     "notes.json",
-    "tree.json"
+    "tree.json",
   );
 }
 
@@ -91,12 +91,12 @@ const setupConfig = ({
       ConfigUtils.setPublishProp(config, "siteUrl", "https://foo.com");
       const mergedPublishingConfig = _.merge(
         config.publishing,
-        siteConfig
+        siteConfig,
       ) as DendronPublishingConfig;
       ConfigUtils.overridePublishingConfig(config, mergedPublishingConfig);
       return config;
     },
-    { wsRoot }
+    { wsRoot },
   );
 };
 
@@ -112,7 +112,7 @@ describe("GIVEN NextExport pod", () => {
             await checkDir(
               { fpath: path.join(dest, "data", "notes") },
               "foo.md",
-              "foo.html"
+              "foo.html",
             );
           },
           {
@@ -130,7 +130,7 @@ describe("GIVEN NextExport pod", () => {
                 },
               });
             },
-          }
+          },
         );
       });
       test("THEN refs are copied", async () => {
@@ -141,7 +141,7 @@ describe("GIVEN NextExport pod", () => {
             await verifyExportedAssets(dest);
             await checkDir(
               { fpath: path.join(dest, "data", "refs") },
-              "simple-note-refone---0.html"
+              "simple-note-refone---0.html",
             );
           },
           {
@@ -164,10 +164,10 @@ describe("GIVEN NextExport pod", () => {
                   };
                   return config;
                 },
-                { wsRoot }
+                { wsRoot },
               );
             },
-          }
+          },
         );
       });
       test("THEN recursive refs are copied", async () => {
@@ -179,13 +179,13 @@ describe("GIVEN NextExport pod", () => {
             await checkDir(
               { fpath: path.join(dest, "data", "refs") },
               "fooone-id---0.html",
-              "footwo---0.html"
+              "footwo---0.html",
             );
             await checkDir(
               { fpath: path.join(dest, "data", "notes") },
               "foo.html",
               "foo.one-id.html",
-              "foo.two.html"
+              "foo.two.html",
             );
           },
           {
@@ -213,10 +213,10 @@ describe("GIVEN NextExport pod", () => {
                   };
                   return config;
                 },
-                { wsRoot }
+                { wsRoot },
               );
             },
-          }
+          },
         );
       });
     });
@@ -230,7 +230,7 @@ describe("GIVEN NextExport pod", () => {
             await checkDir(
               { fpath: path.join(dest, "data", "notes") },
               "foo.md",
-              "foo.html"
+              "foo.html",
             );
           },
           {
@@ -248,7 +248,7 @@ describe("GIVEN NextExport pod", () => {
                 },
               });
             },
-          }
+          },
         );
       });
     });
@@ -266,7 +266,7 @@ describe("GIVEN NextExport pod", () => {
       await fs.ensureFile(bannerPath);
       await fs.writeFile(
         bannerPath,
-        "export default function Banner { return <div> Banner </div> };"
+        "export default function Banner { return <div> Banner </div> };",
       );
     }
 
@@ -276,7 +276,7 @@ describe("GIVEN NextExport pod", () => {
           fpath: PublishUtils.getCustomSiteBannerPathToPublish(dest),
           snapshot: true,
         },
-        "Banner"
+        "Banner",
       );
     }
 
@@ -290,7 +290,7 @@ describe("GIVEN NextExport pod", () => {
             await checkDir(
               { fpath: path.join(dest, "data", "notes") },
               "foo.md",
-              "foo.html"
+              "foo.html",
             );
           },
           {
@@ -308,7 +308,7 @@ describe("GIVEN NextExport pod", () => {
                 },
               });
             },
-          }
+          },
         );
       });
     });
@@ -317,7 +317,7 @@ describe("GIVEN NextExport pod", () => {
         await runEngineTestV5(
           async ({ engine, vaults, wsRoot }) => {
             await expect(
-              setupExport({ engine, wsRoot, vaults })
+              setupExport({ engine, wsRoot, vaults }),
             ).rejects.toThrowError();
           },
           {
@@ -331,7 +331,7 @@ describe("GIVEN NextExport pod", () => {
                 },
               });
             },
-          }
+          },
         );
       });
     });
@@ -346,7 +346,7 @@ describe("GIVEN NextExport pod", () => {
             await verifyExport(dest);
             await checkDir(
               { fpath: path.join(dest, "public", "assets") },
-              "logo.png"
+              "logo.png",
             );
           },
           {
@@ -356,7 +356,7 @@ describe("GIVEN NextExport pod", () => {
               const logoPath = path.join(
                 opts.vaults[0].fsPath,
                 "assets",
-                "logo.png"
+                "logo.png",
               );
               await fs.ensureFile(path.join(opts.wsRoot, logoPath));
               setupConfig({
@@ -366,7 +366,7 @@ describe("GIVEN NextExport pod", () => {
                 },
               });
             },
-          }
+          },
         );
       });
     });
@@ -381,8 +381,8 @@ describe("GIVEN NextExport pod", () => {
             // Logo was not exported out
             expect(
               await fs.pathExists(
-                path.join(dest, "public", "assets", "logo.png")
-              )
+                path.join(dest, "public", "assets", "logo.png"),
+              ),
             ).toBeFalsy();
           },
           {
@@ -392,7 +392,7 @@ describe("GIVEN NextExport pod", () => {
               const logoPath = path.join(
                 opts.vaults[0].fsPath,
                 "assets",
-                "logo.png"
+                "logo.png",
               );
               setupConfig({
                 ...opts,
@@ -401,7 +401,7 @@ describe("GIVEN NextExport pod", () => {
                 },
               });
             },
-          }
+          },
         );
       });
     });
@@ -415,7 +415,7 @@ describe("GIVEN NextExport pod", () => {
           await checkDir(
             { fpath: path.join(dest, "data", "notes") },
             "foo.md",
-            "foo.html"
+            "foo.html",
           );
         },
         {
@@ -424,7 +424,7 @@ describe("GIVEN NextExport pod", () => {
             await ENGINE_HOOKS.setupBasic(opts);
             setupConfig(opts);
           },
-        }
+        },
       );
     });
     describe("WHEN private link", () => {
@@ -434,7 +434,7 @@ describe("GIVEN NextExport pod", () => {
             const dest = await setupExport({ engine, wsRoot, vaults });
             const contents = fs.readFileSync(
               path.join(dest, "data", "notes", "foo.html"),
-              { encoding: "utf8" }
+              { encoding: "utf8" },
             );
             await TestUnifiedUtils.verifyPrivateLink({
               contents,
@@ -452,7 +452,7 @@ describe("GIVEN NextExport pod", () => {
                   note.id = "foo";
                   note.body = "Link to private note: [[bar]]";
                   return note;
-                }
+                },
               );
               TestConfigUtils.withConfig(
                 (config) => {
@@ -462,14 +462,14 @@ describe("GIVEN NextExport pod", () => {
                   ConfigUtils.setPublishProp(
                     config,
                     "siteUrl",
-                    "https://foo.com"
+                    "https://foo.com",
                   );
                   return config;
                 },
-                { wsRoot: opts.wsRoot }
+                { wsRoot: opts.wsRoot },
               );
             },
-          }
+          },
         );
       });
     });
@@ -485,12 +485,12 @@ describe("GIVEN nextjs export", () => {
         await checkFile(
           { fpath: path.join(dest, "data", "dendron.json") },
           `"siteUrl": "https://foo.com"`,
-          `"enablePrettyLinks": true`
+          `"enablePrettyLinks": true`,
         );
         await checkFile(
           { fpath: path.join(dest, "data", "tree.json") },
           `"roots": [`,
-          `"child2parent": {`
+          `"child2parent": {`,
         );
         // check pretty url
         await checkFile(
@@ -498,7 +498,7 @@ describe("GIVEN nextjs export", () => {
             fpath: path.join(dest, "data", "notes", "foo.html"),
             nomatch: [`href="/notes/foo.ch1.html"`],
           },
-          `href="/notes/foo.ch1"`
+          `href="/notes/foo.ch1"`,
         );
       },
       {
@@ -510,10 +510,10 @@ describe("GIVEN nextjs export", () => {
               ConfigUtils.setPublishProp(config, "siteUrl", "https://foo.com");
               return config;
             },
-            { wsRoot: opts.wsRoot }
+            { wsRoot: opts.wsRoot },
           );
         },
-      }
+      },
     );
   });
 
@@ -531,7 +531,7 @@ describe("GIVEN nextjs export", () => {
 
           await checkFile(
             { fpath: path.join(dest, "data", "dendron.json") },
-            `"siteUrl": "https://bar.com"`
+            `"siteUrl": "https://bar.com"`,
           );
         },
         {
@@ -543,14 +543,14 @@ describe("GIVEN nextjs export", () => {
                 ConfigUtils.setPublishProp(
                   config,
                   "siteUrl",
-                  "https://foo.com"
+                  "https://foo.com",
                 );
                 return config;
               },
-              { wsRoot: opts.wsRoot }
+              { wsRoot: opts.wsRoot },
             );
           },
-        }
+        },
       );
     });
   });
@@ -563,13 +563,13 @@ describe("GIVEN nextjs export", () => {
           await verifyExport(dest);
           await checkFile(
             { fpath: path.join(dest, ".env.production") },
-            "NEXT_PUBLIC_ASSET_PREFIX=/customPrefix"
+            "NEXT_PUBLIC_ASSET_PREFIX=/customPrefix",
           );
           await checkFile(
             {
               fpath: path.join(dest, "data", "notes", "foo.html"),
             },
-            `href="/customPrefix/notes/foo.ch1"`
+            `href="/customPrefix/notes/foo.ch1"`,
           );
         },
         {
@@ -581,19 +581,19 @@ describe("GIVEN nextjs export", () => {
                 ConfigUtils.setPublishProp(
                   config,
                   "siteUrl",
-                  "https://foo.com"
+                  "https://foo.com",
                 );
                 ConfigUtils.setPublishProp(
                   config,
                   "assetsPrefix",
-                  "/customPrefix"
+                  "/customPrefix",
                 );
                 return config;
               },
-              { wsRoot: opts.wsRoot }
+              { wsRoot: opts.wsRoot },
             );
           },
-        }
+        },
       );
     });
   });
@@ -615,7 +615,7 @@ describe("GIVEN nextjs export", () => {
           await verifyExport(dest);
           await checkFile(
             { fpath: path.join(dest, "data", "dendron.json") },
-            `"canonicalBaseUrl": "https://foobar.com"`
+            `"canonicalBaseUrl": "https://foobar.com"`,
           );
         },
         {
@@ -627,14 +627,14 @@ describe("GIVEN nextjs export", () => {
                 ConfigUtils.setPublishProp(
                   config,
                   "siteUrl",
-                  "https://foo.com"
+                  "https://foo.com",
                 );
                 return config;
               },
-              { wsRoot: opts.wsRoot }
+              { wsRoot: opts.wsRoot },
             );
           },
-        }
+        },
       );
     });
   });
@@ -660,7 +660,7 @@ describe("GIVEN nextjs export", () => {
           await checkDir({ fpath: path.join(dest, "public") }, "CNAME");
           await checkFile(
             { fpath: path.join(dest, "public", "CNAME") },
-            `11ty.dendron.so`
+            `11ty.dendron.so`,
           );
         },
         {
@@ -672,10 +672,10 @@ describe("GIVEN nextjs export", () => {
                 ConfigUtils.setGithubProp(config, "cname", "11ty.dendron.so");
                 return config;
               },
-              { wsRoot: opts.wsRoot }
+              { wsRoot: opts.wsRoot },
             );
           },
-        }
+        },
       );
     });
   });
@@ -699,7 +699,7 @@ describe("GIVEN nextjs export", () => {
                 },
               });
             },
-          }
+          },
         );
       });
     });
@@ -722,7 +722,7 @@ describe("GIVEN nextjs export", () => {
                 },
               });
             },
-          }
+          },
         );
       });
     });
@@ -744,7 +744,7 @@ describe("GIVEN nextjs export", () => {
               snapshot: true,
               nomatch: ["/notes/"],
             },
-            `href="/"`
+            `href="/"`,
           );
 
           await checkFile(
@@ -753,11 +753,11 @@ describe("GIVEN nextjs export", () => {
                 dest,
                 "data",
                 "refs",
-                "publicsubnote-2---0.html"
+                "publicsubnote-2---0.html",
               ),
               snapshot: true,
             },
-            "notes/subnote-2"
+            "notes/subnote-2",
           );
         },
         {
@@ -770,7 +770,7 @@ describe("GIVEN nextjs export", () => {
               vault,
               wsRoot,
               body: ["I'm the homepage, my url as a ref should be /"].join(
-                "\n"
+                "\n",
               ),
             });
             await NoteTestUtilsV4.createNote({
@@ -801,10 +801,10 @@ describe("GIVEN nextjs export", () => {
                 };
                 return config;
               },
-              { wsRoot }
+              { wsRoot },
             );
           },
-        }
+        },
       );
     });
 
@@ -833,7 +833,7 @@ describe("GIVEN nextjs export", () => {
               vault,
               wsRoot,
               body: ["# My header tag", "should not have an anchor tag"].join(
-                "\n"
+                "\n",
               ),
             });
             await NoteTestUtilsV4.createNote({
@@ -854,10 +854,10 @@ describe("GIVEN nextjs export", () => {
                 };
                 return config;
               },
-              { wsRoot }
+              { wsRoot },
             );
           },
-        }
+        },
       );
     });
 
@@ -876,7 +876,7 @@ describe("GIVEN nextjs export", () => {
               snapshot: true,
             },
             "too many nested note refs",
-            "public content"
+            "public content",
           );
         },
         {
@@ -898,7 +898,7 @@ describe("GIVEN nextjs export", () => {
                 ConfigUtils.setPublishProp(
                   config,
                   "siteUrl",
-                  "https://foo.com"
+                  "https://foo.com",
                 );
                 config.dev = {
                   ...config.dev,
@@ -906,10 +906,10 @@ describe("GIVEN nextjs export", () => {
                 };
                 return config;
               },
-              { wsRoot }
+              { wsRoot },
             );
           },
-        }
+        },
       );
     });
 
@@ -929,7 +929,7 @@ describe("GIVEN nextjs export", () => {
               nomatch: ["four"],
             },
             "three",
-            "too many nested note refs"
+            "too many nested note refs",
           );
         },
         {
@@ -982,10 +982,10 @@ describe("GIVEN nextjs export", () => {
                 ConfigUtils.setPublishProp(config, "siteUrl", "example.com");
                 return config;
               },
-              { wsRoot }
+              { wsRoot },
             );
           },
-        }
+        },
       );
     });
 
@@ -1020,7 +1020,7 @@ describe("GIVEN nextjs export", () => {
               vault,
               wsRoot,
               body: ["- [[public]]", "- [[private]]", "- [[public.one]]"].join(
-                "\n"
+                "\n",
               ),
             });
             await NoteTestUtilsV4.createNote({
@@ -1044,7 +1044,7 @@ describe("GIVEN nextjs export", () => {
                 ConfigUtils.setPublishProp(
                   config,
                   "siteUrl",
-                  "https://foo.com"
+                  "https://foo.com",
                 );
                 config.dev = {
                   ...config.dev,
@@ -1052,10 +1052,10 @@ describe("GIVEN nextjs export", () => {
                 };
                 return config;
               },
-              { wsRoot }
+              { wsRoot },
             );
           },
-        }
+        },
       );
     });
 
@@ -1073,7 +1073,7 @@ describe("GIVEN nextjs export", () => {
               snapshot: true,
               nomatch: ["anchor 1 content"],
             },
-            "anchor 2 content"
+            "anchor 2 content",
           );
         },
         {
@@ -1117,7 +1117,7 @@ describe("GIVEN nextjs export", () => {
                 ConfigUtils.setPublishProp(
                   config,
                   "siteUrl",
-                  "https://foo.com"
+                  "https://foo.com",
                 );
                 config.dev = {
                   ...config.dev,
@@ -1125,10 +1125,10 @@ describe("GIVEN nextjs export", () => {
                 };
                 return config;
               },
-              { wsRoot }
+              { wsRoot },
             );
           },
-        }
+        },
       );
     });
   });

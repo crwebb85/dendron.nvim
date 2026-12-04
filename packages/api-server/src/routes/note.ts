@@ -1,4 +1,4 @@
-import {
+import type {
   EngineBulkAddRequest,
   EngineDeleteRequest,
   EngineRenameNoteRequest,
@@ -23,7 +23,7 @@ import {
   BulkGetNoteMetaResp,
 } from "@dendronhq/common-all";
 import { ExpressUtils } from "@dendronhq/common-server";
-import { Request, Response, Router } from "express";
+import { type Request, type Response, Router } from "express";
 import asyncHandler from "express-async-handler";
 import { NoteController } from "../modules/notes";
 import { getWSEngine } from "../utils";
@@ -36,7 +36,7 @@ router.get(
     const { id, ws } = req.query as unknown as EngineGetNoteRequest;
     const engine = await getWSEngine({ ws: ws || "" });
     ExpressUtils.setResponse(res, await engine.getNote(id));
-  })
+  }),
 );
 
 router.get(
@@ -45,7 +45,7 @@ router.get(
     const { id, ws } = req.query as unknown as EngineGetNoteRequest;
     const engine = await getWSEngine({ ws: ws || "" });
     ExpressUtils.setResponse(res, await engine.getNoteMeta(id));
-  })
+  }),
 );
 
 router.get(
@@ -54,7 +54,7 @@ router.get(
     const { ids, ws } = req.query as unknown as EngineBulkGetNoteRequest;
     const engine = await getWSEngine({ ws: ws || "" });
     ExpressUtils.setResponse(res, await engine.bulkGetNotes(ids));
-  })
+  }),
 );
 
 router.get(
@@ -63,7 +63,7 @@ router.get(
     const { ids, ws } = req.query as unknown as EngineBulkGetNoteRequest;
     const engine = await getWSEngine({ ws: ws || "" });
     ExpressUtils.setResponse(res, await engine.bulkGetNotesMeta(ids));
-  })
+  }),
 );
 
 router.post(
@@ -72,7 +72,7 @@ router.post(
     const { ws, id, opts } = req.body as EngineDeleteRequest;
     const engine = await getWSEngine({ ws: ws || "" });
     ExpressUtils.setResponse(res, await engine.deleteNote(id, opts));
-  })
+  }),
 );
 
 router.get(
@@ -80,37 +80,37 @@ router.get(
   asyncHandler(async (_req: Request, res: Response) => {
     const resp = await NoteController.instance().info();
     res.json(resp);
-  })
+  }),
 );
 
 router.post(
   "/rename",
   asyncHandler(async (req: Request, res: Response) => {
     const resp = await NoteController.instance().rename(
-      req.body as EngineRenameNoteRequest
+      req.body as EngineRenameNoteRequest,
     );
     ExpressUtils.setResponse(res, resp);
-  })
+  }),
 );
 
 router.post(
   "/render",
   asyncHandler(async (req: Request, res: Response) => {
     const resp = await NoteController.instance().render(
-      req.body as RenderNoteOpts & { ws: string }
+      req.body as RenderNoteOpts & { ws: string },
     );
     ExpressUtils.setResponse(res, resp);
-  })
+  }),
 );
 
 router.get(
   "/query",
   asyncHandler(async (req: Request, res: Response) => {
     const resp = await NoteController.instance().query(
-      req.query as unknown as NoteQueryRequest
+      req.query as unknown as NoteQueryRequest,
     );
     ExpressUtils.setResponse(res, { data: resp });
-  })
+  }),
 );
 
 router.post(
@@ -120,7 +120,7 @@ router.post(
     const engine = await getWSEngine({ ws: ws || "" });
     const out = await engine.findNotes(opts);
     ExpressUtils.setResponse(res, { data: out });
-  })
+  }),
 );
 
 router.post(
@@ -131,8 +131,8 @@ router.post(
       const engine = await getWSEngine({ ws: ws || "" });
       const out = await engine.findNotesMeta(opts);
       ExpressUtils.setResponse(res, { data: out });
-    }
-  )
+    },
+  ),
 );
 
 router.post(
@@ -142,7 +142,7 @@ router.post(
     const engine = await getWSEngine({ ws: ws || "" });
     const out = await engine.writeNote(node, opts);
     ExpressUtils.setResponse(res, out);
-  })
+  }),
 );
 
 router.post(
@@ -152,7 +152,7 @@ router.post(
     const engine = await getWSEngine({ ws: ws || "" });
     const out = await engine.bulkWriteNotes(opts);
     ExpressUtils.setResponse(res, out);
-  })
+  }),
 );
 
 router.get(
@@ -162,9 +162,9 @@ router.get(
     const engine = await getWSEngine({ ws: ws || "" });
     ExpressUtils.setResponse(
       res,
-      await engine.getNoteBlocks({ id, filterByAnchorType })
+      await engine.getNoteBlocks({ id, filterByAnchorType }),
     );
-  })
+  }),
 );
 
 router.post(
@@ -174,7 +174,7 @@ router.post(
     const { ws } = opts;
     const engine = await getWSEngine({ ws: ws || "" });
     ExpressUtils.setResponse(res, await engine.getDecorations(opts));
-  })
+  }),
 );
 
 export { router as noteRouter };

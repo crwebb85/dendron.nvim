@@ -1,8 +1,8 @@
-import { BackupService, IBackupService } from "@dendronhq/common-server";
-import { QuickPickItem, Uri, window, workspace } from "vscode";
+import { BackupService, type IBackupService } from "@dendronhq/common-server";
+import { type QuickPickItem, Uri, window, workspace } from "vscode";
 import { VSCodeUtils } from "../vsCodeUtils";
 import { DENDRON_COMMANDS } from "../constants";
-import { IDendronExtension } from "../dendronExtensionInterface";
+import type { IDendronExtension } from "../dendronExtensionInterface";
 import { BasicCommand } from "./base";
 import path from "path";
 
@@ -73,9 +73,9 @@ export class OpenBackupCommand extends BasicCommand<
                 path.join(
                   backupService.backupRoot,
                   selected.key,
-                  selectedBackupName.label
-                )
-              )
+                  selectedBackupName.label,
+                ),
+              ),
             );
             await window.showTextDocument(backupFile);
           } else {
@@ -83,7 +83,7 @@ export class OpenBackupCommand extends BasicCommand<
           }
         } else {
           window.showInformationMessage(
-            "There are no backups saved for this key."
+            "There are no backups saved for this key.",
           );
         }
       }

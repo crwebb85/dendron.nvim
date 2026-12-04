@@ -1,60 +1,60 @@
 import {
   APIUtils,
-  BulkGetNoteMetaResp,
-  BulkGetNoteResp,
-  BulkWriteNotesOpts,
+  type BulkGetNoteMetaResp,
+  type BulkGetNoteResp,
+  type BulkWriteNotesOpts,
   ConfigUtils,
-  DeleteNoteResp,
-  DeleteSchemaResp,
+  type DeleteNoteResp,
+  type DeleteSchemaResp,
   DendronAPI,
   DendronError,
-  DEngineClient,
-  DEngineInitResp,
-  DHookDict,
-  DVault,
-  EngineDeleteOpts,
-  EngineEventEmitter,
-  EngineInfoResp,
-  EngineSchemaWriteOpts,
-  EngineWriteOptsV2,
+  type DEngineClient,
+  type DEngineInitResp,
+  type DHookDict,
+  type DVault,
+  type EngineDeleteOpts,
+  type EngineEventEmitter,
+  type EngineInfoResp,
+  type EngineSchemaWriteOpts,
+  type EngineWriteOptsV2,
   ERROR_SEVERITY,
   ERROR_STATUS,
-  Event,
+  type Event,
   EventEmitter,
-  FindNoteOpts,
+  type FindNoteOpts,
   FuseEngine,
-  GetDecorationsOpts,
-  GetDecorationsResp,
-  GetNoteBlocksOpts,
-  GetNoteBlocksResp,
-  GetNoteMetaResp,
-  GetNoteResp,
-  GetSchemaResp,
-  NoteChangeEntry,
+  type GetDecorationsOpts,
+  type GetDecorationsResp,
+  type GetNoteBlocksOpts,
+  type GetNoteBlocksResp,
+  type GetNoteMetaResp,
+  type GetNoteResp,
+  type GetSchemaResp,
+  type NoteChangeEntry,
   NoteDictsUtils,
   NoteFnameDictUtils,
-  NoteIndexProps,
-  NoteProps,
-  NotePropsByFnameDict,
-  NotePropsByIdDict,
-  NotePropsMeta,
+  type NoteIndexProps,
+  type NoteProps,
+  type NotePropsByFnameDict,
+  type NotePropsByIdDict,
+  type NotePropsMeta,
   NoteUtils,
-  QueryNotesOpts,
-  QuerySchemaResp,
-  RenameNoteOpts,
-  RenameNoteResp,
-  RenderNoteOpts,
-  SchemaModuleProps,
+  type QueryNotesOpts,
+  type QuerySchemaResp,
+  type RenameNoteOpts,
+  type RenameNoteResp,
+  type RenderNoteOpts,
+  type SchemaModuleProps,
   VaultUtils,
-  WriteNoteResp,
-  WriteSchemaResp,
-  QueryNotesResp,
+  type WriteNoteResp,
+  type WriteSchemaResp,
+  type QueryNotesResp,
 } from "@dendronhq/common-all";
-import { createLogger, DConfig, DLogger } from "@dendronhq/common-server";
+import { createLogger, DConfig, type DLogger } from "@dendronhq/common-server";
 import fs from "fs-extra";
 import _ from "lodash";
 import {
-  NoteIndexLightProps,
+  type NoteIndexLightProps,
   SQLiteMetadataStore,
 } from "./drivers/SQLiteMetadataStore";
 import { HistoryService } from "./history";
@@ -93,7 +93,7 @@ export class DendronEngineClient implements DEngineClient, EngineEventEmitter {
   } & DendronEngineClientOpts) {
     const api = new DendronAPI({
       endpoint: APIUtils.getLocalEndpoint(
-        _.isString(port) ? parseInt(port, 10) : port
+        _.isString(port) ? parseInt(port, 10) : port,
       ),
       apiPath: "api",
       logger,
@@ -273,7 +273,7 @@ export class DendronEngineClient implements DEngineClient, EngineEventEmitter {
 
   async deleteNote(
     id: string,
-    opts?: EngineDeleteOpts
+    opts?: EngineDeleteOpts,
   ): Promise<DeleteNoteResp> {
     const ws = this.ws;
     const resp = await this.api.engineDelete({ id, opts, ws });
@@ -296,7 +296,7 @@ export class DendronEngineClient implements DEngineClient, EngineEventEmitter {
 
   async deleteSchema(
     id: string,
-    opts?: EngineDeleteOpts
+    opts?: EngineDeleteOpts,
   ): Promise<DeleteSchemaResp> {
     const ws = this.ws;
     const resp = await this.api.schemaDelete({ id, opts, ws });
@@ -343,7 +343,7 @@ export class DendronEngineClient implements DEngineClient, EngineEventEmitter {
     // TODO: hack
     if (!_.isUndefined(vault)) {
       noteProps = noteProps.filter((ent) =>
-        VaultUtils.isEqual(vault, ent.vault, this.wsRoot)
+        VaultUtils.isEqual(vault, ent.vault, this.wsRoot),
       );
     }
     return noteProps;
@@ -384,8 +384,8 @@ export class DendronEngineClient implements DEngineClient, EngineEventEmitter {
                 id,
                 _.find(notes, (ent) => ent.note.id === id)?.note || {
                   title: "foo",
-                }
-              ).title
+                },
+              ).title,
           );
         }
         NoteDictsUtils.add(ent.note, noteDicts);
@@ -435,7 +435,7 @@ export class DendronEngineClient implements DEngineClient, EngineEventEmitter {
 
   async writeNote(
     note: NoteProps,
-    opts?: EngineWriteOptsV2
+    opts?: EngineWriteOptsV2,
   ): Promise<WriteNoteResp> {
     const resp = await this.api.engineWrite({
       node: note,
@@ -467,7 +467,7 @@ export class DendronEngineClient implements DEngineClient, EngineEventEmitter {
 
   async writeSchema(
     schema: SchemaModuleProps,
-    opts?: EngineSchemaWriteOpts
+    opts?: EngineSchemaWriteOpts,
   ): Promise<WriteSchemaResp> {
     this.logger.debug({
       ctx: "engineClient.writeSchema",

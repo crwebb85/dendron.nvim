@@ -2,7 +2,7 @@ import { vault2Path } from "@dendronhq/common-server";
 import {
   AssertUtils,
   NoteTestUtilsV4,
-  PreSetupHookFunction,
+  type PreSetupHookFunction,
 } from "@dendronhq/common-test-utils";
 import fs from "fs-extra";
 import { afterEach, beforeEach, describe } from "mocha";
@@ -11,8 +11,8 @@ import { RefactorHierarchyCommandV2 } from "../../commands/RefactorHierarchyV2";
 import { expect } from "../testUtilsv2";
 import { runLegacyMultiWorkspaceTest, setupBeforeAfter } from "../testUtilsV3";
 import sinon from "sinon";
-import { DNodeProps, DVault } from "@dendronhq/common-all";
-import { NoteLookupProviderSuccessResp } from "../../components/lookup/LookupProviderV3Interface";
+import type { DNodeProps, DVault } from "@dendronhq/common-all";
+import type { NoteLookupProviderSuccessResp } from "../../components/lookup/LookupProviderV3Interface";
 import { ExtensionProvider } from "../../ExtensionProvider";
 
 suite("RefactorHierarchy", function () {
@@ -112,14 +112,14 @@ suite("RefactorHierarchy", function () {
                 body: notes,
                 match: exist,
                 nomatch: notExist,
-              })
+              }),
             ).toBeTruthy();
 
             const noteAfterRefactor = (
               await engine.findNotes({ fname: "prefix", vault })
             )[0];
             expect(noteAfterRefactor?.body).toEqual(
-              "- [[prefix.one]]\n- [[prefix.two]]"
+              "- [[prefix.one]]\n- [[prefix.two]]",
             );
             done();
           },
@@ -162,14 +162,14 @@ suite("RefactorHierarchy", function () {
                 body: notes,
                 match: exist,
                 nomatch: notExist,
-              })
+              }),
             ).toBeTruthy();
 
             const noteAfterRefactor = (
               await engine.findNotes({ fname: "refactor", vault })
             )[0];
             expect(noteAfterRefactor?.body).toEqual(
-              "- [[refactor.one]]\n- [[prefix.two]]"
+              "- [[refactor.one]]\n- [[prefix.two]]",
             );
 
             const noteOneAfterRefactor = (
@@ -303,7 +303,7 @@ suite("RefactorHierarchy", function () {
             // stub notes in this test are:
             // dendron.ref, dendron.ref.foo, dendron.ref.bar, dendron.ref.egg
             const numberOfNotesThatAreStubs = capturedNotes.filter(
-              (note) => note.stub
+              (note) => note.stub,
             ).length;
             expect(numberOfNotesThatAreStubs).toEqual(0);
 

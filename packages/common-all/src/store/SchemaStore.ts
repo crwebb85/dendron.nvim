@@ -2,11 +2,11 @@ import { URI, Utils } from "vscode-uri";
 import { ERROR_SEVERITY, ERROR_STATUS } from "../constants";
 import { SchemaUtils } from "../dnode";
 import { DendronError } from "../error";
-import { RespV3, SchemaModuleProps, WriteSchemaOpts } from "../types";
+import type { RespV3, SchemaModuleProps, WriteSchemaOpts } from "../types";
 import { VaultUtils } from "../vault";
-import { IDataStore } from "./IDataStore";
-import { IFileStore } from "./IFileStore";
-import { ISchemaStore } from "./ISchemaStore";
+import type { IDataStore } from "./IDataStore";
+import type { IFileStore } from "./IFileStore";
+import type { ISchemaStore } from "./ISchemaStore";
 
 export class SchemaStore implements ISchemaStore<string> {
   private _fileStore: IFileStore;
@@ -16,7 +16,7 @@ export class SchemaStore implements ISchemaStore<string> {
   constructor(
     fileStore: IFileStore,
     dataStore: IDataStore<string, SchemaModuleProps>,
-    wsRoot: URI
+    wsRoot: URI,
   ) {
     this._fileStore = fileStore;
     this._metadataStore = dataStore;
@@ -55,11 +55,11 @@ export class SchemaStore implements ISchemaStore<string> {
     const uri = Utils.joinPath(
       this._wsRoot,
       VaultUtils.getRelPath(schema.vault),
-      schema.fname + ".schema.yml"
+      schema.fname + ".schema.yml",
     );
     const writeResp = await this._fileStore.write(
       uri,
-      SchemaUtils.serializeModuleProps(schema)
+      SchemaUtils.serializeModuleProps(schema),
     );
     if (writeResp.error) {
       return { error: writeResp.error };
@@ -91,12 +91,12 @@ export class SchemaStore implements ISchemaStore<string> {
    * See {@link ISchemaStore.bulkWriteMetadata}
    */
   async bulkWriteMetadata(
-    opts: WriteSchemaOpts<string>[]
+    opts: WriteSchemaOpts<string>[],
   ): Promise<RespV3<string>[]> {
     return Promise.all(
       opts.map((writeMetaOpt) => {
         return this.writeMetadata(writeMetaOpt);
-      })
+      }),
     );
   }
 
@@ -116,7 +116,7 @@ export class SchemaStore implements ISchemaStore<string> {
     const uri = Utils.joinPath(
       this._wsRoot,
       VaultUtils.getRelPath(metadata.data.vault),
-      metadata.data.fname + ".schema.yml"
+      metadata.data.fname + ".schema.yml",
     );
     const deleteResp = await this._fileStore.delete(uri);
     if (deleteResp.error) {

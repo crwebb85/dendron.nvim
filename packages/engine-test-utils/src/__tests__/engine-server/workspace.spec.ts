@@ -1,9 +1,9 @@
 import {
   ConfigUtils,
   CONSTANTS,
-  DVault,
+  type DVault,
   FOLDERS,
-  NoteProps,
+  type NoteProps,
 } from "@dendronhq/common-all";
 import { DConfig, tmpDir } from "@dendronhq/common-server";
 import { NoteTestUtilsV4 } from "@dendronhq/common-test-utils";
@@ -39,7 +39,7 @@ describe("WorkspaceUtils", () => {
         },
         {
           expect,
-        }
+        },
       );
     });
 
@@ -54,7 +54,7 @@ describe("WorkspaceUtils", () => {
         },
         {
           expect,
-        }
+        },
       );
     });
 
@@ -69,7 +69,7 @@ describe("WorkspaceUtils", () => {
         },
         {
           expect,
-        }
+        },
       );
     });
   });
@@ -94,7 +94,7 @@ describe("WorkspaceService", () => {
       });
       const gitignore = path.join(wsRoot, ".gitignore");
       expect(
-        fs.readFileSync(gitignore, { encoding: "utf8" })
+        fs.readFileSync(gitignore, { encoding: "utf8" }),
       ).toMatchSnapshot();
     });
 
@@ -136,7 +136,7 @@ describe("WorkspaceService", () => {
             { fpath: path.join(wsRoot, "seeds", id), snapshot: true },
             "dendron.yml",
             "seed.yml",
-            "vault"
+            "vault",
           );
           // seed.yml should not be present in the workspace
           await checkNotInDir(
@@ -144,7 +144,7 @@ describe("WorkspaceService", () => {
               fpath: wsRoot,
               snapshot: true,
             },
-            "seed.yml"
+            "seed.yml",
           );
           await checkFile({
             fpath: path.join(wsRoot, "dendron.yml"),
@@ -155,7 +155,7 @@ describe("WorkspaceService", () => {
               snapshot: false,
             },
             // Necessary for windows test-compat:
-            path.posix.join(`seeds`, `${id}`, `vault`)
+            path.posix.join(`seeds`, `${id}`, `vault`),
           );
           await checkVaults(
             {
@@ -164,13 +164,13 @@ describe("WorkspaceService", () => {
                 { fsPath: "vault", seed: id, name: id } as DVault,
               ].concat(vaults),
             },
-            expect
+            expect,
           );
         },
         {
           expect,
           addVSWorkspace: true,
-        }
+        },
       );
     });
 
@@ -192,7 +192,7 @@ describe("WorkspaceService", () => {
             FOLDERS.DEPENDENCIES,
             "example.com",
             "example",
-            vaultName
+            vaultName,
           );
           await GitTestUtils.addRepoToWorkspace(tmp);
           // Add the created self contained vault into the workspace config without actually cloning the folder
@@ -222,7 +222,7 @@ describe("WorkspaceService", () => {
             { fpath: vaultClonedPath },
             CONSTANTS.DENDRON_WS_NAME,
             CONSTANTS.DENDRON_CONFIG_FILE,
-            FOLDERS.NOTES
+            FOLDERS.NOTES,
           );
 
           // Notes go under `vault/notes/`, so they shouldn't exist in the root
@@ -230,14 +230,14 @@ describe("WorkspaceService", () => {
             {
               fpath: vaultClonedPath,
             },
-            "root.md"
+            "root.md",
           );
           // It should avoid the bug where the vault is cloned into `notes`, ending up with `vault/notes/notes`
           await checkNotInDir(
             {
               fpath: path.join(vaultClonedPath, FOLDERS.NOTES),
             },
-            FOLDERS.NOTES
+            FOLDERS.NOTES,
           );
 
           // The notes should exist
@@ -245,12 +245,12 @@ describe("WorkspaceService", () => {
             {
               fpath: path.join(vaultClonedPath, FOLDERS.NOTES),
             },
-            "root.md"
+            "root.md",
           );
         },
         {
           expect,
-        }
+        },
       );
     });
 
@@ -280,9 +280,9 @@ describe("WorkspaceService", () => {
         });
         expect(didClone).toBeFalsy();
         expect(
-          fs.existsSync(path.join(wsRoot, "remoteVault", "README.md"))
+          fs.existsSync(path.join(wsRoot, "remoteVault", "README.md")),
         ).toBeFalsy();
-      }
+      },
     );
   });
 
@@ -294,7 +294,7 @@ describe("WorkspaceService", () => {
         (note: NoteProps) => {
           note.body += "\n Foo";
           return note;
-        }
+        },
       );
       await NoteTestUtilsV4.createNote({
         fname: "bar",
@@ -306,9 +306,9 @@ describe("WorkspaceService", () => {
       }).commitAndAddAll({ engine });
       expect(resp.length).toEqual(3);
       expect(
-        resp.filter((r) => r.status === SyncActionStatus.DONE).length
+        resp.filter((r) => r.status === SyncActionStatus.DONE).length,
       ).toEqual(2);
     },
-    { initGit: true }
+    { initGit: true },
   );
 });

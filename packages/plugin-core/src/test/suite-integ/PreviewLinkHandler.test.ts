@@ -1,4 +1,8 @@
-import { NoteProps, NotePropsMeta, VaultUtils } from "@dendronhq/common-all";
+import {
+  type NoteProps,
+  type NotePropsMeta,
+  VaultUtils,
+} from "@dendronhq/common-all";
 import { NoteTestUtilsV4 } from "@dendronhq/common-test-utils";
 import { before, beforeEach, describe, it } from "mocha";
 import path from "path";
@@ -82,7 +86,7 @@ suite("PreviewLinkHandler", () => {
       describe("WHEN clicking on an wikilink", () => {
         test("THEN the clicked note is opened", async () => {
           const handler = new PreviewLinkHandler(
-            ExtensionProvider.getExtension()
+            ExtensionProvider.getExtension(),
           );
           const out = await handler.onLinkClicked({
             data: {
@@ -93,15 +97,15 @@ suite("PreviewLinkHandler", () => {
           expect(out).toEqual(LinkType.WIKI);
           expect(
             VSCodeUtils.getActiveTextEditor()?.document.fileName.endsWith(
-              "target.md"
-            )
+              "target.md",
+            ),
           ).toBeTruthy();
         });
 
         describe("AND the link is to a header", () => {
           test("THEN the note is opened at that header", async () => {
             const handler = new PreviewLinkHandler(
-              ExtensionProvider.getExtension()
+              ExtensionProvider.getExtension(),
             );
             const out = await handler.onLinkClicked({
               data: {
@@ -112,11 +116,11 @@ suite("PreviewLinkHandler", () => {
             expect(out).toEqual(LinkType.WIKI);
             expect(
               VSCodeUtils.getActiveTextEditor()?.document.fileName.endsWith(
-                "target.md"
-              )
+                "target.md",
+              ),
             ).toBeTruthy();
             expect(
-              VSCodeUtils.getActiveTextEditor()?.selection.active.line
+              VSCodeUtils.getActiveTextEditor()?.selection.active.line,
             ).toEqual(10);
           });
         });
@@ -124,7 +128,7 @@ suite("PreviewLinkHandler", () => {
         describe("AND the link is to a block anchor", () => {
           test("THEN the note is opened at that block", async () => {
             const handler = new PreviewLinkHandler(
-              ExtensionProvider.getExtension()
+              ExtensionProvider.getExtension(),
             );
             const out = await handler.onLinkClicked({
               data: {
@@ -135,11 +139,11 @@ suite("PreviewLinkHandler", () => {
             expect(out).toEqual(LinkType.WIKI);
             expect(
               VSCodeUtils.getActiveTextEditor()?.document.fileName.endsWith(
-                "target.md"
-              )
+                "target.md",
+              ),
             ).toBeTruthy();
             expect(
-              VSCodeUtils.getActiveTextEditor()?.selection.active.line
+              VSCodeUtils.getActiveTextEditor()?.selection.active.line,
             ).toEqual(13);
           });
         });
@@ -147,11 +151,11 @@ suite("PreviewLinkHandler", () => {
         describe("AND if the link is to a missing note", () => {
           test("THEN nothing happens", async () => {
             const handler = new PreviewLinkHandler(
-              ExtensionProvider.getExtension()
+              ExtensionProvider.getExtension(),
             );
             const openWithDefaultApp = sinon.stub(
               ShowPreviewAssetOpener,
-              "openWithDefaultApp"
+              "openWithDefaultApp",
             );
             const out = await handler.onLinkClicked({
               data: {
@@ -170,7 +174,7 @@ suite("PreviewLinkHandler", () => {
               .stub(QuickPickUtil, "showChooseNote")
               .returns(Promise.resolve(testNoteAmbiguous));
             const handler = new PreviewLinkHandler(
-              ExtensionProvider.getExtension()
+              ExtensionProvider.getExtension(),
             );
             const out = await handler.onLinkClicked({
               data: {
@@ -182,7 +186,7 @@ suite("PreviewLinkHandler", () => {
             expect(
               VSCodeUtils.getActiveTextEditor()
                 ?.document.getText()
-                .includes("Reprehenderit dolores pariatur")
+                .includes("Reprehenderit dolores pariatur"),
             ).toBeTruthy();
             expect(showChooseNote.called).toBeTruthy();
           });
@@ -193,10 +197,10 @@ suite("PreviewLinkHandler", () => {
         test("THEN opening is left to VSCode", async () => {
           const openWithDefaultApp = sinon.stub(
             ShowPreviewAssetOpener,
-            "openWithDefaultApp"
+            "openWithDefaultApp",
           );
           const handler = new PreviewLinkHandler(
-            ExtensionProvider.getExtension()
+            ExtensionProvider.getExtension(),
           );
           const out = await handler.onLinkClicked({
             data: {
@@ -215,7 +219,7 @@ suite("PreviewLinkHandler", () => {
           const assetsPath = path.join(
             wsRoot,
             VaultUtils.getRelPath(vaults[0]),
-            "assets"
+            "assets",
           );
           await fs.mkdir(assetsPath);
           await fs.writeFile(path.join(assetsPath, "test.pdf"), "");
@@ -225,10 +229,10 @@ suite("PreviewLinkHandler", () => {
           const { wsRoot, vaults } = ExtensionProvider.getDWorkspace();
           const openWithDefaultApp = sinon.stub(
             ShowPreviewAssetOpener,
-            "openWithDefaultApp"
+            "openWithDefaultApp",
           );
           const handler = new PreviewLinkHandler(
-            ExtensionProvider.getExtension()
+            ExtensionProvider.getExtension(),
           );
           const out = await handler.onLinkClicked({
             data: {
@@ -244,9 +248,9 @@ suite("PreviewLinkHandler", () => {
                 wsRoot,
                 VaultUtils.getRelPath(vaults[0]),
                 "assets",
-                "test.pdf"
-              )
-            )
+                "test.pdf",
+              ),
+            ),
           ).toBeTruthy();
         });
       });
@@ -261,10 +265,10 @@ suite("PreviewLinkHandler", () => {
           const { wsRoot } = ExtensionProvider.getDWorkspace();
           const openWithDefaultApp = sinon.stub(
             ShowPreviewAssetOpener,
-            "openWithDefaultApp"
+            "openWithDefaultApp",
           );
           const handler = new PreviewLinkHandler(
-            ExtensionProvider.getExtension()
+            ExtensionProvider.getExtension(),
           );
           const out = await handler.onLinkClicked({
             data: {
@@ -275,7 +279,7 @@ suite("PreviewLinkHandler", () => {
           expect(out).toEqual(LinkType.ASSET);
           expect(openWithDefaultApp.called).toBeTruthy();
           expect(
-            openWithDefaultApp.calledWith(path.join(wsRoot, "test.pdf"))
+            openWithDefaultApp.calledWith(path.join(wsRoot, "test.pdf")),
           ).toBeTruthy();
         });
       });
@@ -290,16 +294,16 @@ suite("PreviewLinkHandler", () => {
         test("THEN it is opened with the default app", async () => {
           const openWithDefaultApp = sinon.stub(
             ShowPreviewAssetOpener,
-            "openWithDefaultApp"
+            "openWithDefaultApp",
           );
           const handler = new PreviewLinkHandler(
-            ExtensionProvider.getExtension()
+            ExtensionProvider.getExtension(),
           );
           const out = await handler.onLinkClicked({
             data: {
               href: `vscode-webview://76b3da02-f902-4652-b6a8-746551d032ce/${path.join(
                 testDir,
-                "test.pdf"
+                "test.pdf",
               )}`,
               id: note.id,
             },
@@ -309,7 +313,7 @@ suite("PreviewLinkHandler", () => {
           // Added the "toLowerCase"s here because on Windows link handler
           // gets called with C:\ while testDir is c:\
           expect(openWithDefaultApp.args[0][0].toLowerCase()).toEqual(
-            path.join(testDir, "test.pdf").toLowerCase()
+            path.join(testDir, "test.pdf").toLowerCase(),
           );
         });
       });
@@ -324,17 +328,17 @@ suite("PreviewLinkHandler", () => {
               "print('hello from a test')",
               "print('hi!') # ^target",
               "print('hey!!!')",
-            ].join("\n")
+            ].join("\n"),
           );
         });
 
         test("THEN it is opened in the editor", async () => {
           const openWithDefaultApp = sinon.stub(
             ShowPreviewAssetOpener,
-            "openWithDefaultApp"
+            "openWithDefaultApp",
           );
           const handler = new PreviewLinkHandler(
-            ExtensionProvider.getExtension()
+            ExtensionProvider.getExtension(),
           );
           const out = await handler.onLinkClicked({
             data: {
@@ -346,8 +350,8 @@ suite("PreviewLinkHandler", () => {
           expect(openWithDefaultApp.called).toBeFalsy();
           expect(
             VSCodeUtils.getActiveTextEditor()?.document.fileName.endsWith(
-              "test.py"
-            )
+              "test.py",
+            ),
           ).toBeTruthy();
         });
 
@@ -355,10 +359,10 @@ suite("PreviewLinkHandler", () => {
           test("THEN it is opened at that line", async () => {
             const openWithDefaultApp = sinon.stub(
               ShowPreviewAssetOpener,
-              "openWithDefaultApp"
+              "openWithDefaultApp",
             );
             const handler = new PreviewLinkHandler(
-              ExtensionProvider.getExtension()
+              ExtensionProvider.getExtension(),
             );
             const out = await handler.onLinkClicked({
               data: {
@@ -370,11 +374,11 @@ suite("PreviewLinkHandler", () => {
             expect(openWithDefaultApp.called).toBeFalsy();
             expect(
               VSCodeUtils.getActiveTextEditor()?.document.fileName.endsWith(
-                "test.py"
-              )
+                "test.py",
+              ),
             ).toBeTruthy();
             expect(
-              VSCodeUtils.getActiveTextEditor()?.selection.start.line
+              VSCodeUtils.getActiveTextEditor()?.selection.start.line,
             ).toEqual(1);
           });
         });
@@ -383,10 +387,10 @@ suite("PreviewLinkHandler", () => {
           test("THEN it is opened at that anchor", async () => {
             const openWithDefaultApp = sinon.stub(
               ShowPreviewAssetOpener,
-              "openWithDefaultApp"
+              "openWithDefaultApp",
             );
             const handler = new PreviewLinkHandler(
-              ExtensionProvider.getExtension()
+              ExtensionProvider.getExtension(),
             );
             const out = await handler.onLinkClicked({
               data: {
@@ -398,23 +402,23 @@ suite("PreviewLinkHandler", () => {
             expect(openWithDefaultApp.called).toBeFalsy();
             expect(
               VSCodeUtils.getActiveTextEditor()?.document.fileName.endsWith(
-                "test.py"
-              )
+                "test.py",
+              ),
             ).toBeTruthy();
             expect(
-              VSCodeUtils.getActiveTextEditor()?.selection.start.line
+              VSCodeUtils.getActiveTextEditor()?.selection.start.line,
             ).toEqual(2);
           });
         });
       });
-    }
+    },
   );
 
   describe(`extractNoteIdFromHref`, () => {
     describe(`WHEN id is present`, () => {
       it("AND with header anchor THEN extract id", () => {
         const linkHandler = new PreviewLinkHandler(
-          new MockDendronExtension({})
+          new MockDendronExtension({}),
         );
         const actual = linkHandler.extractNoteIdFromHref({
           id: "id1",
@@ -426,7 +430,7 @@ suite("PreviewLinkHandler", () => {
 
       it("AND without the header anchor THEN extract id", () => {
         const linkHandler = new PreviewLinkHandler(
-          new MockDendronExtension({})
+          new MockDendronExtension({}),
         );
 
         const actual = linkHandler.extractNoteIdFromHref({
@@ -443,7 +447,7 @@ suite("PreviewLinkHandler", () => {
         // notes happy, and in case some older id generation used guid looking identifers.
 
         const linkHandler = new PreviewLinkHandler(
-          new MockDendronExtension({})
+          new MockDendronExtension({}),
         );
 
         const actual = linkHandler.extractNoteIdFromHref({

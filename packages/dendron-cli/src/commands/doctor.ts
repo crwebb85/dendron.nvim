@@ -1,14 +1,14 @@
-import { NoteProps } from "@dendronhq/common-all";
+import type { NoteProps } from "@dendronhq/common-all";
 import { DoctorService, DoctorActionsEnum } from "@dendronhq/engine-server";
 // @ts-ignore
 import _ from "lodash";
 import yargs from "yargs";
-import { CLICommand, CommandCommonProps } from "./base";
+import { CLICommand, type CommandCommonProps } from "./base";
 import {
   setupEngine,
   setupEngineArgs,
-  SetupEngineCLIOpts,
-  SetupEngineOpts,
+  type SetupEngineCLIOpts,
+  type SetupEngineOpts,
 } from "./utils";
 
 type CommandCLIOpts = {
@@ -38,7 +38,7 @@ type CommandCLIOpts = {
 type CommandOpts = CommandCLIOpts & SetupEngineOpts & CommandCommonProps;
 type CommandOutput = { resp?: any } & CommandCommonProps;
 
-export { CommandOpts as DoctorCLICommandOpts };
+export type { CommandOpts as DoctorCLICommandOpts };
 export class DoctorCLICommand extends CLICommand<CommandOpts, CommandOutput> {
   constructor() {
     super({ name: "doctor", desc: "doctor helps you fix your notes" });
@@ -72,45 +72,13 @@ export class DoctorCLICommand extends CLICommand<CommandOpts, CommandOutput> {
   }
 
   async enrichArgs(args: CommandCLIOpts) {
-    this.addArgsToPayload({ action: args.action });
     const engineArgs = await setupEngine(args);
     return { data: { ...args, ...engineArgs } };
-  }
-
-  /**
-   * Given opts and out,
-   * prepare the analytics payload that should be included to the
-   * tracked event.
-   *
-   * Implement {@link DoctorService.executeDoctorActions} so that
-   * it outputs the necessary information,
-   * and prepare / add it here.
-   *
-   * Only the cases implemented will add a payload.
-   */
-  async addAnalyticsPayload(opts: CommandOpts, out: CommandOutput) {
-    switch (opts.action) {
-      case DoctorActionsEnum.FIX_INVALID_FILENAMES: {
-        const payload = out.resp;
-        if (payload) {
-          _.entries(payload).forEach((entry) => {
-            const [key, value] = entry;
-            this.addToPayload({ key, value });
-          });
-        }
-        break;
-      }
-      default: {
-        // no-op.
-        break;
-      }
-    }
   }
 
   async execute(opts: CommandOpts): Promise<CommandOutput> {
     const ds = new DoctorService({ printFunc: this.print.bind(this) });
     const out = await ds.executeDoctorActions(opts);
-    await this.addAnalyticsPayload(opts, out);
     ds.dispose();
     return out;
   }

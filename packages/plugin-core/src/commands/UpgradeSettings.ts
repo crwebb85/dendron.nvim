@@ -1,7 +1,7 @@
 import { createLogger } from "@dendronhq/common-server";
-import { CodeConfigChanges } from "@dendronhq/engine-server";
+import type { CodeConfigChanges } from "@dendronhq/engine-server";
 import _ from "lodash";
-import { Extension, extensions, window } from "vscode";
+import { type Extension, extensions, window } from "vscode";
 import { DENDRON_COMMANDS } from "../constants";
 import { WorkspaceConfig } from "../settings";
 import { DendronExtension } from "../workspace";

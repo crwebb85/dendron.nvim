@@ -19,11 +19,11 @@ describe.skip("connector", () => {
         createEngine: createEngineFromServer,
         //createEngine,
         preSetupHook: ENGINE_HOOKS.setupBasic,
-      }
+      },
     );
   }, 9000);
 
-  test("basic: wait for init", async (done) => {
+  test("basic: wait for init", async () => {
     let connector: EngineConnector;
     await runEngineTestV5(
       async () => {
@@ -33,7 +33,6 @@ describe.skip("connector", () => {
               excludeStub: false,
             });
             expect(engineNotes.length).toEqual(5);
-            done();
           },
         });
       },
@@ -47,7 +46,7 @@ describe.skip("connector", () => {
           });
           await ENGINE_HOOKS.setupBasic(opts);
         },
-      }
+      },
     );
   }, 9000);
 });

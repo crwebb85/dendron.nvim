@@ -1,4 +1,4 @@
-import { DNodeUtils, NoteProps } from "@dendronhq/common-all";
+import { DNodeUtils, type NoteProps } from "@dendronhq/common-all";
 import { VSCodeUtils } from "../vsCodeUtils";
 import { ExtensionProvider } from "../ExtensionProvider";
 
@@ -18,7 +18,7 @@ export class QuickPickUtil {
       {
         placeHolder: proceedString,
         ignoreFocusOut: true,
-      }
+      },
     );
 
     if (userChoice === proceedString) {
@@ -33,7 +33,7 @@ export class QuickPickUtil {
    *  or undefined if user cancelled the note selection.
    *  */
   static async showChooseNote(
-    notes: NoteProps[]
+    notes: NoteProps[],
   ): Promise<NoteProps | undefined> {
     const inputItems = await Promise.all(
       notes.map(async (ent) => {
@@ -44,13 +44,13 @@ export class QuickPickUtil {
           schema: ent.schema
             ? (
                 await ExtensionProvider.getEngine().getSchema(
-                  ent.schema.moduleId
+                  ent.schema.moduleId,
                 )
               ).data
             : undefined,
           vaults: workspace.vaults,
         });
-      })
+      }),
     );
 
     const chosen = await VSCodeUtils.showQuickPick(inputItems);

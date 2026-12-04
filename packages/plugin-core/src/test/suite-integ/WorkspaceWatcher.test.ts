@@ -47,9 +47,8 @@ const setupBasic = async (opts: WorkspaceOpts) => {
   });
 };
 
-// eslint-disable-next-line camelcase
 const UNSAFE_getWorkspaceWatcherPropsForTesting = (
-  watcher: WorkspaceWatcher
+  watcher: WorkspaceWatcher,
 ) => {
   return watcher.__DO_NOT_USE_IN_PROD_exposePropsForTesting();
 };
@@ -83,9 +82,7 @@ runSuiteButSkipForWindows()(
           expect(testNote).toBeTruthy();
 
           const opened = await WSUtils.openSchema(
-            (
-              await engine.getSchema("plain_schema")
-            ).data
+            (await engine.getSchema("plain_schema")).data,
           );
 
           expect(await doesSchemaExist("new_schema")).toBeFalsy();
@@ -93,7 +90,7 @@ runSuiteButSkipForWindows()(
             const line = opened.document.getText().split("\n").length;
 
             const newElement = [`  - id: new_schema`, `    parent: root`].join(
-              "\n"
+              "\n",
             );
 
             editBuilder.insert(new Position(line, 0), newElement);
@@ -110,9 +107,9 @@ runSuiteButSkipForWindows()(
 
           expect(await doesSchemaExist("new_schema")).toBeTruthy();
         });
-      }
+      },
     );
-  }
+  },
 );
 
 suite("WorkspaceWatcher", function () {
@@ -143,13 +140,13 @@ suite("WorkspaceWatcher", function () {
         const oldPath = path.join(
           wsRoot,
           VaultUtils.getRelPath(vaults[0]),
-          "oldfile.md"
+          "oldfile.md",
         );
         const oldUri = vscode.Uri.file(oldPath);
         const newPath = path.join(
           wsRoot,
           VaultUtils.getRelPath(vaults[0]),
-          "newfile.md"
+          "newfile.md",
         );
         const newUri = vscode.Uri.file(newPath);
         const args: vscode.FileWillRenameEvent = {
@@ -159,7 +156,6 @@ suite("WorkspaceWatcher", function () {
               newUri,
             },
           ],
-          // eslint-disable-next-line no-undef
           waitUntil: (_args: Thenable<any>) => {
             _args.then(async () => {
               const reference = (
@@ -175,7 +171,7 @@ suite("WorkspaceWatcher", function () {
 
         watcher.onWillRenameFiles(args);
       });
-    }
+    },
   );
 
   describeSingleWS(
@@ -201,13 +197,13 @@ suite("WorkspaceWatcher", function () {
         const oldPath = path.join(
           wsRoot,
           VaultUtils.getRelPath(vaults[0]),
-          "oldfile.md"
+          "oldfile.md",
         );
         const oldUri = vscode.Uri.file(oldPath);
         const newPath = path.join(
           wsRoot,
           VaultUtils.getRelPath(vaults[0]),
-          "newfile.md"
+          "newfile.md",
         );
         const newUri = vscode.Uri.file(newPath);
         const args: vscode.FileWillRenameEvent = {
@@ -217,7 +213,6 @@ suite("WorkspaceWatcher", function () {
               newUri,
             },
           ],
-          // eslint-disable-next-line no-undef
           waitUntil: (_args: Thenable<any>) => {
             _args.then(async () => {
               const newFile = (
@@ -233,7 +228,7 @@ suite("WorkspaceWatcher", function () {
 
         watcher.onWillRenameFiles(args);
       });
-    }
+    },
   );
 
   describeSingleWS(
@@ -262,7 +257,6 @@ suite("WorkspaceWatcher", function () {
         const editor = await ExtensionProvider.getWSUtils().openNote(fooNote);
         const vscodeEvent: vscode.TextDocumentWillSaveEvent = {
           document: editor.document,
-          // eslint-disable-next-line no-undef
           waitUntil: (_args: Thenable<any>) => {
             _args.then(async () => {
               // Engine note body hasn't been updated yet
@@ -309,7 +303,6 @@ suite("WorkspaceWatcher", function () {
             await editor.document.save().then(() => {
               const vscodeEvent: vscode.TextDocumentWillSaveEvent = {
                 document: editor.document,
-                // eslint-disable-next-line no-undef
                 waitUntil: (_args: Thenable<any>) => {
                   _args.then(async () => {
                     // Engine note hasn't been updated yet
@@ -324,7 +317,7 @@ suite("WorkspaceWatcher", function () {
             });
           });
       });
-    }
+    },
   );
 
   describe("GIVEN the user opening a file", () => {
@@ -359,13 +352,13 @@ suite("WorkspaceWatcher", function () {
           await FileTestUtils.createFiles(wsRoot, [{ path: "sample" }]);
           const notePath = path.join(wsRoot, "sample");
           const editor = await VSCodeUtils.openFileInEditor(
-            vscode.Uri.file(notePath)
+            vscode.Uri.file(notePath),
           );
           const { onFirstOpen } =
             UNSAFE_getWorkspaceWatcherPropsForTesting(workspaceWatcher);
           expect(await onFirstOpen(editor)).toBeFalsy();
         });
-      }
+      },
     );
 
     describeSingleWS(
@@ -377,13 +370,13 @@ suite("WorkspaceWatcher", function () {
           await FileTestUtils.createFiles(wsRoot, [{ path: "sample.md" }]);
           const notePath = path.join(wsRoot, "sample.md");
           const editor = await VSCodeUtils.openFileInEditor(
-            vscode.Uri.file(notePath)
+            vscode.Uri.file(notePath),
           );
           const { onFirstOpen } =
             UNSAFE_getWorkspaceWatcherPropsForTesting(workspaceWatcher);
           expect(await onFirstOpen(editor)).toBeFalsy();
         });
-      }
+      },
     );
 
     describeSingleWS(
@@ -416,7 +409,7 @@ suite("WorkspaceWatcher", function () {
           expect(character).toEqual(3);
           stubTimeout.restore();
         });
-      }
+      },
     );
 
     describeSingleWS(
@@ -446,7 +439,7 @@ suite("WorkspaceWatcher", function () {
           expect(character).toEqual(0);
           stubTimeout.restore();
         });
-      }
+      },
     );
   });
 });

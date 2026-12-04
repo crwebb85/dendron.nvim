@@ -1,23 +1,23 @@
 import {
-  BulkGetNoteMetaResp,
-  BulkGetNoteResp,
-  BulkWriteNotesResp,
-  BulkWriteNotesOpts,
-  DeleteNoteResp,
-  EngineDeleteOpts,
-  EngineWriteOptsV2,
-  FindNoteOpts,
+  type BulkGetNoteMetaResp,
+  type BulkGetNoteResp,
+  type BulkWriteNotesResp,
+  type BulkWriteNotesOpts,
+  type DeleteNoteResp,
+  type EngineDeleteOpts,
+  type EngineWriteOptsV2,
+  type FindNoteOpts,
   genUUID,
   NoteMetadataStore,
-  NoteProps,
-  NotePropsMeta,
+  type NoteProps,
+  type NotePropsMeta,
   NoteUtils,
-  QueryNotesOpts,
-  QueryNotesResp,
-  RenameNoteOpts,
-  RenameNoteResp,
-  RespV3,
-  WriteNoteResp,
+  type QueryNotesOpts,
+  type QueryNotesResp,
+  type RenameNoteOpts,
+  type RenameNoteResp,
+  type RespV3,
+  type WriteNoteResp,
   type ReducedDEngine,
 } from "@dendronhq/common-all";
 
@@ -102,13 +102,13 @@ export class MockEngineAPIService implements ReducedDEngine {
   }
   writeNote(
     _note: NoteProps,
-    _opts?: EngineWriteOptsV2 | undefined
+    _opts?: EngineWriteOptsV2 | undefined,
   ): Promise<WriteNoteResp> {
     throw new Error("Method not implemented.");
   }
   deleteNote(
     _id: string,
-    _opts?: EngineDeleteOpts | undefined
+    _opts?: EngineDeleteOpts | undefined,
   ): Promise<DeleteNoteResp> {
     throw new Error("Method not implemented.");
   }

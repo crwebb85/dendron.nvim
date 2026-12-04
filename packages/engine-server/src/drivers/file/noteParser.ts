@@ -1,36 +1,35 @@
-/* eslint-disable no-await-in-loop */
 import {
   DendronError,
-  DEngineClient,
+  type DEngineClient,
   DNodeUtils,
-  DStore,
+  type DStore,
   DuplicateNoteError,
-  DVault,
+  type DVault,
   ErrorFactory,
   ErrorUtils,
   ERROR_SEVERITY,
   ERROR_STATUS,
   genHash,
-  IDendronError,
+  type IDendronError,
   isNotUndefined,
-  NoteChangeEntry,
-  NoteDicts,
+  type NoteChangeEntry,
+  type NoteDicts,
   NoteDictsUtils,
-  NoteProps,
-  NotePropsByFnameDict,
-  NotePropsByIdDict,
-  NotesCacheEntry,
-  NotesCacheEntryMap,
+  type NoteProps,
+  type NotePropsByFnameDict,
+  type NotePropsByIdDict,
+  type NotesCacheEntry,
+  type NotesCacheEntryMap,
   NoteUtils,
   SchemaUtils,
   stringifyError,
   string2Note,
   globMatch,
-  DendronConfig,
+  type DendronConfig,
   asyncLoopOneAtATime,
-  SchemaModuleDict,
+  type SchemaModuleDict,
 } from "@dendronhq/common-all";
-import { DConfig, DLogger, vault2Path } from "@dendronhq/common-server";
+import { DConfig, type DLogger, vault2Path } from "@dendronhq/common-server";
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
@@ -75,7 +74,7 @@ export class NoteParser extends ParserBase {
       cache: NotesFileSystemCache;
       engine: DEngineClient;
       logger: DLogger;
-    }
+    },
   ) {
     super(opts);
     this.cache = opts.cache;
@@ -88,7 +87,7 @@ export class NoteParser extends ParserBase {
     schemas: SchemaModuleDict,
     opts?: {
       useSQLiteMetadataStore?: boolean;
-    }
+    },
   ): Promise<{
     notesById: NotePropsByIdDict;
     cacheUpdates: NotesCacheEntryMap;
@@ -118,7 +117,7 @@ export class NoteParser extends ParserBase {
       });
     }
     const rootFile = fileMetaDict[1].find(
-      (n) => n.fpath === "root.md"
+      (n) => n.fpath === "root.md",
     ) as FileMeta;
     if (!rootFile) {
       throw DendronError.createFromStatus({
@@ -177,7 +176,7 @@ export class NoteParser extends ParserBase {
             errors.push(dendronError);
             return;
           }
-        }
+        },
       )
     ).filter(isNotUndefined);
 
@@ -191,7 +190,7 @@ export class NoteParser extends ParserBase {
           new DuplicateNoteError({
             noteA: duplicate,
             noteB: ent,
-          })
+          }),
         );
       }
       NoteDictsUtils.add(ent, noteDicts);
@@ -244,7 +243,7 @@ export class NoteParser extends ParserBase {
                     new DuplicateNoteError({
                       noteA: duplicate,
                       noteB: note,
-                    })
+                    }),
                   );
                 }
 
@@ -261,7 +260,7 @@ export class NoteParser extends ParserBase {
               errors.push(dendronError);
               return undefined;
             }
-          }
+          },
         )
       ).filter(isNotUndefined);
       lvl += 1;
@@ -271,7 +270,7 @@ export class NoteParser extends ParserBase {
 
     // add schemas
     const domains = notesById[rootNote.id].children.map(
-      (ent) => notesById[ent]
+      (ent) => notesById[ent],
     );
     domains.map((d) => {
       SchemaUtils.matchDomain(d, notesById, schemas);
@@ -472,7 +471,7 @@ export class NoteParser extends ParserBase {
       createCacheEntry({
         noteProps: note,
         hash: note.contentHash,
-      })
+      }),
     );
     this.cache.incrementCacheMiss();
     return { note, matchHash, noteHash: sig };

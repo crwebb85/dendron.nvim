@@ -1,22 +1,21 @@
 import {
-  NoteProps,
-  RefactoringCommandUsedPayload,
+  type NoteProps,
+  type RefactoringCommandUsedPayload,
   StatisticsUtils,
 } from "@dendronhq/common-all";
 import _ from "lodash";
 import { DENDRON_COMMANDS } from "../constants";
-import { IDendronExtension } from "../dendronExtensionInterface";
+import type { IDendronExtension } from "../dendronExtensionInterface";
 import { VSCodeUtils } from "../vsCodeUtils";
 import { BasicCommand } from "./base";
 import * as vscode from "vscode";
 import { EditorUtils } from "../utils/EditorUtils";
-import {
+import type {
   ILookupControllerV3,
   LookupControllerV3CreateOpts,
 } from "../components/lookup/LookupControllerV3Interface";
 import { SelectionExtractBtn } from "../components/lookup/buttons";
 import { RemarkUtils } from "@dendronhq/unified";
-import { ProxyMetricUtils } from "../utils/ProxyMetricUtils";
 import { NoteLookupCommand } from "./NoteLookupCommand";
 
 type CommandInput = {
@@ -61,7 +60,7 @@ export class MoveSelectionToCommand extends BasicCommand<
     // needs active text editor
     if (activeTextEditor) {
       const activeNote = await this.extension.wsUtils.getNoteFromDocument(
-        activeTextEditor?.document
+        activeTextEditor?.document,
       );
 
       // needs active note
@@ -127,7 +126,7 @@ export class MoveSelectionToCommand extends BasicCommand<
           });
           if (maybeActiveNoteItem) {
             vscode.window.showErrorMessage(
-              "You cannot move selection to the current note."
+              "You cannot move selection to the current note.",
             );
           }
           return !maybeActiveNoteItem;
@@ -185,7 +184,6 @@ export class MoveSelectionToCommand extends BasicCommand<
       selection,
       selectionText,
     });
-    this.trackProxyMetrics();
     const provider = this.createLookupProvider({ activeNote });
     lookupCmd.controller = controller;
     // TODO: don't set custom providers for NoteLookupCommand
@@ -199,20 +197,5 @@ export class MoveSelectionToCommand extends BasicCommand<
     await lookupCmd.run(runOpts);
 
     return opts;
-  }
-
-  trackProxyMetrics() {
-    if (this._proxyMetricPayload === undefined) {
-      // something went wrong during prep. don't track.
-      return;
-    }
-    const { extra, ...props } = this._proxyMetricPayload;
-
-    ProxyMetricUtils.trackRefactoringProxyMetric({
-      props,
-      extra: {
-        ...extra,
-      },
-    });
   }
 }

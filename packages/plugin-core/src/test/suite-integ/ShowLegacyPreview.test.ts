@@ -1,16 +1,15 @@
 import { ENGINE_HOOKS } from "@dendronhq/engine-test-utils";
 import { test } from "mocha";
 import sinon from "sinon";
-import { ExtensionContext } from "vscode";
 import { ShowLegacyPreviewCommand } from "../../commands/ShowLegacyPreview";
 import { MarkdownUtils } from "../../utils/md";
 import { WSUtils } from "../../WSUtils";
 import { expect } from "../testUtilsv2";
 import { runLegacyMultiWorkspaceTest, setupBeforeAfter } from "../testUtilsV3";
+import type { ExtensionContext } from "vscode";
 
 suite("ShowLegacyPreview", function () {
-  let ctx: ExtensionContext;
-  ctx = setupBeforeAfter(this);
+  const ctx: ExtensionContext = setupBeforeAfter(this);
 
   test("ok: show legacy preview when installed ", (done) => {
     runLegacyMultiWorkspaceTest({
@@ -22,7 +21,7 @@ suite("ShowLegacyPreview", function () {
         sinon.stub(MarkdownUtils, "hasLegacyPreview").returns(true);
         const showLegacyPreview = sinon.stub(
           MarkdownUtils,
-          "showLegacyPreview"
+          "showLegacyPreview",
         );
         await new ShowLegacyPreviewCommand().execute();
         expect(showLegacyPreview.called).toBeTruthy();

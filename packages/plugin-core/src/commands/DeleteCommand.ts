@@ -1,12 +1,12 @@
 import {
-  DeleteNoteResp,
+  type DeleteNoteResp,
   DendronError,
-  DLink,
+  type DLink,
   DNodeUtils,
-  DVault,
+  type DVault,
   ERROR_SEVERITY,
-  NotePropsMeta,
-  Position,
+  type NotePropsMeta,
+  type Position,
   SchemaUtils,
   VaultUtils,
 } from "@dendronhq/common-all";
@@ -15,14 +15,13 @@ import fs from "fs-extra";
 import _ from "lodash";
 import _md from "markdown-it";
 import path from "path";
-import { TextEditor, ViewColumn, window } from "vscode";
+import { type TextEditor, ViewColumn, window } from "vscode";
 import { DendronClientUtilsV2 } from "../clientUtils";
 import { PickerUtilsV2 } from "../components/lookup/utils";
 import { DENDRON_COMMANDS } from "../constants";
 import { ExtensionProvider } from "../ExtensionProvider";
 import { Logger } from "../logger";
-import { IEngineAPIService } from "../services/EngineAPIServiceInterface";
-import { AnalyticsUtils } from "../utils/analytics";
+import type { IEngineAPIService } from "../services/EngineAPIServiceInterface";
 import { VSCodeUtils } from "../vsCodeUtils";
 import { InputArgCommand } from "./base";
 
@@ -68,7 +67,7 @@ export class DeleteCommand extends InputArgCommand<CommandOpts, CommandOutput> {
     });
     const fileContent = fs.readFileSync(fsPath).toString();
     const nodePosition = RemarkUtils.getNodePositionPastFrontmatter(
-      fileContent
+      fileContent,
     ) as Position;
 
     return nodePosition?.end.line;
@@ -114,7 +113,7 @@ export class DeleteCommand extends InputArgCommand<CommandOpts, CommandOutput> {
       return;
     }
     window.showInformationMessage(
-      formatDeletedMsg({ fsPath: note.fname, vault: note.vault })
+      formatDeletedMsg({ fsPath: note.fname, vault: note.vault }),
     );
     await VSCodeUtils.closeCurrentFileEditor();
     return out;
@@ -158,7 +157,7 @@ export class DeleteCommand extends InputArgCommand<CommandOpts, CommandOutput> {
       "deleteNodeNoteDeletePreview",
       "Note Delete Preview",
       ViewColumn.One,
-      {}
+      {},
     );
     panel.webview.html = _md().render(content.join("\n"));
     return content.join("\n");
@@ -186,7 +185,6 @@ export class DeleteCommand extends InputArgCommand<CommandOpts, CommandOutput> {
     const engine = ExtensionProvider.getEngine();
     const ctx = "DeleteNoteCommand";
     if (_.isString(opts)) {
-      AnalyticsUtils.track(this.key, { source: "TreeView" });
       const response = await engine.getNoteMeta(opts);
       if (response.error) {
         throw new DendronError({
@@ -222,7 +220,7 @@ export class DeleteCommand extends InputArgCommand<CommandOpts, CommandOutput> {
         });
         await engine.deleteSchema(SchemaUtils.getModuleRoot(smod).id);
         window.showInformationMessage(
-          formatDeletedMsg({ fsPath, vault: smod.vault })
+          formatDeletedMsg({ fsPath, vault: smod.vault }),
         );
         await VSCodeUtils.closeCurrentFileEditor();
         return;

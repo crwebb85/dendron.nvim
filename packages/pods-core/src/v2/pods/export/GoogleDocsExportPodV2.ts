@@ -2,26 +2,26 @@ import {
   axios,
   DendronCompositeError,
   DendronError,
-  DEngineClient,
-  DVault,
-  IDendronError,
-  NoteProps,
+  type DEngineClient,
+  type DVault,
+  type IDendronError,
+  type NoteProps,
   ResponseUtil,
-  RespV2,
+  type RespV2,
   stringifyError,
   Time,
 } from "@dendronhq/common-all";
-import { JSONSchemaType } from "ajv";
+import type { JSONSchemaType } from "ajv";
 import FormData from "form-data";
 import { RateLimiter } from "limiter";
 import _ from "lodash";
 import {
   ConfigFileUtils,
-  ExportPodV2,
-  GoogleDocsV2PodConfig,
+  type ExportPodV2,
+  type GoogleDocsV2PodConfig,
   HTMLPublishPod,
   PodUtils,
-  RunnableGoogleDocsV2PodConfig,
+  type RunnableGoogleDocsV2PodConfig,
 } from "../../..";
 
 export type GoogleDocsExportReturnType = RespV2<{
@@ -56,9 +56,7 @@ type GoogleDocsPayload = {
  * GDoc Export Pod (V2 - for compatibility with Pod V2 workflow). Supports only
  * exportNote() for now
  */
-export class GoogleDocsExportPodV2
-  implements ExportPodV2<GoogleDocsExportReturnType>
-{
+export class GoogleDocsExportPodV2 implements ExportPodV2<GoogleDocsExportReturnType> {
   private _config: RunnableGoogleDocsV2PodConfig;
   private _engine: DEngineClient;
   private _wsRoot: string;
@@ -89,7 +87,7 @@ export class GoogleDocsExportPodV2
       accessToken = await this.checkTokenExpiry(
         expirationTime,
         accessToken,
-        refreshToken
+        refreshToken,
       );
     } catch (err: any) {
       return {
@@ -143,13 +141,13 @@ export class GoogleDocsExportPodV2
   private async checkTokenExpiry(
     expirationTime: number,
     accessToken: string,
-    refreshToken: string
+    refreshToken: string,
   ) {
     if (Time.now().toSeconds() > expirationTime) {
       accessToken = await PodUtils.refreshGoogleAccessToken(
         refreshToken,
         this._port,
-        this._config.connectionId
+        this._config.connectionId,
       );
     }
     return accessToken;
@@ -190,7 +188,7 @@ export class GoogleDocsExportPodV2
           name: input.fname,
           dendronId: input.id,
         };
-      })
+      }),
     );
   }
 
@@ -245,7 +243,7 @@ export class GoogleDocsExportPodV2
           errors.push(err as DendronError);
           return;
         }
-      })
+      }),
     );
     return {
       data: out,
@@ -294,7 +292,7 @@ export class GoogleDocsExportPodV2
           errors.push(err as DendronError);
           return;
         }
-      })
+      }),
     );
     return {
       data: out,
@@ -315,7 +313,7 @@ export class GoogleDocsExportPodV2
             Authorization: `Bearer ${accessToken}`,
             "Content-Type": "application/json",
           },
-        }
+        },
       );
       return result.data.revisionId;
     } catch (err: any) {
@@ -345,7 +343,7 @@ export class GoogleDocsUtils {
   static async updateNotesWithCustomFrontmatter(
     records: GoogleDocsFields[],
     engine: DEngineClient,
-    parentFolderId?: string
+    parentFolderId?: string,
   ) {
     await Promise.all(
       records.map(async (record) => {
@@ -365,7 +363,7 @@ export class GoogleDocsUtils {
           parentFolderId,
         };
         await engine.writeNote(note);
-      })
+      }),
     );
   }
 }

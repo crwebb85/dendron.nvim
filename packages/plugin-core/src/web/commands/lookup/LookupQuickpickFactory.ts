@@ -1,15 +1,15 @@
 import {
   DNodeUtils,
-  DVault,
+  type DVault,
   FuseEngine,
   NoteLookupUtils,
-  NoteQuickInputV2,
+  type NoteQuickInputV2,
   type ReducedDEngine,
 } from "@dendronhq/common-all";
 import _ from "lodash";
 import { inject, injectable } from "tsyringe";
 import * as vscode from "vscode";
-import { Event, QuickPick, QuickPickOptions } from "vscode";
+import type { Event, QuickPick, QuickPickOptions } from "vscode";
 import { Utils } from "vscode-uri";
 import { DendronContext } from "../../../constants";
 import { AutoCompleter } from "../../../utils/autoCompleter";
@@ -36,11 +36,11 @@ export class LookupQuickpickFactory {
     @inject("ReducedDEngine") private _engine: ReducedDEngine,
     @inject("vaults") private vaults: DVault[],
     @inject("AutoCompleteEvent") private tabAutoCompleteEvent: Event<void>,
-    private wsUtils: WSUtilsWeb
+    private wsUtils: WSUtilsWeb,
   ) {}
 
   public showLookup(
-    opts: LookupQuickpickFactoryCreateOpts
+    opts: LookupQuickpickFactoryCreateOpts,
   ): Promise<LookupAcceptPayload | undefined> {
     let initialValue = opts?.initialValue;
     if (!initialValue) {
@@ -101,21 +101,21 @@ export class LookupQuickpickFactory {
 
           outerResolve(value);
         });
-      }
+      },
     );
 
     qp.show();
     vscode.commands.executeCommand(
       "setContext",
       DendronContext.NOTE_LOOK_UP_ACTIVE,
-      true
+      true,
     );
 
     lookupPromise.finally(() => {
       vscode.commands.executeCommand(
         "setContext",
         DendronContext.NOTE_LOOK_UP_ACTIVE,
-        false
+        false,
       );
     });
     return lookupPromise;
@@ -132,7 +132,7 @@ export class LookupQuickpickFactory {
     // We slice the postfix off until the first dot to show all results at the same
     // level so that when a user types `foo.one`, they will see all results in `foo.*`
     const initialQueryValue = NoteLookupUtils.getQsForCurrentLevel(
-      opts.initialValue ?? ""
+      opts.initialValue ?? "",
     );
 
     qp.value = opts.initialValue ?? "";
@@ -182,7 +182,7 @@ export class LookupQuickpickFactory {
 
   private addCreateNewOptionIfNecessary(
     queryOrig: string,
-    items: NoteQuickInputV2[]
+    items: NoteQuickInputV2[],
   ): NoteQuickInputV2[] {
     // if new notes are allowed and we didn't get a perfect match, append `Create New` option
     // to picker results
@@ -192,7 +192,7 @@ export class LookupQuickpickFactory {
     // then we should not allow create new option.
     const queryOrigLowerCase = queryOrig.toLowerCase();
     const numberOfExactMatches = items.filter(
-      (item) => item.fname.toLowerCase() === queryOrigLowerCase
+      (item) => item.fname.toLowerCase() === queryOrigLowerCase,
     ).length;
     // Move this logic to controller:
     const vaultsHaveSpaceForExactMatch =

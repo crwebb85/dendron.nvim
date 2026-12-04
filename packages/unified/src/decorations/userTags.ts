@@ -1,10 +1,10 @@
 import { position2VSCodeRange } from "@dendronhq/common-all";
-import { UserTag } from "../types";
-import { Decorator } from "./utils";
-import { DecorationWikilink, linkedNoteType } from "./wikilinks";
+import type { UserTag } from "../types";
+import type { Decorator } from "./utils";
+import { type DecorationWikilink, linkedNoteType } from "./wikilinks";
 
 export const decorateUserTag: Decorator<UserTag, DecorationWikilink> = async (
-  opts
+  opts,
 ) => {
   const { node: userTag, engine, config } = opts;
   const position = userTag.position;

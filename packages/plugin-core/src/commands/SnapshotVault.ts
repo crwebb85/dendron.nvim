@@ -1,11 +1,11 @@
 import {
-  PodItemV4,
+  type PodItemV4,
   SnapshotExportPod,
-  SnapshotExportPodResp,
+  type SnapshotExportPodResp,
 } from "@dendronhq/pods-core";
 import { window } from "vscode";
 import { DENDRON_COMMANDS } from "../constants";
-import { IDendronExtension } from "../dendronExtensionInterface";
+import type { IDendronExtension } from "../dendronExtensionInterface";
 import { BaseCommand } from "./base";
 
 type CommandOpts = {};
@@ -13,7 +13,7 @@ type CommandOpts = {};
 type CommandInput = { podChoice: PodItemV4 };
 
 type CommandOutput = SnapshotExportPodResp;
-export { CommandOpts as SnapshotVaultCommandOpts };
+export type { CommandOpts as SnapshotVaultCommandOpts };
 
 export class SnapshotVaultCommand extends BaseCommand<
   CommandOpts,

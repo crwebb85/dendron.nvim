@@ -3,7 +3,7 @@ import _ from "lodash";
 import path from "path";
 import {
   ConfigFileUtils,
-  ExportPodConfigurationV2,
+  type ExportPodConfigurationV2,
   ExternalConnectionManager,
   PodV2Types,
 } from "..";

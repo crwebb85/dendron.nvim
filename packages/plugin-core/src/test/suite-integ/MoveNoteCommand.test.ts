@@ -1,16 +1,16 @@
 import {
-  DEngine,
+  type DEngine,
   DNodeUtils,
-  NoteProps,
+  type NoteProps,
   VaultUtils,
-  WorkspaceOpts,
+  type WorkspaceOpts,
 } from "@dendronhq/common-all";
 import { vault2Path } from "@dendronhq/common-server";
 import {
   AssertUtils,
   EngineTestUtilsV4,
   NoteTestUtilsV4,
-  PreSetupHookFunction,
+  type PreSetupHookFunction,
   runJestHarnessV2,
   TestPresetEntryV4,
 } from "@dendronhq/common-test-utils";
@@ -43,7 +43,7 @@ const createEngine = createEngineFactory({
         wsRoot: opts.wsRoot,
       });
       await VSCodeUtils.openFileInEditor(
-        vscode.Uri.file(path.join(vpathOld, oldLoc.fname + ".md"))
+        vscode.Uri.file(path.join(vpathOld, oldLoc.fname + ".md")),
       );
       const resp = await cmd.execute({
         moves: [
@@ -122,9 +122,9 @@ suite("MoveNoteCommand", function () {
             });
             await runJestHarnessV2(results, expect);
           });
-        }
+        },
       );
-    }
+    },
   );
 
   describeMultiWS(
@@ -143,7 +143,7 @@ suite("MoveNoteCommand", function () {
 
         {
           await VSCodeUtils.openFileInEditor(
-            vscode.Uri.file(path.join(vaultDir, "foo.md"))
+            vscode.Uri.file(path.join(vaultDir, "foo.md")),
           );
           let active = VSCodeUtils.getActiveTextEditor() as vscode.TextEditor;
           await vscode.commands.executeCommand("cursorDown");
@@ -180,12 +180,12 @@ suite("MoveNoteCommand", function () {
           expect(resp?.changed?.length).toEqual(6);
           active = VSCodeUtils.getActiveTextEditor() as vscode.TextEditor;
           expect(DNodeUtils.fname(active.document.uri.fsPath)).toEqual(
-            "foobar"
+            "foobar",
           );
           expect(active.document.getText().indexOf("hello") >= 0).toBeTruthy();
         }
       });
-    }
+    },
   );
 
   let tagNote: NoteProps;
@@ -233,10 +233,10 @@ suite("MoveNoteCommand", function () {
           await AssertUtils.assertInString({
             body: testNote?.body,
             match: ["#new-0-tag.1"],
-          })
+          }),
         ).toBeTruthy();
       });
-    }
+    },
   );
 
   describeMultiWS(
@@ -283,10 +283,10 @@ suite("MoveNoteCommand", function () {
           await AssertUtils.assertInString({
             body: testNote?.body,
             match: ["#actually-tag"],
-          })
+          }),
         ).toBeTruthy();
       });
-    }
+    },
   );
 
   describeMultiWS(
@@ -333,10 +333,10 @@ suite("MoveNoteCommand", function () {
           await AssertUtils.assertInString({
             body: testNote?.body,
             match: ["[[not-really-tag]]"],
-          })
+          }),
         ).toBeTruthy();
       });
-    }
+    },
   );
 
   describeMultiWS(
@@ -373,8 +373,8 @@ suite("MoveNoteCommand", function () {
         });
         expect(
           VSCodeUtils.getActiveTextEditor()?.document.fileName.endsWith(
-            path.join("vault1", "newFoo.md")
-          )
+            path.join("vault1", "newFoo.md"),
+          ),
         ).toBeTruthy();
         // note not in old vault
         expect(
@@ -383,7 +383,7 @@ suite("MoveNoteCommand", function () {
             vault: vaultFrom,
             match: ["newFoo.md"],
             nomatch: ["foo.md"],
-          })
+          }),
         ).toBeTruthy();
         // note foo is now a stub
         const fooNoteAfter = (await engine.findNotes({ fname: "foo" }))[0];
@@ -393,11 +393,11 @@ suite("MoveNoteCommand", function () {
           _.isUndefined(
             (
               await engine.findNotesMeta({ fname: "newFoo", vault: vaultFrom })
-            )[0]
-          )
+            )[0],
+          ),
         ).toBeFalsy();
       });
-    }
+    },
   );
 
   describeMultiWS(
@@ -440,13 +440,13 @@ suite("MoveNoteCommand", function () {
         });
         expect(
           VSCodeUtils.getActiveTextEditor()?.document.fileName.endsWith(
-            path.join("vault1", "newScratch.md")
-          )
+            path.join("vault1", "newScratch.md"),
+          ),
         ).toBeTruthy();
         const note = await engine.getNote(fname);
         expect(note.data).toBeTruthy();
       });
-    }
+    },
   );
 
   describeMultiWS(
@@ -483,8 +483,8 @@ suite("MoveNoteCommand", function () {
         });
         expect(
           VSCodeUtils.getActiveTextEditor()?.document.fileName.endsWith(
-            path.join("vault2", "foo.md")
-          )
+            path.join("vault2", "foo.md"),
+          ),
         ).toBeTruthy();
 
         // note not in old vault
@@ -493,31 +493,31 @@ suite("MoveNoteCommand", function () {
             wsRoot,
             vault: vault1,
             nomatch: ["foo.md"],
-          })
+          }),
         ).toBeTruthy();
         expect(
           await EngineTestUtilsV4.checkVault({
             wsRoot,
             vault: vault2,
             match: ["foo.md"],
-          })
+          }),
         ).toBeTruthy();
         const fooNotes = await engine.findNotesMeta({ fname: "foo" });
         const vault1Foo = fooNotes.find(
-          (note) => note.vault.fsPath === "vault1"
+          (note) => note.vault.fsPath === "vault1",
         );
         const vault2Foo = fooNotes.find(
-          (note) => note.vault.fsPath === "vault2"
+          (note) => note.vault.fsPath === "vault2",
         );
         expect(!_.isUndefined(vault1Foo) && vault1Foo.stub).toBeTruthy();
         expect(!_.isUndefined(vault2Foo)).toBeTruthy();
         expect(
           _.isUndefined(
-            (await engine.findNotes({ fname: "foo", vault: vault2 }))[0]
-          )
+            (await engine.findNotes({ fname: "foo", vault: vault2 }))[0],
+          ),
         ).toBeFalsy();
       });
-    }
+    },
   );
 
   describeMultiWS(
@@ -571,8 +571,8 @@ suite("MoveNoteCommand", function () {
         });
         expect(
           VSCodeUtils.getActiveTextEditor()?.document.fileName.endsWith(
-            path.join("vault3", "foo.md")
-          )
+            path.join("vault3", "foo.md"),
+          ),
         ).toBeTruthy();
 
         // Check that the files are not in old vaults anymore
@@ -581,7 +581,7 @@ suite("MoveNoteCommand", function () {
             wsRoot,
             vault: vault2,
             nomatch: ["bar.md"],
-          })
+          }),
         ).toBeTruthy();
 
         const vault1Foo = (
@@ -594,8 +594,8 @@ suite("MoveNoteCommand", function () {
         expect(!_.isUndefined(vault1Foo) && vault1Foo.stub).toBeTruthy();
         expect(
           _.isUndefined(
-            (await engine.findNotes({ fname: "bar", vault: vault2 }))[0]
-          )
+            (await engine.findNotes({ fname: "bar", vault: vault2 }))[0],
+          ),
         ).toBeTruthy();
 
         // Should be in vault 3
@@ -604,17 +604,17 @@ suite("MoveNoteCommand", function () {
             wsRoot,
             vault: vault3,
             match: ["foo.md", "bar.md"],
-          })
+          }),
         ).toBeTruthy();
 
         expect(
-          (await engine.findNotes({ fname: "foo", vault: vault3 }))[0]
+          (await engine.findNotes({ fname: "foo", vault: vault3 }))[0],
         ).toBeTruthy();
         expect(
-          (await engine.findNotes({ fname: "bar", vault: vault3 }))[0]
+          (await engine.findNotes({ fname: "bar", vault: vault3 }))[0],
         ).toBeTruthy();
       });
-    }
+    },
   );
 
   describeMultiWS(
@@ -667,8 +667,8 @@ suite("MoveNoteCommand", function () {
         });
         expect(
           VSCodeUtils.getActiveTextEditor()?.document.fileName.endsWith(
-            path.join("vault2", "foo.md")
-          )
+            path.join("vault2", "foo.md"),
+          ),
         ).toBeTruthy();
 
         expect(
@@ -676,19 +676,19 @@ suite("MoveNoteCommand", function () {
             wsRoot,
             vault: vault1,
             nomatch: ["foo.md", "foo.ch1.md"],
-          })
+          }),
         ).toBeTruthy();
 
         // Since there are no more children, stubs should not exist
         expect(
           _.isUndefined(
-            (await engine.findNotes({ fname: "foo", vault: vault1 }))[0]
-          )
+            (await engine.findNotes({ fname: "foo", vault: vault1 }))[0],
+          ),
         ).toBeTruthy();
         expect(
           _.isUndefined(
-            (await engine.findNotes({ fname: "foo.ch1", vault: vault1 }))[0]
-          )
+            (await engine.findNotes({ fname: "foo.ch1", vault: vault1 }))[0],
+          ),
         ).toBeTruthy();
 
         expect(
@@ -696,17 +696,17 @@ suite("MoveNoteCommand", function () {
             wsRoot,
             vault: vault1,
             nomatch: ["foo.md", "foo.ch1.md"],
-          })
+          }),
         ).toBeTruthy();
 
         expect(
-          (await engine.findNotes({ fname: "foo", vault: vault2 }))[0]
+          (await engine.findNotes({ fname: "foo", vault: vault2 }))[0],
         ).toBeTruthy();
         expect(
-          (await engine.findNotes({ fname: "foo.ch1", vault: vault2 }))[0]
+          (await engine.findNotes({ fname: "foo.ch1", vault: vault2 }))[0],
         ).toBeTruthy();
       });
-    }
+    },
   );
 
   const preSetupHook: PreSetupHookFunction = async ({ wsRoot, vaults }) => {
@@ -740,7 +740,7 @@ suite("MoveNoteCommand", function () {
           });
         const initialValue = path.basename(
           VSCodeUtils.getActiveTextEditor()?.document.uri.fsPath || "",
-          ".md"
+          ".md",
         );
         await lc.show({
           title: "Move note",
@@ -752,6 +752,6 @@ suite("MoveNoteCommand", function () {
 
         lc.onHide();
       });
-    }
+    },
   );
 });

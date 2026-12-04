@@ -1,10 +1,14 @@
 import {
   DendronError,
-  DVault,
+  type DVault,
   ERROR_STATUS,
-  SchemaModuleProps,
+  type SchemaModuleProps,
 } from "@dendronhq/common-all";
-import { DLogger, SchemaParserV2, vault2Path } from "@dendronhq/common-server";
+import {
+  type DLogger,
+  SchemaParserV2,
+  vault2Path,
+} from "@dendronhq/common-server";
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
@@ -21,13 +25,13 @@ export class SchemaParser {
 
   private async parseFile(
     fpath: string,
-    root: DVault
+    root: DVault,
   ): Promise<SchemaModuleProps> {
     const fname = path.basename(fpath, ".schema.yml");
     const wsRoot = this.wsRoot;
     const vpath = vault2Path({ vault: root, wsRoot });
     const schemaOpts: any = YAML.load(
-      await fs.readFile(path.join(vpath, fpath), "utf8")
+      await fs.readFile(path.join(vpath, fpath), "utf8"),
     );
 
     return SchemaParserV2.parseRaw(schemaOpts, { root, fname, wsRoot });
@@ -35,7 +39,7 @@ export class SchemaParser {
 
   async parse(
     fpaths: string[],
-    vault: DVault
+    vault: DVault,
   ): Promise<{
     schemas: SchemaModuleProps[];
     errors: DendronError[] | null;
@@ -62,16 +66,16 @@ export class SchemaParser {
             payload: { fpath, message, fullPath },
           });
         }
-      })
+      }),
     );
     const errors = _.filter(
       out,
-      (ent) => ent instanceof DendronError
+      (ent) => ent instanceof DendronError,
     ) as DendronError[];
     return {
       schemas: _.reject(
         out,
-        (ent) => ent instanceof DendronError
+        (ent) => ent instanceof DendronError,
       ) as SchemaModuleProps[],
       errors: _.isEmpty(errors) ? null : errors,
     };

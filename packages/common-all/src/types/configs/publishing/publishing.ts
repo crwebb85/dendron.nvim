@@ -1,7 +1,11 @@
-import { DVault } from "../../DVault";
-import { GiscusConfig } from "./giscus";
-import { GithubConfig, genDefaultGithubConfig, githubSchema } from "./github";
-import { SEOConfig, genDefaultSEOConfig, seoSchema } from "./seo";
+import type { DVault } from "../../DVault";
+import type { GiscusConfig } from "./giscus";
+import {
+  type GithubConfig,
+  genDefaultGithubConfig,
+  githubSchema,
+} from "./github";
+import { type SEOConfig, genDefaultSEOConfig, seoSchema } from "./seo";
 import { z, schemaForType } from "../../../parse";
 
 export enum Theme {
@@ -34,7 +38,6 @@ export type DendronPublishingConfig = {
 
   canonicalBaseUrl?: string;
   customHeaderPath?: string;
-  ga?: GoogleAnalyticsConfig;
   logoPath?: string;
   siteFaviconPath?: string;
   siteIndex?: string;
@@ -88,10 +91,6 @@ export type CustomFMEntry = {
   value: any;
 };
 
-export type GoogleAnalyticsConfig = {
-  tracking?: string;
-};
-
 export const publishingSchema = schemaForType<DendronPublishingConfig>()(
   z
     .object({
@@ -108,7 +107,6 @@ export const publishingSchema = schemaForType<DendronPublishingConfig>()(
       //
       // canonicalBaseUrl?: string;
       // customHeaderPath?: string;
-      // ga?: GoogleAnalyticsConfig;
       // logoPath?: string;
       // siteFaviconPath?: string;
       // siteIndex?: string;
@@ -135,7 +133,7 @@ export const publishingSchema = schemaForType<DendronPublishingConfig>()(
       // sidebarPath?: string | false;
       searchMode: searchModeSchema.optional().default(SearchMode.LOOKUP),
     })
-    .passthrough()
+    .passthrough(),
 );
 
 /**

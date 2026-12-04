@@ -1,4 +1,4 @@
-import { NoteChangeEntry, NoteProps } from "@dendronhq/common-all";
+import type { NoteChangeEntry, NoteProps } from "@dendronhq/common-all";
 import { NoteTestUtilsV4 } from "@dendronhq/common-test-utils";
 import _ from "lodash";
 import { before, beforeEach, describe } from "mocha";
@@ -67,27 +67,27 @@ suite("RenameProvider", function () {
           positions.map(async (position) => {
             const range = await provider.prepareRename(
               editor.document,
-              position
+              position,
             );
             return range;
-          })
+          }),
         );
         const expectRanges = [
           new vscode.Range(
             new vscode.Position(7, 2),
-            new vscode.Position(7, 8)
+            new vscode.Position(7, 8),
           ),
           new vscode.Range(
             new vscode.Position(8, 9),
-            new vscode.Position(8, 15)
+            new vscode.Position(8, 15),
           ),
           new vscode.Range(
             new vscode.Position(9, 26),
-            new vscode.Position(9, 32)
+            new vscode.Position(9, 32),
           ),
           new vscode.Range(
             new vscode.Position(10, 26),
-            new vscode.Position(10, 32)
+            new vscode.Position(10, 32),
           ),
         ];
         expect(actualRanges).toEqual(expectRanges);
@@ -138,11 +138,11 @@ suite("RenameProvider", function () {
 
           expect(noteWithLink?.body).toEqual("[[new-target]]");
           expect(noteWithLinkInAnotherVault?.body).toEqual(
-            "[[dendron://vault1/new-target]]"
+            "[[dendron://vault1/new-target]]",
           );
         });
       });
-    }
+    },
   );
 
   describeMultiWS(
@@ -195,23 +195,23 @@ suite("RenameProvider", function () {
           positions.map(async (position) => {
             const range = await provider.prepareRename(
               editor.document,
-              position
+              position,
             );
             return range;
-          })
+          }),
         );
         const expectRanges = [
           new vscode.Range(
             new vscode.Position(7, 3),
-            new vscode.Position(7, 9)
+            new vscode.Position(7, 9),
           ),
           new vscode.Range(
             new vscode.Position(8, 26),
-            new vscode.Position(8, 20)
+            new vscode.Position(8, 20),
           ),
           new vscode.Range(
             new vscode.Position(9, 26),
-            new vscode.Position(9, 20)
+            new vscode.Position(9, 20),
           ),
         ];
         expect(actualRanges).toEqual(expectRanges);
@@ -266,11 +266,11 @@ suite("RenameProvider", function () {
           )[0];
           expect(noteWithLink?.body).toEqual("![[new-target]]");
           expect(noteWithLinkInAnotherVault?.body).toEqual(
-            "![[dendron://vault1/new-target]]"
+            "![[dendron://vault1/new-target]]",
           );
         });
       });
-    }
+    },
   );
 
   describeMultiWS(
@@ -309,12 +309,12 @@ suite("RenameProvider", function () {
         const position = new vscode.Position(7, 0);
         const actualRange = await provider.prepareRename(
           editor.document,
-          position
+          position,
         );
 
         const expectRange = new vscode.Range(
           new vscode.Position(7, 1),
-          new vscode.Position(7, 7)
+          new vscode.Position(7, 7),
         );
         expect(actualRange).toEqual(expectRange);
       });
@@ -360,7 +360,7 @@ suite("RenameProvider", function () {
           expect(noteWithLink?.body).toEqual("#new-target");
         });
       });
-    }
+    },
   );
 
   describeMultiWS(
@@ -397,11 +397,11 @@ suite("RenameProvider", function () {
         const position = new vscode.Position(6, 7);
         const actualRange = await provider.prepareRename(
           editor.document,
-          position
+          position,
         );
         const expectRange = new vscode.Range(
           new vscode.Position(6, 6),
-          new vscode.Position(6, 12)
+          new vscode.Position(6, 12),
         );
         expect(actualRange).toEqual(expectRange);
       });
@@ -446,7 +446,7 @@ suite("RenameProvider", function () {
           expect(noteWithLink?.tags).toEqual("new-target");
         });
       });
-    }
+    },
   );
 
   describeMultiWS(
@@ -485,12 +485,12 @@ suite("RenameProvider", function () {
         const position = new vscode.Position(7, 0);
         const actualRange = await provider.prepareRename(
           editor.document,
-          position
+          position,
         );
 
         const expectRange = new vscode.Range(
           new vscode.Position(7, 1),
-          new vscode.Position(7, 7)
+          new vscode.Position(7, 7),
         );
         expect(actualRange).toEqual(expectRange);
       });
@@ -536,6 +536,6 @@ suite("RenameProvider", function () {
           expect(noteWithLink?.body).toEqual("@new-target");
         });
       });
-    }
+    },
   );
 });

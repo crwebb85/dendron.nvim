@@ -2,18 +2,18 @@ import {
   asyncLoopOneAtATime,
   ConfigUtils,
   CONSTANTS,
-  DendronConfig,
+  type DendronConfig,
   DendronError,
   DENDRON_VSCODE_CONFIG_KEYS,
-  DEngineClient,
-  Disposable,
-  DuplicateNoteAction,
+  type DEngineClient,
+  type Disposable,
+  type DuplicateNoteAction,
   DUser,
   DUtils,
-  DVault,
+  type DVault,
   DVaultSync,
-  DWorkspace,
-  DWorkspaceEntry,
+  type DWorkspace,
+  type DWorkspaceEntry,
   FOLDERS,
   InstallStatus,
   isNotUndefined,
@@ -21,18 +21,18 @@ import {
   normalizeUnixPath,
   NoteUtils,
   SchemaUtils,
-  SeedEntry,
-  SelfContainedVault,
+  type SeedEntry,
+  type SelfContainedVault,
   stringifyError,
   Time,
   VaultUtils,
-  WorkspaceSettings,
+  type WorkspaceSettings,
 } from "@dendronhq/common-all";
 import {
   assignJSONWithComment,
   createDisposableLogger,
   DConfig,
-  DLogger,
+  type DLogger,
   getAllFiles,
   GitUtils,
   moveIfExists,
@@ -40,7 +40,6 @@ import {
   pathForVaultRoot,
   readJSONWithComments,
   schemaModuleOpts2File,
-  simpleGit,
   vault2Path,
   writeJSONWithComments,
   writeJSONWithCommentsSync,
@@ -54,12 +53,13 @@ import { WorkspaceUtils } from ".";
 import { MetadataService } from "../metadata";
 import {
   // CONFIG_MIGRATIONS,
-  MigrationChangeSetStatus,
+  // CONFIG_MIGRATIONS,
+  type MigrationChangeSetStatus,
   MigrationService,
 } from "../migrations";
 import { SeedService, SeedUtils } from "../seed";
 import { Git } from "../topics/git";
-import { WSMeta } from "../types";
+import type { WSMeta } from "../types";
 import {
   EngineUtils,
   getWSMetaFilePath,
@@ -69,10 +69,11 @@ import {
 } from "../utils";
 import { WorkspaceConfig } from "./vscode";
 import {
-  IWorkspaceService,
-  SyncActionResult,
+  type IWorkspaceService,
+  type SyncActionResult,
   SyncActionStatus,
 } from "./workspaceServiceInterface";
+import { simpleGit } from "simple-git";
 
 const DENDRON_WS_NAME = CONSTANTS.DENDRON_WS_NAME;
 
@@ -203,7 +204,7 @@ export class WorkspaceService implements Disposable, IWorkspaceService {
   get config(): DendronConfig {
     // TODO: don't read all the time but cache
     const { error, data } = DConfig.readConfigAndApplyLocalOverrideSync(
-      this.wsRoot
+      this.wsRoot,
     );
     if (error) this.logger.error(stringifyError(error));
     return data;
@@ -226,7 +227,7 @@ export class WorkspaceService implements Disposable, IWorkspaceService {
   setCodeWorkspaceSettingsSync(config: WorkspaceSettings) {
     writeJSONWithCommentsSync(
       path.join(this.wsRoot, CONSTANTS.DENDRON_WS_NAME),
-      config
+      config,
     );
   }
 
@@ -258,11 +259,11 @@ export class WorkspaceService implements Disposable, IWorkspaceService {
             config,
             vault: { ...vault, workspace: workspace.name },
             updateConfig: false,
-          })
+          }),
         );
         return out;
       },
-      Promise.resolve([] as DVault[])
+      Promise.resolve([] as DVault[]),
     );
     ConfigUtils.setWorkspaceProp(config, "workspaces", allWorkspaces);
     await this.setConfig(config);
@@ -282,7 +283,7 @@ export class WorkspaceService implements Disposable, IWorkspaceService {
     opts: {
       vault: DVault;
       config?: DendronConfig;
-    } & AddRemoveCommonOpts
+    } & AddRemoveCommonOpts,
   ) {
     const { vault, updateConfig, updateWorkspace } = _.defaults(opts, {
       updateConfig: true,
@@ -315,17 +316,17 @@ export class WorkspaceService implements Disposable, IWorkspaceService {
       };
       ConfigUtils.setDuplicateNoteBehavior(
         config,
-        updatedDuplicateNoteBehavior
+        updatedDuplicateNoteBehavior,
       );
     } else if (_.isArray(publishingConfig.duplicateNoteBehavior.payload)) {
       const updatedDuplicateNoteBehavior =
         publishingConfig.duplicateNoteBehavior;
       (updatedDuplicateNoteBehavior.payload as string[]).push(
-        VaultUtils.getName(vault)
+        VaultUtils.getName(vault),
       );
       ConfigUtils.setDuplicateNoteBehavior(
         config,
-        updatedDuplicateNoteBehavior
+        updatedDuplicateNoteBehavior,
       );
     }
     if (updateConfig) {
@@ -334,7 +335,7 @@ export class WorkspaceService implements Disposable, IWorkspaceService {
     if (updateWorkspace) {
       const wsPath = path.join(this.wsRoot, DENDRON_WS_NAME);
       let out = (await readJSONWithComments(
-        wsPath
+        wsPath,
       )) as unknown as WorkspaceSettings;
       if (
         !_.find(out.folders, (ent) => ent.path === VaultUtils.getRelPath(vault))
@@ -379,7 +380,7 @@ export class WorkspaceService implements Disposable, IWorkspaceService {
     opts: {
       noAddToConfig?: boolean;
       addToCodeWorkspace?: boolean;
-    } & Parameters<WorkspaceService["addVault"]>[0]
+    } & Parameters<WorkspaceService["addVault"]>[0],
   ) {
     const { vault, noAddToConfig } = opts;
     const vpath = vault2Path({ vault, wsRoot: this.wsRoot });
@@ -444,14 +445,14 @@ export class WorkspaceService implements Disposable, IWorkspaceService {
       const schema = SchemaUtils.createRootModule({ vault });
       if (
         !(await fs.pathExists(
-          NoteUtils.getFullPath({ note, wsRoot: this.wsRoot })
+          NoteUtils.getFullPath({ note, wsRoot: this.wsRoot }),
         ))
       ) {
         await note2File({ note, vault, wsRoot: this.wsRoot });
       }
       if (
         !(await fs.pathExists(
-          SchemaUtils.getPath({ root: notesPath, fname: "root" })
+          SchemaUtils.getPath({ root: notesPath, fname: "root" }),
         ))
       ) {
         await schemaModuleOpts2File(schema, notesPath, "root");
@@ -490,8 +491,7 @@ export class WorkspaceService implements Disposable, IWorkspaceService {
           ],
           settings: {
             // Also enable the self contained vault workspaces when inside the self contained vault
-            [DENDRON_VSCODE_CONFIG_KEYS.ENABLE_SELF_CONTAINED_VAULTS_WORKSPACE]:
-              true,
+            [DENDRON_VSCODE_CONFIG_KEYS.ENABLE_SELF_CONTAINED_VAULTS_WORKSPACE]: true,
           },
         },
       });
@@ -540,17 +540,17 @@ export class WorkspaceService implements Disposable, IWorkspaceService {
     await Promise.all(
       noteFiles.data.map(async (from) => {
         await fs.move(path.join(oldFolder, from), path.join(newFolder, from));
-      })
+      }),
     );
     // Move assets, if they exist
     await moveIfExists(
       path.join(oldFolder, FOLDERS.ASSETS),
-      path.join(newFolder, FOLDERS.ASSETS)
+      path.join(newFolder, FOLDERS.ASSETS),
     );
     // Update the config to mark this vault as self contained
     const config = DConfig.getRaw(this.wsRoot) as DendronConfig;
     const configVault = ConfigUtils.getVaults(config).find((confVault) =>
-      VaultUtils.isEqualV2(confVault, vault)
+      VaultUtils.isEqualV2(confVault, vault),
     );
     if (configVault) configVault.selfContained = true;
 
@@ -585,7 +585,7 @@ export class WorkspaceService implements Disposable, IWorkspaceService {
     // Create or update the config file (dendron.yml) inside the wsRoot/vault
     if (
       !(await fs.pathExists(
-        path.join(oldFolder, CONSTANTS.DENDRON_CONFIG_FILE)
+        path.join(oldFolder, CONSTANTS.DENDRON_CONFIG_FILE),
       ))
     ) {
       // No existing config, so create new one
@@ -637,7 +637,7 @@ export class WorkspaceService implements Disposable, IWorkspaceService {
 
   markVaultAsRemoteInConfig(
     targetVault: DVault,
-    remoteUrl: string
+    remoteUrl: string,
   ): Promise<void> {
     const config = this.config;
     const vaults = ConfigUtils.getVaults(config);
@@ -648,7 +648,7 @@ export class WorkspaceService implements Disposable, IWorkspaceService {
           vault.remote = { type: "git", url: remoteUrl };
         }
         return vault;
-      })
+      }),
     );
     return this.setConfig(config);
   }
@@ -719,7 +719,7 @@ export class WorkspaceService implements Disposable, IWorkspaceService {
       });
       await fs.move(
         path.join(wsRoot, targetVault.fsPath),
-        path.join(wsRoot, newVaultPath)
+        path.join(wsRoot, newVaultPath),
       );
 
       ConfigUtils.updateVault(config, targetVault, (vault) => {
@@ -780,7 +780,7 @@ export class WorkspaceService implements Disposable, IWorkspaceService {
       });
       await fs.move(
         path.join(wsRoot, targetVault.fsPath),
-        path.join(wsRoot, newVaultPath)
+        path.join(wsRoot, newVaultPath),
       );
 
       ConfigUtils.updateVault(config, targetVault, (vault) => {
@@ -821,7 +821,7 @@ export class WorkspaceService implements Disposable, IWorkspaceService {
    */
   async shouldVaultsSync(
     command: "commit" | "push" | "pull",
-    [root, vaults]: [string, DVault[]]
+    [root, vaults]: [string, DVault[]],
   ): Promise<boolean> {
     let workspaceVaultSyncConfig = this.verifyVaultSyncConfigs(vaults);
     if (_.isUndefined(workspaceVaultSyncConfig)) {
@@ -879,7 +879,7 @@ export class WorkspaceService implements Disposable, IWorkspaceService {
         } catch {
           return 0;
         }
-      })
+      }),
     );
     return contributors.filter(isNotUndefined);
   }
@@ -941,8 +941,8 @@ export class WorkspaceService implements Disposable, IWorkspaceService {
               payload: { err, repoPath: repo },
             });
           }
-        }
-      )
+        },
+      ),
     );
     return out;
   }
@@ -958,7 +958,7 @@ export class WorkspaceService implements Disposable, IWorkspaceService {
       onSyncVaultsEnd: () => {},
     });
     const initializeRemoteVaults = ConfigUtils.getWorkspace(
-      this.config
+      this.config,
     ).enableRemoteVaultInit;
     if (initializeRemoteVaults) {
       const { didClone } = await this.syncVaults({
@@ -1026,12 +1026,12 @@ export class WorkspaceService implements Disposable, IWorkspaceService {
 
         _.pull(
           updatedDuplicateNoteBehavior.payload as string[],
-          VaultUtils.getName(vault)
+          VaultUtils.getName(vault),
         );
 
         ConfigUtils.setDuplicateNoteBehavior(
           config,
-          updatedDuplicateNoteBehavior
+          updatedDuplicateNoteBehavior,
         );
       }
     }
@@ -1042,11 +1042,11 @@ export class WorkspaceService implements Disposable, IWorkspaceService {
     const wsPath = path.join(this.wsRoot, DENDRON_WS_NAME);
     if (updateWorkspace && (await fs.pathExists(wsPath))) {
       let settings = (await readJSONWithComments(
-        wsPath
+        wsPath,
       )) as unknown as WorkspaceSettings;
       const folders = _.reject(
         settings.folders,
-        (ent) => ent.path === VaultUtils.getRelPath(vault)
+        (ent) => ent.path === VaultUtils.getRelPath(vault),
       );
       settings = assignJSONWithComment({ folders }, settings);
 
@@ -1086,7 +1086,7 @@ export class WorkspaceService implements Disposable, IWorkspaceService {
         ".next",
         "pods/service-connections",
       ].join("\n"),
-      { encoding: "utf8" }
+      { encoding: "utf8" },
     );
   }
 
@@ -1117,7 +1117,7 @@ export class WorkspaceService implements Disposable, IWorkspaceService {
     });
     // for a standard workspace, there is no difference btw a wsVault and any other vault
     const vaults: DVault[] = [wsVault, ...additionalVaults].filter(
-      (v): v is DVault => !_.isUndefined(v)
+      (v): v is DVault => !_.isUndefined(v),
     );
     const ws = new WorkspaceService({ wsRoot });
     fs.ensureDirSync(wsRoot);
@@ -1137,7 +1137,7 @@ export class WorkspaceService implements Disposable, IWorkspaceService {
         await ws.createVault({ vault });
         return;
       },
-      Promise.resolve()
+      Promise.resolve(),
     );
     // check if this is the first workspace created
     if (_.isUndefined(MetadataService.instance().getMeta().firstWsInitialize)) {
@@ -1159,14 +1159,14 @@ export class WorkspaceService implements Disposable, IWorkspaceService {
         GitUtils.remoteUrlToDependencyPath({
           vaultName: vault.name || basename(vault.fsPath),
           url: vault.remote.url,
-        })
+        }),
       );
     } else {
       // Local vault, calculate path for local deps
       vault.fsPath = path.join(
         FOLDERS.DEPENDENCIES,
         FOLDERS.LOCAL_DEPENDENCY,
-        path.basename(vault.fsPath)
+        path.basename(vault.fsPath),
       );
     }
 
@@ -1185,7 +1185,7 @@ export class WorkspaceService implements Disposable, IWorkspaceService {
    * used as the workspace root.
    */
   static async createSelfContainedVaultWorkspace(
-    opts: WorkspaceServiceCreateOpts
+    opts: WorkspaceServiceCreateOpts,
   ) {
     const { wsRoot, additionalVaults, wsVault } = opts;
     const ws = new WorkspaceService({ wsRoot });
@@ -1212,7 +1212,7 @@ export class WorkspaceService implements Disposable, IWorkspaceService {
       // first vault will be skipped because the conversion is a no-op for
       // vaults that are already self contained.
       const selfContainedVaults = additionalVaults.map(
-        WorkspaceService.standardToSelfContainedVault
+        WorkspaceService.standardToSelfContainedVault,
       );
       // Needs to be done one at a time, otherwise config updates are racy
       await asyncLoopOneAtATime(selfContainedVaults, (vault) => {
@@ -1239,7 +1239,7 @@ export class WorkspaceService implements Disposable, IWorkspaceService {
     await Promise.all(
       vaults.map(async (vault) => {
         return ws.cloneVaultWithAccessToken({ vault });
-      })
+      }),
     );
     ws.dispose();
     return;
@@ -1253,7 +1253,7 @@ export class WorkspaceService implements Disposable, IWorkspaceService {
     let out: WorkspaceSettings;
     try {
       out = (await readJSONWithComments(
-        wsPath
+        wsPath,
       )) as unknown as WorkspaceSettings;
     } catch (err: any) {
       // If the config file didn't exist, ignore the error
@@ -1349,7 +1349,7 @@ export class WorkspaceService implements Disposable, IWorkspaceService {
         const vaultsForRepo = reposVaults.get(repo) || [];
         vaultsForRepo.push(vault);
         reposVaults.set(repo, vaultsForRepo);
-      })
+      }),
     );
     return reposVaults;
   }
@@ -1443,7 +1443,7 @@ export class WorkspaceService implements Disposable, IWorkspaceService {
               stashed = undefined;
               if (!restored)
                 return makeResult(
-                  SyncActionStatus.MERGE_CONFLICT_AFTER_RESTORE
+                  SyncActionStatus.MERGE_CONFLICT_AFTER_RESTORE,
                 );
             }
             // pull went well, everything is in order. The finally block will restore any stashed changes.
@@ -1460,7 +1460,7 @@ export class WorkspaceService implements Disposable, IWorkspaceService {
                 // Abort the rebase.
                 await git.rebaseAbort();
                 return makeResult(
-                  SyncActionStatus.MERGE_CONFLICT_LOSES_CHANGES
+                  SyncActionStatus.MERGE_CONFLICT_LOSES_CHANGES,
                 );
               } else {
                 return makeResult(SyncActionStatus.MERGE_CONFLICT_AFTER_PULL);
@@ -1486,8 +1486,8 @@ export class WorkspaceService implements Disposable, IWorkspaceService {
               git.stashApplyCommit(stashed);
             }
           }
-        }
-      )
+        },
+      ),
     );
     return out;
   }
@@ -1541,8 +1541,8 @@ export class WorkspaceService implements Disposable, IWorkspaceService {
               payload: { err, repoPath: repo },
             });
           }
-        }
-      )
+        },
+      ),
     );
     return out;
   }
@@ -1555,7 +1555,7 @@ export class WorkspaceService implements Disposable, IWorkspaceService {
     await Promise.all(
       vaults.map((vault) => {
         return removeCache(vault2Path({ wsRoot: this.wsRoot, vault }));
-      })
+      }),
     );
   }
 
@@ -1637,7 +1637,7 @@ export class WorkspaceService implements Disposable, IWorkspaceService {
             };
           }
           return;
-        })
+        }),
       )
     ).filter((ent) => !_.isUndefined(ent)) as {
       wsPath: string;
@@ -1675,7 +1675,7 @@ export class WorkspaceService implements Disposable, IWorkspaceService {
           });
         }
         return undefined;
-      })
+      }),
     );
 
     // clone all missing vaults
@@ -1683,13 +1683,13 @@ export class WorkspaceService implements Disposable, IWorkspaceService {
     const emptyRemoteVaults = vaults.filter(
       (vault) =>
         !_.isUndefined(vault.remote) &&
-        !fs.existsSync(path.join(wsRoot, vault.fsPath))
+        !fs.existsSync(path.join(wsRoot, vault.fsPath)),
     );
     const didClone =
       !_.isEmpty(emptyRemoteVaults) ||
       !_.isEmpty(workspacePaths) ||
       !_.isUndefined(
-        seedResults.find((ent) => ent.status === SyncActionStatus.NEW)
+        seedResults.find((ent) => ent.status === SyncActionStatus.NEW),
       );
     // if we added a workspace, we also add new vaults
     if (!_.isEmpty(workspacePaths)) {
@@ -1701,19 +1701,19 @@ export class WorkspaceService implements Disposable, IWorkspaceService {
     await Promise.all(
       emptyRemoteVaults.map(async (vault) => {
         return this.cloneVault({ vault, urlTransformer });
-      })
+      }),
     );
     if (fetchAndPull) {
       const vaults = ConfigUtils.getVaults(config);
       const vaultsToFetch = _.difference(
         vaults.filter((vault) => !_.isUndefined(vault.remote)),
-        emptyRemoteVaults
+        emptyRemoteVaults,
       );
       this.logger.info({ ctx, msg: "fetching vaults", vaultsToFetch });
       await Promise.all(
         vaultsToFetch.map(async (vault) => {
           return this.pullVault({ vault });
-        })
+        }),
       );
     }
     return { didClone };

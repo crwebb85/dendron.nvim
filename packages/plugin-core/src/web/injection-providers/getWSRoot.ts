@@ -1,7 +1,7 @@
 import { CONSTANTS, isNotUndefined } from "@dendronhq/common-all";
 import path from "path";
 import * as vscode from "vscode";
-import { WorkspaceFolder } from "vscode";
+import type { WorkspaceFolder } from "vscode";
 import { Utils } from "vscode-uri";
 import anymatch from "anymatch";
 
@@ -25,8 +25,8 @@ export async function getWSRoot(): Promise<vscode.Uri | undefined> {
           base: folder.uri,
           fname: CONSTANTS.DENDRON_CONFIG_FILE,
           returnDirPath: true,
-        })
-      )
+        }),
+      ),
     );
     const results = dendronWorkspaceFolders.filter(isNotUndefined);
 
@@ -44,11 +44,11 @@ export async function getWSRoot(): Promise<vscode.Uri | undefined> {
         ignoreFocusOut: true,
         canPickMany: false,
         title: "Select Dendron workspace to load",
-      }
+      },
     );
     if (!selectedRoot) {
       await vscode.window.showInformationMessage(
-        "You skipped loading any Dendron workspace, Dendron is not active. You can run the 'Developer: Reload Window' command to reactivate Dendron."
+        "You skipped loading any Dendron workspace, Dendron is not active. You can run the 'Developer: Reload Window' command to reactivate Dendron.",
       );
       // Logger.info({
       //   msg: "User skipped loading a Dendron workspace",
@@ -70,7 +70,7 @@ function uniqueOutermostFolders(folders: WorkspaceFolder[]) {
     folders.every((otherFolder) => {
       // `currentFolder` is not inside any other folder
       return !isInsidePath(otherFolder.uri.fsPath, currentFolder.uri.fsPath);
-    })
+    }),
   );
 }
 
@@ -125,7 +125,7 @@ export async function findDownTo(opts: {
             base: Utils.joinPath(base, folder[0]),
             maxLvl: maxLvl - 1,
           });
-        })
+        }),
       )
     ).filter(isNotUndefined)[0];
   }

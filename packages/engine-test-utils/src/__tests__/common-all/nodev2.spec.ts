@@ -1,7 +1,7 @@
 import { NoteUtils, SchemaUtils } from "@dendronhq/common-all";
 import {
   NoteTestUtilsV4,
-  SetupHookFunction,
+  type SetupHookFunction,
 } from "@dendronhq/common-test-utils";
 import { tmpdir } from "os";
 import { runEngineTestV5 } from "../../engine";
@@ -40,7 +40,7 @@ describe("NoteUtils", () => {
 
     test("with dot", () => {
       expect(
-        NoteUtils.match({ notePath: "foo.one", pattern: "foo.*" })
+        NoteUtils.match({ notePath: "foo.one", pattern: "foo.*" }),
       ).toBeTruthy();
     });
   });
@@ -115,7 +115,7 @@ describe("matchPath", () => {
         expect(resp?.schema.id).toEqual("foo");
         return [];
       },
-      { preSetupHook, expect }
+      { preSetupHook, expect },
     );
   });
 
@@ -143,7 +143,7 @@ describe("matchPath", () => {
             },
           });
         },
-      }
+      },
     );
   });
 
@@ -171,7 +171,7 @@ describe("matchPath", () => {
             },
           });
         },
-      }
+      },
     );
   });
 });
@@ -198,7 +198,7 @@ describe("matchDomain", () => {
             wsRoot,
           });
         },
-      }
+      },
     );
   });
 
@@ -227,7 +227,7 @@ describe("matchDomain", () => {
             },
           });
         },
-      }
+      },
     );
   });
 
@@ -256,7 +256,7 @@ describe("matchDomain", () => {
             },
           });
         },
-      }
+      },
     );
   });
 });

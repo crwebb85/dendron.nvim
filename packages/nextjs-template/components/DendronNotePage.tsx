@@ -1,11 +1,9 @@
-/* eslint-disable global-require */
-/* eslint-disable import/no-dynamic-require */
-import { ConfigUtils, DendronConfig, NoteProps } from "@dendronhq/common-all";
 import {
-  createLogger,
-  DendronNote,
-  LoadingStatus,
-} from "@dendronhq/common-frontend";
+  ConfigUtils,
+  type DendronConfig,
+  type NoteProps,
+} from "@dendronhq/common-all";
+import { DendronNote, LoadingStatus } from "@dendronhq/common-frontend";
 import { Col, Row } from "antd";
 import _ from "lodash";
 import React from "react";
@@ -42,10 +40,9 @@ export default function Note({
   customHeadContent,
   config,
 }: DendronNotePageProps) {
-  const logger = createLogger("Note");
   const { getActiveNoteId } = useDendronRouter();
   const [bodyFromState, setBody] = React.useState<string | undefined>(
-    undefined
+    undefined,
   );
   let id = getActiveNoteId();
   if (id === "root") {
@@ -57,37 +54,30 @@ export default function Note({
       ConfigUtils.getPublishing(config).siteBanner === "custom"
         ? "BannerAlert.tsx"
         : "NoOp";
-    logger.info({ ctx: "loading banner", BannerFile });
     BannerAlert = require(`../custom/${BannerFile}`).default;
   }, []);
 
   // --- Hooks
   const dispatch = useCombinedDispatch();
-  logger.info({ ctx: "enter", id });
 
   // setup body
   React.useEffect(() => {
-    logger.info({ ctx: "updateNoteBody:enter", id });
     if (_.isUndefined(id)) {
-      logger.info({ ctx: "updateNoteBody:exit", id, state: "id undefined" });
       return;
     }
     // loaded page statically
     if (id === note.id) {
       dispatch(
-        browserEngineSlice.actions.setLoadingStatus(LoadingStatus.FULFILLED)
+        browserEngineSlice.actions.setLoadingStatus(LoadingStatus.FULFILLED),
       );
-      logger.info({ ctx: "updateNoteBody:exit", id, state: "id = note.id" });
       return;
     }
-    logger.info({ ctx: "updateNoteBody:fetch:pre", id });
     // otherwise, dynamically fetch page
     fetch(`/data/notes/${id}.html`).then(async (resp) => {
-      logger.info({ ctx: "updateNoteBody:fetch:post", id });
       const contents = await resp.text();
       setBody(contents);
       dispatch(
-        browserEngineSlice.actions.setLoadingStatus(LoadingStatus.FULFILLED)
+        browserEngineSlice.actions.setLoadingStatus(LoadingStatus.FULFILLED),
       );
     });
   }, [id]);

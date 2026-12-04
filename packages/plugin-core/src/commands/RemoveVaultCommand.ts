@@ -1,9 +1,9 @@
-import { DVault, VaultUtils } from "@dendronhq/common-all";
+import { type DVault, VaultUtils } from "@dendronhq/common-all";
 import { WorkspaceService } from "@dendronhq/engine-server";
 import _ from "lodash";
 import { commands, window } from "vscode";
 import { DENDRON_COMMANDS } from "../constants";
-import { IDendronExtension } from "../dendronExtensionInterface";
+import type { IDendronExtension } from "../dendronExtensionInterface";
 import { Logger } from "../logger";
 import { VSCodeUtils } from "../vsCodeUtils";
 import { BasicCommand } from "./base";
@@ -18,7 +18,7 @@ type CommandOpts = {
 
 type CommandOutput = { vault: DVault };
 
-export { CommandOpts as RemoveVaultCommandOpts };
+export type { CommandOpts as RemoveVaultCommandOpts };
 
 export class RemoveVaultCommand extends BasicCommand<
   CommandOpts,
@@ -48,7 +48,7 @@ export class RemoveVaultCommand extends BasicCommand<
           label: VaultUtils.getName(ent),
           detail: ent.fsPath,
           data: ent,
-        }))
+        })),
       );
       if (_.isUndefined(vaultQuickPick)) {
         return;
@@ -67,7 +67,7 @@ export class RemoveVaultCommand extends BasicCommand<
     await wsService.removeVault({ vault, updateWorkspace: true });
     await commands.executeCommand("workbench.action.reloadWindow");
     window.showInformationMessage(
-      "finished removing vault (from dendron). you will still need to delete the notes from your disk"
+      "finished removing vault (from dendron). you will still need to delete the notes from your disk",
     );
     return { vault };
   }

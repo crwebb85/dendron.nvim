@@ -1,6 +1,11 @@
 import _ from "lodash";
 import semver from "semver";
-import { Event, version as vscodeVersion, ViewColumn, window } from "vscode";
+import {
+  type Event,
+  version as vscodeVersion,
+  ViewColumn,
+  window,
+} from "vscode";
 
 /**
  * NOTE: type definitions copied over from vscode@1.68 to support vscode version 1.62-1.67
@@ -125,7 +130,7 @@ export interface TabGroups {
    */
   close(
     tabGroup: TabGroup | readonly TabGroup[],
-    preserveFocus?: boolean
+    preserveFocus?: boolean,
   ): Promise<boolean>;
 }
 

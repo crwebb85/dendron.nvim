@@ -3,11 +3,11 @@ import {
   DendronError,
   TAGS_HIERARCHY,
 } from "@dendronhq/common-all";
-import { Element } from "hast";
-import { Eat } from "remark-parse";
-import Unified, { Plugin } from "unified";
+import type { Element } from "hast";
+import type { Eat } from "remark-parse";
+import Unified, { type Plugin } from "unified";
 import { SiteUtils } from "../SiteUtils";
-import { DendronASTDest, DendronASTTypes, HashTag } from "../types";
+import { DendronASTDest, DendronASTTypes, type HashTag } from "../types";
 import { MDUtilsV5 } from "../utilsv5";
 
 /** All sorts of punctuation marks and quotation marks from different languages. Please add any that may be missing.
@@ -49,7 +49,7 @@ export const HASHTAG_REGEX = new RegExp(
     "|" +
     // Just 1 character, like #a
     `${GOOD_FIRST_CHARACTER}` +
-    ")"
+    ")",
 );
 /** Same as `HASHTAG_REGEX`, except that that it doesn't have to be at the start of the string. */
 export const HASHTAG_REGEX_LOOSE = new RegExp(
@@ -61,7 +61,7 @@ export const HASHTAG_REGEX_LOOSE = new RegExp(
     "|" +
     // Just 1 character, like #a
     `${GOOD_FIRST_CHARACTER}` +
-    ")"
+    ")",
 );
 /** Used for `getWordAtRange` queries. Too permissive, but the full regex breaks the function. */
 export const HASHTAG_REGEX_BASIC = new RegExp(`#${GOOD_MIDDLE_CHARACTER}+`);
@@ -80,7 +80,7 @@ export class HashTagUtils {
    */
   static matchHashtag = (
     text: string,
-    matchLoose: boolean = true
+    matchLoose: boolean = true,
   ): string | undefined => {
     const match = (matchLoose ? HASHTAG_REGEX : HASHTAG_REGEX_LOOSE).exec(text);
     return this.extractTagFromMatch(match);
@@ -91,7 +91,7 @@ type PluginOpts = {};
 
 const plugin: Plugin<[PluginOpts?]> = function plugin(
   this: Unified.Processor,
-  opts?: PluginOpts
+  opts?: PluginOpts,
 ) {
   attachParser(this);
   if (this.Compiler != null) {
@@ -118,7 +118,7 @@ function attachParser(proc: Unified.Processor) {
 
   function inlineTokenizer(eat: Eat, value: string) {
     const { enableHashTags } = ConfigUtils.getWorkspace(
-      MDUtilsV5.getProcData(proc).config
+      MDUtilsV5.getProcData(proc).config,
     );
     if (enableHashTags === false) return;
     const match = HASHTAG_REGEX.exec(value);
@@ -163,4 +163,4 @@ function attachCompiler(proc: Unified.Processor, _opts?: PluginOpts) {
 }
 
 export { plugin as hashtags };
-export { PluginOpts as HashTagOpts };
+export type { PluginOpts as HashTagOpts };

@@ -1,7 +1,7 @@
 import {
   axios,
   ConfigUtils,
-  DVault,
+  type DVault,
   Time,
   VaultUtils,
 } from "@dendronhq/common-all";
@@ -77,7 +77,7 @@ suite("Performance testing", function () {
               await axios.post(
                 `https://api.airtable.com/v0/${process.env.AIRTABLE_BASE_ID}/PerformanceData`,
                 data,
-                { headers }
+                { headers },
               );
             }
             perflogs = {};
@@ -293,7 +293,7 @@ suite("Performance testing", function () {
             expect(note).toNotEqual(undefined);
             expect(note.vault).toEqual(vault);
           });
-        }
+        },
       );
     });
   });

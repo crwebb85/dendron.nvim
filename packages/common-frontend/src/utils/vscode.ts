@@ -1,8 +1,8 @@
 import {
-  DMessage,
+  type DMessage,
   DMessageSource,
   DMessageEnum,
-  VSCodeMessage,
+  type VSCodeMessage,
 } from "@dendronhq/common-all";
 import { useEffect } from "react";
 
@@ -37,7 +37,7 @@ export const useVSCodeMessage = (setMsgHook: (msg: VSCodeMessage) => void) => {
             repeat: e.repeat,
             shiftKey: e.shiftKey,
           }),
-          "*"
+          "*",
         );
       };
 

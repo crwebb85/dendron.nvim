@@ -2,21 +2,21 @@ import { ErrorFactory, ResponseUtil } from "@dendronhq/common-all";
 import {
   ConfigFileUtils,
   createRunnableJSONV2PodConfigSchema,
-  ExportPodV2,
+  type ExportPodV2,
   isRunnableJSONV2PodConfig,
   JSONExportPodV2,
-  JSONExportReturnType,
-  JSONSchemaType,
-  JSONV2PodConfig,
+  type JSONExportReturnType,
+  type JSONSchemaType,
+  type JSONV2PodConfig,
   PodUtils,
   PodV2Types,
-  RunnableJSONV2PodConfig,
+  type RunnableJSONV2PodConfig,
 } from "@dendronhq/pods-core";
 import _ from "lodash";
 import * as vscode from "vscode";
 import { QuickPickHierarchySelector } from "../../components/lookup/HierarchySelector";
 import { PodUIControls } from "../../components/pods/PodControls";
-import { IDendronExtension } from "../../dendronExtensionInterface";
+import type { IDendronExtension } from "../../dendronExtensionInterface";
 import { VSCodeUtils } from "../../vsCodeUtils";
 import { BaseExportPodCommand } from "./BaseExportPodCommand";
 
@@ -35,7 +35,7 @@ export class JSONExportPodCommand extends BaseExportPodCommand<
   }
 
   public async gatherInputs(
-    opts?: Partial<JSONV2PodConfig>
+    opts?: Partial<JSONV2PodConfig>,
   ): Promise<RunnableJSONV2PodConfig | undefined> {
     if (isRunnableJSONV2PodConfig(opts)) {
       const { destination, exportScope } = opts;
@@ -61,7 +61,7 @@ export class JSONExportPodCommand extends BaseExportPodCommand<
     };
     const destination = await PodUIControls.promptUserForDestination(
       exportScope,
-      options
+      options,
     );
     if (!destination) {
       return;
@@ -90,7 +90,7 @@ export class JSONExportPodCommand extends BaseExportPodCommand<
         vscode.window
           .showInformationMessage(
             `Configuration saved to ${configPath}`,
-            "Open Config"
+            "Open Config",
           )
           .then((selectedItem) => {
             if (selectedItem) {
@@ -118,7 +118,7 @@ export class JSONExportPodCommand extends BaseExportPodCommand<
     }
     if (ResponseUtil.hasError(exportReturnValue)) {
       const errorMsg = `Finished JSON Export. Error encountered: ${ErrorFactory.safeStringify(
-        exportReturnValue.error
+        exportReturnValue.error,
       )}`;
       this.L.error(errorMsg);
     } else {
@@ -127,7 +127,7 @@ export class JSONExportPodCommand extends BaseExportPodCommand<
   }
 
   public createPod(
-    config: RunnableJSONV2PodConfig
+    config: RunnableJSONV2PodConfig,
   ): ExportPodV2<JSONExportReturnType> {
     return new JSONExportPodV2({
       podConfig: config,

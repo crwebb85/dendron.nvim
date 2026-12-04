@@ -1,10 +1,13 @@
 import { tmpDir } from "@dendronhq/common-server";
 import { FileTestUtils, NoteTestUtilsV4 } from "@dendronhq/common-test-utils";
-import { GraphvizExportConfig, GraphvizExportPod } from "@dendronhq/pods-core";
+import {
+  type GraphvizExportConfig,
+  GraphvizExportPod,
+} from "@dendronhq/pods-core";
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
-import { runEngineTestV5, WorkspaceOpts } from "../../engine";
+import { runEngineTestV5, type WorkspaceOpts } from "../../engine";
 import { checkNotInString, checkString } from "../../utils";
 
 const setupBasic = async (opts: WorkspaceOpts) => {
@@ -70,9 +73,10 @@ describe("graphviz export pod", () => {
         });
 
         // check that graphviz file is created
-        let [expectedFiles, actualFiles] = FileTestUtils.cmpFiles(exportDest, [
-          "graphviz.dot",
-        ]);
+        const [expectedFiles, actualFiles] = FileTestUtils.cmpFiles(
+          exportDest,
+          ["graphviz.dot"],
+        );
         expect(expectedFiles).toEqual(actualFiles);
 
         // check contents of graphviz file
@@ -88,7 +92,7 @@ describe("graphviz export pod", () => {
         // 5. end of graph -> "}"
         await checkString(dotFile, "graph {", "note_", '[label="', "--", "}");
       },
-      { expect, preSetupHook: setupBasic }
+      { expect, preSetupHook: setupBasic },
     );
   });
 
@@ -118,7 +122,7 @@ describe("graphviz export pod", () => {
         await checkString(dotFile, "--");
         await checkNotInString(dotFile, "dotted");
       },
-      { expect, preSetupHook: setupBasic }
+      { expect, preSetupHook: setupBasic },
     );
   });
 
@@ -147,7 +151,7 @@ describe("graphviz export pod", () => {
         // check for link-specific elements
         await checkString(dotFile, "--", "dotted");
       },
-      { expect, preSetupHook: setupBasic }
+      { expect, preSetupHook: setupBasic },
     );
   });
 
@@ -176,7 +180,7 @@ describe("graphviz export pod", () => {
         // check for both hierarchical and link elements
         await checkString(dotFile, "--", "dotted");
       },
-      { expect, preSetupHook: setupBasic }
+      { expect, preSetupHook: setupBasic },
     );
   });
 });

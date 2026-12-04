@@ -6,7 +6,7 @@ import { ExtensionProvider } from "../../ExtensionProvider";
 import { VSCodeUtils } from "../../vsCodeUtils";
 import { expect } from "../testUtilsv2";
 import { describeSingleWS } from "../testUtilsV3";
-import { SinonStub } from "sinon";
+import type { SinonStub } from "sinon";
 
 suite("ConfigureLocalOverrideCommand", function () {
   let homeDirStub: SinonStub;
@@ -25,12 +25,12 @@ suite("ConfigureLocalOverrideCommand", function () {
 
         const { wsRoot } = ExtensionProvider.getDWorkspace();
         expect(
-          VSCodeUtils.getActiveTextEditor()?.document.uri.fsPath.toLowerCase()
+          VSCodeUtils.getActiveTextEditor()?.document.uri.fsPath.toLowerCase(),
         ).toEqual(
           DConfig.configOverridePath(
             wsRoot,
-            LocalConfigScope.GLOBAL
-          ).toLowerCase()
+            LocalConfigScope.GLOBAL,
+          ).toLowerCase(),
         );
       });
     });
@@ -48,12 +48,12 @@ suite("ConfigureLocalOverrideCommand", function () {
 
         const { wsRoot } = ExtensionProvider.getDWorkspace();
         expect(
-          VSCodeUtils.getActiveTextEditor()?.document.uri.fsPath.toLowerCase()
+          VSCodeUtils.getActiveTextEditor()?.document.uri.fsPath.toLowerCase(),
         ).toEqual(
           DConfig.configOverridePath(
             wsRoot,
-            LocalConfigScope.WORKSPACE
-          ).toLowerCase()
+            LocalConfigScope.WORKSPACE,
+          ).toLowerCase(),
         );
       });
     });

@@ -1,4 +1,4 @@
-import { DendronPublishingConfig, NoteProps } from "@dendronhq/common-all";
+import type { DendronPublishingConfig, NoteProps } from "@dendronhq/common-all";
 import _ from "lodash";
 import { env } from "../env/client";
 

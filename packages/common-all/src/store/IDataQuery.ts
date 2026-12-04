@@ -1,6 +1,6 @@
 import { ResultAsync } from "neverthrow";
-import {
-  DendronError,
+import { DendronError } from "..";
+import type {
   NoteChangeEntry,
   NotePropsByIdDict,
   NotePropsMeta,
@@ -20,11 +20,11 @@ export type INoteQueryOpts = {
 export interface IQueryStore {
   queryNotes(
     qs: string,
-    opts: INoteQueryOpts
+    opts: INoteQueryOpts,
   ): ResultAsync<NotePropsMeta[], DendronError>;
   querySchemas(
     qs: string,
-    opts?: INoteQueryOpts
+    opts?: INoteQueryOpts,
   ): ResultAsync<{ id: string }[], DendronError>;
   updateNotesIndex(changes: NoteChangeEntry[]): ResultAsync<void, DendronError>;
   updateSchemasIndex(): ResultAsync<void, DendronError>;
@@ -32,7 +32,7 @@ export interface IQueryStore {
   replaceSchemasIndex(props: SchemaModuleDict): ResultAsync<void, DendronError>;
 
   removeSchemaFromIndex(
-    schema: SchemaModuleProps
+    schema: SchemaModuleProps,
   ): ResultAsync<void, DendronError>;
 
   addSchemaToIndex(schema: SchemaModuleProps): ResultAsync<void, DendronError>;

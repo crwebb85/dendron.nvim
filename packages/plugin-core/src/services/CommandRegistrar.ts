@@ -1,7 +1,7 @@
-import { NoteTrait } from "@dendronhq/common-all";
+import type { NoteTrait } from "@dendronhq/common-all";
 import * as vscode from "vscode";
 import { CreateNoteWithTraitCommand } from "../commands/CreateNoteWithTraitCommand";
-import { IDendronExtension } from "../dendronExtensionInterface";
+import type { IDendronExtension } from "../dendronExtensionInterface";
 
 /**
  * Manages registration of new VS Code commands. This service is intended for
@@ -34,7 +34,7 @@ export class CommandRegistrar {
     const cmd = new CreateNoteWithTraitCommand(
       this._extension,
       commandId,
-      trait
+      trait,
     );
 
     const registeredCmdName = this.CUSTOM_COMMAND_PREFIX + commandId;
@@ -42,7 +42,7 @@ export class CommandRegistrar {
     const disp = vscode.commands.registerCommand(
       registeredCmdName,
       () => cmd.run(),
-      this
+      this,
     );
     this.context.subscriptions.push(disp);
 

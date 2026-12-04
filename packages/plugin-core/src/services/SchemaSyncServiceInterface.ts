@@ -1,4 +1,4 @@
-import { WriteSchemaResp } from "@dendronhq/common-all";
+import type { WriteSchemaResp } from "@dendronhq/common-all";
 import vscode, { Uri } from "vscode";
 
 /**

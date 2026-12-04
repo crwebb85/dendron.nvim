@@ -5,7 +5,7 @@ import {
   GithubIssuePublishPod,
   GITHUBMESSAGE,
 } from "@dendronhq/pods-core";
-import { NoteProps, VaultUtils } from "@dendronhq/common-all";
+import { type NoteProps, VaultUtils } from "@dendronhq/common-all";
 import _ from "lodash";
 
 describe("GithubIssuePod import pod", () => {
@@ -80,7 +80,7 @@ describe("GithubIssuePod import pod", () => {
       {
         expect,
         preSetupHook: ENGINE_HOOKS.setupBasic,
-      }
+      },
     );
   });
 
@@ -118,7 +118,7 @@ describe("GithubIssuePod import pod", () => {
       {
         expect,
         preSetupHook: ENGINE_HOOKS.setupBasic,
-      }
+      },
     );
   });
 
@@ -158,7 +158,7 @@ describe("GithubIssuePod import pod", () => {
       {
         expect,
         preSetupHook: ENGINE_HOOKS.setupBasic,
-      }
+      },
     );
   });
 });
@@ -243,7 +243,7 @@ describe("GIVEN: Github publish pod is run for a note", () => {
           expect(pod.createDiscussion).toHaveBeenCalledTimes(0);
           expect(pod.createIssue).toHaveBeenCalledTimes(0);
         },
-        { expect, preSetupHook: ENGINE_HOOKS.setupBasic }
+        { expect, preSetupHook: ENGINE_HOOKS.setupBasic },
       );
     });
   });
@@ -282,7 +282,7 @@ describe("GIVEN: Github publish pod is run for a note", () => {
           });
           expect(utilityMethods.showMessage.warning).toHaveBeenCalledTimes(1);
           expect(utilityMethods.showMessage.warning).toHaveBeenCalledWith(
-            GITHUBMESSAGE.INVALID_TAG
+            GITHUBMESSAGE.INVALID_TAG,
           );
           expect(pod.createDiscussion).toHaveBeenCalledTimes(0);
           expect(pod.createIssue).toHaveBeenCalledTimes(0);
@@ -290,7 +290,7 @@ describe("GIVEN: Github publish pod is run for a note", () => {
           expect(resp).toEqual("");
         },
 
-        { expect, preSetupHook: ENGINE_HOOKS.setupBasic }
+        { expect, preSetupHook: ENGINE_HOOKS.setupBasic },
       );
     });
   });
@@ -335,7 +335,7 @@ describe("GIVEN: Github publish pod is run for a note", () => {
           expect(pod.updateIssue).toHaveBeenCalledTimes(0);
         },
 
-        { expect, preSetupHook: ENGINE_HOOKS.setupBasic }
+        { expect, preSetupHook: ENGINE_HOOKS.setupBasic },
       );
     });
   });
@@ -380,7 +380,7 @@ describe("GIVEN: Github publish pod is run for a note", () => {
           expect(pod.createIssue).toHaveBeenCalledTimes(0);
           expect(pod.updateIssue).toHaveBeenCalledTimes(0);
         },
-        { expect, preSetupHook: ENGINE_HOOKS.setupBasic }
+        { expect, preSetupHook: ENGINE_HOOKS.setupBasic },
       );
     });
   });
@@ -422,13 +422,13 @@ describe("GIVEN: Github publish pod is run for a note", () => {
           expect(resp).toEqual("");
           expect(utilityMethods.showMessage.warning).toHaveBeenCalledTimes(1);
           expect(utilityMethods.showMessage.warning).toHaveBeenCalledWith(
-            GITHUBMESSAGE.INVALID_CATEGORY
+            GITHUBMESSAGE.INVALID_CATEGORY,
           );
           expect(pod.createDiscussion).toHaveBeenCalledTimes(0);
           expect(pod.createIssue).toHaveBeenCalledTimes(0);
           expect(pod.updateIssue).toHaveBeenCalledTimes(0);
         },
-        { expect, preSetupHook: ENGINE_HOOKS.setupBasic }
+        { expect, preSetupHook: ENGINE_HOOKS.setupBasic },
       );
     });
   });
@@ -471,7 +471,7 @@ describe("GIVEN: Github publish pod is run for a note", () => {
           expect(pod.createIssue).toHaveBeenCalledTimes(0);
           expect(pod.updateIssue).toHaveBeenCalledTimes(1);
         },
-        { expect, preSetupHook: ENGINE_HOOKS.setupBasic }
+        { expect, preSetupHook: ENGINE_HOOKS.setupBasic },
       );
     });
   });

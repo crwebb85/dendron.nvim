@@ -1,4 +1,4 @@
-import { DendronError, NoteTrait } from "@dendronhq/common-all";
+import { DendronError, type NoteTrait } from "@dendronhq/common-all";
 import * as vscode from "vscode";
 import { DENDRON_COMMANDS } from "../constants";
 import { ExtensionProvider } from "../ExtensionProvider";
@@ -39,7 +39,7 @@ export class CreateNoteWithUserDefinedTrait extends BaseCommand<
       const createOption = "Create Trait";
       const response = await vscode.window.showErrorMessage(
         "No registered traits. Create a trait first before running this command.",
-        createOption
+        createOption,
       );
 
       if (response === createOption) {
@@ -69,7 +69,7 @@ export class CreateNoteWithUserDefinedTrait extends BaseCommand<
   async execute(opts: CommandOpts): Promise<CommandOpts> {
     const cmd =
       ExtensionProvider.getExtension().traitRegistrar.getRegisteredCommandForTrait(
-        opts.trait
+        opts.trait,
       );
 
     if (!cmd) {

@@ -1,4 +1,8 @@
-import { NoteProps, NoteUtils, WorkspaceOpts } from "@dendronhq/common-all";
+import {
+  type NoteProps,
+  NoteUtils,
+  type WorkspaceOpts,
+} from "@dendronhq/common-all";
 import {
   FileTestUtils,
   NoteTestUtilsV4,
@@ -51,18 +55,18 @@ const checkRefs = ({
   expect(links?.length).toEqual(2);
   const firstLineRange = new vscode.Range(
     new vscode.Position(7, 0),
-    new vscode.Position(7, 18)
+    new vscode.Position(7, 18),
   );
 
   const secondLineRange = new vscode.Range(
     new vscode.Position(7, 0),
-    new vscode.Position(7, 14)
+    new vscode.Position(7, 14),
   );
   expect(links!.map((l) => l.range)).toEqual([firstLineRange, secondLineRange]);
   expect(links!.map((l) => l.uri.fsPath.toLocaleLowerCase())).toEqual(
     refs.map((note) =>
-      NoteUtils.getFullPath({ note, wsRoot }).toLocaleLowerCase()
-    )
+      NoteUtils.getFullPath({ note, wsRoot }).toLocaleLowerCase(),
+    ),
   );
 };
 
@@ -134,7 +138,7 @@ suite("GIVEN ReferenceProvider", function () {
           const { wsRoot } = ExtensionProvider.getDWorkspace();
           const notePath = path.join(wsRoot, "sample.empty");
           const editor = await VSCodeUtils.openFileInEditor(
-            vscode.Uri.file(notePath)
+            vscode.Uri.file(notePath),
           );
           const links = await provideForNonNote(editor!);
           expect(links).toEqual(null);
@@ -144,12 +148,12 @@ suite("GIVEN ReferenceProvider", function () {
           const { wsRoot } = ExtensionProvider.getDWorkspace();
           const notePath = path.join(wsRoot, "sample.with-header");
           const editor = await VSCodeUtils.openFileInEditor(
-            vscode.Uri.file(notePath)
+            vscode.Uri.file(notePath),
           );
           const links = (await provideForNonNote(editor!)) as vscode.Location[];
           expect(links).toEqual(null);
         });
-      }
+      },
     );
   });
 
@@ -179,8 +183,8 @@ suite("GIVEN ReferenceProvider", function () {
               NoteUtils.getFullPath({
                 note,
                 wsRoot: ExtensionProvider.getDWorkspace().wsRoot,
-              })
-            )
+              }),
+            ),
           );
           done();
         },
@@ -212,8 +216,8 @@ suite("GIVEN ReferenceProvider", function () {
               NoteUtils.getFullPath({
                 note,
                 wsRoot: ExtensionProvider.getDWorkspace().wsRoot,
-              })
-            )
+              }),
+            ),
           );
           done();
         },
@@ -243,8 +247,8 @@ suite("GIVEN ReferenceProvider", function () {
               NoteUtils.getFullPath({
                 note,
                 wsRoot: ExtensionProvider.getDWorkspace().wsRoot,
-              })
-            )
+              }),
+            ),
           );
           done();
         },
@@ -275,8 +279,8 @@ suite("GIVEN ReferenceProvider", function () {
               NoteUtils.getFullPath({
                 note,
                 wsRoot: ExtensionProvider.getDWorkspace().wsRoot,
-              })
-            )
+              }),
+            ),
           );
           done();
         },

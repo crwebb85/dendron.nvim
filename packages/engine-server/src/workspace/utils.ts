@@ -1,23 +1,23 @@
 import {
   CONSTANTS,
   DendronError,
-  DVault,
-  DWorkspaceV2,
+  type DVault,
+  type DWorkspaceV2,
   ERROR_STATUS,
   genHash,
-  DendronConfig,
+  type DendronConfig,
   isNotUndefined,
-  NoteProps,
-  RespV3,
+  type NoteProps,
+  type RespV3,
   VaultUtils,
-  WorkspaceFolderCode,
-  WorkspaceOpts,
-  WorkspaceSettings,
+  type WorkspaceFolderCode,
+  type WorkspaceOpts,
+  type WorkspaceSettings,
   WorkspaceType,
 } from "@dendronhq/common-all";
 import {
   assignJSONWithComment,
-  CommentJSONValue,
+  type CommentJSONValue,
   FileUtils,
   findDownTo,
   findUpTo,
@@ -33,7 +33,7 @@ import path from "path";
 import { URI } from "vscode-uri";
 import { SiteUtils } from "../topics/site";
 import {
-  SyncActionResult,
+  type SyncActionResult,
   SyncActionStatus,
 } from "./workspaceServiceInterface";
 
@@ -46,7 +46,7 @@ export class WorkspaceUtils {
   }
 
   static async getCodeWorkspaceSettings(
-    wsRoot: string
+    wsRoot: string,
   ): Promise<RespV3<WorkspaceSettings>> {
     const wsConfigPath = path.join(wsRoot, CONSTANTS.DENDRON_WS_NAME);
     let wsConfig: CommentJSONValue;
@@ -77,7 +77,7 @@ export class WorkspaceUtils {
   }
 
   static getCodeWorkspaceSettingsSync(
-    wsRoot: string
+    wsRoot: string,
   ): RespV3<WorkspaceSettings> {
     const wsConfigPath = path.join(wsRoot, CONSTANTS.DENDRON_WS_NAME);
     try {
@@ -119,9 +119,8 @@ export class WorkspaceUtils {
       return WorkspaceType.CODE;
     }
     if (!_.isUndefined(workspaceFolders)) {
-      const rootFolder = await this.findWSRootsInWorkspaceFolders(
-        workspaceFolders
-      );
+      const rootFolder =
+        await this.findWSRootsInWorkspaceFolders(workspaceFolders);
       if (!_.isEmpty(rootFolder)) return WorkspaceType.NATIVE;
     }
     return WorkspaceType.NONE;
@@ -174,7 +173,7 @@ export class WorkspaceUtils {
   }) {
     return writeJSONWithComments(
       path.join(wsRoot, "dendron.code-workspace"),
-      settings
+      settings,
     );
   }
 
@@ -194,10 +193,10 @@ export class WorkspaceUtils {
   }
 
   static async findWSRootsInWorkspaceFolders(
-    workspaceFolders: readonly WorkspaceFolderCode[]
+    workspaceFolders: readonly WorkspaceFolderCode[],
   ): Promise<string[]> {
     const folders = uniqueOutermostFolders(
-      workspaceFolders.map((folder) => folder.uri.fsPath)
+      workspaceFolders.map((folder) => folder.uri.fsPath),
     );
     const dendronWorkspaceFolders = await Promise.all(
       folders.map((folder) =>
@@ -205,8 +204,8 @@ export class WorkspaceUtils {
           base: folder,
           fname: CONSTANTS.DENDRON_CONFIG_FILE,
           returnDirPath: true,
-        })
-      )
+        }),
+      ),
     );
     return dendronWorkspaceFolders.filter(isNotUndefined);
   }
@@ -340,10 +339,10 @@ export class WorkspaceUtils {
    */
   static getFilteredRepoNames(
     results: SyncActionResult[],
-    status: SyncActionStatus
+    status: SyncActionStatus,
   ): string[] {
     const matchingResults = results.filter(
-      (result) => result.status === status
+      (result) => result.status === status,
     );
     if (matchingResults.length === 0) return [];
     return matchingResults.map((result) => {
@@ -374,7 +373,7 @@ export class WorkspaceUtils {
     if (
       !_.find(
         wsSettings.folders,
-        (ent) => ent.path === VaultUtils.getRelPath(vault)
+        (ent) => ent.path === VaultUtils.getRelPath(vault),
       )
     ) {
       const vault2Folder = VaultUtils.toWorkspaceFolder(vault);

@@ -5,18 +5,21 @@ import {
   RightOutlined,
   UpOutlined,
 } from "@ant-design/icons";
-import { isNotUndefined, TreeMenuNode, TreeUtils } from "@dendronhq/common-all";
-import { createLogger } from "@dendronhq/common-frontend";
+import {
+  isNotUndefined,
+  type TreeMenuNode,
+  TreeUtils,
+} from "@dendronhq/common-all";
 import { Typography } from "antd";
 import _ from "lodash";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { DataNode } from "rc-tree/lib/interface";
+import type { DataNode } from "rc-tree/lib/interface";
 import { useCallback, useEffect, useState } from "react";
 import { useCombinedSelector } from "../features";
 import { DENDRON_STYLE_CONSTANTS } from "../styles/constants";
 import { useDendronRouter } from "../utils/hooks";
-import { NoteData } from "../utils/types";
+import type { NoteData } from "../utils/types";
 
 const Menu = dynamic(() => import("./AntdMenuWrapper"), {
   ssr: false,
@@ -34,11 +37,10 @@ export default function DendronTreeMenu(
   props: Partial<NoteData> & {
     collapsed: boolean;
     setCollapsed: (collapsed: boolean) => void;
-  }
+  },
 ) {
-  const ide = useCombinedSelector((state) => state.ide);
+  const ide = useCombinedSelector((state: { ide: any }) => state.ide);
   const tree = ide.tree;
-  const logger = createLogger("DendronTreeMenu");
   const dendronRouter = useDendronRouter();
   const [activeNoteIds, setActiveNoteIds] = useState<string[]>([]);
   const noteActiveId = _.isUndefined(dendronRouter.query.id)
@@ -50,9 +52,6 @@ export default function DendronTreeMenu(
     if (!noteActiveId || !tree) {
       return undefined;
     }
-    logger.info({
-      state: "useEffect:preCalculateTree",
-    });
 
     // all parents should be in expanded position
     const newActiveNoteIds = TreeUtils.getAllParents({
@@ -77,18 +76,15 @@ export default function DendronTreeMenu(
   });
 
   // --- Methods
-  const onSubMenuSelect = (noteId: string) => {
-    logger.info({ ctx: "onSubMenuSelect", id: noteId });
+  const onSubMenuSelect = (_noteId: string) => {
     setCollapsed(true);
   };
 
-  const onMenuItemClick = (noteId: string) => {
-    logger.info({ ctx: "onMenuItemClick", id: noteId });
+  const onMenuItemClick = (_noteId: string) => {
     setCollapsed(true);
   };
 
   const onExpand = (noteId: string) => {
-    logger.info({ ctx: "onExpand", id: noteId });
     if (_.isUndefined(notes)) {
       return;
     }
@@ -96,14 +92,14 @@ export default function DendronTreeMenu(
     // open up
     if (expanded) {
       setActiveNoteIds(
-        TreeUtils.getAllParents({ child2parent: tree.child2parent, noteId })
+        TreeUtils.getAllParents({ child2parent: tree.child2parent, noteId }),
       );
     } else {
       setActiveNoteIds(
         TreeUtils.getAllParents({
           child2parent: tree.child2parent,
           noteId,
-        }).concat([noteId])
+        }).concat([noteId]),
       );
     }
   };
@@ -157,7 +153,7 @@ function MenuView({
         </i>
       );
     },
-    [collapsed]
+    [collapsed],
   );
 
   const createMenu = (menu: DataNode) => {
@@ -236,7 +232,7 @@ function MenuItemTitle(
   props: Partial<NoteData> & {
     menu: DataNode;
     onSubMenuSelect: (noteId: string) => void;
-  }
+  },
 ) {
   const { getNoteUrl } = useDendronRouter();
 

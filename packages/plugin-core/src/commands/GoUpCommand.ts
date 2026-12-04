@@ -4,7 +4,7 @@ import path from "path";
 import { Uri, window } from "vscode";
 import { PickerUtilsV2 } from "../components/lookup/utils";
 import { DENDRON_COMMANDS } from "../constants";
-import { IDendronExtension } from "../dendronExtensionInterface";
+import type { IDendronExtension } from "../dendronExtensionInterface";
 import { VSCodeUtils } from "../vsCodeUtils";
 import { BasicCommand } from "./base";
 
@@ -34,7 +34,7 @@ export class GoUpCommand extends BasicCommand<CommandOpts, CommandOutput> {
       {
         excludeStub: true,
         vault: PickerUtilsV2.getVaultForOpenEditor(),
-      }
+      },
     );
     const nppath = NoteUtils.getFullPath({
       note: nparent,

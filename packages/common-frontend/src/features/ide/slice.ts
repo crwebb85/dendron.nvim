@@ -1,12 +1,12 @@
 import {
   DendronTreeViewKey,
   DendronEditorViewKey,
-  NoteProps,
-  LookupModifierStatePayload,
-  TreeMenu,
+  type NoteProps,
+  type LookupModifierStatePayload,
+  type TreeMenu,
   GraphThemeEnum,
 } from "@dendronhq/common-all";
-import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 // @ts-ignore
 import internal from "@reduxjs/toolkit/node_modules/immer/dist/internal";
 
@@ -53,7 +53,7 @@ const INITIAL_STATE: InitialState = {
   previewHTML: "",
 };
 
-export { InitialState as IDEState };
+export type { InitialState as IDEState };
 
 export const ideSlice = createSlice({
   name: "ide",
@@ -77,14 +77,14 @@ export const ideSlice = createSlice({
     },
     setViewReady: (
       state,
-      action: PayloadAction<{ key: DendronTreeViewKey; ready: boolean }>
+      action: PayloadAction<{ key: DendronTreeViewKey; ready: boolean }>,
     ) => {
       const { key, ready } = action.payload;
       state.views[key] = { ready };
     },
     refreshLookup: (
       state,
-      action: PayloadAction<LookupModifierStatePayload>
+      action: PayloadAction<LookupModifierStatePayload>,
     ) => {
       state.lookupModifiers = action.payload;
     },
