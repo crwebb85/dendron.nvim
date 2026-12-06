@@ -223,7 +223,7 @@ export class BuildUtils {
       description,
       main: "./dist/extension.js",
       repository: {
-        url: "https://github.com/dendronhq/dendron.git",
+        url: "https://github.com/crwebb85/dendron.nvim.git",
         type: "git",
       },
       version,

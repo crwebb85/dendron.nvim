@@ -54,7 +54,7 @@ export class VaultCLICommand extends CLICommand<CommandOpts> {
     });
     args.option("remoteUrl", {
       describe:
-        "If converting to a remote vault, URL of the remote to use. Like https://github.com/dendronhq/dendron-site.git or git@github.com:dendronhq/dendron-site.git",
+        "If converting to a remote vault, URL of the remote to use. Like https://github.com/crwebb85/dendron.nvim.git or git@github.com:crwebb85/dendron.nvim.git",
       type: "string",
     });
     args.option("type", {

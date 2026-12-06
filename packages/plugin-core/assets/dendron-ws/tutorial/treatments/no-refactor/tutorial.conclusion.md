@@ -15,38 +15,6 @@ With fast lookup, flexible hierarchies, note linking, and rich formatting, you'r
 
 From here, you can start adding your notes to this workspace or, if you'd like to start fresh, you can create a new workspace for your notes with the `Dendron: Initialize Workspace` Command.
 
-## Join the Dendron Community
-
-Dendron wouldn't be what it is today without our wonderful set of members and supporters.
-
-## Community Calendar
-
-We have a bunch of community events that we host both weekly and monthly. You can stay up to date on whats happening by taking a look at our community calendar!
-
-- View and register for upcoming [Dendron Community Events on Luma](https://link.dendron.so/luma)
-
-## Dendron Newsletter
-
-- [Subscribe to the Dendron Newsletter](https://link.dendron.so/newsletter)
-
-Dendron sends out a weekly newsletter highlighting:
-
-- Latest release features
-- Latest [Dendron blog](https://blog.dendron.so) posts
-- Insights from the [Dendron Discord](https://link.dendron.so/discord) community
-- RFC updates and [GitHub discussions](https://link.dendron.so/6WvK)
-- and more!
-
-## Join other Dendrologists
-
-There are a variety of ways to connect with Dendron devs, contributors, and other members of the Dendron community:
-
-- Join the [Dendron on Discord](https://link.dendron.so/discord)
-- Follow [Dendron on Twitter (`@dendronhq`)](https://link.dendron.so/twitter)
-- Checkout [Dendron on GitHub](https://link.dendron.so/github)
-- Read the [Dendron Blog](https://blog.dendron.so/)
-- Subscribe to the [Dendron Newsletter](https://link.dendron.so/newsletter)
-
 ##
 
 Check out our [Case Studies](https://wiki.dendron.so/notes/34ee4bcf-60e9-4031-a4c0-26113b5acb80) and [Workflows](https://wiki.dendron.so/notes/9313b845-d9bf-42c9-aad1-0da34794ce26) to see more ways Dendron is being used to organize knowledge.
@@ -112,4 +80,3 @@ _This is for people that want to explore the cutting edge. Explore here to maste
   - Learn the [best practices and guidance on using Dendron collaboratively with Teams](https://wiki.dendron.so/notes/98f6d928-3f61-49fb-9c9e-70c27d25f838).
 - Extending
   - Learn how to [access the API and the extend the power of Dendron's capabilities, with Hooks](https://wiki.dendron.so/notes/12551d19-04c2-4d26-ac1e-d23ff3181a9c).
-  - Visit and comment on new feature and design ideas, for Dendron, with our [Request For Comments (RFCs)](https://docs.dendron.so/notes/f143ca38-dcc6-4cd3-b84b-997aec1160ef/) in our [GitHub Discussions](https://github.com/dendronhq/dendron/discussions).

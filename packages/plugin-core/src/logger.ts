@@ -28,7 +28,7 @@ export type LogPayload = Partial<{
   msg: string;
 }>;
 
-export const UNKNOWN_ERROR_MSG = `You found a bug! We didn't think this could happen but you proved us wrong. Please file the bug here -->  https://github.com/dendronhq/dendron/issues/new?assignees=&labels=&template=bug_report.md&title= We will put our best bug exterminators on this right away!`;
+export const UNKNOWN_ERROR_MSG = `You found a bug! We didn't think this could happen but you proved us wrong.`;
 
 // TODO: this is extracted from ./src/utils.ts
 // The reason is because `logger` is used in `utils` and importing `VSCodeUtils` inside logger causes a circular dependency

@@ -6,7 +6,7 @@
   "license": "Apache 2.0",
   "repository": {
     "type": "git",
-    "url": "ssh://git@github.com/dendronhq/dendron.git",
+    "url": "ssh://git@github.com/crwebb85/dendron.nvim.git",
     "directory": "packages/common-test-utils"
   },
   "author": {

@@ -114,4 +114,3 @@ _This is for people that want to explore the cutting edge. Explore here to maste
   - Learn the [best practices and guidance on using Dendron collaboratively with Teams](https://wiki.dendron.so/notes/98f6d928-3f61-49fb-9c9e-70c27d25f838).
 - Extending
   - Learn how to [access the API and the extend the power of Dendron's capabilities, with Hooks](https://wiki.dendron.so/notes/12551d19-04c2-4d26-ac1e-d23ff3181a9c).
-  - Visit and comment on new feature and design ideas, for Dendron, with our [Request For Comments (RFCs)](https://docs.dendron.so/notes/f143ca38-dcc6-4cd3-b84b-997aec1160ef/) in our [GitHub Discussions](https://github.com/dendronhq/dendron/discussions).
