@@ -83,7 +83,7 @@
     "format:pkg": "prettier --write",
     "lint": "eslint . --ext ts,tsx",
     "typecheck": "node bootstrap/scripts/typecheck.js",
-    "bootstrap:bootstrap": "npm ci --legacy-peer-deps && npm run gen:meta",
+    "bootstrap:bootstrap": "npm ci --include=dev --legacy-peer-deps && npm run gen:meta",
     "bootstrap:build": "node bootstrap/scripts/buildAll.js",
     "bootstrap:buildCI": "node bootstrap/scripts/buildAllForTest.js",
     "bootstrap:build:fast": "npm run bootstrap:build:common-all && npm run bootstrap:build:common-server && npm run bootstrap:build:common-test-utils && npm run bootstrap:build:engine-server && npm run bootstrap:build:api-server && npm run bootstrap:build:engine-test-utils && npm run bootstrap:build:dendron-cli && npm run bootstrap:build:plugin-core",
