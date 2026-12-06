@@ -1512,10 +1512,9 @@
     "perf-test": "node ./out/src/test/runPerfTest.js"
   },
   "devDependencies": {
-    "@dendronhq/common-test-utils": "^0.124.0",
-    "@dendronhq/engine-test-utils": "^0.124.0",
+    "@dendronhq/common-test-utils": "*",
+    "@dendronhq/engine-test-utils": "*",
     "@sentry/webpack-plugin": "^1.17.1",
-    "@types/execa": "^2.0.0",
     "@types/fs-extra": "^9.0.1",
     "@types/glob": "^7.1.1",
     "@types/is-url": "^1.2.30",
@@ -1556,11 +1555,11 @@
     "webpack-merge": "^5.8.0"
   },
   "dependencies": {
-    "@dendronhq/api-server": "^0.124.0",
-    "@dendronhq/common-all": "^0.124.0",
-    "@dendronhq/common-server": "^0.124.0",
-    "@dendronhq/engine-server": "^0.124.0",
-    "@dendronhq/pods-core": "^0.124.0",
+    "@dendronhq/api-server": "*",
+    "@dendronhq/common-all": "*",
+    "@dendronhq/common-server": "*",
+    "@dendronhq/engine-server": "*",
+    "@dendronhq/pods-core": "*",
     "@sentry/integrations": "7.11.1",
     "@sentry/node": "7.11.1",
     "@types/vscode": "1.77.0",

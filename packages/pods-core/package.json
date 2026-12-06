@@ -35,7 +35,6 @@
   },
   "devDependencies": {
     "@types/async": "^3.2.15",
-    "@types/form-data": "^2.5.0",
     "@types/fs-extra": "^9.0.1",
     "@types/klaw": "^3.0.1",
     "@types/lodash": "^4.14.161",
@@ -51,15 +50,14 @@
     "access": "public"
   },
   "dependencies": {
-    "@dendronhq/airtable": "^0.11.1",
-    "@dendronhq/common-all": "^0.124.0",
-    "@dendronhq/common-server": "^0.124.0",
-    "@dendronhq/engine-server": "^0.124.0",
-    "@dendronhq/unified": "^0.124.0",
+    "@dendronhq/airtable": "*",
+    "@dendronhq/common-all": "*",
+    "@dendronhq/common-server": "*",
+    "@dendronhq/engine-server": "*",
+    "@dendronhq/unified": "*",
     "@instantish/martian": "1.0.3",
     "@notionhq/client": "^0.1.9",
     "@octokit/graphql": "^4.6.4",
-    "@types/airtable": "^0.10.1",
     "airtable": "^0.11.1",
     "ajv": "^8.6.0",
     "ajv-formats": "^2.1.0",
