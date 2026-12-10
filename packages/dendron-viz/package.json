@@ -32,8 +32,8 @@
     "watch": "npm run copyNonTSFiles && npm run compile -- --watch"
   },
   "dependencies": {
-    "@dendronhq/common-all": "*",
-    "@dendronhq/engine-server": "*",
+    "@dendronhq/common-all": "^0.124.0",
+    "@dendronhq/engine-server": "^0.124.0",
     "d3": "^7.6.1",
     "lodash": "^4.17.21",
     "micromatch": "^4.0.4",
@@ -42,8 +42,7 @@
     "yargs": "^17.4.1"
   },
   "devDependencies": {
-    "@types/micromatch": "^4.0.2",
-    "rimraf": "^2.6.2"
+    "@types/micromatch": "^4.0.2"
   },
   "engines": {
     "node": ">=14.0.0"

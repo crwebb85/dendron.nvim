@@ -2,6 +2,12 @@ const fs = require("fs-extra");
 const path = require("path");
 const _ = require("lodash");
 
+const less = require("less");
+const NpmImportPlugin = require("less-plugin-npm-import");
+const postcss = require("postcss");
+const autoprefixer = require("autoprefixer");
+const csso = require("csso");
+
 const filesToThemeMap = (root) => {
   console.log(`reading ${root}`);
   const dir = fs.readdirSync(root);
@@ -40,7 +46,62 @@ const copyContents = async ({ from, to }) => {
   await Promise.all(
     contents.map(async (file) => {
       await fs.copyFile(path.join(from, file), path.join(to, file));
-    })
+    }),
+  );
+};
+
+const buildLess = async () => {
+  const themesDir = path.join("assets", "themes");
+  const publicDir = "public";
+  await fs.ensureDir(publicDir);
+
+  const files = await fs.readdir(themesDir);
+  const themeFiles = files.filter((f) => f.endsWith("-theme.less"));
+
+  await Promise.all(
+    themeFiles.map(async (file) => {
+      const filePath = path.join(themesDir, file);
+      console.log(`Less files: ${filePath}`);
+
+      const lessInput = await fs.readFile(filePath, "utf-8");
+
+      // 1. Compile Less
+      const lessOutput = await less.render(lessInput, {
+        filename: path.resolve(filePath),
+        javascriptEnabled: true,
+        plugins: [new NpmImportPlugin({ prefix: "~" })],
+      });
+
+      // 2. Run PostCSS with Autoprefixer
+      const postcssOutput = await postcss([autoprefixer()]).process(
+        lessOutput.css,
+        { from: filePath },
+      );
+
+      // 3. Minify with CSSO
+      const minified = csso.minify(postcssOutput.css, { debug: true });
+
+      // 4. Write to ./public
+      const outName = file.replace(/\.less$/, ".css");
+      await fs.writeFile(path.join(publicDir, outName), minified.css);
+    }),
+  );
+};
+
+const copyJs = async () => {
+  const jsSrcDir = path.join("assets", "js");
+  const jsDestDir = path.join("public", "js");
+  await fs.ensureDir(jsDestDir);
+
+  const files = await fs.readdir(jsSrcDir);
+  const jsFiles = files.filter((f) => f.endsWith(".js"));
+
+  await Promise.all(
+    jsFiles.map(async (file) => {
+      const srcPath = path.join(jsSrcDir, file);
+      console.log(`Files: ${srcPath}`);
+      await fs.copyFile(srcPath, path.join(jsDestDir, file));
+    }),
   );
 };
 
@@ -65,7 +126,7 @@ const buildAll = async () => {
     path.join("assets", "fontello", "css", "fontello.css"),
     {
       encoding: "utf-8",
-    }
+    },
   );
 
   // --- Compile
@@ -77,7 +138,7 @@ const buildAll = async () => {
       fs.ensureDirSync(dstRoot);
       fs.emptyDirSync(dstRoot);
       writeStyles({ themeMaps, common: [fontello, katex], dest: dstRoot });
-    })
+    }),
   );
 
   const fontsTarget = path.join(dstCssRoot, "fonts");
@@ -89,5 +150,12 @@ const buildAll = async () => {
   // Fontello, used for icons
   const fontelloFonts = path.join("assets", "fontello", "font");
   await copyContents({ from: fontelloFonts, to: fontsTarget });
+
+  console.log("compiling less themes and copying js...");
+  await Promise.all([buildLess(), copyJs()]);
 };
-buildAll();
+
+buildAll().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

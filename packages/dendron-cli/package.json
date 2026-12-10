@@ -41,12 +41,12 @@
     "watch": "npm run compile -- --watch"
   },
   "dependencies": {
-    "@dendronhq/api-server": "*",
-    "@dendronhq/common-all": "*",
-    "@dendronhq/common-server": "*",
-    "@dendronhq/dendron-viz": "*",
-    "@dendronhq/engine-server": "*",
-    "@dendronhq/pods-core": "*",
+    "@dendronhq/api-server": "^0.124.0",
+    "@dendronhq/common-all": "^0.124.0",
+    "@dendronhq/common-server": "^0.124.0",
+    "@dendronhq/dendron-viz": "^0.124.0",
+    "@dendronhq/engine-server": "^0.124.0",
+    "@dendronhq/pods-core": "^0.124.0",
     "@jcoreio/async-throttle": "^1.3.2",
     "@types/prompts": "^2.0.14",
     "clipboardy": "2.3.0",
@@ -66,15 +66,9 @@
     "@types/rsync": "^0.4.30",
     "@types/semver": "^7.3.8",
     "@types/yargs": "^15.0.5",
-    "coveralls": "^3.0.2",
-    "rimraf": "^3.0.2",
-    "ts-node": "^7.0.1",
-    "tslint": "^5.11.0",
-    "tslint-config-prettier": "^1.15.0",
-    "vsce": "^2.10.0"
+    "coveralls": "^3.0.2"
   },
   "engines": {
     "node": ">=10.0.0"
-  },
-  "gitHead": "b9b209acf808ad7a581bf98b1d0f90ef2bf4b833"
+  }
 }

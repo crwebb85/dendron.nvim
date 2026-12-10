@@ -24,7 +24,7 @@ type PkgJson = {
 const getPackagesBackend = (opts?: { blacklist: string[] }) => {
   let blacklist = [".DS_Store"];
   const packages = fs.readdirSync(
-    path.join("..", "dendron-backend", "packages")
+    path.join("..", "dendron-backend", "packages"),
   );
   if (opts?.blacklist) {
     blacklist = blacklist.concat(opts.blacklist);
@@ -52,7 +52,7 @@ function updateRepositoryMetadata({
 function addDeps(
   opts: PkgUpdateOpts & {
     deps: { pkg: string; version: string; isDev?: boolean }[];
-  }
+  },
 ) {
   opts.deps.map(({ pkg, version, isDev }) => {
     const deps = isDev
@@ -83,7 +83,7 @@ const addHuskyConfig = ({
 }) => {
   pkgJson.husky = {
     hooks: {
-      "pre-commit": "lint-staged && npm run hooks:pre-commit",
+      "pre-commit": "lint-staged",
     },
   };
   if (root !== ".") {
@@ -99,7 +99,7 @@ const addPrettierConfig = ({ root }: { root: string }) => {
     `module.exports = {
   tabWidth: 2,
   singleQuote: false,
-};`
+};`,
   );
   fs.writeFileSync(
     path.join(root, ".prettierignore"),
@@ -128,7 +128,7 @@ LICENSE
 # scripts
 *.sh
 *.j2
-`
+`,
   );
 };
 
@@ -204,15 +204,6 @@ function main() {
       });
       addHuskyConfig({ pkgJson: pkgRootJson, root });
       addPrettierConfig({ root });
-      addScripts({
-        pkgJson: pkgRootJson,
-        scripts: [
-          {
-            key: "hooks:pre-commit",
-            val: "node ./hooks/pre-commit.js",
-          },
-        ],
-      });
       fs.writeJSONSync(pkgRootJsonPath, pkgRootJson, { spaces: 2 });
       // apply to packages
       updateRepositoryMetadata({ ...opts, repoUrl });

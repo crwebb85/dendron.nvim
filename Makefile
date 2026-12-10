@@ -19,10 +19,6 @@ cleanBuild:
 db-gen:
 	cd packages/engine-server && npx prisma generate
 
-start-local-registry:
-	npm config set registry http://localhost:4873/
-	npx verdaccio -c ./bootstrap/data/verdaccio/config.yaml
-
 publish-local:
 	npm publish --workspaces --ignore-scripts --registry http://localhost:4873/
 

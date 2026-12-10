@@ -49,7 +49,7 @@ const $ = (cmd: string, opts?: execa.CommonOptions<any>) => {
 };
 const $$ = (
   cmd: string,
-  opts?: execa.CommonOptions<any> & { quiet?: boolean }
+  opts?: execa.CommonOptions<any> & { quiet?: boolean },
 ) => {
   const out = execa.command(cmd, { shell: true, ...opts });
   if (!opts?.quiet) {
@@ -61,7 +61,7 @@ const $$ = (
 export class NpmUtils {
   static bumpVersion(version: SemverVersion) {
     $(
-      `npm version ${version} --no-git-tag-version --workspaces --include-workspace-root`
+      `npm version ${version} --no-git-tag-version --workspaces --include-workspace-root`,
     );
     $(`git add .`);
     $(`git commit -m "chore: publish ${version}"`);
@@ -154,7 +154,7 @@ export class BuildUtils {
     return Promise.all([
       $$(
         `code-insiders --install-extension "dendron-${version}.vsix" --force`,
-        { cwd: this.getPluginRootPath() }
+        { cwd: this.getPluginRootPath() },
       ),
       $$(`codium --install-extension "dendron-${version}.vsix" --force`, {
         cwd: this.getPluginRootPath(),
@@ -247,11 +247,11 @@ export class BuildUtils {
             "engine-server",
             "src",
             "drivers",
-            ent
+            ent,
           ),
-          path.join(this.getPluginRootPath(), "dist", ent)
+          path.join(this.getPluginRootPath(), "dist", ent),
         );
-      })
+      }),
     );
   }
 
@@ -285,7 +285,7 @@ export class BuildUtils {
     } catch (err: any) {
       console.error(
         "Unable to fetch current version for nightly ext from VS Code marketplace. Attempting to use version in package.json. Error " +
-          error2PlainObject(err)
+          error2PlainObject(err),
       );
       return version;
     }
@@ -322,38 +322,6 @@ export class BuildUtils {
     });
   }
 
-  static startVerdaccio() {
-    const subprocess = execa("verdaccio");
-    const logger = createLogger("verdaccio");
-    subprocess.on("close", () => {
-      logger.error({ state: "close" });
-    });
-    subprocess.on("disconnect", () => {
-      logger.error({ state: "disconnect" });
-    });
-    subprocess.on("exit", () => {
-      logger.error({ state: "exit" });
-    });
-    subprocess.on("error", (err) => {
-      logger.error({ state: "error", payload: err });
-    });
-    subprocess.on("message", (message) => {
-      logger.info({ state: "message", message });
-    });
-    if (subprocess.stdout && subprocess.stderr) {
-      subprocess.stdout.on("data", (chunk: Buffer) => {
-        process.stdout.write(chunk);
-        // verdaccio is ready
-        // if (chunk.toString().match("http address")) {
-        // }
-      });
-      subprocess.stderr.on("data", (chunk) => {
-        process.stdout.write(chunk);
-      });
-    }
-    return subprocess;
-  }
-
   /**
    * Migrate assets from next-server, plugin-views, and api-server to plugin-core
    * @returns
@@ -364,7 +332,7 @@ export class BuildUtils {
     const commonAssetsRoot = path.join(
       this.getNpmRoot(),
       "packages",
-      "common-assets"
+      "common-assets",
     );
 
     const commonAssetsBuildRoot = path.join(commonAssetsRoot, "build");
@@ -376,7 +344,7 @@ export class BuildUtils {
     const pluginViewsRoot = path.join(
       this.getNpmRoot(),
       "packages",
-      "dendron-plugin-views"
+      "dendron-plugin-views",
     );
 
     fs.ensureDirSync(pluginStaticPath);
@@ -390,30 +358,30 @@ export class BuildUtils {
       commonAssetsBuildRoot,
       "assets",
       "css",
-      "fonts"
+      "fonts",
     );
     fs.copySync(
       katexFontsPath,
-      path.join(pluginStaticPath, "css", "themes", "fonts")
+      path.join(pluginStaticPath, "css", "themes", "fonts"),
     );
 
     fs.copySync(
       path.join(commonAssetsRoot, "assets", "js"),
-      path.join(pluginStaticPath, "js")
+      path.join(pluginStaticPath, "js"),
     );
 
     // copy assets from plugin view
     fs.copySync(
       path.join(pluginViewsRoot, "build", "static", "css"),
-      path.join(pluginStaticPath, "css")
+      path.join(pluginStaticPath, "css"),
     );
     fs.copySync(
       path.join(pluginViewsRoot, "build", "static", "js"),
-      path.join(pluginStaticPath, "js")
+      path.join(pluginStaticPath, "js"),
     );
     fs.copySync(
       path.join(commonAssetsStylesRoot, "scss"),
-      path.join(pluginViewsRoot, "src", "styles", "scss")
+      path.join(pluginViewsRoot, "src", "styles", "scss"),
     );
     return { staticPath: pluginStaticPath };
   }
@@ -424,14 +392,14 @@ export class BuildUtils {
     const commonAssetsRoot = path.join(
       this.getNpmRoot(),
       "packages",
-      "common-assets"
+      "common-assets",
     );
 
     // destination for assets
     const templatePath = path.join(
       this.getNpmRoot(),
       "packages",
-      "nextjs-template"
+      "nextjs-template",
     );
 
     const templatePublicPath = path.join(templatePath, "public");
@@ -442,15 +410,15 @@ export class BuildUtils {
     fs.emptyDirSync(templateAssetPath);
     fs.copySync(
       path.join(commonAssetsRoot, "build", "assets"),
-      templateAssetPath
+      templateAssetPath,
     );
     fs.copySync(
       path.join(commonAssetsRoot, "build", "top"),
-      templatePublicPath
+      templatePublicPath,
     );
     fs.copySync(
       path.join(commonAssetsRoot, "styles", "scss"),
-      path.join(templatePath, "styles", "scss")
+      path.join(templatePath, "styles", "scss"),
     );
   }
 

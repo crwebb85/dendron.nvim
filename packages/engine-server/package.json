@@ -35,16 +35,15 @@
     "watch": "npm run compile -- --watch"
   },
   "dependencies": {
-    "@dendronhq/common-all": "*",
-    "@dendronhq/common-server": "*",
-    "@dendronhq/unified": "*",
+    "@dendronhq/common-all": "^0.124.0",
+    "@dendronhq/common-server": "^0.124.0",
+    "@dendronhq/unified": "^0.124.0",
     "@jcoreio/async-throttle": "^1.4.3",
     "@mapbox/rehype-prism": "^0.5.0",
     "axios": "^0.21.1",
     "chokidar": "^3.5.2",
     "cross-path-sort": "^1.0.0",
     "diff2html": "^3.2.0",
-    "execa": "^4.0.3",
     "fs-extra": "^9.0.1",
     "gray-matter": "^4.0.2",
     "klaw": "^3.0.0",
@@ -97,18 +96,12 @@
     "@types/through2": "^2.0.36",
     "@types/unist": "^2.0.3",
     "coveralls": "^3.0.2",
-    "cross-env": "^7.0.2",
-    "prisma": "4.1.1",
-    "rimraf": "^2.6.2",
-    "ts-node": "^8.10.2",
-    "tslint": "^5.11.0",
-    "tslint-config-prettier": "^1.15.0"
+    "prisma": "4.1.1"
   },
   "engines": {
     "node": ">=12.0.0"
   },
   "publishConfig": {
     "access": "public"
-  },
-  "gitHead": "b9b209acf808ad7a581bf98b1d0f90ef2bf4b833"
+  }
 }

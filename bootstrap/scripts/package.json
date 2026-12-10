@@ -23,9 +23,6 @@
     "compile": "tsc -p tsconfig.build.json ",
     "watch": "npm run compile -- --watch"
   },
-  "dependencies": {
-    "execa": "^5.0.0"
-  },
   "engines": {
     "node": ">=12.0.0"
   },

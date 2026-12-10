@@ -71,8 +71,7 @@
     "size-limit": "^4.10.2",
     "storybook-addon-performance": "^0.15.2",
     "tsdx": "^0.14.1",
-    "tslib": "^2.1.0",
-    "typescript": "^4.2.3"
+    "tslib": "^2.1.0"
   },
   "dependencies": {
     "@chakra-ui/react": "^1.4.2",

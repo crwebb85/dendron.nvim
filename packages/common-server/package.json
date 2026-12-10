@@ -35,7 +35,7 @@
     "watch": "npm run compile -- --watch"
   },
   "dependencies": {
-    "@dendronhq/common-all": "*",
+    "@dendronhq/common-all": "^0.124.0",
     "@sentry/integrations": "7.11.1",
     "@sentry/node": "7.11.1",
     "ajv": "^8.6.0",
@@ -43,7 +43,6 @@
     "analytics-node": "^5.1.0",
     "anymatch": "^3.1.2",
     "comment-json": "4.2.0",
-    "execa": "^5.0.0",
     "fs-extra": "^9.0.1",
     "gray-matter": "^4.0.2",
     "handlebars": "^4.7.7",
@@ -69,11 +68,7 @@
     "@types/pino": "^6.3.0",
     "@types/spark-md5": "^3.0.2",
     "@types/tmp": "^0.2.0",
-    "coveralls": "^3.0.2",
-    "rimraf": "^2.6.2",
-    "ts-node": "^8.10.2",
-    "tslint": "^5.11.0",
-    "tslint-config-prettier": "^1.15.0"
+    "coveralls": "^3.0.2"
   },
   "publishConfig": {
     "access": "public"
