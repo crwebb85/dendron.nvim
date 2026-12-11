@@ -36,7 +36,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
 };
 
 export const getStaticProps: GetStaticProps = async (
-  context: GetStaticPropsContext
+  context: GetStaticPropsContext,
 ) => {
   const { params } = context;
   if (!params) {
@@ -56,7 +56,6 @@ export const getStaticProps: GetStaticProps = async (
       },
     };
   } catch (err) {
-    // eslint-disable-next-line no-console
     console.log(error2PlainObject(err as DendronError));
     throw err;
   }

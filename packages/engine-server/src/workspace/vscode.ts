@@ -53,7 +53,6 @@ export const _SETTINGS: ConfigUpdateChangeSet = {
     default: "onFocusChange",
   },
   // --- images
-  // eslint-disable-next-line no-template-curly-in-string
   "pasteImage.path": { default: "${currentFileDir}/assets/images" },
   // required for jekyll image build
   "pasteImage.prefix": { default: "/" },
@@ -124,7 +123,7 @@ export class WorkspaceConfig {
             }))
           : [],
       },
-      cleanOpts.overrides
+      cleanOpts.overrides,
     );
     return fs.writeJSONSync(WorkspaceConfig.workspaceFile(wsRoot), jsonBody, {
       spaces: 2,
@@ -159,7 +158,7 @@ export class Extensions {
   static update(extensions: CodeExtensionsConfig): CodeExtensionsConfig {
     const recommendations: Set<string> = new Set(extensions.recommendations);
     const unwantedRecommendations: Set<string> = new Set(
-      extensions.unwantedRecommendations
+      extensions.unwantedRecommendations,
     );
     const configEntries = Extensions.configEntries();
     configEntries.forEach((ent) => {
@@ -215,7 +214,7 @@ export class Snippets {
   };
 
   static read = async (
-    dirPath: string
+    dirPath: string,
   ): Promise<false | { [key: string]: Snippet }> => {
     const snippetPath = path.join(dirPath, Snippets.filename);
     if (!fs.existsSync(snippetPath)) {
@@ -226,7 +225,7 @@ export class Snippets {
   };
 
   static async upgradeOrCreate(
-    dirPath: string
+    dirPath: string,
   ): Promise<{ [key: string]: Snippet }> {
     const out = await Snippets.read(dirPath);
     if (!out) {
@@ -248,7 +247,7 @@ export class Snippets {
   static write(
     dirPath: string,
     orig: { [key: string]: Snippet },
-    changed: { [key: string]: Snippet }
+    changed: { [key: string]: Snippet },
   ) {
     const snippetPath = path.join(dirPath, Snippets.filename);
     const snippets = assignJSONWithComment(orig, changed);

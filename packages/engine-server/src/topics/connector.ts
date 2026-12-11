@@ -185,7 +185,7 @@ export class EngineConnector {
     const wsActivation = wsMeta.activationTime;
     // get time when port was created
     const portCreated = Time.DateTime.fromJSDate(
-      fs.statSync(portFilePath).ctime
+      fs.statSync(portFilePath).ctime,
     ).toMillis();
     this.logger.info({ ctx, portCreated, wsActivation });
     const port = openPortFile({ fpath: portFilePath });
@@ -215,7 +215,7 @@ export class EngineConnector {
   }
 
   async createServerWatcher(
-    opts?: { numRetries?: number } & EngineConnectorCommonOpts
+    opts?: { numRetries?: number } & EngineConnectorCommonOpts,
   ) {
     const ctx = "EngineConnector:createServerWatcher";
     const { wsRoot } = this;
@@ -228,7 +228,6 @@ export class EngineConnector {
 
     // try to connect to file
     while (!this.initialized) {
-      // eslint-disable-next-line no-await-in-loop
       await this.connectAndInit({ wsRoot, init: opts?.init });
     }
 

@@ -1,5 +1,3 @@
-/* eslint-disable global-require */
-/* eslint-disable import/no-dynamic-require */
 // @ts-ignore
 
 // NOTE: This file is ONLY used during debugging. In the webpacked production

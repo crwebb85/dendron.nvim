@@ -20,9 +20,7 @@ async function provide(editor: vscode.TextEditor) {
 }
 
 suite("FrontmatterFoldingRangeProvider", function () {
-  let ctx: vscode.ExtensionContext;
-
-  ctx = setupBeforeAfter(this, {
+  const ctx: vscode.ExtensionContext = setupBeforeAfter(this, {
     beforeHook: () => {},
   });
 
@@ -35,7 +33,7 @@ suite("FrontmatterFoldingRangeProvider", function () {
       onInit: async ({ wsRoot, vaults }) => {
         const vaultDir = vault2Path({ vault: vaults[0], wsRoot });
         const editor = await VSCodeUtils.openFileInEditor(
-          vscode.Uri.file(path.join(vaultDir, "foo.md"))
+          vscode.Uri.file(path.join(vaultDir, "foo.md")),
         );
         const foldingRange = (await provide(editor!)) as vscode.FoldingRange[];
         expect(foldingRange).toEqual([
@@ -66,7 +64,7 @@ suite("FrontmatterFoldingRangeProvider", function () {
       onInit: async ({ wsRoot, vaults }) => {
         const vaultDir = vault2Path({ vault: vaults[0], wsRoot });
         const editor = await VSCodeUtils.openFileInEditor(
-          vscode.Uri.file(path.join(vaultDir, "foo.md"))
+          vscode.Uri.file(path.join(vaultDir, "foo.md")),
         );
         const foldingRange = (await provide(editor!)) as vscode.FoldingRange[];
         expect(foldingRange).toEqual([

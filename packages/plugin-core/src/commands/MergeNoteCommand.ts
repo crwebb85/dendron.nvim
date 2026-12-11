@@ -1,6 +1,5 @@
 import {
   asyncLoop,
-  extractNoteChangeEntryCounts,
   NoteChangeEntry,
   NoteProps,
   RefactoringCommandUsedPayload,
@@ -22,7 +21,6 @@ import { IDendronExtension } from "../dendronExtensionInterface";
 import { BasicCommand, SanityCheckResults } from "./base";
 import * as vscode from "vscode";
 import _ from "lodash";
-import { ProxyMetricUtils } from "../utils/ProxyMetricUtils";
 import { VSCodeUtils } from "../vsCodeUtils";
 import { LinkUtils } from "@dendronhq/unified";
 import { AutoCompleter } from "../utils/autoCompleter";
@@ -81,7 +79,7 @@ export class MergeNoteCommand extends BasicCommand<CommandOpts, CommandOutput> {
           });
           if (maybeActiveNoteItem) {
             vscode.window.showErrorMessage(
-              "You cannot merge a note to itself."
+              "You cannot merge a note to itself.",
             );
           }
           return !maybeActiveNoteItem;
@@ -105,6 +103,7 @@ export class MergeNoteCommand extends BasicCommand<CommandOpts, CommandOutput> {
       activeNote,
     });
     return new Promise((resolve) => {
+      // eslint-disable-next-line prefer-const
       let disposable: vscode.Disposable;
       NoteLookupProviderUtils.subscribe({
         id: this.key,
@@ -146,7 +145,7 @@ export class MergeNoteCommand extends BasicCommand<CommandOpts, CommandOutput> {
       disposable = AutoCompletableRegistrar.OnAutoComplete(() => {
         if (lc.quickPick) {
           lc.quickPick.value = AutoCompleter.getAutoCompletedValue(
-            lc.quickPick
+            lc.quickPick,
           );
 
           lc.provider.onUpdatePickerItems({
@@ -307,8 +306,8 @@ export class MergeNoteCommand extends BasicCommand<CommandOpts, CommandOutput> {
       new Set(
         sourceBacklinks
           .map((backlink) => backlink.from.id)
-          .filter((ent): ent is string => ent !== undefined)
-      )
+          .filter((ent): ent is string => ent !== undefined),
+      ),
     );
 
     // for each note that needs to be updated,
@@ -398,47 +397,5 @@ export class MergeNoteCommand extends BasicCommand<CommandOpts, CommandOutput> {
       ...opts,
       changed: noteChangeEntries,
     };
-  }
-
-  addAnalyticsPayload(_opts: CommandOpts, out: CommandOutput) {
-    const noteChangeEntryCounts =
-      out !== undefined
-        ? { ...extractNoteChangeEntryCounts(out.changed) }
-        : {
-            createdCount: 0,
-            updatedCount: 0,
-            deletedCount: 0,
-          };
-    try {
-      this.trackProxyMetrics({ noteChangeEntryCounts });
-    } catch (error) {
-      this.L.error({ error });
-    }
-
-    return noteChangeEntryCounts;
-  }
-
-  trackProxyMetrics({
-    noteChangeEntryCounts,
-  }: {
-    noteChangeEntryCounts: {
-      createdCount: number;
-      deletedCount: number;
-      updatedCount: number;
-    };
-  }) {
-    if (this._proxyMetricPayload === undefined) {
-      // something went wrong during prep. don't track.
-      return;
-    }
-    const { extra, ...props } = this._proxyMetricPayload;
-
-    ProxyMetricUtils.trackRefactoringProxyMetric({
-      props,
-      extra: {
-        ...extra,
-        ...noteChangeEntryCounts,
-      },
-    });
   }
 }

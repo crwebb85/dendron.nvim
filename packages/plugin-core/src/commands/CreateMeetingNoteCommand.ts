@@ -60,13 +60,6 @@ export class CreateMeetingNoteCommand extends CreateNoteWithTraitCommand {
   }
 
   /**
-   * Track whether new schema or template files were created
-   */
-  addAnalyticsPayload(_opts: CommandOpts, resp: ExecuteData) {
-    return { resp };
-  }
-
-  /**
    * Create the pre-canned schema so that we can apply a template to the user's
    * meeting notes if the schema doesn't exist yet.
    * @returns whether a new schema file was made
@@ -78,7 +71,7 @@ export class CreateMeetingNoteCommand extends CreateNoteWithTraitCommand {
     });
 
     const uri = vscode.Uri.file(
-      SchemaUtils.getPath({ root: vaultPath, fname: "dendron.meet" })
+      SchemaUtils.getPath({ root: vaultPath, fname: "dendron.meet" }),
     );
 
     if (await fs.pathExists(uri.fsPath)) {
@@ -183,7 +176,7 @@ export class CreateMeetingNoteCommand extends CreateNoteWithTraitCommand {
     await this._ext.getEngine().writeNote(templateNoteProps);
 
     vscode.window.showInformationMessage(
-      `Created template for your meeting notes at ${CreateMeetingNoteCommand.MEETING_TEMPLATE_FNAME}`
+      `Created template for your meeting notes at ${CreateMeetingNoteCommand.MEETING_TEMPLATE_FNAME}`,
     );
 
     return true;

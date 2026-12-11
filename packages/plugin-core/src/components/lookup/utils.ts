@@ -1,4 +1,3 @@
-/* eslint-disable no-dupe-class-members */
 import {
   DendronError,
   DEngineClient,
@@ -56,11 +55,11 @@ export type VaultPickerItem = { vault: DVault; label: string } & Partial<
 >;
 
 function isDVaultArray(
-  overrides?: VaultPickerItem[] | DVault[]
+  overrides?: VaultPickerItem[] | DVault[],
 ): overrides is DVault[] {
   return _.some(
     overrides,
-    (item) => (item as VaultPickerItem).vault === undefined
+    (item) => (item as VaultPickerItem).vault === undefined,
   );
 }
 
@@ -98,7 +97,7 @@ export function node2Uri(node: DNodeProps): Uri {
 
 export async function showDocAndHidePicker(
   uris: Uri[],
-  picker: DendronQuickPickerV2
+  picker: DendronQuickPickerV2,
 ) {
   const ctx = "showDocAndHidePicker";
   const maybeSplitSelection = _.find(picker.buttons, (ent: DendronBtn) => {
@@ -126,9 +125,9 @@ export async function showDocAndHidePicker(
         (err) => {
           Logger.error({ ctx, error: err, msg: "exit" });
           throw err;
-        }
+        },
       );
-    })
+    }),
   );
   return uris;
 }
@@ -210,13 +209,13 @@ export class ProviderAcceptHooks {
 
 export class PickerUtilsV2 {
   static createDendronQuickPick(
-    opts: CreateQuickPickOpts
+    opts: CreateQuickPickOpts,
   ): DendronQuickPickerV2 {
     const { title, placeholder, ignoreFocusOut, initialValue } = _.defaults(
       opts,
       {
         ignoreFocusOut: true,
-      }
+      },
     );
     const quickPick =
       window.createQuickPick<DNodePropsQuickInputV2>() as DendronQuickPickerV2;
@@ -243,7 +242,7 @@ export class PickerUtilsV2 {
         ) {
           const nonPreviewTabGroup = _.find(
             allTabGroups.all,
-            (tb) => tb.viewColumn !== activeTabGroup.viewColumn
+            (tb) => tb.viewColumn !== activeTabGroup.viewColumn,
           );
           if (nonPreviewTabGroup) {
             viewColumn = nonPreviewTabGroup.viewColumn;
@@ -261,7 +260,7 @@ export class PickerUtilsV2 {
   }
 
   static createDendronQuickPickItem(
-    opts: DNodePropsQuickInputV2
+    opts: DNodePropsQuickInputV2,
   ): DNodePropsQuickInputV2 {
     return {
       ...opts,
@@ -269,7 +268,7 @@ export class PickerUtilsV2 {
   }
 
   static createDendronQuickPickItemFromNote(
-    opts: NoteProps
+    opts: NoteProps,
   ): DNodePropsQuickInputV2 {
     return {
       ...opts,
@@ -286,18 +285,18 @@ export class PickerUtilsV2 {
   }
 
   static filterCreateNewItem = (
-    items: DNodePropsQuickInputV2[]
+    items: DNodePropsQuickInputV2[],
   ): DNodePropsQuickInputV2[] => {
     return _.reject(items, { label: CREATE_NEW_LABEL });
   };
 
   static filterDefaultItems = (
-    items: DNodePropsQuickInputV2[]
+    items: DNodePropsQuickInputV2[],
   ): DNodePropsQuickInputV2[] => {
     return _.reject(
       items,
       (ent) =>
-        ent.label === CREATE_NEW_LABEL || ent.label === MORE_RESULTS_LABEL
+        ent.label === CREATE_NEW_LABEL || ent.label === MORE_RESULTS_LABEL,
     );
   };
 
@@ -308,7 +307,7 @@ export class PickerUtilsV2 {
    */
   static filterByDepth = (
     items: DNodePropsQuickInputV2[],
-    depth: number
+    depth: number,
   ): DNodePropsQuickInputV2[] => {
     return _.reject(items, (ent) => {
       return DNodeUtils.getDepth(ent) > depth;
@@ -317,7 +316,7 @@ export class PickerUtilsV2 {
 
   /** Reject all items that are stubs */
   static filterNonStubs(
-    items: DNodePropsQuickInputV2[]
+    items: DNodePropsQuickInputV2[],
   ): DNodePropsQuickInputV2[] {
     return _.filter(items, (ent) => {
       return !ent.stub;
@@ -378,7 +377,7 @@ export class PickerUtilsV2 {
   };
 
   static getCreateNewItem = (
-    items: readonly DNodePropsQuickInputV2[]
+    items: readonly DNodePropsQuickInputV2[],
   ): DNodePropsQuickInputV2 | undefined => {
     return _.find(items, { label: CREATE_NEW_LABEL });
   };
@@ -391,7 +390,7 @@ export class PickerUtilsV2 {
     opts: {
       selectedItems: readonly DNodePropsQuickInputV2[];
       providerId: string;
-    }
+    },
   ): quickpick is Required<DendronQuickPickerV2> => {
     const { selectedItems, providerId } = opts;
     const nextPicker = quickpick.nextPicker;
@@ -434,7 +433,7 @@ export class PickerUtilsV2 {
   }
 
   static isCreateNewNoteWithTemplatePicked(
-    node: DNodePropsQuickInputV2
+    node: DNodePropsQuickInputV2,
   ): boolean {
     return (
       this.isCreateNewNotePicked(node) &&
@@ -492,10 +491,10 @@ export class PickerUtilsV2 {
 
   public static promptVault(overrides?: DVault[]): Promise<DVault | undefined>;
   public static promptVault(
-    overrides?: VaultPickerItem[]
+    overrides?: VaultPickerItem[],
   ): Promise<DVault | undefined>;
   public static async promptVault(
-    overrides?: VaultPickerItem[] | DVault[]
+    overrides?: VaultPickerItem[] | DVault[],
   ): Promise<DVault | undefined> {
     const { vaults: wsVaults } = ExtensionProvider.getDWorkspace();
     const pickerOverrides = isDVaultArray(overrides)
@@ -592,7 +591,7 @@ export class PickerUtilsV2 {
     // One of the vaults with a matching hierarchy is also the current note context:
     else if (
       vaultsWithMatchingHierarchy.find(
-        (value) => value.vault.fsPath === vault.fsPath
+        (value) => value.vault.fsPath === vault.fsPath,
       ) !== undefined
     ) {
       // Prompt with matching hierarchies & current context, THEN other matching contexts; THEN any other vaults
@@ -609,7 +608,7 @@ export class PickerUtilsV2 {
       vaultsWithMatchingHierarchy.forEach((ent) => {
         if (
           !vaultSuggestions.find(
-            (suggestion) => suggestion.vault.fsPath === ent.vault.fsPath
+            (suggestion) => suggestion.vault.fsPath === ent.vault.fsPath,
           )
         ) {
           vaultSuggestions.push({
@@ -673,7 +672,7 @@ function countDots(subStr: string) {
 
 function sortForQueryEndingWithDot(
   transformedQuery: TransformedQueryString,
-  itemsToFilter: NoteProps[]
+  itemsToFilter: NoteProps[],
 ) {
   const lowercaseQuery = transformedQuery.originalQuery.toLowerCase();
 
@@ -703,7 +702,7 @@ function sortForQueryEndingWithDot(
     // Filter out items where the match is at the end (match does not have children)
     .filter(
       (item) =>
-        !(item.matchIndex + lowercaseQuery.length === item.item.fname.length)
+        !(item.matchIndex + lowercaseQuery.length === item.item.fname.length),
     )
     .map((item) => {
       // Meaning the match takes up entire level of the hierarchy.
@@ -714,10 +713,10 @@ function sortForQueryEndingWithDot(
         item.item.fname.charAt(item.matchIndex - 1) === ".";
 
       const dotsBeforeMatch = countDots(
-        item.item.fname.substring(0, item.matchIndex)
+        item.item.fname.substring(0, item.matchIndex),
       );
       const dotsAfterMatch = countDots(
-        item.item.fname.substring(item.matchIndex + lowercaseQuery.length)
+        item.item.fname.substring(item.matchIndex + lowercaseQuery.length),
       );
       const isStub = item.item.stub;
       const zeroGrandchildren = dotsAfterMatch === 0;
@@ -742,7 +741,7 @@ function sortForQueryEndingWithDot(
   return orderBy(
     itemsWithMetadata,
     sortOrder.map((it) => it.fieldName),
-    sortOrder.map((it) => it.order)
+    sortOrder.map((it) => it.order),
   ).map((item) => item.item);
 }
 
@@ -757,7 +756,7 @@ export const filterPickerResults = ({
   // that match the specific vault name.
   if (transformedQuery.vaultName) {
     itemsToFilter = itemsToFilter.filter(
-      (item) => VaultUtils.getName(item.vault) === transformedQuery.vaultName
+      (item) => VaultUtils.getName(item.vault) === transformedQuery.vaultName,
     );
   }
 
@@ -776,7 +775,7 @@ export const filterPickerResults = ({
     // If we are dealing with a wiki link we want to show only the exact matches
     // for the link instead some fuzzy/partial matches.
     itemsToFilter = itemsToFilter.filter(
-      (item) => item.fname === transformedQuery.queryString
+      (item) => item.fname === transformedQuery.queryString,
     );
   }
 

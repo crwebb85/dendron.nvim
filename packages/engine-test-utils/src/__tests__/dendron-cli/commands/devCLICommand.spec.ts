@@ -1,9 +1,5 @@
 import { TimeUtils } from "@dendronhq/common-all";
-import {
-  SegmentClient,
-  TelemetryStatus,
-  tmpDir,
-} from "@dendronhq/common-server";
+import { tmpDir } from "@dendronhq/common-server";
 import {
   BuildUtils,
   DevCLICommand,
@@ -15,8 +11,7 @@ import {
 } from "@dendronhq/dendron-cli";
 import fs from "fs-extra";
 import path from "path";
-import Sinon, { stub } from "sinon";
-import { TestEngineUtils } from "../../..";
+import { stub } from "sinon";
 import { runEngineTestV5 } from "../../../engine";
 
 export const runDevCmd = ({
@@ -40,44 +35,44 @@ describe("build", () => {
 
         const prepPublishLocalStub = stub(
           BuildUtils,
-          "prepPublishLocal"
+          "prepPublishLocal",
         ).returns(undefined);
 
         const typecheckStub = stub(BuildUtils, "runTypeCheck").returns();
         const bumpVersionStub = stub(NpmUtils, "bumpVersion").returns();
         const publishVersionStub = stub(NpmUtils, "publishVersion").returns(
-          Promise.resolve()
+          Promise.resolve(),
         );
         const buildPluginViewsStub = stub(
           BuildUtils,
-          "buildPluginViews"
+          "buildPluginViews",
         ).returns();
         const syncStaticAssetsStub = stub(
           BuildUtils,
-          "syncStaticAssets"
+          "syncStaticAssets",
         ).returns(Promise.resolve({ staticPath: "" }));
         const syncStaticAssetsToNextjsTemplateStub = stub(
           BuildUtils,
-          "syncStaticAssetsToNextjsTemplate"
+          "syncStaticAssetsToNextjsTemplate",
         ).returns(Promise.resolve());
         const prepPluginPkgStub = stub(BuildUtils, "prepPluginPkg").returns(
-          Promise.resolve()
+          Promise.resolve(),
         );
         const installPluginDependenciesStub = stub(
           BuildUtils,
-          "installPluginDependencies"
+          "installPluginDependencies",
         ).returns({} as any);
         const compilePluginStub = stub(BuildUtils, "compilePlugin").returns(
-          {} as any
+          {} as any,
         );
         const packagePluginDependenciesStub = stub(
           BuildUtils,
-          "packagePluginDependencies"
+          "packagePluginDependencies",
         ).returns({} as any);
         const setRegRemoteStub = stub(BuildUtils, "setRegRemote").returns();
         const restorePluginPkgJsonStub = stub(
           BuildUtils,
-          "restorePluginPkgJson"
+          "restorePluginPkgJson",
         ).returns();
         const sleepStub = stub(TimeUtils, "sleep").returns(Promise.resolve());
 
@@ -109,43 +104,7 @@ describe("build", () => {
       },
       {
         expect,
-      }
-    );
-  });
-});
-
-describe("GIVEN dendron dev enable_telemetry", () => {
-  beforeEach(() => {
-    TestEngineUtils.mockHomeDir();
-  });
-
-  afterEach(() => {
-    Sinon.restore();
-  });
-
-  const cmd = DevCommands.ENABLE_TELEMETRY;
-  test("THEN sets telemetry status to ENABLED_BY_CLI_COMMAND", async () => {
-    await runDevCmd({ cmd });
-    expect(SegmentClient.getStatus()).toEqual(
-      TelemetryStatus.ENABLED_BY_CLI_COMMAND
-    );
-  });
-});
-
-describe("GIVEN dendron dev disable_telemetry", () => {
-  beforeEach(() => {
-    TestEngineUtils.mockHomeDir();
-  });
-
-  afterEach(() => {
-    Sinon.restore();
-  });
-
-  const cmd = DevCommands.DISABLE_TELEMETRY;
-  test("THEN sets telemetry status to DISABLED_BY_CLI_COMMAND", async () => {
-    await runDevCmd({ cmd });
-    expect(SegmentClient.getStatus()).toEqual(
-      TelemetryStatus.DISABLED_BY_CLI_COMMAND
+      },
     );
   });
 });

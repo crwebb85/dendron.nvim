@@ -59,9 +59,11 @@ const SeedBrowser: DendronComponent = (props) => {
                         <GoToSiteButton
                           url={item!.site ? item!.site.url : undefined}
                           inVscode={!browser}
+                          key={item?.id!}
                         />,
                         <AddToWorkspaceButton
                           seedId={item?.id!}
+                          key={item?.id!}
                           existsInWorkspace={
                             item ? item.seedInWorkspace : false
                           }

@@ -115,7 +115,7 @@ export class MarkdownImportPod extends ImportPod<MarkdownImportPodConfig> {
    * @returns dictionary of {@link DItem[]}
    */
   async _collectItems(
-    root: string
+    root: string,
   ): Promise<{ items: DItem[]; errors: DItem[] }> {
     const ctx = "MarkdownPod._collectItems";
     const items: DItem[] = []; // files, directories, symlinks, etc
@@ -131,7 +131,6 @@ export class MarkdownImportPod extends ImportPod<MarkdownImportPodConfig> {
     return new Promise((resolve, _reject) => {
       klaw(root)
         .pipe(excludeFilter)
-        // eslint-disable-next-line prefer-arrow-callback
         .on("data", (item: Item) => {
           const out: DItem = { ...item, entries: [] };
           let isError = false;
@@ -254,22 +253,22 @@ export class MarkdownImportPod extends ImportPod<MarkdownImportPodConfig> {
 
               await fs.copyFile(path.join(src, subItem.path), assetPathFull);
               mdLinks.push(
-                toMarkdownLink(`/${assetPathRel}`, { name: `${name}${ext}` })
+                toMarkdownLink(`/${assetPathRel}`, { name: `${name}${ext}` }),
               );
-            })
+            }),
           );
           noteProps.body = `## Imported Assets\n${mdLinks.join("\n")}`;
         }
 
         out[lvl].push(noteProps);
-      })
+      }),
     );
     return { hDict: out, assetMap };
   }
 
   hDict2Notes(
     hdict: HierarichalDict,
-    config: MarkdownImportPodConfig
+    config: MarkdownImportPodConfig,
   ): NoteProps[] {
     const noteDict: { [k: string]: NoteProps } = {};
     // TODO: currently don't handle stuff attached to root
@@ -321,14 +320,14 @@ export class MarkdownImportPod extends ImportPod<MarkdownImportPodConfig> {
     note: NoteProps;
     siblingNotes: NoteProps[];
     tree: DendronASTNode;
-    proc: ReturnType<typeof MDUtilsV5["procRemarkFull"]>;
+    proc: ReturnType<(typeof MDUtilsV5)["procRemarkFull"]>;
   }) {
     const linkPrefix = note.fname.substring(0, note.fname.lastIndexOf(".") + 1);
     const lines = note.body.split("\n");
 
     const links: WikiLinkNoteV4[] = selectAll(
       DendronASTTypes.WIKI_LINK,
-      tree
+      tree,
     ) as WikiLinkNoteV4[];
 
     links.forEach((link) => {
@@ -337,7 +336,7 @@ export class MarkdownImportPod extends ImportPod<MarkdownImportPodConfig> {
       const newValue = linkPrefix.concat(linkValue);
       link.value =
         siblingNotes.filter(
-          (note) => note.fname.toLowerCase() === newValue.toLowerCase()
+          (note) => note.fname.toLowerCase() === newValue.toLowerCase(),
         ).length > 0
           ? newValue
           : linkValue;
@@ -372,7 +371,7 @@ export class MarkdownImportPod extends ImportPod<MarkdownImportPodConfig> {
     note: NoteProps;
     tree: DendronASTNode;
     assetMap: Map<string, string>;
-    proc: ReturnType<typeof MDUtilsV5["procRemarkFull"]>;
+    proc: ReturnType<(typeof MDUtilsV5)["procRemarkFull"]>;
   }) {
     const assetReferences = [
       ...selectAll(DendronASTTypes.IMAGE, tree),
@@ -394,7 +393,7 @@ export class MarkdownImportPod extends ImportPod<MarkdownImportPodConfig> {
           const prefix = _.replace(
             note.fname.substring(0, note.fname.lastIndexOf(".")),
             /[\\|/.]/g,
-            ""
+            "",
           );
           const value = assetMap.get(prefix.concat(key));
           // @ts-ignore
@@ -412,7 +411,7 @@ export class MarkdownImportPod extends ImportPod<MarkdownImportPodConfig> {
             line.slice(end.column - 1, undefined),
           ].join("");
         }
-      })
+      }),
     );
 
     note.body = lines.join("\n");
@@ -452,7 +451,7 @@ export class MarkdownImportPod extends ImportPod<MarkdownImportPodConfig> {
   }
 
   async plant(
-    opts: MarkdownImportPodPlantOpts
+    opts: MarkdownImportPodPlantOpts,
   ): Promise<MarkdownImportPodResp> {
     const ctx = "MarkdownPod";
     const { wsRoot, engine, src, vault, config } = opts;
@@ -511,7 +510,7 @@ export class MarkdownImportPod extends ImportPod<MarkdownImportPodConfig> {
             this.handleFrontmatter({ note, frontmatterMapping });
           }
           return note;
-        })
+        }),
     );
     await engine.bulkWriteNotes({ notes: notesClean, skipMetadata: true });
     this.L.info({
@@ -554,7 +553,7 @@ export class MarkdownPublishPod extends PublishPod<MarkdownPublishPodConfig> {
       note,
       engine,
       config,
-      engine.vaults
+      engine.vaults,
     );
 
     const rawConfig = DConfig.readConfigSync(engine.wsRoot);
@@ -581,7 +580,7 @@ export class MarkdownPublishPod extends PublishPod<MarkdownPublishPodConfig> {
     });
     if (wikiLinkToURL && !_.isUndefined(dendronConfig)) {
       remark = remark.use(
-        RemarkUtils.convertWikiLinkToNoteUrl(note, [], engine, dendronConfig)
+        RemarkUtils.convertWikiLinkToNoteUrl(note, [], engine, dendronConfig),
       );
     } else {
       remark = remark.use(RemarkUtils.convertLinksFromDotNotation(note, []));
@@ -626,7 +625,7 @@ export class MarkdownExportPod extends ExportPod {
         this.L.info({ ctx, fpath, msg: "pre:write" });
         await fs.ensureDir(path.dirname(fpath));
         return fs.writeFile(fpath, body);
-      })
+      }),
     );
 
     // Export Assets
@@ -635,17 +634,17 @@ export class MarkdownExportPod extends ExportPod {
         const destPath = path.join(
           dest.fsPath,
           VaultUtils.getRelPath(vault),
-          FOLDERS.ASSETS
+          FOLDERS.ASSETS,
         );
         const srcPath = path.join(
           wsRoot,
           VaultUtils.getRelPath(vault),
-          FOLDERS.ASSETS
+          FOLDERS.ASSETS,
         );
         if (fs.pathExistsSync(srcPath)) {
           await fs.copy(srcPath, destPath);
         }
-      })
+      }),
     );
     return { notes };
   }

@@ -25,7 +25,7 @@ export class CalendarView implements vscode.WebviewViewProvider {
   constructor(extension: IDendronExtension) {
     this._extension = extension;
     this._extension.context.subscriptions.push(
-      vscode.window.onDidChangeActiveTextEditor(this.onOpenTextDocument, this)
+      vscode.window.onDidChangeActiveTextEditor(this.onOpenTextDocument, this),
     );
   }
 
@@ -36,7 +36,7 @@ export class CalendarView implements vscode.WebviewViewProvider {
   public async resolveWebviewView(
     webviewView: vscode.WebviewView,
     _context: vscode.WebviewViewResolveContext<unknown>,
-    _token: vscode.CancellationToken
+    _token: vscode.CancellationToken,
   ) {
     this._view = webviewView;
     await WebViewUtils.prepareTreeView({
@@ -46,7 +46,7 @@ export class CalendarView implements vscode.WebviewViewProvider {
     });
     webviewView.webview.onDidReceiveMessage(
       this.onDidReceiveMessageHandler,
-      this
+      this,
     );
   }
   async onDidReceiveMessageHandler(msg: CalendarViewMessage) {
@@ -59,7 +59,6 @@ export class CalendarView implements vscode.WebviewViewProvider {
           data: msg.data,
         });
         const { id, fname } = msg.data;
-        // eslint-disable-next-line no-cond-assign
         if (id) {
           const note = (await this._extension.getEngine().getNoteMeta(id)).data;
           if (note) {

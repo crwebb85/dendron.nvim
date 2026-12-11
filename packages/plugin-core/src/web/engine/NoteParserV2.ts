@@ -66,7 +66,7 @@ export class NoteParserV2 {
    */
   async parseFiles(
     allPaths: string[],
-    vault: DVault
+    vault: DVault,
   ): Promise<{ noteDicts: NoteDicts; errors: IDendronError[] }> {
     const fileMetaDict: FileMetaDict = getFileMeta(allPaths);
     const maxLvl = _.max(_.keys(fileMetaDict).map((e) => _.toInteger(e))) || 2;
@@ -148,7 +148,7 @@ export class NoteParserV2 {
                 new DuplicateNoteError({
                   noteA: duplicate,
                   noteB: parsedNote,
-                })
+                }),
               );
             }
             // Update in-memory note dict
@@ -199,7 +199,7 @@ export class NoteParserV2 {
                     new DuplicateNoteError({
                       noteA: duplicate,
                       noteB: note,
-                    })
+                    }),
                   );
                 }
 
@@ -218,8 +218,6 @@ export class NoteParserV2 {
         });
       lvl += 1;
 
-      // TODO: Fix
-      // eslint-disable-next-line no-await-in-loop
       await Promise.all(anotherOp);
     }
     return {

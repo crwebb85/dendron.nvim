@@ -1,5 +1,3 @@
-/* eslint-disable no-console */
-
 const path = require("path");
 const cli = require("next/dist/cli/next-build");
 
@@ -15,7 +13,7 @@ async function globalSetup() {
     console.log("skipping build as SKIP_BUILD is set");
   } else {
     console.log(
-      "Building application. To skip build, run `npm run test:skipbuild`"
+      "Building application. To skip build, run `npm run test:skipbuild`",
     );
     await cli.nextBuild([path.join(__dirname, "..")]);
   }

@@ -1,4 +1,3 @@
-/* eslint-disable react/require-default-props */
 import uniqueId from "lodash/uniqueId";
 import React, { useMemo } from "react";
 

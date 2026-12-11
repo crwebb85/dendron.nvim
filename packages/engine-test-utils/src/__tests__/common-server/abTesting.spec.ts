@@ -10,7 +10,6 @@ function estimateABTestOutcomes<Out>(test: ABTest<Out>): Map<Out, number> {
   const foundCount = new DefaultMap<Out, number>(() => 0);
 
   let i = 0;
-  // eslint-disable-next-line no-plusplus
   for (; i < LOOP; i++) {
     const group = test.getUserGroup(genUUID());
     foundCount.set(group, foundCount.get(group) + 1);
@@ -18,7 +17,7 @@ function estimateABTestOutcomes<Out>(test: ABTest<Out>): Map<Out, number> {
 
   const sum = _.sum([...foundCount.values()]);
   return new Map(
-    [...foundCount.entries()].map(([group, count]) => [group, count / sum])
+    [...foundCount.entries()].map(([group, count]) => [group, count / sum]),
   );
 }
 
@@ -26,7 +25,7 @@ function estimateABTestOutcomes<Out>(test: ABTest<Out>): Map<Out, number> {
 export function checkFloatEquals(
   left: number,
   right: number,
-  accept: number = FLOAT_SAME
+  accept: number = FLOAT_SAME,
 ) {
   return Math.abs(left - right) < accept;
 }
@@ -67,7 +66,7 @@ describe("GIVEN ABTest", () => {
             name: "right",
             weight: 1,
           },
-        ])
+        ]),
       );
 
       expect(checkFloatEquals(estimates.get("left")!, 0.5)).toBeTruthy();
@@ -87,7 +86,7 @@ describe("GIVEN ABTest", () => {
             name: "right",
             weight: 1,
           },
-        ])
+        ]),
       );
 
       expect(checkFloatEquals(estimates.get("left")!, 0.75)).toBeTruthy();
@@ -111,7 +110,7 @@ describe("GIVEN ABTest", () => {
             name: "right",
             weight: 1,
           },
-        ])
+        ]),
       );
 
       expect(checkFloatEquals(estimates.get("left")!, 0.333)).toBeTruthy();

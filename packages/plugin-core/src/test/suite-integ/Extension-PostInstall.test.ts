@@ -6,7 +6,6 @@ import sinon, { SinonSpy, SinonStub } from "sinon";
 import { ExtensionContext } from "vscode";
 import { GLOBAL_STATE } from "../../constants";
 import { KeybindingUtils } from "../../KeybindingUtils";
-import { AnalyticsUtils } from "../../utils/analytics";
 import { VSCodeUtils } from "../../vsCodeUtils";
 import { expect } from "../testUtilsv2";
 import { describeMultiWS } from "../testUtilsV3";
@@ -18,7 +17,6 @@ import { describeMultiWS } from "../testUtilsV3";
 
 suite("GIVEN Dendron plugin activation", function () {
   let setInitialInstallSpy: sinon.SinonSpy;
-  let showTelemetryNoticeSpy: sinon.SinonSpy;
   let mockHomeDirStub: sinon.SinonStub;
 
   function stubDendronWhenNotFirstInstall() {
@@ -29,16 +27,15 @@ suite("GIVEN Dendron plugin activation", function () {
     ctx.globalState.update(GLOBAL_STATE.VERSION, undefined);
     MetadataService.instance().setMeta(
       "welcomeClickedTime",
-      Time.now().toMillis()
+      Time.now().toMillis(),
     );
   }
 
   function setupSpies() {
     setInitialInstallSpy = sinon.spy(
       MetadataService.instance(),
-      "setInitialInstall"
+      "setInitialInstall",
     );
-    showTelemetryNoticeSpy = sinon.spy(AnalyticsUtils, "showTelemetryNotice");
   }
 
   async function afterHook() {
@@ -62,11 +59,7 @@ suite("GIVEN Dendron plugin activation", function () {
         test("THEN set initial install not called", () => {
           expect(setInitialInstallSpy.called).toBeFalsy();
         });
-
-        test("THEN do not show telemetry notice", () => {
-          expect(showTelemetryNoticeSpy.called).toBeFalsy();
-        });
-      }
+      },
     );
     describeMultiWS(
       "AND WHEN firstInstall not set for old user",
@@ -85,15 +78,11 @@ suite("GIVEN Dendron plugin activation", function () {
         test("THEN set initial install called", () => {
           expect(
             setInitialInstallSpy.calledWith(
-              Time.DateTime.fromISO("2021-06-22").toSeconds()
-            )
+              Time.DateTime.fromISO("2021-06-22").toSeconds(),
+            ),
           ).toBeTruthy();
         });
-
-        test("THEN do not show telemetry notice", () => {
-          expect(showTelemetryNoticeSpy.called).toBeFalsy();
-        });
-      }
+      },
     );
   });
 
@@ -117,13 +106,10 @@ suite("GIVEN Dendron plugin activation", function () {
 
         test("THEN global version set", () => {
           expect(MetadataService.instance().getGlobalVersion()).toNotEqual(
-            undefined
+            undefined,
           );
         });
-        test("THEN show telemetry notice", () => {
-          expect(showTelemetryNoticeSpy.called).toBeTruthy();
-        });
-      }
+      },
     );
   });
 
@@ -152,10 +138,10 @@ suite("GIVEN Dendron plugin activation", function () {
         // but stil want to set this in the fresh globalStorage of the new vscode instance
         test("THEN global version set", () => {
           expect(MetadataService.instance().getGlobalVersion()).toNotEqual(
-            undefined
+            undefined,
           );
         });
-      }
+      },
     );
   });
 });
@@ -179,7 +165,7 @@ suite("GIVEN keybindings conflict", function () {
         installStatusStub = sinon
           .stub(
             KeybindingUtils,
-            "getInstallStatusForKnownConflictingExtensions"
+            "getInstallStatusForKnownConflictingExtensions",
           )
           .returns([{ id: "dummyExt", installed: true }]);
       });
@@ -195,7 +181,7 @@ suite("GIVEN keybindings conflict", function () {
       test("THEN maybePromptKeybindingConflict is called", async () => {
         expect(promptSpy.called).toBeTruthy();
       });
-    }
+    },
   );
 
   describeMultiWS(
@@ -210,7 +196,7 @@ suite("GIVEN keybindings conflict", function () {
         installStatusStub = sinon
           .stub(
             KeybindingUtils,
-            "getInstallStatusForKnownConflictingExtensions"
+            "getInstallStatusForKnownConflictingExtensions",
           )
           .returns([{ id: "dummyExt", installed: true }]);
       });
@@ -226,6 +212,6 @@ suite("GIVEN keybindings conflict", function () {
       test("THEN maybePromptKeybindingConflict is not called", async () => {
         expect(promptSpy.called).toBeFalsy();
       });
-    }
+    },
   );
 });

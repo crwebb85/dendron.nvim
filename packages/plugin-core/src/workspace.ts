@@ -7,7 +7,6 @@ import {
   DWorkspaceV2,
   ERROR_STATUS,
   getStage,
-  VSCodeEvents,
   WorkspaceSettings,
   WorkspaceType,
   BacklinkPanelSortOrder,
@@ -20,7 +19,6 @@ import {
   WorkspaceUtils,
 } from "@dendronhq/engine-server";
 import { PodUtils } from "@dendronhq/pods-core";
-import * as Sentry from "@sentry/node";
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
@@ -57,7 +55,6 @@ import { ISchemaSyncService } from "./services/SchemaSyncServiceInterface";
 import { ALL_FEATURE_SHOWCASES } from "./showcase/AllFeatureShowcases";
 import { DisplayLocation } from "./showcase/IFeatureShowcaseMessage";
 import { DisposableStore } from "./utils";
-import { AnalyticsUtils, sentryReportingCallback } from "./utils/analytics";
 import { VersionProvider } from "./versionProvider";
 import { CalendarView } from "./views/CalendarView";
 import { GraphPanel } from "./views/GraphPanel";
@@ -179,7 +176,7 @@ export class DendronExtension implements IDendronExtension {
    * Global Workspace configuration
    */
   static configuration(
-    section?: string | undefined
+    section?: string | undefined,
   ): vscode.WorkspaceConfiguration {
     // the reason this is static is so we can stub it for tests
     return vscode.workspace.getConfiguration(section);
@@ -193,7 +190,7 @@ export class DendronExtension implements IDendronExtension {
       const { wsRoot } = this.getDWorkspace();
       this._traitRegistrar = new NoteTraitManager(
         wsRoot,
-        new CommandRegistrar(this)
+        new CommandRegistrar(this),
       );
       this.context.subscriptions.push(this._traitRegistrar);
     }
@@ -228,7 +225,7 @@ export class DendronExtension implements IDendronExtension {
     }
     // asExternalUri forwards the port when working remotely
     const externalUri = await vscode.env.asExternalUri(
-      vscode.Uri.parse(APIUtils.getLocalEndpoint(port))
+      vscode.Uri.parse(APIUtils.getLocalEndpoint(port)),
     );
     const uri = externalUri.toString();
     return uri;
@@ -283,7 +280,7 @@ export class DendronExtension implements IDendronExtension {
       const workspaceFolders = DendronExtension.workspaceFolders();
       if (workspaceFolders) {
         return !_.isEmpty(
-          await WorkspaceUtils.findWSRootsInWorkspaceFolders(workspaceFolders)
+          await WorkspaceUtils.findWSRootsInWorkspaceFolders(workspaceFolders),
         );
       }
 
@@ -315,7 +312,6 @@ export class DendronExtension implements IDendronExtension {
         err instanceof DendronError
           ? err
           : new DendronError({ message: ctx, payload: err });
-      Sentry.captureException(error);
       Logger.error({ ctx, msg: "Failed to check WS active", error });
       return false;
     }
@@ -343,18 +339,17 @@ export class DendronExtension implements IDendronExtension {
   }
 
   static async resetConfig(globalState: vscode.Memento) {
-    // eslint-disable-next-line  no-return-await
     return await Promise.all(
       _.keys(GLOBAL_STATE).map((k) => {
         const _key = GLOBAL_STATE[k as keyof typeof GLOBAL_STATE];
         return globalState.update(_key, undefined);
-      })
+      }),
     );
   }
 
   static async getOrCreate(
     context: vscode.ExtensionContext,
-    opts?: { skipSetup?: boolean }
+    opts?: { skipSetup?: boolean },
   ): Promise<DendronExtension> {
     if (!_DendronWorkspace) {
       _DendronWorkspace = new DendronExtension(context, opts);
@@ -370,7 +365,7 @@ export class DendronExtension implements IDendronExtension {
 
   constructor(
     context: vscode.ExtensionContext,
-    opts?: { skipSetup?: boolean }
+    opts?: { skipSetup?: boolean },
   ) {
     opts = _.defaults(opts, { skipSetup: false });
     this.context = context;
@@ -388,7 +383,7 @@ export class DendronExtension implements IDendronExtension {
     this.schemaLookupProviderFactory = new SchemaLookupProviderFactory(this);
     this.noteRefCommentController = vscode.comments.createCommentController(
       "noteRefs",
-      "Show note refs"
+      "Show note refs",
     );
 
     const ctx = "DendronExtension";
@@ -419,7 +414,7 @@ export class DendronExtension implements IDendronExtension {
    * @deprecated Use {@link VSCodeUtils.getWorkspaceConfig} instead.
    */
   getWorkspaceConfig(
-    section?: string | undefined
+    section?: string | undefined,
   ): vscode.WorkspaceConfiguration {
     return VSCodeUtils.getWorkspaceConfig(section);
   }
@@ -434,7 +429,7 @@ export class DendronExtension implements IDendronExtension {
     const workspaceFile = DendronExtension.tryWorkspaceFile();
     if (!workspaceFile) return undefined;
     const resp = await WorkspaceUtils.getCodeWorkspaceSettings(
-      path.dirname(workspaceFile.fsPath)
+      path.dirname(workspaceFile.fsPath),
     );
     if (resp.error) {
       Logger.warn({ ctx, err: resp.error });
@@ -449,7 +444,7 @@ export class DendronExtension implements IDendronExtension {
     const workspaceFile = DendronExtension.tryWorkspaceFile();
     if (!workspaceFile) return undefined;
     const resp = WorkspaceUtils.getCodeWorkspaceSettingsSync(
-      path.dirname(workspaceFile.fsPath)
+      path.dirname(workspaceFile.fsPath),
     );
     if (resp.error) {
       Logger.warn({ ctx, err: resp.error });
@@ -480,7 +475,7 @@ export class DendronExtension implements IDendronExtension {
     const out = _.get(
       this.getDendronWorkspaceSettingsSync(),
       wsConfigKey,
-      _.get(ConfigUtils.genDefaultConfig(), dendronConfigKey)
+      _.get(ConfigUtils.genDefaultConfig(), dendronConfigKey),
     );
     // this should not happen
     if (_.isUndefined(out)) {
@@ -534,16 +529,16 @@ export class DendronExtension implements IDendronExtension {
         context.subscriptions.push(
           vscode.window.registerWebviewViewProvider(
             SampleView.viewType,
-            sampleView
-          )
+            sampleView,
+          ),
         );
 
         const calendarView = new CalendarView(this);
         context.subscriptions.push(
           vscode.window.registerWebviewViewProvider(
             CalendarView.viewType,
-            calendarView
-          )
+            calendarView,
+          ),
         );
 
         // backlinks
@@ -565,13 +560,13 @@ export class DendronExtension implements IDendronExtension {
   private setupTipOfTheDayView() {
     const featureShowcaseWebview = new TipOfTheDayWebview(
       _.filter(ALL_FEATURE_SHOWCASES, (message) =>
-        message.shouldShow(DisplayLocation.TipOfTheDayView)
-      )
+        message.shouldShow(DisplayLocation.TipOfTheDayView),
+      ),
     );
 
     return vscode.window.registerWebviewViewProvider(
       DendronTreeViewKey.TIP_OF_THE_DAY,
-      featureShowcaseWebview
+      featureShowcaseWebview,
     );
   }
 
@@ -590,78 +585,49 @@ export class DendronExtension implements IDendronExtension {
       {
         treeDataProvider: backlinksTreeDataProvider,
         showCollapseAll: true,
-      }
+      },
     );
 
-    backlinkTreeView.onDidExpandElement(() => {
-      AnalyticsUtils.track(VSCodeEvents.BacklinksPanelUsed, {
-        type: "ExpandElement",
-      });
-    });
+    backlinkTreeView.onDidExpandElement(() => {});
 
-    backlinkTreeView.onDidChangeVisibility((e) => {
-      AnalyticsUtils.track(VSCodeEvents.BacklinksPanelUsed, {
-        type: "VisibilityChanged",
-        state: e.visible ? "Visible" : "Collapsed",
-      });
-    });
+    backlinkTreeView.onDidChangeVisibility((_e) => {});
 
     this.backlinksDataProvider = backlinksTreeDataProvider;
     this.context.subscriptions.push(backlinksTreeDataProvider);
 
     vscode.commands.registerCommand(
       DENDRON_COMMANDS.BACKLINK_SORT_BY_LAST_UPDATED.key,
-      sentryReportingCallback(() => {
-        AnalyticsUtils.track(VSCodeEvents.BacklinksPanelUsed, {
-          type: "SortOrderChanged",
-          state: "SortByLastUpdated",
-        });
-
+      () => {
         backlinksTreeDataProvider.sortOrder =
           BacklinkPanelSortOrder.LastUpdated;
-      })
+      },
     );
 
     vscode.commands.registerCommand(
       DENDRON_COMMANDS.BACKLINK_SORT_BY_PATH_NAMES.key,
-      sentryReportingCallback(() => {
-        AnalyticsUtils.track(VSCodeEvents.BacklinksPanelUsed, {
-          type: "SortOrderChanged",
-          state: "SortByPathName",
-        });
-
+      () => {
         backlinksTreeDataProvider.sortOrder = BacklinkPanelSortOrder.PathNames;
-      })
+      },
     );
 
     vscode.commands.registerCommand(
       DENDRON_COMMANDS.BACKLINK_SORT_BY_LAST_UPDATED_CHECKED.key,
-      sentryReportingCallback(() => {
-        AnalyticsUtils.track(VSCodeEvents.BacklinksPanelUsed, {
-          type: "SortOrderChanged",
-          state: "SortByLastUpdated",
-        });
-
+      () => {
         backlinksTreeDataProvider.sortOrder =
           BacklinkPanelSortOrder.LastUpdated;
-      })
+      },
     );
 
     vscode.commands.registerCommand(
       DENDRON_COMMANDS.BACKLINK_SORT_BY_PATH_NAMES_CHECKED.key,
-      sentryReportingCallback(() => {
-        AnalyticsUtils.track(VSCodeEvents.BacklinksPanelUsed, {
-          type: "SortOrderChanged",
-          state: "SortByPathName",
-        });
-
+      () => {
         backlinksTreeDataProvider.sortOrder = BacklinkPanelSortOrder.PathNames;
-      })
+      },
     );
 
     vscode.commands.registerCommand(
       DENDRON_COMMANDS.BACKLINK_EXPAND_ALL.key,
-      sentryReportingCallback(async () => {
+      async () => {
         function expand(backlink: Backlink) {
           backlinkTreeView.reveal(backlink, {
             expand: true,
@@ -674,19 +640,14 @@ export class DendronExtension implements IDendronExtension {
         children?.forEach((backlink) => {
           expand(backlink);
         });
-      })
+      },
     );
 
     vscode.commands.registerCommand(
       DENDRON_COMMANDS.GOTO_BACKLINK.key,
-      (uri, options, isCandidate) => {
-        AnalyticsUtils.track(VSCodeEvents.BacklinksPanelUsed, {
-          type: "BacklinkClicked",
-          state: isCandidate === true ? "Candidate" : "Link",
-        });
-
+      (uri, options, _isCandidate) => {
         vscode.commands.executeCommand("vscode.open", uri, options);
-      }
+      },
     );
 
     return backlinkTreeView;
@@ -697,55 +658,55 @@ export class DendronExtension implements IDendronExtension {
 
     vscode.commands.registerCommand(
       DENDRON_COMMANDS.GRAPH_PANEL_INCREASE_DEPTH.key,
-      sentryReportingCallback(() => {
+      () => {
         graphPanel.increaseGraphDepth();
-      })
+      },
     );
     vscode.commands.registerCommand(
       DENDRON_COMMANDS.GRAPH_PANEL_DECREASE_DEPTH.key,
-      sentryReportingCallback(() => {
+      () => {
         graphPanel.decreaseGraphDepth();
-      })
+      },
     );
     vscode.commands.registerCommand(
       DENDRON_COMMANDS.GRAPH_PANEL_SHOW_BACKLINKS_CHECKED.key,
-      sentryReportingCallback(() => {
+      () => {
         graphPanel.showBacklinks = false;
-      })
+      },
     );
     vscode.commands.registerCommand(
       DENDRON_COMMANDS.GRAPH_PANEL_SHOW_BACKLINKS.key,
-      sentryReportingCallback(() => {
+      () => {
         graphPanel.showBacklinks = true;
-      })
+      },
     );
     vscode.commands.registerCommand(
       DENDRON_COMMANDS.GRAPH_PANEL_SHOW_OUTWARD_LINKS_CHECKED.key,
-      sentryReportingCallback(() => {
+      () => {
         graphPanel.showOutwardLinks = false;
-      })
+      },
     );
     vscode.commands.registerCommand(
       DENDRON_COMMANDS.GRAPH_PANEL_SHOW_OUTWARD_LINKS.key,
-      sentryReportingCallback(() => {
+      () => {
         graphPanel.showOutwardLinks = true;
-      })
+      },
     );
     vscode.commands.registerCommand(
       DENDRON_COMMANDS.GRAPH_PANEL_SHOW_HIERARCHY_CHECKED.key,
-      sentryReportingCallback(() => {
+      () => {
         graphPanel.showHierarchy = false;
-      })
+      },
     );
     vscode.commands.registerCommand(
       DENDRON_COMMANDS.GRAPH_PANEL_SHOW_HIERARCHY.key,
-      sentryReportingCallback(() => {
+      () => {
         graphPanel.showHierarchy = true;
-      })
+      },
     );
     return vscode.window.registerWebviewViewProvider(
       GraphPanel.viewType,
-      graphPanel
+      graphPanel,
     );
   }
 

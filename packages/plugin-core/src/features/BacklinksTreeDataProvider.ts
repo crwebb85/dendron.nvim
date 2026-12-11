@@ -7,12 +7,10 @@ import {
   EngineEventEmitter,
   NoteUtils,
   ProcFlavor,
-  VSCodeEvents,
 } from "@dendronhq/common-all";
 import { DConfig } from "@dendronhq/common-server";
 import { MetadataService } from "@dendronhq/engine-server";
 import { MDUtilsV5 } from "@dendronhq/unified";
-import * as Sentry from "@sentry/node";
 import fs from "fs";
 import _, { Dictionary } from "lodash";
 import path from "path";
@@ -32,7 +30,6 @@ import {
 import { DendronContext, DENDRON_COMMANDS, ICONS } from "../constants";
 import { ExtensionProvider } from "../ExtensionProvider";
 import { Logger } from "../logger";
-import { AnalyticsUtils } from "../utils/analytics";
 import { findReferencesById, FoundRefT, sortPaths } from "../utils/md";
 import { VSCodeUtils } from "../vsCodeUtils";
 import { WSUtilsV2 } from "../WSUtilsV2";
@@ -111,7 +108,7 @@ export default class BacklinksTreeDataProvider
 
       VSCodeUtils.setContextStringValue(
         DendronContext.BACKLINKS_SORT_ORDER,
-        sortOrder
+        sortOrder,
       );
 
       this.refreshBacklinks();
@@ -125,7 +122,6 @@ export default class BacklinksTreeDataProvider
     try {
       return element;
     } catch (error) {
-      Sentry.captureException(error);
       throw error;
     }
   }
@@ -138,7 +134,6 @@ export default class BacklinksTreeDataProvider
         return undefined;
       }
     } catch (error) {
-      Sentry.captureException(error);
       throw error;
     }
   }
@@ -157,7 +152,7 @@ export default class BacklinksTreeDataProvider
         return this.getAllBacklinkedNotes(
           activeNote.id,
           this._isLinkCandidateEnabled,
-          this._sortOrder!
+          this._sortOrder!,
         );
       } else {
         // 2nd-level children, which contains line-level references belonging to
@@ -170,11 +165,10 @@ export default class BacklinksTreeDataProvider
         return this.getAllBacklinksInNoteFromRefs(
           refs,
           activeNote.fname,
-          element
+          element,
         );
       }
     } catch (error) {
-      Sentry.captureException(error);
       throw error;
     }
   }
@@ -191,13 +185,9 @@ export default class BacklinksTreeDataProvider
   public resolveTreeItem(
     _item: TreeItem,
     element: Backlink,
-    _token: CancellationToken
+    _token: CancellationToken,
   ): ProviderResult<TreeItem> {
     // This method implies that an item was hovered over
-    AnalyticsUtils.track(VSCodeEvents.BacklinksPanelUsed, {
-      type: "ItemHoverDisplayed",
-      state: element.treeItemType,
-    });
 
     if (
       element.treeItemType === BacklinkTreeItemType.noteLevel &&
@@ -215,13 +205,13 @@ export default class BacklinksTreeDataProvider
         if (element.singleRef?.isFrontmatterTag) {
           resolve({
             tooltip: new MarkdownString(
-              this.FRONTMATTER_TAG_CONTEXT_PLACEHOLDER
+              this.FRONTMATTER_TAG_CONTEXT_PLACEHOLDER,
             ),
           });
         }
         this.getSurroundingContextForRef(
           element.singleRef!,
-          this.MAX_LINES_OF_CONTEX̣T
+          this.MAX_LINES_OF_CONTEX̣T,
         ).then((value) => {
           const tooltip = new MarkdownString();
           tooltip.appendMarkdown(value);
@@ -286,7 +276,7 @@ export default class BacklinksTreeDataProvider
   private getAllBacklinksInNoteFromRefs = (
     refs: FoundRefT[],
     fsPath: string,
-    parent: Backlink
+    parent: Backlink,
   ) => {
     return refs.map((ref) => {
       const lineNum = ref.location.range.start.line;
@@ -331,7 +321,7 @@ export default class BacklinksTreeDataProvider
   private async getAllBacklinkedNotes(
     noteId: string,
     isLinkCandidateEnabled: boolean | undefined,
-    sortOrder: BacklinkPanelSortOrder
+    sortOrder: BacklinkPanelSortOrder,
   ): Promise<Backlink[]> {
     const references = await findReferencesById({
       id: noteId,
@@ -340,7 +330,7 @@ export default class BacklinksTreeDataProvider
     const referencesByPath = _.groupBy(
       // Exclude self-references:
       _.filter(references, (ref) => ref.note?.id !== noteId),
-      ({ location }) => location.uri.fsPath
+      ({ location }) => location.uri.fsPath,
     );
 
     let pathsSorted: string[];
@@ -382,7 +372,7 @@ export default class BacklinksTreeDataProvider
 
       const backlink = Backlink.createNoteLevelBacklink(
         path.basename(pathParam, path.extname(pathParam)),
-        references
+        references,
       );
 
       const totalCount = references.length;
@@ -436,7 +426,7 @@ export default class BacklinksTreeDataProvider
   }
 
   private shallowFirstPathSort(
-    referencesByPath: Dictionary<[unknown, ...unknown[]]>
+    referencesByPath: Dictionary<[unknown, ...unknown[]]>,
   ) {
     return sortPaths(Object.keys(referencesByPath), {
       shallowFirst: true,
@@ -452,7 +442,7 @@ export default class BacklinksTreeDataProvider
    * @returns
    */
   private async getTooltipForNoteLevelTreeItem(
-    references: FoundRefT[]
+    references: FoundRefT[],
   ): Promise<MarkdownString> {
     // Shoot for around a max of 40 lines to render in the hover, otherwise,
     // it's a bit too long. Note, this doesn't take into account note reference
@@ -492,11 +482,11 @@ export default class BacklinksTreeDataProvider
         return {
           content: (await this.getSurroundingContextForRef(
             foundRef,
-            linesOfContext
+            linesOfContext,
           ))!,
           isCandidate: foundRef.isCandidate,
         };
-      })
+      }),
     );
 
     const tooltip = new MarkdownString();
@@ -510,7 +500,7 @@ export default class BacklinksTreeDataProvider
       tooltip.appendMarkdown(
         `## ${noteProps.title}
 _created: ${DateFormatUtil.formatDate(noteProps.created)}_<br>
-_updated: ${DateFormatUtil.formatDate(noteProps.updated)}_`
+_updated: ${DateFormatUtil.formatDate(noteProps.updated)}_`,
       );
       tooltip.appendMarkdown("<hr/>");
     }
@@ -538,7 +528,7 @@ _updated: ${DateFormatUtil.formatDate(noteProps.updated)}_`
 
   private async getSurroundingContextForRef(
     ref: FoundRefT,
-    linesOfContext: number
+    linesOfContext: number,
   ): Promise<string> {
     const proc = MDUtilsV5.procRemarkFull(
       {
@@ -561,12 +551,12 @@ _updated: ${DateFormatUtil.formatDate(noteProps.updated)}_`
         },
         config: DConfig.readConfigSync(
           ExtensionProvider.getDWorkspace().wsRoot,
-          true
+          true,
         ),
       },
       {
         flavor: ProcFlavor.BACKLINKS_PANEL_HOVER,
-      }
+      },
     );
 
     const note = ref.note!;

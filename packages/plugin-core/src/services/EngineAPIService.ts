@@ -10,14 +10,12 @@ import {
   DEngineInitResp,
   DHookDict,
   DVault,
-  EngagementEvents,
   EngineDeleteOpts,
   EngineEventEmitter,
   EngineInfoResp,
   EngineSchemaWriteOpts,
   EngineWriteOptsV2,
   Event,
-  extractNoteChangeEntriesByType,
   FindNoteOpts,
   GetDecorationsOpts,
   GetDecorationsResp,
@@ -42,7 +40,6 @@ import {
 } from "@dendronhq/common-all";
 import { DendronEngineClient, HistoryService } from "@dendronhq/engine-server";
 import _ from "lodash";
-import { AnalyticsUtils } from "../utils/analytics";
 import { IEngineAPIService } from "./EngineAPIServiceInterface";
 
 export class EngineAPIService
@@ -67,7 +64,7 @@ export class EngineAPIService
 
     const api = new DendronAPI({
       endpoint: APIUtils.getLocalEndpoint(
-        _.isString(port) ? parseInt(port, 10) : port
+        _.isString(port) ? parseInt(port, 10) : port,
       ),
       apiPath: "api",
     });
@@ -189,7 +186,7 @@ export class EngineAPIService
 
   writeNote(
     note: NoteProps,
-    opts?: EngineWriteOptsV2 | undefined
+    opts?: EngineWriteOptsV2 | undefined,
   ): Promise<WriteNoteResp> {
     if (!this._trustedWorkspace) {
       if (!opts) {
@@ -204,25 +201,24 @@ export class EngineAPIService
 
   writeSchema(
     schema: SchemaModuleProps,
-    opts?: EngineSchemaWriteOpts
+    opts?: EngineSchemaWriteOpts,
   ): Promise<WriteSchemaResp> {
     return this._internalEngine.writeSchema(schema, opts);
   }
   init(): Promise<DEngineInitResp> {
-    // this.setupEngineAnalyticsTracking();
     return this._internalEngine.init();
   }
 
   deleteNote(
     id: string,
-    opts?: EngineDeleteOpts | undefined
+    opts?: EngineDeleteOpts | undefined,
   ): Promise<DeleteNoteResp> {
     return this._internalEngine.deleteNote(id, opts);
   }
 
   deleteSchema(
     id: string,
-    opts?: EngineDeleteOpts | undefined
+    opts?: EngineDeleteOpts | undefined,
   ): Promise<DEngineInitResp> {
     return this._internalEngine.deleteSchema(id, opts);
   }
@@ -257,35 +253,5 @@ export class EngineAPIService
 
   getDecorations(opts: GetDecorationsOpts): Promise<GetDecorationsResp> {
     return this._internalEngine.getDecorations(opts);
-  }
-
-  /**
-   * Setup telemetry tracking on engine events to understand user engagement
-   * levels
-   */
-  // @ts-ignore
-  private setupEngineAnalyticsTracking() {
-    this._engineEventEmitter.onEngineNoteStateChanged((entries) => {
-      const createCount = extractNoteChangeEntriesByType(
-        entries,
-        "create"
-      ).length;
-
-      const updateCount = extractNoteChangeEntriesByType(
-        entries,
-        "update"
-      ).length;
-
-      const deleteCount = extractNoteChangeEntriesByType(
-        entries,
-        "delete"
-      ).length;
-
-      AnalyticsUtils.track(EngagementEvents.EngineStateChanged, {
-        created: createCount,
-        updated: updateCount,
-        deleted: deleteCount,
-      });
-    });
   }
 }

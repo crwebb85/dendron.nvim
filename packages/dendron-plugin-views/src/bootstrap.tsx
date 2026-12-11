@@ -1,5 +1,5 @@
 import React from "react";
-import ReactDOM from "react-dom";
+import { createRoot } from "react-dom/client";
 import "./index.css";
 import reportWebVitals from "./reportWebVitals";
 import DendronApp, { DendronAppProps } from "./components/DendronApp";
@@ -15,13 +15,14 @@ function renderWithDendronApp(props: DendronAppProps) {
  */
 export function renderOnDOM(
   Component: DendronComponent,
-  opts: DendronAppProps["opts"]
+  opts: DendronAppProps["opts"],
 ) {
-  ReactDOM.render(
+  const container = document.getElementById("root");
+  const root = createRoot(container);
+  root.render(
     <React.StrictMode>
       {renderWithDendronApp({ Component, opts })}
     </React.StrictMode>,
-    document.getElementById("root")
   );
 
   // If you want to start measuring performance in your app, pass a function

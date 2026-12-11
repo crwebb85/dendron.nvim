@@ -1,4 +1,3 @@
-/* eslint-disable no-await-in-loop */
 import {
   assertUnreachable,
   DendronError,
@@ -38,9 +37,9 @@ import { BaseCommand } from "../base";
  * @template R - the return type of the export() operation
  */
 export abstract class BaseExportPodCommand<
-    Config extends RunnablePodConfigV2,
-    R
-  >
+  Config extends RunnablePodConfigV2,
+  R,
+>
   extends BaseCommand<
     { config: Config; payload: NoteProps[] },
     any,
@@ -61,7 +60,7 @@ export abstract class BaseExportPodCommand<
    */
   constructor(
     hierarchySelector: HierarchySelector,
-    extension: IDendronExtension
+    extension: IDendronExtension,
   ) {
     super();
     this.hierarchySelector = hierarchySelector;
@@ -112,7 +111,7 @@ export abstract class BaseExportPodCommand<
    * @returns
    */
   async enrichInputs(
-    inputs: Config
+    inputs: Config,
   ): Promise<{ config: Config; payload: NoteProps[] } | undefined> {
     let payload: NoteProps[] | undefined;
 
@@ -231,7 +230,7 @@ export abstract class BaseExportPodCommand<
           default:
             assertUnreachable(opts.config.exportScope);
         }
-      }
+      },
     );
   }
   /**
@@ -283,7 +282,8 @@ export abstract class BaseExportPodCommand<
         .engineEventEmitter.onEngineNoteStateChanged(
           async (noteChangeEntries: NoteChangeEntry[]) => {
             const updateNoteEntries = noteChangeEntries.filter(
-              (entry) => entry.note.fname === fname && entry.status === "update"
+              (entry) =>
+                entry.note.fname === fname && entry.status === "update",
             );
             // Received event from engine about successful save
             if (updateNoteEntries.length > 0) {
@@ -291,12 +291,12 @@ export abstract class BaseExportPodCommand<
               const savedNote = updateNoteEntries[0].note;
               // Remove notes that match saved note as they contain old content
               const filteredPayload = opts.payload.filter(
-                (note) => note.fname !== savedNote.fname
+                (note) => note.fname !== savedNote.fname,
               );
               // if export scope is selection, export only the selection
               if (opts.config.exportScope === PodExportScope.Selection) {
                 const selectionPayload = await this.getPropsForSelectionScope(
-                  filteredPayload.concat(savedNote)
+                  filteredPayload.concat(savedNote),
                 );
                 if (selectionPayload) {
                   opts.payload = selectionPayload;
@@ -306,14 +306,14 @@ export abstract class BaseExportPodCommand<
                 await this.executeExportNotes(opts);
               }
             }
-          }
+          },
         );
       await editor.document.save();
       // Dispose of listener after 3 sec (if not already disposed) in case engine events never arrive
       setTimeout(() => {
         if (this._onEngineNoteStateChangedDisposable) {
           vscode.window.showErrorMessage(
-            `Unable to run export. Please save file and try again.`
+            `Unable to run export. Please save file and try again.`,
           );
         }
         this.dispose();
@@ -332,7 +332,7 @@ export abstract class BaseExportPodCommand<
       config: Config;
       payload: NoteProps[];
     },
-    progress?: IProgress<IProgressStep>
+    progress?: IProgress<IProgressStep>,
   ): Promise<string | void> {
     const pod = this.createPod(opts.config);
     const result = await pod.exportNotes(opts.payload, progress);
@@ -348,7 +348,7 @@ export abstract class BaseExportPodCommand<
     const fsPath = VSCodeUtils.getActiveTextEditor()?.document.uri.fsPath;
     if (!fsPath) {
       vscode.window.showErrorMessage(
-        "you must have a note open to execute this command"
+        "you must have a note open to execute this command",
       );
       return;
     }
@@ -389,13 +389,6 @@ export abstract class BaseExportPodCommand<
     return engine.findNotes({ excludeStub: true, vault });
   }
 
-  addAnalyticsPayload(opts: { config: Config; payload: NoteProps[] }) {
-    if (_.isUndefined(opts)) return;
-    return {
-      exportScope: opts.config.exportScope,
-    };
-  }
-
   async getPropsForSelectionScope(payload?: NoteProps[]) {
     const noteProps = payload || (await this.getPropsForNoteScope());
     if (!noteProps) {
@@ -407,7 +400,7 @@ export abstract class BaseExportPodCommand<
     const selectedText = document ? document.getText(range).trim() : "";
     if (!selectedText) {
       vscode.window.showWarningMessage(
-        "Please select the text in note to export"
+        "Please select the text in note to export",
       );
       return;
     }

@@ -1,4 +1,3 @@
-/* eslint-disable react/no-danger */
 import React from "react";
 import { createLogger } from "../utils/logger";
 
@@ -20,7 +19,6 @@ export const useMermaid = ({
       logger.info("mermaid initialized");
       mermaid.init();
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [noteRenderedBody]);
 };
 

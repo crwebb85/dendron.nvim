@@ -10,7 +10,7 @@ import {
 } from "@dendronhq/common-all";
 import { vault2Path } from "@dendronhq/common-server";
 import * as fs from "fs";
-import * as _ from "lodash";
+import _ from "lodash";
 import path from "path";
 import * as vscode from "vscode";
 import { Uri } from "vscode";
@@ -48,7 +48,7 @@ export class HierarchyLevel {
     this.idx = idx;
     // https://regex101.com/r/kmOBbq/1
     this.noteMatchRegex = new RegExp(
-      "^" + this.hierarchyTokens.slice(0, this.idx).join(".") + "\\..*"
+      "^" + this.hierarchyTokens.slice(0, this.idx).join(".") + "\\..*",
     );
     this.label =
       [...tokens.slice(0, idx), "*", ...tokens.slice(idx + 1)].join(".") +
@@ -118,10 +118,10 @@ export type SchemaCandidate = {
 
 function isDescendentOf(
   descendentCandidate: SchemaCandidate,
-  ancestorCandidate: SchemaCandidate
+  ancestorCandidate: SchemaCandidate,
 ) {
   const isChild = descendentCandidate.note.fname.startsWith(
-    ancestorCandidate.note.fname + "."
+    ancestorCandidate.note.fname + ".",
   );
   return isChild;
 }
@@ -136,7 +136,7 @@ function getUriFromSchema(schema: SchemaModuleProps) {
     wsRoot: ExtensionProvider.getDWorkspace().wsRoot,
   });
   const uri = Uri.file(
-    SchemaUtils.getPath({ root: vaultPath, fname: schema.fname })
+    SchemaUtils.getPath({ root: vaultPath, fname: schema.fname }),
   );
   return uri;
 }
@@ -147,7 +147,7 @@ function getSchemaUri(vault: DVault, schemaName: string) {
     wsRoot: ExtensionProvider.getDWorkspace().wsRoot,
   });
   const uri = Uri.file(
-    SchemaUtils.getPath({ root: vaultPath, fname: schemaName })
+    SchemaUtils.getPath({ root: vaultPath, fname: schemaName }),
   );
   return uri;
 }
@@ -179,13 +179,12 @@ type PatternsFromCandidateRes = {
 export class UserQueries {
   static async promptUserForSchemaFileName(
     hierarchyLevel: HierarchyLevel,
-    vault: DVault
+    vault: DVault,
   ): Promise<string | undefined> {
     let alreadyExists = false;
     let schemaName: string | undefined;
 
     do {
-      // eslint-disable-next-line no-await-in-loop
       schemaName = await VSCodeUtils.showInputBox({
         value: hierarchyLevel.getDefaultSchemaName(),
       });
@@ -198,7 +197,7 @@ export class UserQueries {
       alreadyExists = fs.existsSync(getSchemaUri(vault, schemaName).fsPath);
       if (alreadyExists) {
         vscode.window.showInformationMessage(
-          `Schema with name '${schemaName}' already exists. Please choose a different name.`
+          `Schema with name '${schemaName}' already exists. Please choose a different name.`,
         );
       }
     } while (alreadyExists);
@@ -207,7 +206,7 @@ export class UserQueries {
   }
 
   static async promptUserToSelectHierarchyLevel(
-    currDocFsPath: string
+    currDocFsPath: string,
   ): Promise<HierarchyLevelRes> {
     const hierarchy = new Hierarchy(path.basename(currDocFsPath, ".md"));
 
@@ -215,7 +214,7 @@ export class UserQueries {
       // We require some depth to the hierarchy to be able to choose a variance
       // pattern within in it. More info within Hierarchy object.
       await vscode.window.showErrorMessage(
-        `Pick a note with note depth greater than 1.`
+        `Pick a note with note depth greater than 1.`,
       );
 
       return { stopReason: StopReason.NOTE_DID_NOT_HAVE_REQUIRED_DEPTH };
@@ -229,7 +228,7 @@ export class UserQueries {
       const msgGoToSchema = "Go to schema";
       const action = await vscode.window.showErrorMessage(
         `Schema with top level id: '${hierarchy.topId()}' already exists.`,
-        msgGoToSchema
+        msgGoToSchema,
       );
       if (action === msgGoToSchema) {
         const schema = await PluginSchemaUtils.getSchema(hierarchy.topId());
@@ -254,7 +253,7 @@ export class UserQueries {
   }
 
   static promptUserToPickPatternsFromCandidates(
-    labeledCandidates: SchemaCandidate[]
+    labeledCandidates: SchemaCandidate[],
   ): Promise<PatternsFromCandidateRes> {
     let hasResolved = false;
     return new Promise((resolve) => {
@@ -275,13 +274,13 @@ export class UserQueries {
         if (this.hasUnselected(prevSelected, currSelected)) {
           quickPick.selectedItems = this.determineAfterUnselect(
             prevSelected,
-            currSelected
+            currSelected,
           );
         } else if (this.hasSelected(prevSelected, currSelected)) {
           quickPick.selectedItems = this.determineAfterSelect(
             prevSelected,
             currSelected,
-            labeledCandidates
+            labeledCandidates,
           );
         }
 
@@ -297,7 +296,7 @@ export class UserQueries {
       quickPick.onDidAccept(() => {
         if (quickPick.selectedItems.length === 0) {
           vscode.window.showErrorMessage(
-            `Must select at least one pattern for schema creation.`
+            `Must select at least one pattern for schema creation.`,
           );
 
           resolve({ stopReason: StopReason.UNSELECTED_ALL_PATTERNS });
@@ -315,7 +314,7 @@ export class UserQueries {
   static determineAfterSelect(
     prevSelected: readonly SchemaCandidate[],
     currSelected: readonly SchemaCandidate[],
-    all: SchemaCandidate[]
+    all: SchemaCandidate[],
   ) {
     // When something is selected we want to make sure its hierarchical parents are selected
     // as well, since it makes no sense to have 'h1.h2.h3' selected without having
@@ -323,13 +322,13 @@ export class UserQueries {
     const justChecked = this.findCheckedItem(prevSelected, currSelected);
 
     const ancestorsToCheck = all.filter((ancestorCandidate) =>
-      isDescendentOf(justChecked, ancestorCandidate)
+      isDescendentOf(justChecked, ancestorCandidate),
     );
 
     // Create a map to avoid double counting ancestors
     const selectedMap = createCandidatesMapByFname(currSelected);
     ancestorsToCheck.forEach((ancestor) =>
-      selectedMap.set(ancestor.note.fname, ancestor)
+      selectedMap.set(ancestor.note.fname, ancestor),
     );
 
     return Array.from(selectedMap.values());
@@ -337,28 +336,28 @@ export class UserQueries {
 
   static determineAfterUnselect(
     prevSelected: readonly SchemaCandidate[],
-    currSelected: readonly SchemaCandidate[]
+    currSelected: readonly SchemaCandidate[],
   ) {
     // When something is unselected we want to unselect all hierarchical
     // children of that note.
     const justUnchecked = this.findUncheckedItem(prevSelected, currSelected);
 
     const withoutUncheckedChildren = currSelected.filter(
-      (item) => !isDescendentOf(item, justUnchecked)
+      (item) => !isDescendentOf(item, justUnchecked),
     );
     return withoutUncheckedChildren;
   }
 
   static hasSelected(
     prevSelected: readonly SchemaCandidate[],
-    currSelected: readonly SchemaCandidate[]
+    currSelected: readonly SchemaCandidate[],
   ) {
     return prevSelected.length < currSelected.length;
   }
 
   static hasUnselected(
     prevSelected: readonly SchemaCandidate[],
-    currSelected: readonly SchemaCandidate[]
+    currSelected: readonly SchemaCandidate[],
   ) {
     return prevSelected.length > currSelected.length;
   }
@@ -366,7 +365,7 @@ export class UserQueries {
   /** Finds the item from previously selected that is not selected anymore. */
   static findUncheckedItem(
     prevSelected: readonly SchemaCandidate[],
-    currSelected: readonly SchemaCandidate[]
+    currSelected: readonly SchemaCandidate[],
   ) {
     const map = createCandidatesMapByFname(currSelected);
 
@@ -374,7 +373,7 @@ export class UserQueries {
     // is when all the items are unchecked at the same time. At such case we don't need to
     // worry about unchecking things anyway, hence we can just grab the first unchecked.
     const uncheckedItem = prevSelected.filter(
-      (item) => !map.has(item.note.fname)
+      (item) => !map.has(item.note.fname),
     )[0];
 
     return uncheckedItem;
@@ -383,7 +382,7 @@ export class UserQueries {
   /** Finds newly selected item.*/
   static findCheckedItem(
     prevSelected: readonly SchemaCandidate[],
-    currSelected: readonly SchemaCandidate[]
+    currSelected: readonly SchemaCandidate[],
   ) {
     const map = createCandidatesMapByFname(prevSelected);
     // The only time there will be more than checked one item in a single event
@@ -406,7 +405,7 @@ export class SchemaCreator {
     const tokenizedMatrix: SchemaToken[][] = candidates.map((cand) =>
       hierarchyLevel.tokenize(cand.note.fname).map((value) => {
         return { pattern: value };
-      })
+      }),
     );
 
     const topLevel: SchemaInMaking = {
@@ -453,9 +452,8 @@ export class CreateSchemaFromHierarchyCommand extends BasicCommand<
     const vault = PluginVaultUtils.getVaultByNotePath({
       fsPath: currDocumentFSPath,
     });
-    const hierLvlOpts = await UserQueries.promptUserToSelectHierarchyLevel(
-      currDocumentFSPath
-    );
+    const hierLvlOpts =
+      await UserQueries.promptUserToSelectHierarchyLevel(currDocumentFSPath);
     if (hierLvlOpts.hierarchyLevel === undefined) {
       // User must have cancelled the command or the note was deemed not valid for
       // schema from hierarchy creation.
@@ -463,7 +461,7 @@ export class CreateSchemaFromHierarchyCommand extends BasicCommand<
     }
 
     const candidates = await this.getHierarchyCandidates(
-      hierLvlOpts.hierarchyLevel
+      hierLvlOpts.hierarchyLevel,
     );
     const patternsOpts =
       await UserQueries.promptUserToPickPatternsFromCandidates(candidates);
@@ -473,7 +471,7 @@ export class CreateSchemaFromHierarchyCommand extends BasicCommand<
 
     const schemaName = await UserQueries.promptUserForSchemaFileName(
       hierLvlOpts.hierarchyLevel,
-      vault
+      vault,
     );
     if (schemaName === undefined || schemaName.length === 0) {
       // User must have cancelled the command, get out.
@@ -496,17 +494,17 @@ export class CreateSchemaFromHierarchyCommand extends BasicCommand<
   }
 
   private async getHierarchyCandidates(
-    hierarchyLevel: HierarchyLevel
+    hierarchyLevel: HierarchyLevel,
   ): Promise<SchemaCandidate[]> {
     const { engine } = ExtensionProvider.getDWorkspace();
     const engineNotes = await engine.findNotesMeta({ excludeStub: false });
     const noteCandidates = _.filter(engineNotes, (n) =>
-      hierarchyLevel.isCandidateNote(n.fname)
+      hierarchyLevel.isCandidateNote(n.fname),
     );
 
     const candidates: SchemaCandidate[] = this.formatSchemaCandidates(
       noteCandidates,
-      hierarchyLevel
+      hierarchyLevel,
     );
 
     return this.filterDistinctLabel(candidates);
@@ -523,7 +521,7 @@ export class CreateSchemaFromHierarchyCommand extends BasicCommand<
 
   formatSchemaCandidates(
     noteCandidates: NotePropsMeta[],
-    hierarchyLevel: HierarchyLevel
+    hierarchyLevel: HierarchyLevel,
   ): SchemaCandidate[] {
     return noteCandidates
       .map((note) => {
@@ -573,18 +571,5 @@ export class CreateSchemaFromHierarchyCommand extends BasicCommand<
 
     await VSCodeUtils.openFileInEditor(uri!);
     return { successfullyCreated: true };
-  }
-
-  addAnalyticsPayload(opts?: CommandOpts, out?: CommandOutput): any {
-    if (out && out.successfullyCreated) {
-      return { successfullyCreated: true };
-    } else if (opts && opts.stopReason) {
-      return {
-        stopReason: opts.stopReason,
-        successfullyCreated: false,
-      };
-    } else {
-      return { successfullyCreated: false };
-    }
   }
 }

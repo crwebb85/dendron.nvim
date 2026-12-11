@@ -1,7 +1,7 @@
-const { env } = require('./env/server')
+const { env } = require("./env/server");
 
 // throws if validation fails
-require('./utils/validation')
+require("./utils/validation");
 
 const { NEXT_PUBLIC_ASSET_PREFIX, BUILD_DIR, DATA_DIR, PUBLIC_DIR } = env;
 const isProd = process.env.NODE_ENV !== "development";
@@ -18,12 +18,11 @@ const payload = {
     DATA_DIR,
     PUBLIC_DIR,
   },
-  distDir: BUILD_DIR || '.next',
+  distDir: BUILD_DIR || ".next",
   swcMinify: true,
 };
 
 if (!isProd && process.env.ANALYZE) {
-  // eslint-disable-next-line global-require
   const withBundleAnalyzer = require("@next/bundle-analyzer")({
     enabled: process.env.ANALYZE === "true",
   });

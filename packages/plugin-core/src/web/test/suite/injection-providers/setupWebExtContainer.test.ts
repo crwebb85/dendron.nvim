@@ -5,7 +5,6 @@ import { container } from "tsyringe";
 import * as vscode from "vscode";
 import { URI, Utils } from "vscode-uri";
 import { NoteLookupAutoCompleteCommand } from "../../../../commands/common/NoteLookupAutoCompleteCommand";
-import { ITelemetryClient } from "../../../../telemetry/common/ITelemetryClient";
 import { NativeTreeView } from "../../../../views/common/treeview/NativeTreeView";
 import { CopyNoteURLCmd } from "../../../commands/CopyNoteURLCmd";
 import { NoteLookupCmd } from "../../../commands/NoteLookupCmd";
@@ -29,7 +28,7 @@ async function setupEnvironment() {
   await WorkspaceHelpers.createTestYAMLConfigFile(wsRoot, config);
 
   sinon.replaceGetter(vscode.workspace, "workspaceFile", () =>
-    Utils.joinPath(wsRoot, "test.code-workspace")
+    Utils.joinPath(wsRoot, "test.code-workspace"),
   );
 }
 
@@ -83,14 +82,5 @@ suite(
         assert.fail(error as Error);
       }
     });
-
-    test("WHEN ITelemetryClient is resolved THEN valid objects are returned without exceptions", async () => {
-      try {
-        const obj = container.resolve<ITelemetryClient>("ITelemetryClient");
-        assert(!_.isUndefined(obj));
-      } catch (error) {
-        assert.fail(error as Error);
-      }
-    });
-  }
+  },
 );

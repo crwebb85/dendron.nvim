@@ -1,11 +1,10 @@
 import { DendronError, getStage, isTSError } from "@dendronhq/common-all";
-import { DLogger, getDurationMilliseconds } from "@dendronhq/common-server";
+import { DLogger } from "@dendronhq/common-server";
 import _ from "lodash";
 import { window } from "vscode";
 import { IDendronExtension } from "../dendronExtensionInterface";
 import { Logger } from "../logger";
 import { IBaseCommand } from "../types";
-import { AnalyticsUtils } from "../utils/analytics";
 
 export type CodeCommandConstructor = {
   new (extension: IDendronExtension): CodeCommandInstance;
@@ -33,21 +32,17 @@ export type SanityCheckResults = undefined | string | "cancel";
  *   - TGatherOutput: returned by {@link BaseCommand.gatherInputs}
  *   - TRunOpts: passed into {@link BaseCommand.run}
  */
-// eslint-disable-next-line no-redeclare
 export abstract class BaseCommand<
   TOpts,
   TOut = any,
   TGatherOutput = TOpts,
-  TRunOpts = TOpts
-> implements IBaseCommand<TOpts, TOut, TGatherOutput, TRunOpts>
-{
+  TRunOpts = TOpts,
+> implements IBaseCommand<TOpts, TOut, TGatherOutput, TRunOpts> {
   public L: DLogger;
 
   constructor(_name?: string) {
     this.L = Logger;
   }
-
-  addAnalyticsPayload?(opts?: TOpts, out?: TOut): any;
 
   static showInput = window.showInputBox;
 
@@ -82,7 +77,6 @@ export abstract class BaseCommand<
 
   async run(args?: Partial<TRunOpts>): Promise<TOut | undefined> {
     const ctx = `${this.key}:run`;
-    const start = process.hrtime();
     let isError = false;
     let opts: TOpts | undefined;
     let resp: TOut | undefined;
@@ -142,20 +136,6 @@ export abstract class BaseCommand<
         throw error;
       }
       return;
-    } finally {
-      const payload = this.addAnalyticsPayload
-        ? await this.addAnalyticsPayload(opts, resp)
-        : {};
-      const sanityCheckResults = sanityCheckResp
-        ? { sanityCheck: sanityCheckResp }
-        : {};
-      if (!this.skipAnalytics)
-        AnalyticsUtils.track(this.key, {
-          duration: getDurationMilliseconds(start),
-          error: isError,
-          ...payload,
-          ...sanityCheckResults,
-        });
     }
   }
 }
@@ -166,7 +146,7 @@ export abstract class BaseCommand<
 export abstract class BasicCommand<
   TOpts,
   TOut = any,
-  TRunOpts = TOpts
+  TRunOpts = TOpts,
 > extends BaseCommand<TOpts, TOut, TOpts, TRunOpts> {
   async enrichInputs(inputs: TOpts): Promise<TOpts> {
     return inputs;

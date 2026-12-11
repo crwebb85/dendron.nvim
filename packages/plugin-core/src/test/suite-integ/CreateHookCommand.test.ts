@@ -14,8 +14,7 @@ import { expect } from "../testUtilsv2";
 import { runLegacyMultiWorkspaceTest, setupBeforeAfter } from "../testUtilsV3";
 
 suite(DENDRON_COMMANDS.CREATE_HOOK.key, function () {
-  let ctx: vscode.ExtensionContext;
-  ctx = setupBeforeAfter(this);
+  const ctx: vscode.ExtensionContext = setupBeforeAfter(this);
   describe("main", () => {
     test("basic", (done) => {
       const hook = "foo";
@@ -41,15 +40,15 @@ suite(DENDRON_COMMANDS.CREATE_HOOK.key, function () {
           expect(editor.document.uri.fsPath.toLowerCase()).toEqual(
             path
               .join(
-                HookUtils.getHookScriptPath({ basename: `${hook}.js`, wsRoot })
+                HookUtils.getHookScriptPath({ basename: `${hook}.js`, wsRoot }),
               )
-              .toLowerCase()
+              .toLowerCase(),
           );
           expect(
             AssertUtils.assertInString({
               body: editor.document.getText(),
               match: ["module.export"],
-            })
+            }),
           ).toBeTruthy();
           done();
         },

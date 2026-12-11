@@ -42,7 +42,7 @@ export class EngineNoteProvider
     vscode.commands.executeCommand(
       "setContext",
       "dendron:treeviewItemLabelType",
-      labelType
+      labelType,
     );
   }
   /**
@@ -55,7 +55,7 @@ export class EngineNoteProvider
     @inject("ReducedDEngine")
     private engine: ReducedDEngine,
     @inject("EngineEventEmitter") private _engineEvents: EngineEventEmitter,
-    @inject("ITreeViewConfig") private _treeViewConfig: ITreeViewConfig
+    @inject("ITreeViewConfig") private _treeViewConfig: ITreeViewConfig,
   ) {
     this._onDidChangeTreeDataEmitter = new EventEmitter<
       string | undefined | void
@@ -103,7 +103,6 @@ export class EngineNoteProvider
     let curNode = this._tree[noteId];
 
     while (curNode.note.parent && !this._tree[curNode.note.parent]) {
-      // eslint-disable-next-line no-await-in-loop
       await this.addParentOfNoteToCache(curNode.note);
 
       curNode = this._tree[curNode.note.parent];
@@ -141,7 +140,7 @@ export class EngineNoteProvider
               }).map((metaProps) => metaProps.id);
 
               resolve(sortedChildren);
-            }
+            },
           );
           return;
         }
@@ -162,11 +161,10 @@ export class EngineNoteProvider
         this.engine.findNotesMeta({ fname: "root" }).then((values) => {
           const all = Promise.all(
             values.map(async (noteProps) => {
-              this._tree[noteProps.id] = await this.createTreeNoteFromProps(
-                noteProps
-              );
+              this._tree[noteProps.id] =
+                await this.createTreeNoteFromProps(noteProps);
               return noteProps.id;
-            })
+            }),
           );
 
           all.then((value) => {
@@ -208,7 +206,7 @@ export class EngineNoteProvider
   }
 
   private async addChildrenOfNoteToCache(
-    noteProps: NotePropsMeta
+    noteProps: NotePropsMeta,
   ): Promise<NotePropsMeta[]> {
     return Promise.all(
       noteProps.children.map(async (child) => {
@@ -219,7 +217,7 @@ export class EngineNoteProvider
         }
 
         return this._tree[child].note;
-      })
+      }),
     );
   }
 
@@ -230,7 +228,7 @@ export class EngineNoteProvider
 
     if (!this._tree[noteProps.parent]) {
       this._tree[noteProps.parent] = await this.createTreeNote(
-        noteProps.parent
+        noteProps.parent,
       );
     }
   }
@@ -293,11 +291,11 @@ export class EngineNoteProvider
         }
       },
       // If titles are identical, sort by last updated date
-      (noteProps) => noteProps.updated
+      (noteProps) => noteProps.updated,
     );
     // bubble down tags hierarchy if nav_order is not set
     const maybeTagsHierarchy = out.find(
-      (noteId) => noteId.fname === TAGS_HIERARCHY_BASE
+      (noteId) => noteId.fname === TAGS_HIERARCHY_BASE,
     );
     if (
       maybeTagsHierarchy &&

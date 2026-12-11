@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-/* eslint-disable no-console */
 
 /**
  * Make CLI executable for local development
@@ -31,7 +30,7 @@ function main() {
     "dendron-cli.js"
   );
   fileCheck(cliPath);
-  fs.chmodSync(cliPath, 0700);
+  fs.chmodSync(cliPath, "0700");
   console.log("made ", cliPath, " executable");
 }
 

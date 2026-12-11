@@ -41,7 +41,7 @@ const getCytoscapeStyle = (
   theme: string | undefined,
   customCSS: string | undefined,
   config: GraphConfig,
-  isSidePanel: boolean | undefined
+  isSidePanel: boolean | undefined,
 ) => {
   if (_.isUndefined(theme)) return "";
 
@@ -176,7 +176,7 @@ export default function Graph({
         currentTheme || "light",
         ide.graphStyles,
         config,
-        isSidePanel
+        isSidePanel,
       ) as any;
       const defaultConfig = ConfigUtils.genDefaultConfig();
 
@@ -189,7 +189,7 @@ export default function Graph({
         },
         style,
         wheelSensitivity: ConfigUtils.getWorkspace(
-          engine.config || defaultConfig
+          engine.config || defaultConfig,
         ).graph.zoomSpeed,
 
         // Zoom levels
@@ -245,7 +245,6 @@ export default function Graph({
       data: {},
       source: DMessageSource.webClient,
     } as GraphViewMessage);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -264,13 +263,11 @@ export default function Graph({
     }
 
     renderGraph();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [graphRef, elements, ide.graphStyles]);
 
   // re-render graph if graph style is changed.
   useEffect(() => {
     renderGraph();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [config.graphTheme.value, ide.showBacklinks, ide.showOutwardLinks]);
 
   useEffect(() => {
@@ -300,7 +297,6 @@ export default function Graph({
         ...vaultConfigObject,
       }));
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [engine.vaults]);
 
   const updateConfigField = (key: string, value: string | number | boolean) => {
@@ -402,7 +398,7 @@ export default function Graph({
               update={() =>
                 updateConfigField(
                   "options.show-local-graph",
-                  !config?.["options.show-local-graph"]?.value
+                  !config?.["options.show-local-graph"]?.value,
                 )
               }
             >
@@ -483,7 +479,7 @@ const toggleGraphView = (val?: boolean) => {
 
 const makePopperWithTippy = (
   node: cytoscape.SingularElementReturnValue,
-  id2tooltip: { [key: string]: any }
+  id2tooltip: { [key: string]: any },
 ) => {
   const ref = node.popperRef(); // used only for positioning
 

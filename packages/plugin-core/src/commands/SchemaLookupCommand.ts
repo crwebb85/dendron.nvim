@@ -6,9 +6,8 @@ import {
   SchemaModuleProps,
   SchemaQuickInput,
   SchemaUtils,
-  VSCodeEvents,
 } from "@dendronhq/common-all";
-import { getDurationMilliseconds, vault2Path } from "@dendronhq/common-server";
+import { vault2Path } from "@dendronhq/common-server";
 import { HistoryService } from "@dendronhq/engine-server";
 import _ from "lodash";
 import { Uri } from "vscode";
@@ -16,7 +15,6 @@ import { DendronQuickPickerV2 } from "../components/lookup/types";
 import { OldNewLocation, PickerUtilsV2 } from "../components/lookup/utils";
 import { DENDRON_COMMANDS } from "../constants";
 import { Logger } from "../logger";
-import { AnalyticsUtils } from "../utils/analytics";
 import { BaseCommand } from "./base";
 import { ExtensionProvider } from "../ExtensionProvider";
 import { ILookupControllerV3 } from "../components/lookup/LookupControllerV3Interface";
@@ -89,7 +87,6 @@ export class SchemaLookupCommand extends BaseCommand<
   }
 
   async gatherInputs(opts?: CommandRunOpts): Promise<CommandGatherOutput> {
-    const start = process.hrtime();
     const ctx = "SchemaLookupCommand:gatherInput";
     Logger.info({ ctx, opts, msg: "enter" });
     const copts: CommandRunOpts = opts || {};
@@ -102,7 +99,7 @@ export class SchemaLookupCommand extends BaseCommand<
       {
         allowNewNote: true,
         noHidePickerOnAccept: false,
-      }
+      },
     );
     const lc = this.controller;
 
@@ -115,11 +112,6 @@ export class SchemaLookupCommand extends BaseCommand<
       alwaysShow: true,
     });
 
-    const profile = getDurationMilliseconds(start);
-    AnalyticsUtils.track(VSCodeEvents.SchemaLookup_Gather, {
-      duration: profile,
-    });
-
     return {
       controller: this.controller,
       provider: this.provider,
@@ -129,10 +121,9 @@ export class SchemaLookupCommand extends BaseCommand<
   }
 
   async enrichInputs(
-    opts: CommandGatherOutput
+    opts: CommandGatherOutput,
   ): Promise<CommandOpts | undefined> {
     return new Promise((resolve) => {
-      const start = process.hrtime();
       HistoryService.instance().subscribev2("lookupProvider", {
         id: "schemaLookup",
         listener: async (event) => {
@@ -175,34 +166,24 @@ export class SchemaLookupCommand extends BaseCommand<
         quickpick: opts.quickpick,
         nonInteractive: opts.noConfirm,
       });
-      const profile = getDurationMilliseconds(start);
-      AnalyticsUtils.track(VSCodeEvents.SchemaLookup_Show, {
-        duration: profile,
-      });
     });
   }
 
   async acceptItem(
-    item: SchemaQuickInput
+    item: SchemaQuickInput,
   ): Promise<OnDidAcceptReturn | undefined> {
     let result: Promise<OnDidAcceptReturn | undefined>;
-    const start = process.hrtime();
     const isNew = PickerUtilsV2.isCreateNewNotePicked(item);
     if (isNew) {
       result = this.acceptNewSchemaItem();
     } else {
       result = this.acceptExistingSchemaItem(item);
     }
-    const profile = getDurationMilliseconds(start);
-    AnalyticsUtils.track(VSCodeEvents.SchemaLookup_Accept, {
-      duration: profile,
-      isNew,
-    });
     return result;
   }
 
   async acceptExistingSchemaItem(
-    item: SchemaQuickInput
+    item: SchemaQuickInput,
   ): Promise<OnDidAcceptReturn | undefined> {
     const { wsRoot, engine } = ExtensionProvider.getDWorkspace();
     const vpath = vault2Path({
@@ -218,7 +199,7 @@ export class SchemaLookupCommand extends BaseCommand<
       SchemaUtils.getPath({
         root: vpath,
         fname: schemaModule.data.fname,
-      })
+      }),
     );
     return { uri, node: schemaModule.data };
   }
@@ -248,15 +229,15 @@ export class SchemaLookupCommand extends BaseCommand<
       const { quickpick } = opts;
       const selected = quickpick.selectedItems.slice(
         0,
-        1
+        1,
       ) as SchemaQuickInput[];
       const out = await Promise.all(
         selected.map((item) => {
           return this.acceptItem(item);
-        })
+        }),
       );
       const outClean = out.filter(
-        (ent) => !_.isUndefined(ent)
+        (ent) => !_.isUndefined(ent),
       ) as OnDidAcceptReturn[];
       await _.reduce(
         outClean,
@@ -264,7 +245,7 @@ export class SchemaLookupCommand extends BaseCommand<
           await acc;
           return quickpick.showNote!(item.uri);
         },
-        Promise.resolve({})
+        Promise.resolve({}),
       );
     } finally {
       opts.controller.onHide();

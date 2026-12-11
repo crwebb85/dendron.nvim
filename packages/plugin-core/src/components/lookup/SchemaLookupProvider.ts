@@ -5,7 +5,6 @@ import {
   NoteUtils,
   SchemaModuleProps,
   SchemaUtils,
-  VSCodeEvents,
 } from "@dendronhq/common-all";
 import { getDurationMilliseconds } from "@dendronhq/common-server";
 import { HistoryService } from "@dendronhq/engine-server";
@@ -14,7 +13,6 @@ import { CancellationTokenSource, window } from "vscode";
 import { NoteLookupCommand } from "../../commands/NoteLookupCommand";
 import { IDendronExtension } from "../../dendronExtensionInterface";
 import { Logger } from "../../logger";
-import { AnalyticsUtils } from "../../utils/analytics";
 import { NotePickerUtils } from "../lookup/NotePickerUtils";
 import { SchemaPickerUtils } from "../lookup/SchemaPickerUtils";
 import { CREATE_NEW_SCHEMA_DETAIL } from "./constants";
@@ -37,7 +35,7 @@ export class SchemaLookupProvider implements ILookupProviderV3 {
   constructor(
     public id: string,
     opts: ILookupProviderOptsV3,
-    extension: IDendronExtension
+    extension: IDendronExtension,
   ) {
     this._extension = extension;
     this._onAcceptHooks = [];
@@ -59,7 +57,7 @@ export class SchemaLookupProvider implements ILookupProviderV3 {
       {
         leading: true,
         maxWait: 200,
-      }
+      },
     );
     quickpick.onDidChangeValue(onUpdateDebounced);
     quickpick.onDidAccept(async () => {
@@ -128,7 +126,7 @@ export class SchemaLookupProvider implements ILookupProviderV3 {
         window
           .showInformationMessage(
             "It looks like you are trying to create a multi-level [schema](https://wiki.dendron.so/notes/c5e5adde-5459-409b-b34d-a0d75cbb1052.html). This is not supported. If you are trying to create a note instead, run the `> Note Lookup` command or click on `Note Lookup`",
-            ...["Note Lookup"]
+            ...["Note Lookup"],
           )
           .then(async (selection) => {
             if (selection === "Note Lookup") {
@@ -153,8 +151,8 @@ export class SchemaLookupProvider implements ILookupProviderV3 {
       }
       const onAcceptHookResp = await Promise.all(
         this._onAcceptHooks.map((hook) =>
-          hook({ quickpick: picker, selectedItems })
-        )
+          hook({ quickpick: picker, selectedItems }),
+        ),
       );
       const errors = _.filter(onAcceptHookResp, (ent) => ent.error);
       if (!_.isEmpty(errors)) {
@@ -201,7 +199,7 @@ export class SchemaLookupProvider implements ILookupProviderV3 {
           _.values((await engine.querySchema("*")).data),
           (ent: SchemaModuleProps) => {
             return SchemaUtils.getModuleRoot(ent);
-          }
+          },
         );
         picker.items = await Promise.all(
           nodes.map(async (ent) => {
@@ -213,7 +211,7 @@ export class SchemaLookupProvider implements ILookupProviderV3 {
                 : undefined,
               vaults: ws.vaults,
             });
-          })
+          }),
         );
         return;
       }
@@ -273,10 +271,7 @@ export class SchemaLookupProvider implements ILookupProviderV3 {
         profile,
         cancelled: token?.isCancellationRequested,
       });
-      AnalyticsUtils.track(VSCodeEvents.SchemaLookup_Update, {
-        duration: profile,
-      });
-      return; // eslint-disable-line no-unsafe-finally -- probably can be just removed
+      return;
     }
   }
 

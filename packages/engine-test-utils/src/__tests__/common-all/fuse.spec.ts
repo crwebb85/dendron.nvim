@@ -14,12 +14,11 @@ type TestData = {
 };
 
 async function testDataToNotePropsByIdDict(
-  testData: TestData[]
+  testData: TestData[],
 ): Promise<NotePropsByIdDict> {
   const dict: NotePropsByIdDict = {};
 
   for (const td of testData) {
-    // eslint-disable-next-line no-await-in-loop
     const note = await NoteTestUtilsV4.createNote({
       fname: td.fname,
       vault: { fsPath: "/tmp/vault-path" },
@@ -108,9 +107,9 @@ describe("Fuse utility function tests", () => {
       `WHEN input="%s" THEN result is expected to be %s`,
       (input: string, expected: boolean) => {
         expect(FuseEngine.doesContainSpecialQueryChars(input)).toEqual(
-          expected
+          expected,
         );
-      }
+      },
     );
   });
 
@@ -122,7 +121,7 @@ describe("Fuse utility function tests", () => {
       'WHEN input="%s" THEN output is "%s"',
       (input: string, expected: string) => {
         expect(FuseEngine.formatQueryForFuse({ qs: input })).toEqual(expected);
-      }
+      },
     );
   });
 
@@ -158,7 +157,7 @@ describe("Fuse utility function tests", () => {
 
     const assertContainsFName = (
       results: Fuse.FuseResult<NoteIndexProps>[],
-      fname: string
+      fname: string,
     ) => {
       expect(results.some((res) => res.item.fname === fname)).toBeTruthy();
     };
@@ -252,7 +251,7 @@ describe("Fuse utility function tests", () => {
 
       it("WHEN item has worst match score THEN it comes last", () => {
         expect(sortResults[sortResults.length - 1].item.fname).toEqual(
-          "worst-match"
+          "worst-match",
         );
       });
     });
@@ -460,7 +459,7 @@ describe("FuseEngine tests with extracted data.", () => {
           fname: "dendron.dev.i-am-a-stub",
           updated: 1,
           stub: true,
-        })
+        }),
       );
     });
 
@@ -513,7 +512,7 @@ describe("FuseEngine tests with extracted data.", () => {
             qs,
             expectedFNames,
           });
-        }
+        },
       );
     });
 

@@ -138,6 +138,7 @@ export class ConvertLinkCommand extends BasicCommand<
       noHidePickerOnAccept: false,
     });
     return new Promise((resolve) => {
+      // eslint-disable-next-line prefer-const
       let disposable: Disposable;
 
       NoteLookupProviderUtils.subscribe({
@@ -169,7 +170,7 @@ export class ConvertLinkCommand extends BasicCommand<
       disposable = AutoCompletableRegistrar.OnAutoComplete(() => {
         if (lc.quickPick) {
           lc.quickPick.value = AutoCompleter.getAutoCompletedValue(
-            lc.quickPick
+            lc.quickPick,
           );
 
           lc.provider.onUpdatePickerItems({

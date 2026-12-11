@@ -4,7 +4,6 @@ import {
   DNodePropsQuickInputV2,
   DNodeUtils,
   DVault,
-  extractNoteChangeEntryCounts,
   NoteUtils,
   RefactoringCommandUsedPayload,
   StatisticsUtils,
@@ -29,7 +28,6 @@ import {
 } from "../components/lookup/buttons";
 import { ExtensionProvider } from "../ExtensionProvider";
 import { NoteLookupProviderSuccessResp } from "../components/lookup/LookupProviderV3Interface";
-import { ProxyMetricUtils } from "../utils/ProxyMetricUtils";
 import { LinkUtils } from "@dendronhq/unified";
 import { AutoCompleter } from "../utils/autoCompleter";
 import { AutoCompletableRegistrar } from "../utils/registers/AutoCompletableRegistrar";
@@ -103,6 +101,7 @@ export class RefactorHierarchyCommandV2 extends BasicCommand<
       noHidePickerOnAccept: false,
     });
     return new Promise((resolve) => {
+      // eslint-disable-next-line prefer-const
       let disposable: Disposable;
       NoteLookupProviderUtils.subscribe({
         id: this.key,
@@ -135,7 +134,7 @@ export class RefactorHierarchyCommandV2 extends BasicCommand<
       disposable = AutoCompletableRegistrar.OnAutoComplete(() => {
         if (lc.quickPick) {
           lc.quickPick.value = AutoCompleter.getAutoCompletedValue(
-            lc.quickPick
+            lc.quickPick,
           );
 
           lc.provider.onUpdatePickerItems({
@@ -171,7 +170,6 @@ export class RefactorHierarchyCommandV2 extends BasicCommand<
     let done = false;
     let replace: string | undefined;
     do {
-      // eslint-disable-next-line no-await-in-loop
       replace = await VSCodeUtils.showInputBox({
         title: "Enter replace text",
         prompt:
@@ -202,7 +200,7 @@ export class RefactorHierarchyCommandV2 extends BasicCommand<
       window.showInformationMessage("Refactor scoped to all notes.");
     } else {
       window.showInformationMessage(
-        `Refactor scoped to ${scope.selectedItems.length} selected note(s).`
+        `Refactor scoped to ${scope.selectedItems.length} selected note(s).`,
       );
     }
 
@@ -244,19 +242,19 @@ export class RefactorHierarchyCommandV2 extends BasicCommand<
             .concat(
               ops.map(({ oldUri, newUri }) => {
                 return `| ${path.basename(oldUri.fsPath)} |-->| ${path.basename(
-                  newUri.fsPath
+                  newUri.fsPath,
                 )} |`;
-              })
+              }),
             )
             .join("\n");
-        }
-      )
+        },
+      ),
     );
     const panel = window.createWebviewPanel(
       "refactorPreview", // Identifies the type of the webview. Used internally
       "Refactor Preview", // Title of the panel displayed to the user
       { viewColumn: ViewColumn.One, preserveFocus: true }, // Editor column to show the new webview panel in.
-      {} // Webview options. More on these later.
+      {}, // Webview options. More on these later.
     );
     panel.webview.html = md.render(content.join("\n"));
   }
@@ -271,16 +269,16 @@ export class RefactorHierarchyCommandV2 extends BasicCommand<
       .concat(
         operations.map(({ oldUri, newUri }) => {
           return `| ${path.basename(oldUri.fsPath)} |-->| ${path.basename(
-            newUri.fsPath
+            newUri.fsPath,
           )} |`;
-        })
+        }),
       )
       .join("\n");
     const panel = window.createWebviewPanel(
       "refactorPreview", // Identifies the type of the webview. Used internally
       "Refactor Preview", // Title of the panel displayed to the user
       ViewColumn.One, // Editor column to show the new webview panel in.
-      {} // Webview options. More on these later.
+      {}, // Webview options. More on these later.
     );
     panel.webview.html = md.render(content);
   }
@@ -298,7 +296,7 @@ export class RefactorHierarchyCommandV2 extends BasicCommand<
         ? await engine.findNotes({ excludeStub: false })
         : scope.selectedItems.map(
             (item) =>
-              _.omit(item, ["label", "detail", "alwaysShow"]) as DNodeProps
+              _.omit(item, ["label", "detail", "alwaysShow"]) as DNodeProps,
           );
 
     const capturedNotes: DNodeProps[] = scopedItems.filter((item) => {
@@ -352,7 +350,7 @@ export class RefactorHierarchyCommandV2 extends BasicCommand<
     if (!_.isEmpty(filesThatExist)) {
       await this.showError(filesThatExist);
       window.showErrorMessage(
-        "refactored files would overwrite existing files"
+        "refactored files would overwrite existing files",
       );
       return true;
     }
@@ -366,7 +364,7 @@ export class RefactorHierarchyCommandV2 extends BasicCommand<
     const { operations, renameCmd } = opts;
     const ctx = "RefactorHierarchy:runOperations";
     const out = await _.reduce<
-      typeof operations[0],
+      (typeof operations)[0],
       Promise<RenameNoteOutputV2a>
     >(
       operations,
@@ -389,7 +387,7 @@ export class RefactorHierarchyCommandV2 extends BasicCommand<
       },
       Promise.resolve({
         changed: [],
-      })
+      }),
     );
     return out;
   }
@@ -418,7 +416,7 @@ export class RefactorHierarchyCommandV2 extends BasicCommand<
     const { numChildren, numLinks, numChars, noteDepth, ...rest } = basicStats;
 
     const traitsAcc = capturedNotes.flatMap((note) =>
-      note.traits && note.traits.length > 0 ? note.traits : []
+      note.traits && note.traits.length > 0 ? note.traits : [],
     );
     const traitsSet = new Set(traitsAcc);
     this._proxyMetricPayload = {
@@ -483,7 +481,7 @@ export class RefactorHierarchyCommandV2 extends BasicCommand<
       async () => {
         const out = await this.runOperations({ operations, renameCmd });
         return out;
-      }
+      },
     );
     return { ...out, operations };
   }
@@ -499,49 +497,8 @@ export class RefactorHierarchyCommandV2 extends BasicCommand<
       window.showInformationMessage(
         `Dendron updated ${
           _.uniqBy(changed, (ent) => ent.note.fname).length
-        } files`
+        } files`,
       );
     }
-  }
-
-  trackProxyMetrics({
-    noteChangeEntryCounts,
-  }: {
-    noteChangeEntryCounts: {
-      createdCount: number;
-      deletedCount: number;
-      updatedCount: number;
-    };
-  }) {
-    if (this._proxyMetricPayload === undefined) {
-      return;
-    }
-
-    const { extra, ...props } = this._proxyMetricPayload;
-
-    ProxyMetricUtils.trackRefactoringProxyMetric({
-      props,
-      extra: {
-        ...extra,
-        ...noteChangeEntryCounts,
-      },
-    });
-  }
-
-  addAnalyticsPayload(_opts: CommandOpts, out: CommandOutput) {
-    const noteChangeEntryCounts =
-      out !== undefined
-        ? { ...extractNoteChangeEntryCounts(out.changed) }
-        : {
-            createdCount: 0,
-            updatedCount: 0,
-            deletedCount: 0,
-          };
-    try {
-      this.trackProxyMetrics({ noteChangeEntryCounts });
-    } catch (error) {
-      this.L.error({ error });
-    }
-    return noteChangeEntryCounts;
   }
 }

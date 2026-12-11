@@ -155,12 +155,12 @@ export class DendronEngineV3 extends EngineV3Base implements DEngine {
       noteStore: new NoteStore(
         fileStore,
         new NoteMetadataStore(),
-        URI.file(wsRoot)
+        URI.file(wsRoot),
       ),
       schemaStore: new SchemaStore(
         fileStore,
         new SchemaMetadataStore(),
-        URI.parse(wsRoot)
+        URI.parse(wsRoot),
       ),
       fileStore,
       logger: LOGGER,
@@ -173,7 +173,7 @@ export class DendronEngineV3 extends EngineV3Base implements DEngine {
    */
   async init(): Promise<DEngineInitResp> {
     const { data: config } = DConfig.readConfigAndApplyLocalOverrideSync(
-      this.wsRoot
+      this.wsRoot,
     );
     const defaultResp = {
       notes: {},
@@ -207,9 +207,8 @@ export class DendronEngineV3 extends EngineV3Base implements DEngine {
       this._schemaStore.dispose();
       this._schemaStore.bulkWriteMetadata(bulkWriteSchemaOpts);
 
-      const { data: noteDicts, error: noteErrors } = await this.initNotes(
-        schemaDict
-      );
+      const { data: noteDicts, error: noteErrors } =
+        await this.initNotes(schemaDict);
       const { notesById } = noteDicts;
       if (_.isUndefined(notesById)) {
         return {
@@ -305,7 +304,7 @@ export class DendronEngineV3 extends EngineV3Base implements DEngine {
    */
   async writeNote(
     note: NoteProps,
-    opts?: EngineWriteOptsV2
+    opts?: EngineWriteOptsV2,
   ): Promise<WriteNoteResp> {
     let changes: NoteChangeEntry[] = [];
     const ctx = "DEngine:writeNewNote";
@@ -316,7 +315,7 @@ export class DendronEngineV3 extends EngineV3Base implements DEngine {
     });
 
     const { data: config } = DConfig.readConfigAndApplyLocalOverrideSync(
-      this.wsRoot
+      this.wsRoot,
     );
     // Update links/anchors based on note body
     await EngineUtils.refreshNoteLinksAndAnchors({
@@ -333,7 +332,7 @@ export class DendronEngineV3 extends EngineV3Base implements DEngine {
       });
     } else {
       const hooks = _.filter(this.hooks.onCreate, (hook) =>
-        NoteUtils.match({ notePath: note.fname, pattern: hook.pattern })
+        NoteUtils.match({ notePath: note.fname, pattern: hook.pattern }),
       );
       const resp = await _.reduce<DHookEntry, Promise<RequireHookResp>>(
         hooks,
@@ -349,14 +348,14 @@ export class DendronEngineV3 extends EngineV3Base implements DEngine {
             wsRoot: this.wsRoot,
           });
         },
-        Promise.resolve({ note })
+        Promise.resolve({ note }),
       ).catch(
         (err) =>
           new DendronError({
             severity: ERROR_SEVERITY.MINOR,
             message: "error with hook",
             payload: stringifyError(err),
-          })
+          }),
       );
       if (resp instanceof DendronError) {
         this.logger.error({ ctx, error: stringifyError(resp) });
@@ -426,7 +425,7 @@ export class DendronEngineV3 extends EngineV3Base implements DEngine {
 
         // Move children to new note
         changes = changes.concat(
-          await this.updateChildrenWithNewParent(existingNote, note)
+          await this.updateChildrenWithNewParent(existingNote, note),
         );
 
         // Delete the existing note from metadata store. Since fname/vault are the same, no need to touch filesystem
@@ -444,7 +443,7 @@ export class DendronEngineV3 extends EngineV3Base implements DEngine {
       // this is the default behavior
       const ancestorResp = await this.findClosestAncestor(
         note.fname,
-        note.vault
+        note.vault,
       );
       if (ancestorResp.data) {
         const ancestor = ancestorResp.data;
@@ -521,27 +520,27 @@ export class DendronEngineV3 extends EngineV3Base implements DEngine {
         (link) =>
           link.to?.fname &&
           !note.links.some((linkToCompare) =>
-            DLinkUtils.isEquivalent(link, linkToCompare)
-          )
+            DLinkUtils.isEquivalent(link, linkToCompare),
+          ),
       );
       const addedLinks = note.links.filter(
         (link) =>
           link.to?.fname &&
           !existingNote.links.some((linkToCompare) =>
-            DLinkUtils.isEquivalent(link, linkToCompare)
-          )
+            DLinkUtils.isEquivalent(link, linkToCompare),
+          ),
       );
 
       const addedChanges = await Promise.all(
         addedLinks.map((link) => {
           return this.addBacklink(link);
-        })
+        }),
       );
 
       const removedChanges = await Promise.all(
         deletedLinks.map((link) => {
           return this.removeBacklink(link);
-        })
+        }),
       );
       changes = changes.concat(addedChanges.flat());
       changes = changes.concat(removedChanges.flat());
@@ -549,7 +548,7 @@ export class DendronEngineV3 extends EngineV3Base implements DEngine {
     } else {
       // If this is a new note, add backlinks if applicable to referenced notes
       const backlinkChanges = await Promise.all(
-        note.links.map((link) => this.addBacklink(link))
+        note.links.map((link) => this.addBacklink(link)),
       );
       changes = changes.concat(backlinkChanges.flat());
       changes.push({ note, status: "create" });
@@ -626,14 +625,14 @@ export class DendronEngineV3 extends EngineV3Base implements DEngine {
       oldNote.links
         .filter((link) => link.type === "backlink")
         .map((link) => link.from.id)
-        .filter(isNotUndefined)
+        .filter(isNotUndefined),
     );
 
     const linkNotesResp = await this._noteStore.bulkGet(notesReferencingOld);
 
     // update note body of all notes that have changed
     const { data: config } = DConfig.readConfigAndApplyLocalOverrideSync(
-      this.wsRoot
+      this.wsRoot,
     );
     const notesToUpdate = linkNotesResp
       .map((resp) => {
@@ -765,7 +764,7 @@ export class DendronEngineV3 extends EngineV3Base implements DEngine {
    */
   async writeSchema(
     schema: SchemaModuleProps,
-    opts?: EngineSchemaWriteOpts
+    opts?: EngineSchemaWriteOpts,
   ): Promise<WriteSchemaResp> {
     const maybeSchema = await this._schemaStore.getMetadata(schema.root.id);
 
@@ -789,7 +788,7 @@ export class DendronEngineV3 extends EngineV3Base implements DEngine {
    */
   async deleteSchema(
     id: string,
-    opts?: EngineDeleteOpts
+    opts?: EngineDeleteOpts,
   ): Promise<DeleteSchemaResp> {
     if (opts?.metaOnly) {
       await this._schemaStore.deleteMetadata(id);
@@ -827,7 +826,7 @@ export class DendronEngineV3 extends EngineV3Base implements DEngine {
       return { error: schemaIds.error };
     }
     const responses = await this._schemaStore.bulkGetMetadata(
-      schemaIds.value.map((ent) => ent.id)
+      schemaIds.value.map((ent) => ent.id),
     );
     const schemas = responses.map((resp) => resp.data).filter(isNotUndefined);
     this.logger.info({ ctx, msg: "exit" });
@@ -891,7 +890,7 @@ export class DendronEngineV3 extends EngineV3Base implements DEngine {
       return {
         error: new DendronError({
           message: `Unable to render note ${note.fname} in ${VaultUtils.getName(
-            note.vault
+            note.vault,
           )}`,
           payload: error,
         }),
@@ -927,7 +926,7 @@ export class DendronEngineV3 extends EngineV3Base implements DEngine {
         };
       }
       const { data: config } = DConfig.readConfigAndApplyLocalOverrideSync(
-        this.wsRoot
+        this.wsRoot,
       );
       const blocks = await RemarkUtils.extractBlocks({
         note,
@@ -936,7 +935,7 @@ export class DendronEngineV3 extends EngineV3Base implements DEngine {
       if (opts.filterByAnchorType) {
         _.remove(
           blocks,
-          (block) => block.anchor?.type !== opts.filterByAnchorType
+          (block) => block.anchor?.type !== opts.filterByAnchorType,
         );
       }
       return { data: blocks };
@@ -968,12 +967,12 @@ export class DendronEngineV3 extends EngineV3Base implements DEngine {
             _.toNumber(item.range.start.line),
             _.toNumber(item.range.start.character),
             _.toNumber(item.range.end.line),
-            _.toNumber(item.range.end.character)
+            _.toNumber(item.range.end.character),
           ),
         };
       });
       const { data: config } = DConfig.readConfigAndApplyLocalOverrideSync(
-        this.wsRoot
+        this.wsRoot,
       );
       const {
         allDecorations: decorations,
@@ -1019,7 +1018,7 @@ export class DendronEngineV3 extends EngineV3Base implements DEngine {
               error: new DendronCompositeError([
                 new DendronError({
                   message: `Unable to get schemas for vault ${VaultUtils.getName(
-                    vault
+                    vault,
                   )}`,
                   status: ERROR_STATUS.NO_SCHEMA_FOUND,
                   severity: ERROR_SEVERITY.MINOR,
@@ -1045,7 +1044,7 @@ export class DendronEngineV3 extends EngineV3Base implements DEngine {
               ? undefined
               : new DendronCompositeError(errors),
           };
-        })
+        }),
       );
     const errors = schemaResponses
       .flatMap((response) => response.error)
@@ -1066,7 +1065,7 @@ export class DendronEngineV3 extends EngineV3Base implements DEngine {
    * @returns NotePropsByIdDict
    */
   private async initNotes(
-    schemas: SchemaModuleDict
+    schemas: SchemaModuleDict,
   ): Promise<RespWithOptError<NoteDicts>> {
     const ctx = "DEngine:initNotes";
     this.logger.info({ ctx, msg: "enter" });
@@ -1087,7 +1086,7 @@ export class DendronEngineV3 extends EngineV3Base implements DEngine {
           errors = errors.concat([
             new DendronError({
               message: `Unable to read notes for vault ${VaultUtils.getName(
-                vault
+                vault,
               )}`,
               severity: ERROR_SEVERITY.MINOR,
               payload: maybeFiles.error,
@@ -1124,7 +1123,7 @@ export class DendronEngineV3 extends EngineV3Base implements DEngine {
           return notesById;
         }
         return {};
-      })
+      }),
     );
     const allNotes: NotePropsByIdDict = Object.assign({}, ...allNotesList);
     const notesWithLinks = _.filter(allNotes, (note) => !_.isEmpty(note.links));
@@ -1133,7 +1132,7 @@ export class DendronEngineV3 extends EngineV3Base implements DEngine {
         notesById: allNotes,
         notesByFname: notesFname,
       },
-      notesWithLinks
+      notesWithLinks,
     );
     const duration = getDurationMilliseconds(start);
     this.logger.info({ ctx, msg: `time to init notes: "${duration}" ms` });
@@ -1149,7 +1148,7 @@ export class DendronEngineV3 extends EngineV3Base implements DEngine {
   }
 
   private createRenderedCache(
-    config: DendronConfig
+    config: DendronConfig,
   ): Cache<string, CachedPreview> {
     const ctx = "createRenderedCache";
 
@@ -1216,7 +1215,7 @@ export class DendronEngineV3 extends EngineV3Base implements DEngine {
    */
   private async findClosestAncestor(
     fpath: string,
-    vault: DVault
+    vault: DVault,
   ): Promise<RespV3<NoteProps>> {
     const dirname = DNodeUtils.dirName(fpath);
     // Reached the end, must be root note
@@ -1272,7 +1271,7 @@ export class DendronEngineV3 extends EngineV3Base implements DEngine {
       (link) => {
         return link.position?.start.offset;
       },
-      "desc"
+      "desc",
     );
 
     // perform header updates as needed
@@ -1291,7 +1290,7 @@ export class DendronEngineV3 extends EngineV3Base implements DEngine {
           link.type === "ref" &&
           isNotUndefined(oldLoc.anchorHeader) &&
           this.referenceRangeParts(link.to?.anchorHeader).includes(
-            oldLoc.anchorHeader
+            oldLoc.anchorHeader,
           )
         );
       });
@@ -1365,7 +1364,7 @@ export class DendronEngineV3 extends EngineV3Base implements DEngine {
           // For example, `![[foo#start:#end]]` to `![[foo#something]]`. In this case, `something` is actually supposed to replace only one part of the range.
           // Find the part that matches the old header, and replace just that with the new one.
           let [start, end] = this.referenceRangeParts(
-            oldLink.from.anchorHeader
+            oldLink.from.anchorHeader,
           );
           if (start === oldLoc.anchorHeader) start = newLoc.anchorHeader;
           if (end === oldLoc.anchorHeader) end = newLoc.anchorHeader;
@@ -1386,7 +1385,7 @@ export class DendronEngineV3 extends EngineV3Base implements DEngine {
         note.body = newBody;
         return note;
       },
-      note
+      note,
     );
 
     if (prevNote.body === note.body && prevNote.tags === note.tags) {
@@ -1406,7 +1405,7 @@ export class DendronEngineV3 extends EngineV3Base implements DEngine {
 
   private async isCachedPreviewUpToDate(
     cachedPreview: CachedPreview,
-    note: NoteProps
+    note: NoteProps,
   ) {
     // Most of the times the preview is going to be invalidated by users making changes to
     // the note itself, hence before going through the trouble of checking whether linked
@@ -1474,13 +1473,12 @@ export class DendronEngineV3 extends EngineV3Base implements DEngine {
               vault: maybeVault,
             })
           )[0];
-        })
+        }),
     );
 
     for (const linkedNote of linkedRefNotes) {
       // Recurse into each child reference linked note.
       if (
-        // eslint-disable-next-line no-await-in-loop
         !(await this._isCachedPreviewUpToDate({
           note: linkedNote,
           visitedIds,
@@ -1503,16 +1501,16 @@ export class DendronEngineV3 extends EngineV3Base implements DEngine {
     flavor: ProcFlavor;
     dest: DendronASTDest;
   }): Promise<string> {
-    let proc: ReturnType<typeof MDUtilsV5["procRehypeFull"]>;
+    let proc: ReturnType<(typeof MDUtilsV5)["procRehypeFull"]>;
     const { data: config } = DConfig.readConfigAndApplyLocalOverrideSync(
-      this.wsRoot
+      this.wsRoot,
     );
 
     const noteCacheForRenderDict = await getParsingDependencyDicts(
       note,
       this,
       config,
-      this.vaults
+      this.vaults,
     );
 
     if (dest === DendronASTDest.HTML) {
@@ -1526,7 +1524,7 @@ export class DendronEngineV3 extends EngineV3Base implements DEngine {
           vaults: this.vaults,
           wsRoot: this.wsRoot,
         },
-        { flavor }
+        { flavor },
       );
     } else {
       proc = MDUtilsV5.procRemarkFull(
@@ -1540,7 +1538,7 @@ export class DendronEngineV3 extends EngineV3Base implements DEngine {
           vaults: this.vaults,
           wsRoot: this.wsRoot,
         },
-        { flavor }
+        { flavor },
       );
     }
     const payload = await proc.process(NoteUtils.serialize(note));
@@ -1551,7 +1549,7 @@ export class DendronEngineV3 extends EngineV3Base implements DEngine {
   private updateNotesWithLinkCandidates(
     noteDicts: NoteDicts,
     maxNoteLength: number,
-    config: DendronConfig
+    config: DendronConfig,
   ) {
     return _.map(noteDicts.notesById, (noteFrom: NoteProps) => {
       try {

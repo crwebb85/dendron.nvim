@@ -1,5 +1,4 @@
 import {
-  ConfigEvents,
   DEngineClient,
   DVault,
   ERROR_SEVERITY,
@@ -9,7 +8,6 @@ import {
   NoteUtils,
   SchemaUtils,
   VaultUtils,
-  WorkspaceEvents,
   DuplicateNoteError,
   errorsList,
 } from "@dendronhq/common-all";
@@ -28,7 +26,6 @@ import { DENDRON_COMMANDS } from "../constants";
 import { ExtensionProvider } from "../ExtensionProvider";
 import { Logger } from "../logger";
 import { IEngineAPIService } from "../services/EngineAPIServiceInterface";
-import { AnalyticsUtils } from "../utils/analytics";
 import { MessageSeverity, VSCodeUtils } from "../vsCodeUtils";
 import { BasicCommand } from "./base";
 
@@ -38,17 +35,6 @@ enum AutoFixAction {
 }
 
 export const FIX_CONFIG_SELF_CONTAINED = "Fix configuration";
-
-function categorizeActions(actions: (AutoFixAction | undefined)[]) {
-  return {
-    [AutoFixAction.CREATE_ROOT_NOTE]: actions.filter(
-      (item) => item === AutoFixAction.CREATE_ROOT_NOTE
-    ).length,
-    [AutoFixAction.CREATE_ROOT_SCHEMA]: actions.filter(
-      (item) => item === AutoFixAction.CREATE_ROOT_SCHEMA
-    ).length,
-  };
-}
 
 type ReloadIndexCommandOpts = {
   silent?: boolean;
@@ -64,7 +50,7 @@ export class ReloadIndexCommand extends BasicCommand<
   /** Create the root schema if it is missing. */
   private async createRootSchemaIfMissing(
     wsRoot: string,
-    vault: DVault
+    vault: DVault,
   ): Promise<undefined | AutoFixAction> {
     const ctx = "ReloadIndex.createRootSchemaIfMissing";
     const vaultDir = vault2Path({ wsRoot, vault });
@@ -96,7 +82,7 @@ export class ReloadIndexCommand extends BasicCommand<
   /** Creates the root note if it is missing. */
   private async createRootNoteIfMissing(
     wsRoot: string,
-    vault: DVault
+    vault: DVault,
   ): Promise<undefined | AutoFixAction> {
     const ctx = "ReloadIndex.createRootNoteIfMissing";
     const vaultDir = vault2Path({ wsRoot, vault });
@@ -133,7 +119,7 @@ export class ReloadIndexCommand extends BasicCommand<
     const doctor = new DoctorService();
     const vaultsToFix = await doctor.findMisconfiguredSelfContainedVaults(
       wsRoot,
-      vaults
+      vaults,
     );
 
     const fixConfig = FIX_CONFIG_SELF_CONTAINED;
@@ -148,21 +134,18 @@ export class ReloadIndexCommand extends BasicCommand<
       let detail: string | undefined;
       if (vaultsToFix.length === 1) {
         message = `Vault "${VaultUtils.getName(
-          vaultsToFix[0]
+          vaultsToFix[0],
         )}" needs to be marked as a self contained vault in your configuration file.`;
       } else {
         message = `${vaultsToFix.length} vaults need to be marked as self contained vaults in your configuration file`;
       }
-      AnalyticsUtils.track(ConfigEvents.MissingSelfContainedVaultsMessageShow, {
-        vaultsToFix: vaultsToFix.length,
-      });
       const pick = await window.showWarningMessage(
         message,
         {
           detail,
         },
         fixConfig,
-        "Ignore for now"
+        "Ignore for now",
       );
       Logger.info({
         ctx,
@@ -170,9 +153,6 @@ export class ReloadIndexCommand extends BasicCommand<
         pick,
       });
       if (pick === fixConfig) {
-        AnalyticsUtils.trackForNextRun(
-          ConfigEvents.MissingSelfContainedVaultsMessageAccept
-        );
         await doctor.executeDoctorActions({
           action: DoctorActionsEnum.FIX_SELF_CONTAINED_VAULT_CONFIG,
           engine,
@@ -193,7 +173,7 @@ export class ReloadIndexCommand extends BasicCommand<
    * @param opts
    */
   async execute(
-    opts?: ReloadIndexCommandOpts
+    opts?: ReloadIndexCommandOpts,
   ): Promise<DEngineClient | undefined> {
     const ctx = "ReloadIndex.execute";
     this.L.info({ ctx, msg: "enter" });
@@ -215,14 +195,9 @@ export class ReloadIndexCommand extends BasicCommand<
             this.createRootSchemaIfMissing(wsRoot, vault),
             this.createRootNoteIfMissing(wsRoot, vault),
           ];
-        })
+        }),
       );
       if (autoFixActions.filter(isNotUndefined).length > 0) {
-        AnalyticsUtils.track(WorkspaceEvents.AutoFix, {
-          ...categorizeActions(autoFixActions),
-          nonFatalInitError:
-            initError && initError.severity === ERROR_SEVERITY.MINOR,
-        });
       }
 
       const start = process.hrtime();
@@ -241,9 +216,6 @@ export class ReloadIndexCommand extends BasicCommand<
         errors.forEach((error) => {
           if (DuplicateNoteError.isDuplicateNoteError(error) && error.code) {
             VSCodeUtils.showMessage(MessageSeverity.WARN, error.message, {});
-            AnalyticsUtils.track(WorkspaceEvents.DuplicateNoteFound, {
-              source: this.key,
-            });
             this.L.info({ ctx, error, msg: "Duplicate note IDs found" });
           } else {
             // Warn about any errors not handled above
@@ -272,7 +244,7 @@ export class ReloadIndexCommand extends BasicCommand<
           title: "Reloading Index...",
           cancellable: false,
         },
-        reloadIndex
+        reloadIndex,
       );
     }
 

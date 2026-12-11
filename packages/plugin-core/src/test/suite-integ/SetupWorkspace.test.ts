@@ -28,7 +28,6 @@ import {
 import { DEFAULT_LEGACY_VAULT_NAME } from "../../constants";
 import { ExtensionProvider } from "../../ExtensionProvider";
 import { StateService } from "../../services/stateService";
-import { AnalyticsUtils } from "../../utils/analytics";
 import { StartupPrompts } from "../../utils/StartupPrompts";
 import { VSCodeUtils } from "../../vsCodeUtils";
 import { DendronExtension } from "../../workspace";
@@ -65,7 +64,7 @@ function lapsedMessageTest({
   svc.setMeta("lapsedUserMsgSendTime", lapsedUserMsgSendTime);
   svc.setMeta("dendronWorkspaceActivated", workspaceActivated);
   expect(StartupPrompts.shouldDisplayLapsedUserMsg()).toEqual(
-    shouldDisplayMessage
+    shouldDisplayMessage,
   );
   done();
 }
@@ -80,7 +79,6 @@ suite("GIVEN SetupWorkspace Command", function () {
   beforeEach(async () => {
     ctx = VSCodeUtils.getOrCreateMockContext();
     // Required for StateService Singleton Init at the moment.
-    // eslint-disable-next-line no-new
     new StateService({
       globalState: ctx.globalState,
       workspaceState: ctx.workspaceState,
@@ -113,7 +111,7 @@ suite("GIVEN SetupWorkspace Command", function () {
         const wsRoot = tmpDir().name;
 
         MetadataService.instance().setActivationContext(
-          WorkspaceActivationContext.normal
+          WorkspaceActivationContext.normal,
         );
 
         const active = await _activate(ctx);
@@ -138,14 +136,14 @@ suite("GIVEN SetupWorkspace Command", function () {
               action: "useVault",
               payload: ["vault"],
             },
-          })
+          }),
         );
 
         const dendronState = MetadataService.instance().getMeta();
         expect(isNotUndefined(dendronState.firstInstall)).toBeTruthy();
         expect(isNotUndefined(dendronState.firstWsInitialize)).toBeTruthy();
         expect(
-          await fs.readdir(path.join(wsRoot, DEFAULT_LEGACY_VAULT_NAME))
+          await fs.readdir(path.join(wsRoot, DEFAULT_LEGACY_VAULT_NAME)),
         ).toEqual(genEmptyWSFiles());
       });
     });
@@ -154,7 +152,7 @@ suite("GIVEN SetupWorkspace Command", function () {
       test("setup with template initializer", async () => {
         const wsRoot = tmpDir().name;
         MetadataService.instance().setActivationContext(
-          WorkspaceActivationContext.normal
+          WorkspaceActivationContext.normal,
         );
         const out = await _activate(ctx);
         // Not active yet, because there is no workspace
@@ -194,7 +192,7 @@ suite("GIVEN SetupWorkspace Command", function () {
         expect(isNotUndefined(dendronState.firstInstall)).toBeTruthy();
         expect(isNotUndefined(dendronState.firstWsInitialize)).toBeTruthy();
         expect(
-          await fs.readdir(path.join(wsRoot, DEFAULT_LEGACY_VAULT_NAME))
+          await fs.readdir(path.join(wsRoot, DEFAULT_LEGACY_VAULT_NAME)),
         ).toEqual(genEmptyWSFiles());
       });
     });
@@ -220,14 +218,14 @@ suite("GIVEN SetupWorkspace Command", function () {
           const vault = path.join(wsRoot, VaultUtils.getRelPath(vaults[0]));
 
           const settings = fs.readJSONSync(
-            path.join(wsRoot, "dendron.code-workspace")
+            path.join(wsRoot, "dendron.code-workspace"),
           );
           expect(settings).toEqual(genDefaultSettings());
           expect(fs.readdirSync(vault)).toEqual(
-            [CONSTANTS.DENDRON_CACHE_FILE].concat(genEmptyWSFiles())
+            [CONSTANTS.DENDRON_CACHE_FILE].concat(genEmptyWSFiles()),
           );
         });
-      }
+      },
     );
 
     describeSingleWS(
@@ -245,10 +243,10 @@ suite("GIVEN SetupWorkspace Command", function () {
           const { wsRoot, vaults } = ExtensionProvider.getDWorkspace();
           const vault = path.join(wsRoot, VaultUtils.getRelPath(vaults[0]));
           expect(fs.readdirSync(vault)).toEqual(
-            [CONSTANTS.DENDRON_CACHE_FILE].concat(genEmptyWSFiles())
+            [CONSTANTS.DENDRON_CACHE_FILE].concat(genEmptyWSFiles()),
           );
         });
-      }
+      },
     );
 
     describe("test conditions for displaying lapsed user message", () => {
@@ -299,32 +297,6 @@ suite("GIVEN SetupWorkspace Command", function () {
         });
       });
     });
-
-    describe("firstWeekSinceInstall", () => {
-      describe("GIVEN first week", () => {
-        test("THEN isFirstWeek is true", (done) => {
-          const svc = MetadataService.instance();
-          svc.setInitialInstall();
-
-          const actual = AnalyticsUtils.isFirstWeek();
-          expect(actual).toBeTruthy();
-          done();
-        });
-      });
-      describe("GIVEN not first week", () => {
-        test("THEN isFirstWeek is false", (done) => {
-          const svc = MetadataService.instance();
-          const ONE_WEEK = 604800;
-          const NOW = Time.now().toSeconds();
-          const TWO_WEEKS_BEFORE = NOW - 2 * ONE_WEEK;
-          svc.setMeta("firstInstall", TWO_WEEKS_BEFORE);
-
-          const actual = AnalyticsUtils.isFirstWeek();
-          expect(actual).toBeFalsy();
-          done();
-        });
-      });
-    });
   });
 
   describe("WHEN initializing a NATIVE workspace", function () {
@@ -334,7 +306,7 @@ suite("GIVEN SetupWorkspace Command", function () {
       const wsRoot = tmpDir().name;
 
       MetadataService.instance().setActivationContext(
-        WorkspaceActivationContext.normal
+        WorkspaceActivationContext.normal,
       );
 
       const out = await _activate(ctx);
@@ -354,10 +326,10 @@ suite("GIVEN SetupWorkspace Command", function () {
         selfContained: false,
       });
       expect(
-        await fs.pathExists(path.join(wsRoot, CONSTANTS.DENDRON_CONFIG_FILE))
+        await fs.pathExists(path.join(wsRoot, CONSTANTS.DENDRON_CONFIG_FILE)),
       ).toBeTruthy();
       expect(
-        await fs.pathExists(path.join(wsRoot, CONSTANTS.DENDRON_WS_NAME))
+        await fs.pathExists(path.join(wsRoot, CONSTANTS.DENDRON_WS_NAME)),
       ).toBeFalsy();
     });
   });
@@ -367,7 +339,7 @@ suite("GIVEN SetupWorkspace Command", function () {
       const wsRoot = tmpDir().name;
 
       MetadataService.instance().setActivationContext(
-        WorkspaceActivationContext.normal
+        WorkspaceActivationContext.normal,
       );
 
       const out = await _activate(ctx);
@@ -387,11 +359,11 @@ suite("GIVEN SetupWorkspace Command", function () {
         selfContained: true,
       });
       const firstFile = await fs.pathExists(
-        path.join(wsRoot, CONSTANTS.DENDRON_CONFIG_FILE)
+        path.join(wsRoot, CONSTANTS.DENDRON_CONFIG_FILE),
       );
       expect(firstFile).toBeTruthy();
       const secondFile = await fs.pathExists(
-        path.join(wsRoot, CONSTANTS.DENDRON_WS_NAME)
+        path.join(wsRoot, CONSTANTS.DENDRON_WS_NAME),
       );
       expect(secondFile).toBeTruthy();
     });

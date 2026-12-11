@@ -10,7 +10,6 @@ import { DendronASTDest, DendronASTTypes, WikiLinkNoteV4 } from "../types";
 import { MDUtilsV5 } from "../utilsv5";
 
 // Plugin that adds backlinks at the end of each page if they exist
-// eslint-disable-next-line func-names
 const plugin: Plugin = function (this: Unified.Processor) {
   const proc = this;
   function transformer(tree: Node): void {
@@ -54,7 +53,7 @@ const plugin: Plugin = function (this: Unified.Processor) {
 
     let backlinksToPublish = _.uniqBy(
       (note?.links || []).filter((ent) => ent.type === "backlink"),
-      (ent) => ent.from.fname + (ent.from.vaultName || "")
+      (ent) => ent.from.fname + (ent.from.vaultName || ""),
     );
 
     // filter out invalid backlinks
@@ -129,10 +128,10 @@ const plugin: Plugin = function (this: Unified.Processor) {
                   vaultName: mdLink.from.vaultName!,
                 },
                 children: [],
-              } as WikiLinkNoteV4)
+              } as WikiLinkNoteV4),
             );
-          })
-        ) as Content
+          }),
+        ) as Content,
       );
     }
 

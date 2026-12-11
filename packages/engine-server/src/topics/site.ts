@@ -164,7 +164,7 @@ export class SiteUtils {
     const { engine, config } = opts;
 
     const cleanPublishingConfig = DConfig.cleanPublishingConfig(
-      ConfigUtils.getPublishing(config)
+      ConfigUtils.getPublishing(config),
     );
 
     DConfig.setCleanPublishingConfig({
@@ -190,7 +190,7 @@ export class SiteUtils {
           return undefined;
         }
         return out;
-      })
+      }),
     );
 
     // synchronous pass to add notes in order
@@ -225,7 +225,7 @@ export class SiteUtils {
         (ent, acc) => {
           return _.merge(acc, ent);
         },
-        {}
+        {},
       ),
       domains,
     };
@@ -331,16 +331,13 @@ export class SiteUtils {
       // TODO: legacy behavior around stubs, will need to remove
       if (publishingConfig.writeStubs && note.stub) {
         delete note.stub;
-        // eslint-disable-next-line no-await-in-loop
         await engine.writeNote(note);
       } else {
-        // eslint-disable-next-line no-await-in-loop
         await engine.writeNote(note, { metaOnly: true });
       }
 
       // if `skipLevels` is enabled, the children of the current note are descendants
       // further down
-      // eslint-disable-next-line no-await-in-loop
       let children = await HierarchyUtils.getChildren({
         skipLevels: siteFM.skipLevels || 0,
         note,
@@ -359,7 +356,7 @@ export class SiteUtils {
           note,
           config,
           engine,
-        })
+        }),
       );
       logger.debug({
         ctx: "filterByHierarchy:post-filter-children",
@@ -419,11 +416,11 @@ export class SiteUtils {
       _.get(hierarchyConfig, "root", {
         publishByDefault: true,
         customFrontmatter: [],
-      })
+      }),
     );
     const hConfig: HierarchyConfig = _.defaults(
       _.get(hierarchyConfig, domain),
-      rConfig
+      rConfig,
     );
     return hConfig;
   }
@@ -575,7 +572,7 @@ export class SiteUtils {
     } else {
       const vault = dupBehavior.payload.vault;
       const maybeDomainNotes = noteCandidates.filter((n) =>
-        VaultUtils.isEqual(n.vault, vault, engine.wsRoot)
+        VaultUtils.isEqual(n.vault, vault, engine.wsRoot),
       );
       const logger = createLogger(LOGGER_NAME);
       if (maybeDomainNotes.length < 1) {

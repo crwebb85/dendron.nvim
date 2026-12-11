@@ -56,15 +56,15 @@ const DEFAULT_LOG_CTX = "parsingSchemas";
 
 async function getSchemasFromImport(
   imports: string[] | undefined,
-  opts: { fname: string; root: DVault; wsRoot: string }
+  opts: { fname: string; root: DVault; wsRoot: string },
 ) {
   const vpath = vault2Path({ vault: opts.root, wsRoot: opts.wsRoot });
-  let schemaModulesFromImport: SchemaModuleProps[] = [];
+  const schemaModulesFromImport: SchemaModuleProps[] = [];
   await Promise.all(
     _.map(imports, async (ent) => {
       const fpath = path.join(vpath, ent + ".schema.yml");
       schemaModulesFromImport.push(await file2Schema(fpath, opts.wsRoot));
-    })
+    }),
   );
   const schemaPropsFromImport = schemaModulesFromImport.flatMap((mod) => {
     const domain = mod.fname;
@@ -127,13 +127,13 @@ const AJV_SCHEMAS = {
 export class SchemaParserV2 extends ParserBaseV2 {
   static async parseRaw(
     schemaOpts: SchemaModuleOpts,
-    opts: { root: DVault; fname: string; wsRoot: string }
+    opts: { root: DVault; fname: string; wsRoot: string },
   ): Promise<SchemaModuleProps> {
     const version = _.isArray(schemaOpts) ? 0 : 1;
     if (version > 0) {
       return SchemaParserV2.parseSchemaModuleOpts(
         schemaOpts as SchemaModuleOpts,
-        opts
+        opts,
       );
     } else {
       // TODO: legacy
@@ -166,7 +166,7 @@ export class SchemaParserV2 extends ParserBaseV2 {
       if (_.isUndefined(schema.id)) {
         throw ErrorFactory.createSchemaValidationError({
           message: `Schema id is missing from top level schema. Schema at fault: '${JSON.stringify(
-            schema
+            schema,
           )}'`,
         });
       }
@@ -201,7 +201,7 @@ export class SchemaParserV2 extends ParserBaseV2 {
   }
 
   static createFromSchemaRaw(
-    opts: SchemaOpts & { vault: DVault }
+    opts: SchemaOpts & { vault: DVault },
   ): SchemaProps {
     this.validateSchemaOptsPreCreation(opts);
 
@@ -209,7 +209,7 @@ export class SchemaParserV2 extends ParserBaseV2 {
   }
 
   static createFromSchemaOpts(
-    opts: SchemaOpts & { vault: DVault }
+    opts: SchemaOpts & { vault: DVault },
   ): SchemaProps {
     this.validateSchemaOptsPreCreation(opts);
 
@@ -217,7 +217,7 @@ export class SchemaParserV2 extends ParserBaseV2 {
   }
 
   private static validateSchemaOptsPreCreation(
-    opts: (SchemaOpts | SchemaRaw) & { vault: DVault }
+    opts: (SchemaOpts | SchemaRaw) & { vault: DVault },
   ) {
     const validator = AJVProvider.getAjv().compile(AJV_SCHEMAS.SCHEMA_OBJ);
     const isValid = validator(opts);
@@ -246,7 +246,7 @@ export class SchemaParserV2 extends ParserBaseV2 {
   private static processChildren(
     children: any[] | undefined,
     collector: SchemaProps[],
-    vault: DVault
+    vault: DVault,
   ): DNodePointer[] {
     if (!children) {
       return [];
@@ -274,7 +274,7 @@ export class SchemaParserV2 extends ParserBaseV2 {
       if (!ent.pattern) {
         throw ErrorFactory.createSchemaValidationError({
           message: `Pattern is missing in schema without id. Schema at fault='${JSON.stringify(
-            ent
+            ent,
           )}'`,
         });
       }
@@ -286,7 +286,7 @@ export class SchemaParserV2 extends ParserBaseV2 {
 
   static async parseSchemaModuleOpts(
     schemaModuleProps: SchemaModuleOpts,
-    opts: { fname: string; root: DVault; wsRoot: string }
+    opts: { fname: string; root: DVault; wsRoot: string },
   ): Promise<SchemaModuleProps> {
     const { imports, schemas, version } = schemaModuleProps;
     const { fname, root } = opts;

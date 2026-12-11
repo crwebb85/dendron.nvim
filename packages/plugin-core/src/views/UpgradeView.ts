@@ -1,6 +1,4 @@
-import { VSCodeEvents } from "@dendronhq/common-all";
 import vscode from "vscode";
-import { AnalyticsUtils } from "../utils/analytics";
 import { WebViewUtils } from "./utils";
 
 const UPGRADE_VIEW_HTML = `<!DOCTYPE html>
@@ -32,8 +30,6 @@ const UPGRADE_VIEW_HTML = `<!DOCTYPE html>
  * There are a few known issues with this view:
  * - It displays the entire changelog page, which includes the entire history
  *   and not just what was changed
- * - It's hard to collect any telemetry from the view because of VSCode/iframe
- *   security policies
  * - The displayed page doesn't function properly because VSCode disables
  *   javascript inside of it
  * - Clicking any link inside the view opens that page inside the view as well,
@@ -48,14 +44,10 @@ export function showUpgradeView() {
     "releaseNotes",
     "Release Notes",
     vscode.ViewColumn.One,
-    {}
+    {},
   );
 
   panel.webview.html = UPGRADE_VIEW_HTML;
 
-  WebViewUtils.openWebviewAndMeasureTimeOpen(panel, (duration) => {
-    AnalyticsUtils.track(VSCodeEvents.UpgradeViewClosed, {
-      timeOpen: duration,
-    });
-  });
+  WebViewUtils.openWebviewAndMeasureTimeOpen(panel, (_duration) => {});
 }

@@ -1,4 +1,3 @@
-/* eslint-disable no-throw-literal */
 // @ts-ignore
 import matter from "gray-matter";
 import _ from "lodash";
@@ -213,7 +212,7 @@ export class DNodeUtils {
     opts: {
       noStubs?: boolean;
       vault: DVault;
-    }
+    },
   ): NoteProps {
     const { vault } = opts;
     const dirname = DNodeUtils.dirName(fpath);
@@ -249,7 +248,7 @@ export class DNodeUtils {
     opts: {
       excludeStub?: boolean;
       vault: DVault;
-    }
+    },
   ): Promise<NotePropsMeta> {
     const { vault, excludeStub } = opts;
     const dirname = DNodeUtils.dirName(fpath);
@@ -659,7 +658,7 @@ export class NoteUtils {
   static updateNoteLocalConfig<K extends keyof NoteLocalConfig>(
     note: NoteProps,
     key: K,
-    config: Partial<NoteLocalConfig[K]>
+    config: Partial<NoteLocalConfig[K]>,
   ) {
     if (!note.config) {
       note.config = {};
@@ -808,7 +807,7 @@ export class NoteUtils {
     // check if we hydrate with links
     if (opts?.keepBackLinks) {
       noteRaw.links = noteHydrated.links.filter(
-        (link) => link.type === "backlink"
+        (link) => link.type === "backlink",
       );
     }
 
@@ -858,7 +857,7 @@ export class NoteUtils {
     return (
       _.isObject(props) &&
       REQUIRED_DNODEPROPS.every(
-        (key) => key in props && isNotUndefined(props[key])
+        (key) => key in props && isNotUndefined(props[key]),
       )
     );
   }
@@ -866,12 +865,12 @@ export class NoteUtils {
   static serializeExplicitProps(props: NoteProps): Partial<NoteProps> {
     // Remove all undefined values, because they cause `matter` to fail serializing them
     const cleanProps: Partial<NoteProps> = Object.fromEntries(
-      Object.entries(props).filter(([_k, v]) => isNotUndefined(v))
+      Object.entries(props).filter(([_k, v]) => isNotUndefined(v)),
     );
     if (!this.isNoteProps(cleanProps))
       throw new DendronError({
         message: `Note is missing some properties that are required. Found properties: ${JSON.stringify(
-          props
+          props,
         )}`,
       });
 
@@ -1037,7 +1036,7 @@ export class NoteUtils {
     // replace illegal strings before cleaning up hierarchy strings
     const fnameAfterReplace = fname.replace(
       /[(),'']/g,
-      replaceWith === undefined ? " " : replaceWith
+      replaceWith === undefined ? " " : replaceWith,
     );
     const hierarchies = fnameAfterReplace.split(".");
     const cleanedFname = hierarchies
@@ -1116,7 +1115,6 @@ export class NoteUtils {
     // All ancestors within the same hierarchy
     while (parts.length > 1) {
       parts = parts.slice(undefined, parts.length - 1);
-      // eslint-disable-next-line no-await-in-loop
       note = (await engine.findNotesMeta({ fname: parts.join("."), vault }))[0];
       if (note && !(nonStubOnly && note.stub)) return note;
     }
@@ -1229,7 +1227,7 @@ export class SchemaUtils {
   }
 
   static createFromSchemaOpts(
-    opts: SchemaOpts & { vault: DVault }
+    opts: SchemaOpts & { vault: DVault },
   ): SchemaProps {
     const schemaDataOpts: (keyof SchemaData)[] = [
       "namespace",
@@ -1305,7 +1303,7 @@ export class SchemaUtils {
   }
 
   static createRootModule(
-    opts: Partial<SchemaProps> & { vault: DVault }
+    opts: Partial<SchemaProps> & { vault: DVault },
   ): SchemaModuleOpts {
     const schema = SchemaUtils.createFromSchemaOpts({
       id: "root",
@@ -1325,7 +1323,7 @@ export class SchemaUtils {
   static createRootModuleProps(
     fname: string,
     vault: DVault,
-    opts?: Partial<SchemaProps>
+    opts?: Partial<SchemaProps>,
   ): SchemaModuleProps {
     const schema = SchemaUtils.createFromSchemaOpts({
       id: "root",
@@ -1371,7 +1369,7 @@ export class SchemaUtils {
   }
 
   static getModuleRoot(
-    module: SchemaModuleOpts | SchemaModuleProps
+    module: SchemaModuleOpts | SchemaModuleProps,
   ): SchemaProps {
     const maybeRoot = _.find(module.schemas, { parent: "root" });
     if (!maybeRoot) {
@@ -1399,7 +1397,7 @@ export class SchemaUtils {
    */
   static getPattern = (
     schema: SchemaProps,
-    opts?: { isNotNamespace?: boolean }
+    opts?: { isNotNamespace?: boolean },
   ) => {
     const pattern = schema?.data?.pattern || schema.id;
     const part =
@@ -1417,7 +1415,7 @@ export class SchemaUtils {
    */
   static getPatternRecursive = (
     schema: SchemaProps,
-    schemas: SchemaPropsDict
+    schemas: SchemaPropsDict,
   ): string => {
     const part = SchemaUtils.getPattern(schema);
     if (_.isNull(schema.parent)) {
@@ -1466,7 +1464,7 @@ export class SchemaUtils {
 
   static hasSimplePattern = (
     schema: SchemaProps,
-    opts?: { isNotNamespace?: boolean }
+    opts?: { isNotNamespace?: boolean },
   ): boolean => {
     const pattern: string = SchemaUtils.getPattern(schema, opts);
     return !_.isNull(pattern.match(/^[a-zA-Z0-9_-]*$/));
@@ -1483,7 +1481,7 @@ export class SchemaUtils {
   static matchDomain(
     domain: NoteProps,
     notes: NotePropsByIdDict,
-    schemas: SchemaModuleDict
+    schemas: SchemaModuleDict,
   ) {
     const match = schemas[domain.fname];
     if (!match) {
@@ -1734,7 +1732,7 @@ export class SchemaUtils {
       version,
       imports: [],
       schemas: _.values(schemas).map((ent) =>
-        SchemaUtils.serializeSchemaProps(ent)
+        SchemaUtils.serializeSchemaProps(ent),
       ),
     };
     if (imports) {

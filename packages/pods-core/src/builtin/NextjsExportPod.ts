@@ -63,7 +63,7 @@ export enum PublishTarget {
 
 export const mapObject = (
   obj: { [k: string]: any },
-  fn: (k: string, v: any) => any
+  fn: (k: string, v: any) => any,
 ) => Object.fromEntries(Object.entries(obj).map(([k, v]) => [k, fn(k, v)]));
 
 export const removeBodyFromNote = ({ body, ...note }: Record<string, any>) =>
@@ -80,7 +80,7 @@ function getSiteConfig({
   overrides?: Partial<DendronPublishingConfig>;
 }): DendronPublishingConfig {
   const publishingConfig = ConfigUtils.getPublishing(
-    config
+    config,
   ) as DendronPublishingConfig;
   return {
     ...publishingConfig,
@@ -201,7 +201,7 @@ export class NextjsExportPodUtils {
 
     if (nextPathExists) {
       const pkgJsonExists = await fs.pathExists(
-        path.join(nextPath, "package.json")
+        path.join(nextPath, "package.json"),
       );
       if (pkgJsonExists) {
         return true;
@@ -236,7 +236,7 @@ export class NextjsExportPodUtils {
   }
 
   static async loadSidebarsFile(
-    sidebarFilePath: string | false | undefined | null
+    sidebarFilePath: string | false | undefined | null,
   ): Promise<unknown> {
     if (sidebarFilePath === false) {
       return DisabledSidebar;
@@ -251,7 +251,6 @@ export class NextjsExportPodUtils {
       throw new Error(`no sidebar file found at ${sidebarFilePath}`);
     }
 
-    /* eslint-disable-next-line import/no-dynamic-require, global-require */
     return require(path.resolve(sidebarFilePath));
   }
 }
@@ -293,7 +292,7 @@ export class NextjsExportPod extends ExportPod<NextjsExportConfig> {
         vaults: engine.vaults,
         wsRoot: engine.wsRoot,
       },
-      { flavor: ProcFlavor.PUBLISHING }
+      { flavor: ProcFlavor.PUBLISHING },
     );
     const payload = await proc.process(NoteUtils.serialize(note));
     return payload.toString();
@@ -349,7 +348,6 @@ export class NextjsExportPod extends ExportPod<NextjsExportConfig> {
     await vaults.reduce(async (resp, vault) => {
       await resp;
       if (vault.visibility === "private") {
-        // eslint-disable-next-line no-console
         console.log(`skipping copy assets from private vault ${vault.fsPath}`);
         return Promise.resolve({});
       }
@@ -383,7 +381,7 @@ export class NextjsExportPod extends ExportPod<NextjsExportConfig> {
       }
       fs.copySync(
         bannerPath,
-        PublishUtils.getCustomSiteBannerPathToPublish(dest)
+        PublishUtils.getCustomSiteBannerPathToPublish(dest),
       );
     }
 
@@ -434,7 +432,7 @@ export class NextjsExportPod extends ExportPod<NextjsExportConfig> {
       fs.ensureDirSync(publishedThemeRoot);
       fs.copySync(
         customThemePath,
-        path.join(publishedThemeRoot, CONSTANTS.CUSTOM_THEME_CSS)
+        path.join(publishedThemeRoot, CONSTANTS.CUSTOM_THEME_CSS),
       );
     }
   }
@@ -512,9 +510,8 @@ export class NextjsExportPod extends ExportPod<NextjsExportConfig> {
 
     const sidebarPath =
       "sidebarPath" in siteConfig ? siteConfig.sidebarPath : undefined;
-    const sidebarConfigInput = await NextjsExportPodUtils.loadSidebarsFile(
-      sidebarPath
-    );
+    const sidebarConfigInput =
+      await NextjsExportPodUtils.loadSidebarsFile(sidebarPath);
     const sidebarConfig = parseSidebarConfig(sidebarConfigInput);
 
     // fail early, before computing `SiteUtils.filterByConfig`.
@@ -527,7 +524,7 @@ export class NextjsExportPod extends ExportPod<NextjsExportConfig> {
     this.L.info({ ctx, msg: "filtering notes..." });
     const engineConfig: DendronConfig = ConfigUtils.overridePublishingConfig(
       config,
-      siteConfig
+      siteConfig,
     );
 
     const { notes: publishedNotes, domains } = await SiteUtils.filterByConfig({
@@ -595,7 +592,7 @@ export class NextjsExportPod extends ExportPod<NextjsExportConfig> {
           this.renderMetaToJSON({ note, notesDir: notesMetaDir }),
           this.renderBodyAsMD({ note, notesDir: notesBodyDir }),
         ]);
-      })
+      }),
     );
 
     let refIds: string[] = [];
@@ -616,7 +613,7 @@ export class NextjsExportPod extends ExportPod<NextjsExportConfig> {
             noteForRef,
             engine,
             config,
-            engine.vaults
+            engine.vaults,
           );
           const proc = MDUtilsV5.procRehypeFull(
             {
@@ -630,7 +627,7 @@ export class NextjsExportPod extends ExportPod<NextjsExportConfig> {
               config,
               insideNoteRef: true,
             },
-            { flavor: ProcFlavor.PUBLISHING }
+            { flavor: ProcFlavor.PUBLISHING },
           );
 
           const out = proc.stringify(proc.runSync(prettyHAST));
@@ -640,7 +637,7 @@ export class NextjsExportPod extends ExportPod<NextjsExportConfig> {
           fs.ensureFileSync(dst);
           fs.writeFileSync(dst, out);
           return refIdString;
-        })
+        }),
       );
     }
 
@@ -664,7 +661,7 @@ export class NextjsExportPod extends ExportPod<NextjsExportConfig> {
           ...payload,
           notes: removeBodyFromNotesDict(payload.notes),
         },
-        { encoding: "utf8", spaces: 2 }
+        { encoding: "utf8", spaces: 2 },
       ),
       fs.writeJSONSync(refDstPath, refIds, {
         encoding: "utf8",

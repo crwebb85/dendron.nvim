@@ -178,7 +178,7 @@ export class FileStorage implements DStore {
     try {
       if (resp.error && resp.error.payload) {
         fullPath = JSON.parse(
-          JSON.parse(resp.error.payload)[0].payload
+          JSON.parse(resp.error.payload)[0].payload,
         ).fullPath;
       }
     } catch (parseErr) {
@@ -239,7 +239,7 @@ export class FileStorage implements DStore {
       });
     } else if (vault) {
       notes = _.values(this.notes).filter((note) =>
-        VaultUtils.isEqualV2(note.vault, vault)
+        VaultUtils.isEqualV2(note.vault, vault),
       );
     } else {
       notes = _.values(this.notes);
@@ -259,7 +259,7 @@ export class FileStorage implements DStore {
    */
   async deleteNote(
     id: string,
-    opts?: EngineDeleteOpts
+    opts?: EngineDeleteOpts,
   ): Promise<NoteChangeEntry[]> {
     const ctx = "deleteNote";
     if (id === "root") {
@@ -348,7 +348,7 @@ export class FileStorage implements DStore {
         const parentNotePrev = { ...parentNote };
         parentNote.children = _.reject(
           parentNote.children,
-          (ent) => ent === noteToDelete.id
+          (ent) => ent === noteToDelete.id,
         );
         // if parent note is not a stub, update it
         if (!parentNote.stub) {
@@ -397,7 +397,7 @@ export class FileStorage implements DStore {
 
     // Remove backlinks if applicable
     const backlinkChanges = await Promise.all(
-      noteToDelete.links.map((link) => this.removeBacklink(link))
+      noteToDelete.links.map((link) => this.removeBacklink(link)),
     );
     out = out.concat(backlinkChanges.flat());
 
@@ -411,7 +411,7 @@ export class FileStorage implements DStore {
 
   async deleteSchema(
     id: string,
-    opts?: EngineDeleteOpts
+    opts?: EngineDeleteOpts,
   ): Promise<DeleteSchemaResp> {
     const ctx = "deleteSchema";
     this.logger.info({ ctx, msg: "enter", id });
@@ -439,7 +439,7 @@ export class FileStorage implements DStore {
     const out = await Promise.all(
       (this.vaults as DVault[]).map(async (vault) => {
         return this._initSchema(vault);
-      })
+      }),
     );
     const _out = _.reduce<
       { data: SchemaModuleProps[]; errors: any[] },
@@ -451,7 +451,7 @@ export class FileStorage implements DStore {
         acc.errors = acc.errors.concat(ent.errors);
         return acc;
       },
-      { data: [], errors: [] }
+      { data: [], errors: [] },
     );
     const { data, errors } = _out;
 
@@ -465,7 +465,7 @@ export class FileStorage implements DStore {
   }
 
   async _initSchema(
-    vault: DVault
+    vault: DVault,
   ): Promise<{ data: SchemaModuleProps[]; errors: any[] }> {
     const ctx = "initSchema";
     this.logger.info({ ctx, msg: "enter" });
@@ -480,7 +480,7 @@ export class FileStorage implements DStore {
         errors: [
           new DendronError({
             message: `Unable to get schemas for vault ${VaultUtils.getName(
-              vault
+              vault,
             )}`,
             severity: ERROR_SEVERITY.MINOR,
             payload: out.error,
@@ -517,7 +517,6 @@ export class FileStorage implements DStore {
     const start = process.hrtime();
     // instantiate so we can use singleton later
     if (this.config.workspace.metadataStore === "sqlite") {
-      // eslint-disable-next-line no-new
       const store = new SQLiteMetadataStore({
         wsRoot: this.wsRoot,
         force: true,
@@ -529,11 +528,10 @@ export class FileStorage implements DStore {
         async () => {
           while (store.status === "loading") {
             this.logger.info({ ctx, msg: "downloading sql dependencies..." });
-            // eslint-disable-next-line no-await-in-loop
             await TimeUtils.sleep(1000);
           }
           return;
-        }
+        },
       );
 
       this.logger.info({
@@ -556,7 +554,7 @@ export class FileStorage implements DStore {
         } = await this._initNotes(vault);
         errors = errors.concat(initErrors);
         notesWithLinks = notesWithLinks.concat(
-          _.filter(notesById, (n) => !_.isEmpty(n.links))
+          _.filter(notesById, (n) => !_.isEmpty(n.links)),
         );
 
         this.logger.info({
@@ -567,7 +565,7 @@ export class FileStorage implements DStore {
         });
 
         return notesById;
-      })
+      }),
     );
     this.notes = Object.assign({}, ...out);
     this.noteFnames = NoteFnameDictUtils.createNotePropsByFnameDict(this.notes);
@@ -577,7 +575,7 @@ export class FileStorage implements DStore {
         new DendronError({
           message: "No vaults initialized!",
           severity: ERROR_SEVERITY.FATAL,
-        })
+        }),
       );
     }
 
@@ -607,7 +605,7 @@ export class FileStorage implements DStore {
 
   private _addBacklinksImpl(
     allNotes: NoteProps[],
-    notesWithLinks: NoteProps[]
+    notesWithLinks: NoteProps[],
   ) {
     const noteCache = new InMemoryNoteCache(allNotes);
 
@@ -618,7 +616,7 @@ export class FileStorage implements DStore {
           const maybeBacklink = BacklinkUtils.createFromDLink(link);
           if (maybeBacklink) {
             const notes = noteCache.getNotesByFileNameIgnoreCase(
-              link.to!.fname!
+              link.to!.fname!,
             );
 
             notes.forEach((noteTo: NoteProps) => {
@@ -648,7 +646,7 @@ export class FileStorage implements DStore {
     return _.map(this.notes, (noteFrom: NoteProps) => {
       try {
         const maxNoteLength = ConfigUtils.getWorkspace(
-          this.config
+          this.config,
         ).maxNoteLength;
         if (
           noteFrom.body.length <
@@ -695,11 +693,11 @@ export class FileStorage implements DStore {
       errors.push(
         new DendronError({
           message: `Unable to read notes for vault ${VaultUtils.getName(
-            vault
+            vault,
           )}`,
           severity: ERROR_SEVERITY.MINOR,
           payload: out.error,
-        })
+        }),
       );
     }
     const cachePath = path.join(vpath, CONSTANTS.DENDRON_CACHE_FILE);
@@ -753,7 +751,7 @@ export class FileStorage implements DStore {
             vault: note.vault,
             wsRoot: this.wsRoot,
           });
-        })
+        }),
       );
       const notesChanged: NoteChangeEntry[] = opts.notes.map((n) => {
         return { note: n, status: "create" as const };
@@ -765,7 +763,7 @@ export class FileStorage implements DStore {
     const writeResponses = await Promise.all(
       opts.notes.flatMap(async (note) => {
         return this.writeNote(note, opts.opts);
-      })
+      }),
     );
     const errors = writeResponses
       .flatMap((response) => response.error)
@@ -826,7 +824,7 @@ export class FileStorage implements DStore {
       (link) => {
         return link.position?.start.offset;
       },
-      "desc"
+      "desc",
     );
 
     // perform header updates as needed
@@ -846,7 +844,7 @@ export class FileStorage implements DStore {
           link.type === "ref" &&
           isNotUndefined(oldLoc.anchorHeader) &&
           this.referenceRangeParts(link.to?.anchorHeader).includes(
-            oldLoc.anchorHeader
+            oldLoc.anchorHeader,
           )
         );
       });
@@ -920,7 +918,7 @@ export class FileStorage implements DStore {
           // For example, `![[foo#start:#end]]` to `![[foo#something]]`. In this case, `something` is actually supposed to replace only one part of the range.
           // Find the part that matches the old header, and replace just that with the new one.
           let [start, end] = this.referenceRangeParts(
-            oldLink.from.anchorHeader
+            oldLink.from.anchorHeader,
           );
           if (start === oldLoc.anchorHeader) start = newLoc.anchorHeader;
           if (end === oldLoc.anchorHeader) end = newLoc.anchorHeader;
@@ -941,7 +939,7 @@ export class FileStorage implements DStore {
         _n.body = newBody;
         return _n;
       },
-      _n
+      _n,
     );
 
     // replace note body if needed
@@ -1020,7 +1018,7 @@ export class FileStorage implements DStore {
           if (link.from.id) return this.notes[link.from.id];
           else return undefined;
         })
-        .filter(isNotUndefined)
+        .filter(isNotUndefined),
     );
 
     this.logger.info({
@@ -1044,7 +1042,7 @@ export class FileStorage implements DStore {
             oldNote.tags = out.note.tags;
           }
           return out?.note;
-        })
+        }),
       )
     ).filter(isNotUndefined);
 
@@ -1289,7 +1287,7 @@ export class FileStorage implements DStore {
 
   async writeNote(
     note: NoteProps,
-    opts?: EngineWriteOptsV2
+    opts?: EngineWriteOptsV2,
   ): Promise<WriteNoteResp> {
     const ctx = `FileStore:writeNote:${note.fname}`;
     let changedEntries: NoteChangeEntry[] = [];
@@ -1330,7 +1328,7 @@ export class FileStorage implements DStore {
       });
     } else {
       const hooks = _.filter(this.engine.hooks.onCreate, (hook) =>
-        NoteUtils.match({ notePath: note.fname, pattern: hook.pattern })
+        NoteUtils.match({ notePath: note.fname, pattern: hook.pattern }),
       );
       const resp = await _.reduce<DHookEntry, Promise<RequireHookResp>>(
         hooks,
@@ -1346,14 +1344,14 @@ export class FileStorage implements DStore {
             wsRoot: this.wsRoot,
           });
         },
-        Promise.resolve({ note })
+        Promise.resolve({ note }),
       ).catch(
         (err) =>
           new DendronError({
             severity: ERROR_SEVERITY.MINOR,
             message: "error with hook",
             payload: stringifyError(err),
-          })
+          }),
       );
       if (resp instanceof DendronError) {
         this.logger.error({ ctx, error: stringifyError(resp) });
@@ -1410,9 +1408,9 @@ export class FileStorage implements DStore {
         .concat(
           changedEntries
             .filter((entry) => entry.status !== "delete")
-            .map((entry) => entry.note)
+            .map((entry) => entry.note),
         )
-        .map((ent) => this.updateNote(ent))
+        .map((ent) => this.updateNote(ent)),
     );
 
     if (maybeNote && maybeNote.id === note.id) {
@@ -1425,27 +1423,27 @@ export class FileStorage implements DStore {
         (link) =>
           link.to?.fname &&
           !note.links.some((linkToCompare) =>
-            DLinkUtils.isEquivalent(link, linkToCompare)
-          )
+            DLinkUtils.isEquivalent(link, linkToCompare),
+          ),
       );
       const addedLinks = note.links.filter(
         (link) =>
           link.to?.fname &&
           !maybeNote.links.some((linkToCompare) =>
-            DLinkUtils.isEquivalent(link, linkToCompare)
-          )
+            DLinkUtils.isEquivalent(link, linkToCompare),
+          ),
       );
 
       const addedChanges = await Promise.all(
         addedLinks.map((link) => {
           return this.addBacklink(link);
-        })
+        }),
       );
 
       const removedChanges = await Promise.all(
         deletedLinks.map((link) => {
           return this.removeBacklink(link);
-        })
+        }),
       );
       changedEntries = changedEntries.concat(addedChanges.flat());
       changedEntries = changedEntries.concat(removedChanges.flat());
@@ -1453,7 +1451,7 @@ export class FileStorage implements DStore {
     } else {
       // If this is a new note, add backlinks if applicable to referenced notes
       const backlinkChanges = await Promise.all(
-        note.links.map((link) => this.addBacklink(link))
+        note.links.map((link) => this.addBacklink(link)),
       );
       changedEntries = changedEntries.concat(backlinkChanges.flat());
       changedEntries.push({ note, status: "create" });
@@ -1469,7 +1467,7 @@ export class FileStorage implements DStore {
 
   async writeSchema(
     schemaModule: SchemaModuleProps,
-    opts?: EngineSchemaWriteOpts
+    opts?: EngineSchemaWriteOpts,
   ): Promise<WriteSchemaResp> {
     this.schemas[schemaModule.root.id] = schemaModule;
     if (opts?.metaOnly) {
@@ -1514,7 +1512,7 @@ export class FileStorage implements DStore {
             note,
             status: "update",
           };
-        })
+        }),
       );
     }
     return [];
@@ -1556,7 +1554,7 @@ export class FileStorage implements DStore {
             note,
             status: "update",
           };
-        })
+        }),
       );
     }
     return [];

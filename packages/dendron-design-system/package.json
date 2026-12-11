@@ -20,8 +20,7 @@
     "analyze": "size-limit --why",
     "storybook": "start-storybook -s ./public -p 6006",
     "build-storybook": "build-storybook -s ./public",
-    "deploy-storybook": "npm run build && npm run build-storybook",
-    "format": "echo nop"
+    "deploy-storybook": "npm run build && npm run build-storybook"
   },
   "peerDependencies": {
     "react": ">=16"

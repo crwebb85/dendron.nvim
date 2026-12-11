@@ -21,7 +21,7 @@ export * from "./engineUtils";
  */
 export function normalizev2(
   text: string,
-  slugger: ReturnType<typeof getSlugger>
+  slugger: ReturnType<typeof getSlugger>,
 ) {
   const u = _.trim(text, " #");
   if (u === "*") {
@@ -132,10 +132,10 @@ export function parseFileLink(ref: string): DNoteRefLink {
             /#?/.source +
             `(?<anchorStart>${wikiFileName})` +
             // anchor stop
-            `(:#(?<anchorEnd>${wikiFileName}))?`
+            `(:#(?<anchorEnd>${wikiFileName}))?`,
         ).source
       })?`,
-    "i"
+    "i",
   );
   const groups = reLink.exec(ref)?.groups;
   const clean: DNoteRefData = {
@@ -201,8 +201,8 @@ export const removeCache = (vpath: string) => {
 
 /**
  @deprecated - remove after version 0.76
- * @param doc 
- * @returns 
+ * @param doc
+ * @returns
  */
 export function stripLocalOnlyTags(doc: string) {
   const re = new RegExp(/(?<raw>.+<!--LOCAL_ONLY_LINE-->)/);
@@ -235,13 +235,12 @@ export class HierarchyUtils {
 
     let acc = 0;
     while (acc !== skipLevels) {
-      // eslint-disable-next-line no-await-in-loop
       const descendants = await Promise.all(
         children
           .flatMap(
-            async (ent) => (await engine.bulkGetNotes(ent.children)).data
+            async (ent) => (await engine.bulkGetNotes(ent.children)).data,
           )
-          .filter((ent) => !_.isUndefined(ent))
+          .filter((ent) => !_.isUndefined(ent)),
       );
       children = descendants.flat();
       acc += 1;

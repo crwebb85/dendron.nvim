@@ -63,9 +63,10 @@ export class RenameNoteV2aCommand extends BaseCommand<
 
     const initialValue = path.basename(
       VSCodeUtils.getActiveTextEditor()?.document.uri.fsPath || "",
-      ".md"
+      ".md",
     );
     return new Promise((resolve) => {
+      // eslint-disable-next-line prefer-const
       let disposable: Disposable;
       NoteLookupProviderUtils.subscribe({
         id: "rename",
@@ -89,7 +90,7 @@ export class RenameNoteV2aCommand extends BaseCommand<
       disposable = AutoCompletableRegistrar.OnAutoComplete(() => {
         if (lc.quickPick) {
           lc.quickPick.value = AutoCompleter.getAutoCompletedValue(
-            lc.quickPick
+            lc.quickPick,
           );
 
           lc.provider.onUpdatePickerItems({

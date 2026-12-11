@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/exhaustive-deps */
 import {
   CalendarViewMessageType,
   ConfigUtils,
@@ -114,7 +113,7 @@ export default function DendronCalendarPanel({ ide, engine }: DendronProps) {
     });
 
     const dailyNotes = vaultNotes.filter((note) =>
-      note.fname.startsWith(`${journalDailyDomain}.${journalName}`)
+      note.fname.startsWith(`${journalDailyDomain}.${journalName}`),
     );
     const result = _.groupBy(dailyNotes, (note) => {
       return journalName ? getMaybeDatePortion(note, journalName) : undefined;
@@ -129,20 +128,19 @@ export default function DendronCalendarPanel({ ide, engine }: DendronProps) {
       if (maybeDatePortion && _.first(groupedDailyNotes[maybeDatePortion])) {
         const dailyDate = Time.DateTime.fromFormat(
           maybeDatePortion,
-          journalDateFormat
+          journalDateFormat,
         );
 
         const monthlyDate = Time.DateTime.fromFormat(
           maybeDatePortion,
-          journalMonthDateFormat
+          journalMonthDateFormat,
         );
 
-        // eslint-disable-next-line no-nested-ternary
         return dailyDate.isValid
           ? dailyDate
           : monthlyDate.isValid
-          ? monthlyDate
-          : undefined;
+            ? monthlyDate
+            : undefined;
       }
 
       return undefined;
@@ -159,7 +157,7 @@ export default function DendronCalendarPanel({ ide, engine }: DendronProps) {
           : journalMonthDateFormat;
       return format ? date.toFormat(format) : undefined;
     },
-    [activeMode, journalDateFormat]
+    [activeMode, journalDateFormat],
   );
 
   const onSelect = useCallback<
@@ -181,7 +179,7 @@ export default function DendronCalendarPanel({ ide, engine }: DendronProps) {
         source: DMessageSource.webClient,
       });
     },
-    [groupedDailyNotes, getDateKey, journalDailyDomain, journalName]
+    [groupedDailyNotes, getDateKey, journalDailyDomain, journalName],
   );
 
   const onPanelChange = useCallback<
@@ -216,7 +214,7 @@ export default function DendronCalendarPanel({ ide, engine }: DendronProps) {
               ? Math.floor(note.body.split(/\n| /).length / wordsPerDot) // TODO create test
               : 0,
             0,
-            maxDots
+            maxDots,
           );
 
           return (
@@ -259,7 +257,7 @@ export default function DendronCalendarPanel({ ide, engine }: DendronProps) {
             `${calendarPrefixCls}-date`,
             {
               [`${calendarPrefixCls}-date-today`]: isSameDate(today, date),
-            }
+            },
           )}
         >
           <div
@@ -272,7 +270,7 @@ export default function DendronCalendarPanel({ ide, engine }: DendronProps) {
         </div>
       );
     },
-    [getDateKey, groupedDailyNotes]
+    [getDateKey, groupedDailyNotes],
   );
 
   return (

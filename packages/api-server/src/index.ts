@@ -17,14 +17,14 @@ type LaunchOpts = {
 };
 
 export type ServerClose = ReturnType<
-  typeof express["application"]["listen"]
+  (typeof express)["application"]["listen"]
 >["close"];
 export type Server = {
   close: ServerClose;
 };
 
 function launchv2(
-  opts?: {} & LaunchOpts
+  opts?: {} & LaunchOpts,
 ): Promise<{ port: number; server: Server; serverSockets: Set<Socket> }> {
   const ctx = "launch";
 
@@ -33,7 +33,6 @@ function launchv2(
   configureLogger({ logPath: LOG_DST });
 
   return new Promise((resolve) => {
-    // eslint-disable-next-line global-require
     const appModule = require("./Server").appModule;
     const app = appModule({
       logPath: LOG_DST,

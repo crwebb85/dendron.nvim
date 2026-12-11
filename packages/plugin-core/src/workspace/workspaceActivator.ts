@@ -1,6 +1,5 @@
 import "reflect-metadata";
 import { SubProcessExitType } from "@dendronhq/api-server";
-import * as Sentry from "@sentry/node";
 import {
   CONSTANTS,
   DendronError,
@@ -8,14 +7,12 @@ import {
   DWorkspaceV2,
   ErrorFactory,
   getStage,
-  GitEvents,
   RespV3,
   TreeViewItemLabelTypeEnum,
   VaultUtils,
-  VSCodeEvents,
   WorkspaceType,
 } from "@dendronhq/common-all";
-import { getDurationMilliseconds, GitUtils } from "@dendronhq/common-server";
+import { getDurationMilliseconds } from "@dendronhq/common-server";
 import {
   HistoryService,
   MetadataService,
@@ -32,7 +29,6 @@ import { Logger } from "../logger";
 import { EngineAPIService } from "../services/EngineAPIService";
 import { StateService } from "../services/stateService";
 import { TextDocumentServiceFactory } from "../services/TextDocumentServiceFactory";
-import { AnalyticsUtils, sentryReportingCallback } from "../utils/analytics";
 import { ExtensionUtils } from "../utils/ExtensionUtils";
 import { StartupUtils } from "../utils/StartupUtils";
 import { VSCodeUtils } from "../vsCodeUtils";
@@ -45,22 +41,21 @@ import { WorkspaceInitializer } from "./workspaceInitializer";
 import { CreateNoteCommand } from "../commands/CreateNoteCommand";
 import { container } from "tsyringe";
 import { NativeTreeView } from "../views/common/treeview/NativeTreeView";
-import SparkMD5 from "spark-md5";
 
 function _setupTreeViewCommands(
   treeView: NativeTreeView,
-  existingCommands: string[]
+  existingCommands: string[],
 ) {
   if (
     !existingCommands.includes(DENDRON_COMMANDS.TREEVIEW_LABEL_BY_TITLE.key)
   ) {
     vscode.commands.registerCommand(
       DENDRON_COMMANDS.TREEVIEW_LABEL_BY_TITLE.key,
-      sentryReportingCallback(() => {
+      () => {
         treeView.updateLabelType({
           labelType: TreeViewItemLabelTypeEnum.title,
         });
-      })
+      },
     );
   }
 
@@ -69,20 +64,20 @@ function _setupTreeViewCommands(
   ) {
     vscode.commands.registerCommand(
       DENDRON_COMMANDS.TREEVIEW_LABEL_BY_FILENAME.key,
-      sentryReportingCallback(() => {
+      () => {
         treeView.updateLabelType({
           labelType: TreeViewItemLabelTypeEnum.filename,
         });
-      })
+      },
     );
   }
 
   if (!existingCommands.includes(DENDRON_COMMANDS.TREEVIEW_CREATE_NOTE.key)) {
     vscode.commands.registerCommand(
       DENDRON_COMMANDS.TREEVIEW_CREATE_NOTE.key,
-      sentryReportingCallback(async (opts) => {
+      async (opts) => {
         await new CreateNoteCommand().run(opts);
-      })
+      },
     );
   }
 
@@ -96,55 +91,20 @@ function _setupTreeViewCommands(
   if (!existingCommands.includes(DENDRON_COMMANDS.TREEVIEW_EXPAND_ALL.key)) {
     vscode.commands.registerCommand(
       DENDRON_COMMANDS.TREEVIEW_EXPAND_ALL.key,
-      sentryReportingCallback(async () => {
+      async () => {
         await treeView.expandAll();
-      })
+      },
     );
   }
 
   if (!existingCommands.includes(DENDRON_COMMANDS.TREEVIEW_EXPAND_STUB.key)) {
     vscode.commands.registerCommand(
       DENDRON_COMMANDS.TREEVIEW_EXPAND_STUB.key,
-      sentryReportingCallback(async (id) => {
+      async (id) => {
         await treeView.expandTreeItem(id);
-      })
+      },
     );
   }
-}
-
-export function trackTopLevelRepoFound(opts: { wsService: WorkspaceService }) {
-  const { wsService } = opts;
-  return wsService.getTopLevelRemoteUrl().then((remoteUrl) => {
-    if (remoteUrl !== undefined) {
-      const [protocol, provider, ...path] = GitUtils.parseGitUrl(remoteUrl);
-      const payload = {
-        protocol: protocol.replace(":", ""),
-        provider,
-        path: SparkMD5.hash(`${path[0]}/${path[1]}.git`),
-      };
-      AnalyticsUtils.track(GitEvents.TopLevelRepoFound, payload);
-      return payload;
-    }
-    return undefined;
-  });
-}
-
-function analyzeWorkspace({ wsService }: { wsService: WorkspaceService }) {
-  // Track contributors to repositories, but do so in the background so
-  // initialization isn't delayed.
-  const startGetAllReposNumContributors = process.hrtime();
-  wsService
-    .getAllReposNumContributors()
-    .then((numContributors) => {
-      AnalyticsUtils.track(GitEvents.ContributorsFound, {
-        maxNumContributors: _.max(numContributors),
-        duration: getDurationMilliseconds(startGetAllReposNumContributors),
-      });
-    })
-    .catch((err) => {
-      Sentry.captureException(err);
-    });
-  trackTopLevelRepoFound({ wsService });
 }
 
 async function getOrPromptWSRoot(workspaceFolders: string[]) {
@@ -165,11 +125,11 @@ async function getOrPromptWSRoot(workspaceFolders: string[]) {
         ignoreFocusOut: true,
         canPickMany: false,
         title: "Select Dendron workspace to load",
-      }
+      },
     );
     if (!selectedRoot) {
       await vscode.window.showInformationMessage(
-        "You skipped loading any Dendron workspace, Dendron is not active. You can run the 'Developer: Reload Window' command to reactivate Dendron."
+        "You skipped loading any Dendron workspace, Dendron is not active. You can run the 'Developer: Reload Window' command to reactivate Dendron.",
       );
       Logger.info({
         msg: "User skipped loading a Dendron workspace",
@@ -211,7 +171,7 @@ async function getAndCleanPreviousWSVersion({
     !semver.valid(previousWorkspaceVersionFromWSService) ||
     semver.gt(
       previousWorkspaceVersionFromState,
-      previousWorkspaceVersionFromWSService
+      previousWorkspaceVersionFromWSService,
     )
   ) {
     previousWorkspaceVersionFromWSService = previousWorkspaceVersionFromState;
@@ -236,15 +196,15 @@ async function checkNoDuplicateVaultNames(vaults: DVault[]): Promise<boolean> {
     await vscode.window
       .showErrorMessage(
         `Following vault names have duplicates: ${duplicateVaultNames} See https://dendron.so/notes/a6c03f9b-8959-4d67-8394-4d204ab69bfe.html#multiple-vaults-with-the-same-name to fix`,
-        txt
+        txt,
       )
       .then((resp) => {
         if (resp === txt) {
           vscode.commands.executeCommand(
             "vscode.open",
             vscode.Uri.parse(
-              "https://dendron.so/notes/a6c03f9b-8959-4d67-8394-4d204ab69bfe.html#multiple-vaults-with-the-same-name"
-            )
+              "https://dendron.so/notes/a6c03f9b-8959-4d67-8394-4d204ab69bfe.html#multiple-vaults-with-the-same-name",
+            ),
           );
         }
       });
@@ -297,7 +257,7 @@ async function postReloadWorkspace({
       Logger.info({ ctx, msg: "preUpgrade: new wsVersion" });
       try {
         changes = await vscode.commands.executeCommand(
-          DENDRON_COMMANDS.UPGRADE_SETTINGS.key
+          DENDRON_COMMANDS.UPGRADE_SETTINGS.key,
         );
         Logger.info({
           ctx,
@@ -368,7 +328,7 @@ function togglePluginActiveContext(enabled: boolean) {
 
 function updateEngineAPI(
   port: number | string,
-  ext: IDendronExtension
+  ext: IDendronExtension,
 ): EngineAPIService {
   // set engine api ^9dr6chh7ah9v
   const svc = EngineAPIService.createEngine({
@@ -513,12 +473,12 @@ export class WorkspaceActivator {
     const didClone = await wsService.initialize({
       onSyncVaultsProgress: () => {
         vscode.window.showInformationMessage(
-          "found empty remote vaults that need initializing"
+          "found empty remote vaults that need initializing",
         );
       },
       onSyncVaultsEnd: () => {
         vscode.window.showInformationMessage(
-          "finish initializing remote vaults. reloading workspace"
+          "finish initializing remote vaults. reloading workspace",
         );
         // TODO: remove
         setTimeout(VSCodeUtils.reloadWindow, 200);
@@ -585,11 +545,7 @@ export class WorkspaceActivator {
       durationReloadWorkspace,
       activatedSuccess: !!reloadSuccess,
       ext,
-    }).catch((error) => {
-      Sentry.captureException(error);
     });
-
-    analyzeWorkspace({ wsService });
 
     if (!reloadSuccess) {
       HistoryService.instance().add({
@@ -668,7 +624,7 @@ export class WorkspaceActivator {
     if (ext.type === WorkspaceType.NATIVE) {
       const workspaceFolders =
         await WorkspaceUtils.findWSRootsInWorkspaceFolders(
-          DendronExtension.workspaceFolders()!
+          DendronExtension.workspaceFolders()!,
         );
       if (!workspaceFolders) {
         return;
@@ -704,15 +660,12 @@ export class WorkspaceActivator {
       context,
       start,
       wsService,
-      onExit: (type: SubProcessExitType) => {
+      onExit: (_type: SubProcessExitType) => {
         const txt = "Restart Dendron";
         vscode.window
           .showErrorMessage("Dendron engine encountered an error", txt)
           .then(async (resp) => {
             if (resp === txt) {
-              AnalyticsUtils.track(VSCodeEvents.ServerCrashed, {
-                code: type,
-              });
               await ExtensionUtils.activate();
             }
           });

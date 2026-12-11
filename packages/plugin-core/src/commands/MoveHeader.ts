@@ -3,13 +3,10 @@ import {
   DendronASTDest,
   DendronError,
   DLink,
-  DNodeUtils,
-  DNoteHeaderAnchor,
   DNoteLink,
   DVault,
   ErrorUtils,
   ERROR_SEVERITY,
-  extractNoteChangeEntryCounts,
   getSlugger,
   DendronConfig,
   isNotUndefined,
@@ -51,7 +48,6 @@ import { delayedUpdateDecorations } from "../features/windowDecorations";
 import { IEngineAPIService } from "../services/EngineAPIServiceInterface";
 import { AutoCompleter } from "../utils/autoCompleter";
 import { findReferences, FoundRefT, hasAnchorsToUpdate } from "../utils/md";
-import { ProxyMetricUtils } from "../utils/ProxyMetricUtils";
 import { AutoCompletableRegistrar } from "../utils/registers/AutoCompletableRegistrar";
 import { VSCodeUtils } from "../vsCodeUtils";
 import { BasicCommand } from "./base";
@@ -129,7 +125,7 @@ export class MoveHeaderCommand extends BasicCommand<
 
     const line = editor.document.lineAt(selection.start.line).text;
     const maybeNote = await ExtensionProvider.getWSUtils().getNoteFromDocument(
-      editor.document
+      editor.document,
     );
     if (!maybeNote) {
       throw this.noActiveNoteError;
@@ -140,7 +136,7 @@ export class MoveHeaderCommand extends BasicCommand<
 
     // TODO: shoudl account for line number
     const bodyAST: DendronASTNode = proc.parse(
-      maybeNote.body
+      maybeNote.body,
     ) as DendronASTNode;
 
     const parsedLine = proc.parse(line);
@@ -180,7 +176,7 @@ export class MoveHeaderCommand extends BasicCommand<
    */
   private promptForDestination(
     lookupController: ILookupControllerV3,
-    opts: CommandInput
+    opts: CommandInput,
   ) {
     const extension = ExtensionProvider.getExtension();
     const lookupProvider = extension.noteLookupProviderFactory.create(
@@ -188,7 +184,7 @@ export class MoveHeaderCommand extends BasicCommand<
       {
         allowNewNote: true,
         noHidePickerOnAccept: false,
-      }
+      },
     );
 
     lookupController.show({
@@ -249,7 +245,7 @@ export class MoveHeaderCommand extends BasicCommand<
     const nodesToMove = RemarkUtils.extractHeaderBlock(
       originTree,
       targetHeader.depth,
-      targetHeaderIndex
+      targetHeaderIndex,
     );
 
     if (nodesToMove.length === 0) {
@@ -264,6 +260,7 @@ export class MoveHeaderCommand extends BasicCommand<
     const lc =
       ExtensionProvider.getExtension().lookupControllerFactory.create(lcOpts);
     return new Promise((resolve) => {
+      // eslint-disable-next-line prefer-const
       let disposable: Disposable;
       NoteLookupProviderUtils.subscribe({
         id: this.key,
@@ -294,7 +291,7 @@ export class MoveHeaderCommand extends BasicCommand<
       disposable = AutoCompletableRegistrar.OnAutoComplete(() => {
         if (lc.quickPick) {
           lc.quickPick.value = AutoCompleter.getAutoCompletedValue(
-            lc.quickPick
+            lc.quickPick,
           );
 
           lc.provider.onUpdatePickerItems({
@@ -341,14 +338,14 @@ export class MoveHeaderCommand extends BasicCommand<
    */
   private findAnchorNamesToUpdate(
     originDeepCopy: NoteProps,
-    modifiedOriginContent: string
+    modifiedOriginContent: string,
   ): string[] {
     const anchorsBefore = RemarkUtils.findAnchors(originDeepCopy.body);
     const anchorsAfter = RemarkUtils.findAnchors(modifiedOriginContent);
     const anchorsToUpdate = _.differenceWith(
       anchorsBefore,
       anchorsAfter,
-      RemarkUtils.hasIdenticalChildren
+      RemarkUtils.hasIdenticalChildren,
     );
     const anchorNamesToUpdate = _.map(anchorsToUpdate, (anchor: Anchor) => {
       const slugger = getSlugger();
@@ -367,7 +364,7 @@ export class MoveHeaderCommand extends BasicCommand<
    */
   private async getNoteByLocation(
     location: Location,
-    engine: IEngineAPIService
+    engine: IEngineAPIService,
   ): Promise<NoteProps | undefined> {
     const fsPath = location.uri.fsPath;
     const fname = NoteUtils.normalizeFname(path.basename(fsPath));
@@ -391,7 +388,7 @@ export class MoveHeaderCommand extends BasicCommand<
     note: NoteProps,
     origin: NoteProps,
     anchorNamesToUpdate: string[],
-    config: DendronConfig
+    config: DendronConfig,
   ) {
     const links = LinkUtils.findLinksFromBody({
       note,
@@ -411,7 +408,7 @@ export class MoveHeaderCommand extends BasicCommand<
       (link: DLink) => {
         return link.position?.start.offset;
       },
-      "desc"
+      "desc",
     );
 
     return linksToUpdate;
@@ -464,7 +461,7 @@ export class MoveHeaderCommand extends BasicCommand<
         note.body = newBody;
         return note;
       },
-      note
+      note,
     );
   }
 
@@ -484,7 +481,7 @@ export class MoveHeaderCommand extends BasicCommand<
     anchorNamesToUpdate: string[],
     engine: IEngineAPIService,
     origin: NoteProps,
-    dest: NoteProps
+    dest: NoteProps,
   ): Promise<NoteChangeEntry[]> {
     let noteChangeEntries: NoteChangeEntry[] = [];
     const ctx = `${this.key}:updateReferences`;
@@ -493,7 +490,7 @@ export class MoveHeaderCommand extends BasicCommand<
         foundReferences
           .filter((ref) => !ref.isCandidate)
           .filter((ref) => hasAnchorsToUpdate(ref, anchorNamesToUpdate))
-          .map((ref) => this.getNoteByLocation(ref.location, engine))
+          .map((ref) => this.getNoteByLocation(ref.location, engine)),
       )
     ).filter(isNotUndefined);
     const config = DConfig.readConfigSync(engine.wsRoot);
@@ -506,7 +503,7 @@ export class MoveHeaderCommand extends BasicCommand<
         });
         const resp = file2Note(
           path.join(vaultPath, note.fname + ".md"),
-          note!.vault
+          note!.vault,
         );
         if (ErrorUtils.isErrorResp(resp)) {
           throw new Error();
@@ -516,7 +513,7 @@ export class MoveHeaderCommand extends BasicCommand<
           _note,
           origin,
           anchorNamesToUpdate,
-          config
+          config,
         );
         const modifiedNote = await this.updateLinksInNote({
           note: _note,
@@ -550,7 +547,7 @@ export class MoveHeaderCommand extends BasicCommand<
   async removeBlocksFromOrigin(
     origin: NoteProps,
     nodesToMove: Node[],
-    engine: IEngineAPIService
+    engine: IEngineAPIService,
   ) {
     // find where the extracted block starts and ends
     const startOffset = nodesToMove[0].position?.start.offset;
@@ -588,7 +585,7 @@ export class MoveHeaderCommand extends BasicCommand<
     const modifiedOriginContent = await this.removeBlocksFromOrigin(
       origin,
       nodesToMove,
-      engine
+      engine,
     );
 
     // append header to destination
@@ -604,7 +601,7 @@ export class MoveHeaderCommand extends BasicCommand<
     // update all references to old block
     const anchorNamesToUpdate = this.findAnchorNamesToUpdate(
       originDeepCopy,
-      modifiedOriginContent
+      modifiedOriginContent,
     );
     const foundReferences = await findReferences(origin.fname);
     const updated = await this.updateReferences(
@@ -612,84 +609,9 @@ export class MoveHeaderCommand extends BasicCommand<
       anchorNamesToUpdate,
       engine,
       origin,
-      dest
+      dest,
     );
 
     return { ...opts, changed: updated };
-  }
-
-  trackProxyMetrics({
-    out,
-    noteChangeEntryCounts,
-  }: {
-    out: CommandOutput;
-    noteChangeEntryCounts: {
-      createdCount: number;
-      deletedCount: number;
-      updatedCount: number;
-    };
-  }) {
-    const extension = ExtensionProvider.getExtension();
-    const engine = extension.getEngine();
-    const { vaults } = engine;
-
-    // only look at origin note
-    const { origin } = out;
-
-    const headers = _.toArray(origin.anchors).filter((anchor) => {
-      return anchor !== undefined && anchor.type === "header";
-    }) as DNoteHeaderAnchor[];
-
-    const numOriginHeaders = headers.length;
-    const originHeaderDepths = headers.map((header) => header.depth);
-    const maxOriginHeaderDepth = _.max(originHeaderDepths);
-    const meanOriginHeaderDepth = _.mean(originHeaderDepths);
-    const movedHeaders = out.nodesToMove.filter((node) => {
-      return node.type === "heading";
-    }) as Heading[];
-    const numMovedHeaders = movedHeaders.length;
-    const movedHeaderDepths = movedHeaders.map((header) => header.depth);
-    const maxMovedHeaderDepth = _.max(movedHeaderDepths);
-    const meanMovedHeaderDepth = _.mean(movedHeaderDepths);
-
-    ProxyMetricUtils.trackRefactoringProxyMetric({
-      props: {
-        command: this.key,
-        numVaults: vaults.length,
-        traits: origin.traits || [],
-        numChildren: origin.children.length,
-        numLinks: origin.links.length,
-        numChars: origin.body.length,
-        noteDepth: DNodeUtils.getDepth(origin),
-      },
-      extra: {
-        ...noteChangeEntryCounts,
-        numOriginHeaders,
-        maxOriginHeaderDepth,
-        meanOriginHeaderDepth,
-        numMovedHeaders,
-        maxMovedHeaderDepth,
-        meanMovedHeaderDepth,
-      },
-    });
-  }
-
-  addAnalyticsPayload(_opts: CommandOpts, out: CommandOutput) {
-    const noteChangeEntryCounts =
-      out !== undefined
-        ? { ...extractNoteChangeEntryCounts(out.changed) }
-        : {
-            createdCount: 0,
-            updatedCount: 0,
-            deletedCount: 0,
-          };
-
-    try {
-      this.trackProxyMetrics({ out, noteChangeEntryCounts });
-    } catch (error) {
-      this.L.error({ error });
-    }
-
-    return noteChangeEntryCounts;
   }
 }

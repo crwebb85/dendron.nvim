@@ -10,14 +10,13 @@ import { DendronProps, WorkspaceProps } from "../types";
 
 export const useCurrentTheme = () => {
   const [currentTheme, setCurrentTheme] = React.useState<"light" | "dark">(
-    "light"
+    "light",
   );
   React.useEffect(() => {
     if (window.currentTheme) {
       setCurrentTheme(window.currentTheme);
     }
     // @ts-ignore
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [window.currentTheme]);
   return { currentTheme, setCurrentTheme };
 };
@@ -76,12 +75,10 @@ export const useRenderedNoteBody = ({
     ) {
       renderedNoteContentHash.current = contentHash;
       dispatch(
-        engineSlice.renderNote({ ...workspace, id: noteId, note: noteProps })
+        engineSlice.renderNote({ ...workspace, id: noteId, note: noteProps }),
       );
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [noteId, contentHash]);
-  // }, [noteId, contentHash, dispatch, noteContent, workspace]);
 
   return [noteContent];
 };
@@ -117,8 +114,6 @@ export const useMermaid = ({
     // @ts-ignore
     mermaid.init();
     logger.info({ msg: "init mermaid library", themeType });
-
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [noteRenderedBody, themeType]);
 };
 

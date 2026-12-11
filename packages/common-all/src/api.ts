@@ -1,6 +1,6 @@
 import axios, { AxiosInstance } from "axios";
 import _ from "lodash";
-import * as querystring from "qs";
+import querystring from "qs";
 import {
   BulkGetNoteMetaResp,
   BulkGetNoteResp,
@@ -251,7 +251,7 @@ abstract class API {
 
   async _makeRequest<T extends IAPIPayload>(
     args: IDoRequestArgs,
-    payloadData?: T["data"]
+    payloadData?: T["data"],
   ): Promise<T> {
     const payload = this._createPayload(payloadData) as T;
     try {
@@ -287,7 +287,6 @@ abstract class API {
 
 // === DendronAPI
 
-// eslint-disable-next-line camelcase
 let _DendronAPI_INSTANCE: DendronAPI | undefined;
 
 export class DendronAPI extends API {
@@ -302,7 +301,6 @@ export class DendronAPI extends API {
     if (_.isUndefined(_DendronAPI_INSTANCE)) {
       throw Error("no dendron api");
     }
-    // eslint-disable-next-line camelcase
     return _DendronAPI_INSTANCE;
   }
 
@@ -428,7 +426,7 @@ export class DendronAPI extends API {
   }
 
   noteFindMeta(
-    req: APIRequest<FindNoteOpts>
+    req: APIRequest<FindNoteOpts>,
   ): Promise<RespV3<FindNotesMetaResp>> {
     return this._makeRequest({
       path: "note/findMeta",

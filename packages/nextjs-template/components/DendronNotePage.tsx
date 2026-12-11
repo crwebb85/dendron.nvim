@@ -1,5 +1,3 @@
-/* eslint-disable global-require */
-/* eslint-disable import/no-dynamic-require */
 import { ConfigUtils, DendronConfig, NoteProps } from "@dendronhq/common-all";
 import {
   createLogger,
@@ -45,7 +43,7 @@ export default function Note({
   const logger = createLogger("Note");
   const { getActiveNoteId } = useDendronRouter();
   const [bodyFromState, setBody] = React.useState<string | undefined>(
-    undefined
+    undefined,
   );
   let id = getActiveNoteId();
   if (id === "root") {
@@ -75,7 +73,7 @@ export default function Note({
     // loaded page statically
     if (id === note.id) {
       dispatch(
-        browserEngineSlice.actions.setLoadingStatus(LoadingStatus.FULFILLED)
+        browserEngineSlice.actions.setLoadingStatus(LoadingStatus.FULFILLED),
       );
       logger.info({ ctx: "updateNoteBody:exit", id, state: "id = note.id" });
       return;
@@ -87,7 +85,7 @@ export default function Note({
       const contents = await resp.text();
       setBody(contents);
       dispatch(
-        browserEngineSlice.actions.setLoadingStatus(LoadingStatus.FULFILLED)
+        browserEngineSlice.actions.setLoadingStatus(LoadingStatus.FULFILLED),
       );
     });
   }, [id]);

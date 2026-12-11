@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/exhaustive-deps */
 import {
   DVault,
   NoteDictsUtils,
@@ -125,7 +124,7 @@ function computeHierarchicalGraphElements({
           distance: data.distance + 1,
           isParent: true,
           classes: `${DEFAULT_NODE_CLASSES} parent ${getVaultClass(
-            parentNote.vault
+            parentNote.vault,
           )}`,
         });
         edges.hierarchy.push({
@@ -163,7 +162,7 @@ function computeHierarchicalGraphElements({
               note: childNote,
               distance: data.distance + 1,
               classes: `${DEFAULT_NODE_CLASSES} ${getVaultClass(
-                childNote.vault
+                childNote.vault,
               )}`,
             });
           }
@@ -406,7 +405,7 @@ function getOutwardLinkedConnections({
 
       if (_.isUndefined(toVault)) {
         logger.error(
-          `Couldn't find vault of note ${toFname}, aborting link creation`
+          `Couldn't find vault of note ${toFname}, aborting link creation`,
         );
         return;
       }
@@ -427,7 +426,7 @@ function getOutwardLinkedConnections({
             note.fname
           } to ${VaultUtils.getName(toVault)}/${
             link.to.fname
-          }. Most likely, this note does not exist.`
+          }. Most likely, this note does not exist.`,
         );
         return;
       }
@@ -515,7 +514,6 @@ const getFullNoteGraphElements = ({
     edges.hierarchy.push(
       ...note.children.map((child) => {
         const childNote = notes[child];
-        // eslint-disable-next-line no-nested-ternary
         const isStub = childNote
           ? _.isUndefined(note.stub) && _.isUndefined(childNote.stub)
             ? false
@@ -533,7 +531,7 @@ const getFullNoteGraphElements = ({
           },
           classes: `${DEFAULT_EDGE_CLASSES} hierarchy ${noteVaultClass}`,
         };
-      })
+      }),
     );
 
     const linkConnections: EdgeDefinition[] = [];
@@ -559,7 +557,7 @@ const getFullNoteGraphElements = ({
 
         if (_.isUndefined(toVault)) {
           logger.debug(
-            `Couldn't find vault of note ${toFname}, aborting link creation`
+            `Couldn't find vault of note ${toFname}, aborting link creation`,
           );
           return;
         }
@@ -580,7 +578,7 @@ const getFullNoteGraphElements = ({
               note.fname
             } to ${VaultUtils.getName(toVault)}/${
               link.to.fname
-            }. Most likely, this note does not exist.`
+            }. Most likely, this note does not exist.`,
           );
           return;
         }
@@ -590,7 +588,7 @@ const getFullNoteGraphElements = ({
             _.isUndefined(note.stub) && _.isUndefined(to.stub)
               ? false
               : note.stub || to.stub
-          }`
+          }`,
         );
 
         linkConnections.push({
@@ -631,11 +629,11 @@ const getFullNoteGraphElements = ({
 
 const getSchemaGraphElements = (
   schemas: SchemaModuleDict,
-  vaults: DVault[] | undefined
+  vaults: DVault[] | undefined,
 ): GraphElements => {
   const schemaArray = Object.values(schemas);
   const filteredSchemas = schemaArray.filter(
-    (schema) => schema.fname !== "root"
+    (schema) => schema.fname !== "root",
   );
 
   const nodes: any[] = [];
@@ -645,7 +643,6 @@ const getSchemaGraphElements = (
 
   if (_.isUndefined(vaults)) return { nodes, edges };
 
-  // eslint-disable-next-line array-callback-return
   vaults.map((vault) => {
     const vaultName = VaultUtils.getName(vault);
     const VAULT_ID = `${vaultName}`;
@@ -720,7 +717,7 @@ const getSchemaGraphElements = (
         // Recursively adds schema connections of infinite depth
         const addChildConnections = (
           parentSchema: SchemaProps,
-          parentSchemaID: string
+          parentSchemaID: string,
         ) => {
           parentSchema.children.forEach((child) => {
             const childSchema = schema.schemas[child];
@@ -805,11 +802,10 @@ const useGraphElements = ({
             wsRoot,
             vaults: engine.vaults,
             noteActive,
-          })
+          }),
         );
       }
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [engine.notes, isLocalGraph, noteActive]);
 
   // Get new elements if active note changes
@@ -826,7 +822,7 @@ const useGraphElements = ({
           showBacklinks,
           showOutwardLinks,
           showHierarchy,
-        })
+        }),
       );
     }
   }, [
@@ -857,7 +853,6 @@ const useGraphElements = ({
       });
       setFullGraphVisited(true);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [elements]);
 
   // Prevent unnecessary parsing if no schemas have been added/deleted

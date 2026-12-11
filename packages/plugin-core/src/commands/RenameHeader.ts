@@ -1,7 +1,5 @@
 import {
   DendronError,
-  DNodeUtils,
-  extractNoteChangeEntryCounts,
   getSlugger,
   NoteProps,
   RenameNoteResp,
@@ -19,9 +17,7 @@ import { Range, window } from "vscode";
 import { DENDRON_COMMANDS } from "../constants";
 import { delayedUpdateDecorations } from "../features/windowDecorations";
 import { VSCodeUtils } from "../vsCodeUtils";
-import { getAnalyticsPayload } from "../utils/analytics";
 import { BasicCommand } from "./base";
-import { ProxyMetricUtils } from "../utils/ProxyMetricUtils";
 import { Heading } from "@dendronhq/engine-server";
 import { IDendronExtension } from "../dendronExtensionInterface";
 
@@ -57,7 +53,7 @@ export class RenameHeaderCommand extends BasicCommand<
   }
 
   async gatherInputs(
-    opts: CommandOpts
+    opts: CommandOpts,
   ): Promise<Required<CommandOpts> | undefined> {
     let { oldHeader, newHeader, source } = opts || {};
     const { editor, selection } = VSCodeUtils.getSelection();
@@ -77,7 +73,7 @@ export class RenameHeaderCommand extends BasicCommand<
       const line = editor.document.lineAt(selection.start.line).text;
       const proc = MDUtilsV5.procRemarkParseNoData(
         {},
-        { dest: DendronASTDest.MD_DENDRON }
+        { dest: DendronASTDest.MD_DENDRON },
       );
       const parsedLine = proc.parse(line);
       let header: Heading | undefined;
@@ -91,7 +87,7 @@ export class RenameHeaderCommand extends BasicCommand<
         });
       const range = VSCodeUtils.position2VSCodeRange(
         AnchorUtils.headerTextPosition(header),
-        { line: selection.start.line }
+        { line: selection.start.line },
       );
       const text = AnchorUtils.headerText(header);
       oldHeader = { text, range };
@@ -126,7 +122,7 @@ export class RenameHeaderCommand extends BasicCommand<
     const editor = VSCodeUtils.getActiveTextEditor();
     if (_.isUndefined(newHeader) || _.isUndefined(oldHeader) || !editor) return;
     const note = await this.extension.wsUtils.getNoteFromDocument(
-      editor.document
+      editor.document,
     );
     if (!note) return;
 
@@ -144,7 +140,7 @@ export class RenameHeaderCommand extends BasicCommand<
     let newAnchorHeader = newHeader;
     const proc = MDUtilsV5.procRemarkParseNoData(
       {},
-      { dest: DendronASTDest.MD_DENDRON }
+      { dest: DendronASTDest.MD_DENDRON },
     );
     const parsed = proc.parse(`## ${newHeader}`);
     visit(parsed, [DendronASTTypes.HEADING], (node: Heading) => {
@@ -170,64 +166,5 @@ export class RenameHeaderCommand extends BasicCommand<
       metaOnly: true,
     });
     return out;
-  }
-
-  trackProxyMetrics({
-    opts,
-    noteChangeEntryCounts,
-  }: {
-    opts: CommandOpts;
-    noteChangeEntryCounts: {
-      createdCount: number;
-      deletedCount: number;
-      updatedCount: number;
-    };
-  }) {
-    if (_.isUndefined(opts)) {
-      return;
-    }
-
-    const { note } = opts;
-    if (_.isUndefined(note)) {
-      return;
-    }
-
-    const engine = this.extension.getEngine();
-    const { vaults } = engine;
-
-    ProxyMetricUtils.trackRefactoringProxyMetric({
-      props: {
-        command: this.key,
-        numVaults: vaults.length,
-        traits: note.traits || [],
-        numChildren: note.children.length,
-        numLinks: note.links.length,
-        numChars: note.body.length,
-        noteDepth: DNodeUtils.getDepth(note),
-      },
-      extra: {
-        ...noteChangeEntryCounts,
-      },
-    });
-  }
-
-  addAnalyticsPayload(opts?: CommandOpts, out?: CommandOutput) {
-    const noteChangeEntryCounts =
-      out?.data !== undefined
-        ? { ...extractNoteChangeEntryCounts(out.data) }
-        : {
-            createdCount: 0,
-            updatedCount: 0,
-            deletedCount: 0,
-          };
-    try {
-      this.trackProxyMetrics({ opts, noteChangeEntryCounts });
-    } catch (error) {
-      this.L.error({ error });
-    }
-    return {
-      ...noteChangeEntryCounts,
-      ...getAnalyticsPayload(opts?.source),
-    };
   }
 }

@@ -30,7 +30,7 @@ export const refPattern = "(\\[\\[)([^\\[\\]]+?)(\\]\\])";
 
 export const findUriByRef = (
   uris: vscode.Uri[],
-  ref: string
+  ref: string,
 ): vscode.Uri | undefined => {
   return uris.find((uri) => {
     // const relativeFsPath =
@@ -77,7 +77,7 @@ export const lineBreakOffsetsByLineIndex = (value: string): number[] => {
 
 export const positionToOffset = (
   content: string,
-  position: { line: number; column: number }
+  position: { line: number; column: number },
 ) => {
   if (position.line < 0) {
     throw new Error("Illegal argument: line must be non-negative");
@@ -102,7 +102,7 @@ export const getFileUrlForMarkdownPreview = (filePath: string): string =>
 
 export const isInFencedCodeBlock = (
   documentOrContent: TextDocument | string,
-  lineNum: number
+  lineNum: number,
 ): boolean => {
   const content =
     typeof documentOrContent === "string"
@@ -139,7 +139,7 @@ export const fsPathToRef = ({
   }
 
   return trimLeadingSlash(
-    ref.includes(".") ? ref.slice(0, ref.lastIndexOf(".")) : ref
+    ref.includes(".") ? ref.slice(0, ref.lastIndexOf(".")) : ref,
   );
 };
 
@@ -168,24 +168,23 @@ export const cacheWorkspace = async () => {
 
 export const cacheRefs = async () => {
   workspaceCache.danglingRefsByFsPath = await findDanglingRefsByFsPath(
-    workspaceCache.markdownUris
+    workspaceCache.markdownUris,
   );
   workspaceCache.danglingRefs = sortPaths(
     Array.from(
       new Set(
         Object.values(workspaceCache.danglingRefsByFsPath).flatMap(
-          (refs) => refs
-        )
-      )
+          (refs) => refs,
+        ),
+      ),
     ),
-    { shallowFirst: true }
+    { shallowFirst: true },
   );
 };
 
 export const findDanglingRefsByFsPath = async (uris: vscode.Uri[]) => {
   const refsByFsPath: { [key: string]: string[] } = {};
 
-  // eslint-disable-next-line no-restricted-syntax
   for (const { fsPath } of uris) {
     const fsPathExists = fs.existsSync(fsPath);
     if (
@@ -193,14 +192,14 @@ export const findDanglingRefsByFsPath = async (uris: vscode.Uri[]) => {
       !containsMarkdownExt(fsPath) ||
       (fsPathExists && fs.lstatSync(fsPath).isDirectory())
     ) {
-      continue; // eslint-disable-line no-continue
+      continue;
     }
 
     const doc = workspace.textDocuments.find(
-      (doc) => doc.uri.fsPath === fsPath
+      (doc) => doc.uri.fsPath === fsPath,
     );
     const refs = extractDanglingRefs(
-      doc ? doc.getText() : fs.readFileSync(fsPath).toString()
+      doc ? doc.getText() : fs.readFileSync(fsPath).toString(),
     );
 
     if (refs.length) {
@@ -217,7 +216,6 @@ export const extractDanglingRefs = (content: string) => {
   const refs: string[] = [];
 
   content.split(/\r?\n/g).forEach((lineText, _lineNum) => {
-    // eslint-disable-next-line no-restricted-syntax
     for (const match of matchAll(refRegexp, lineText)) {
       const [, , reference] = match;
       if (reference) {
@@ -243,14 +241,13 @@ export const getWorkspaceCache = (): WorkspaceCache => workspaceCache;
 
 export const matchAll = (
   pattern: RegExp,
-  text: string
+  text: string,
 ): Array<RegExpMatchArray> => {
   let match: RegExpMatchArray | null;
   const out: RegExpMatchArray[] = [];
 
   pattern.lastIndex = 0;
 
-  // eslint-disable-next-line no-cond-assign
   while ((match = pattern.exec(text))) {
     out.push(match);
   }
@@ -301,7 +298,7 @@ export const replaceRefs = ({
             replacedOnce = true;
 
             return `[[${_.trim($1) || ""}${ref.new}]]`;
-          }
+          },
         );
 
         return {
@@ -315,7 +312,7 @@ export const replaceRefs = ({
         nextContent,
       };
     },
-    { updatedOnce: false, nextContent: content }
+    { updatedOnce: false, nextContent: content },
   );
 
   return updatedOnce ? nextContent : null;

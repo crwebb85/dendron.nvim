@@ -2,13 +2,10 @@ import {
   type ReducedDEngine,
   NoteUtils,
   VaultUtils,
-  VSCodeEvents,
 } from "@dendronhq/common-all";
 import { inject, injectable } from "tsyringe";
 import * as vscode from "vscode";
 import { URI, Utils } from "vscode-uri";
-import { DENDRON_COMMANDS } from "../../constants";
-import { type ITelemetryClient } from "../../telemetry/common/ITelemetryClient";
 import { type ILookupProvider } from "./lookup/ILookupProvider";
 import { LookupQuickpickFactory } from "./lookup/LookupQuickpickFactory";
 
@@ -20,12 +17,9 @@ export class NoteLookupCmd {
     @inject("ReducedDEngine")
     private engine: ReducedDEngine,
     @inject("NoteProvider") private noteProvider: ILookupProvider,
-    @inject("ITelemetryClient") private _analytics: ITelemetryClient
   ) {}
 
   public async run() {
-    this._analytics.track(DENDRON_COMMANDS.LOOKUP_NOTE.key);
-
     const result = await this.factory.showLookup({
       provider: this.noteProvider,
     });
@@ -70,7 +64,7 @@ export class NoteLookupCmd {
 
           if (res.error) {
             vscode.window.showErrorMessage(
-              `Failed to write note to engine! Error: ${res.error}`
+              `Failed to write note to engine! Error: ${res.error}`,
             );
           }
         }
@@ -80,14 +74,12 @@ export class NoteLookupCmd {
           Utils.joinPath(
             this.wsRoot,
             VaultUtils.getRelPath(value.vault),
-            value.fname + ".md"
-          )
+            value.fname + ".md",
+          ),
         );
 
         await vscode.window.showTextDocument(doc);
-      })
+      }),
     );
-
-    this._analytics.track(VSCodeEvents.NoteLookup_Accept, { isNew });
   }
 }

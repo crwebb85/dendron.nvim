@@ -1,5 +1,4 @@
 import {
-  ContextualUIEvents,
   DVault,
   ErrorUtils,
   NoteProps,
@@ -20,7 +19,6 @@ import path from "path";
 import * as vscode from "vscode";
 import { ExtensionProvider } from "./ExtensionProvider";
 import { Logger } from "./logger";
-import { AnalyticsUtils, sentryReportingCallback } from "./utils/analytics";
 
 export class FileWatcher {
   public watchers: { vault: DVault; watcher: FileWatcherAdapter }[];
@@ -37,7 +35,7 @@ export class FileWatcher {
     this.watchers = vaults.map((vault) => {
       const vpath = path.join(
         wsRoot,
-        VaultUtils.normVaultPath({ vault, wsRoot })
+        VaultUtils.normVaultPath({ vault, wsRoot }),
       );
       const rootFolder = vpath;
       const pattern = new vscode.RelativePattern(rootFolder, "*.md");
@@ -70,14 +68,10 @@ export class FileWatcher {
   activate(context: vscode.ExtensionContext) {
     this.watchers.forEach(({ watcher }) => {
       context.subscriptions.push(
-        watcher.onDidCreate(
-          sentryReportingCallback(this.onDidCreate.bind(this))
-        )
+        watcher.onDidCreate(this.onDidCreate.bind(this)),
       );
       context.subscriptions.push(
-        watcher.onDidDelete(
-          sentryReportingCallback(this.onDidDelete.bind(this))
-        )
+        watcher.onDidDelete(this.onDidDelete.bind(this)),
       );
     });
   }
@@ -189,7 +183,6 @@ export class FileWatcher {
         source: "watcher",
         uri: vscode.Uri.parse(fsPath),
       });
-      AnalyticsUtils.track(ContextualUIEvents.ContextualUIDelete);
     } catch (err) {
       this.L.info({ ctx, fsPath, err });
       // NOTE: ignore, many legitimate reasons why this might happen
@@ -205,7 +198,7 @@ export class PluginFileWatcher implements FileWatcherAdapter {
       pattern,
       false,
       false,
-      false
+      false,
     );
   }
 

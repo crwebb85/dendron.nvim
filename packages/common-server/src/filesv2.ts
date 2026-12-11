@@ -62,7 +62,7 @@ type CreateFileWatcherResp = {
 };
 
 export async function createFileWatcher(
-  opts: CreateFileWatcherOpts
+  opts: CreateFileWatcherOpts,
 ): Promise<CreateFileWatcherResp> {
   const { numTries, fpath, onChange } = _.defaults(opts, {
     numTries: 5,
@@ -77,7 +77,7 @@ export async function createFileWatcher(
             ...opts,
             numTries: numTries - 1,
             isCreate: true,
-          })
+          }),
         );
       }, 3000);
     }
@@ -89,7 +89,7 @@ export async function createFileWatcher(
 }
 
 async function _createFileWatcher(
-  opts: CreateFileWatcherOpts & { isCreate: boolean }
+  opts: CreateFileWatcherOpts & { isCreate: boolean },
 ): Promise<CreateFileWatcherResp> {
   const { numTries, fpath, onChange, onCreate } = _.defaults(opts, {
     numTries: 5,
@@ -114,12 +114,12 @@ async function _createFileWatcher(
 
 export async function file2Schema(
   fpath: string,
-  wsRoot: string
+  wsRoot: string,
 ): Promise<SchemaModuleProps> {
   const root = { fsPath: path.dirname(fpath) };
   const fname = path.basename(fpath, ".schema.yml");
   const schemaOpts = YAML.load(
-    await fs.readFile(fpath, { encoding: "utf8" })
+    await fs.readFile(fpath, { encoding: "utf8" }),
   ) as SchemaModuleOpts;
   return SchemaParserV2.parseRaw(schemaOpts, { root, fname, wsRoot });
 }
@@ -147,7 +147,7 @@ export async function string2Schema({
 export function file2Note(
   fpath: string,
   vault: DVault,
-  toLowercase?: boolean
+  toLowercase?: boolean,
 ): RespV3<NoteProps> {
   if (!fs.existsSync(fpath)) {
     const error = DendronError.createFromStatus({
@@ -273,7 +273,7 @@ export async function findDownTo(opts: {
             base: path.join(base, folder),
             maxLvl: maxLvl - 1,
           });
-        })
+        }),
       )
     ).filter(isNotUndefined)[0];
   }
@@ -304,7 +304,7 @@ export function uniqueOutermostFolders(folders: string[]) {
     folders.every((otherFolder) => {
       // `currentFolder` is not inside any other folder
       return !isInsidePath(otherFolder, currentFolder);
-    })
+    }),
   );
 }
 
@@ -336,7 +336,7 @@ function serializeModuleOpts(moduleOpts: SchemaModuleOpts) {
     version,
     imports,
     schemas: _.values(schemas).map((ent) =>
-      SchemaUtils.serializeSchemaProps(ent)
+      SchemaUtils.serializeSchemaProps(ent),
     ),
   };
   return YAML.dump(out, { schema: JSON_SCHEMA });
@@ -345,24 +345,24 @@ function serializeModuleOpts(moduleOpts: SchemaModuleOpts) {
 export function schemaModuleOpts2File(
   schemaFile: SchemaModuleOpts,
   vaultPath: string,
-  fname: string
+  fname: string,
 ) {
   const ext = ".schema.yml";
   return fs.writeFile(
     path.join(vaultPath, fname + ext),
-    serializeModuleOpts(schemaFile)
+    serializeModuleOpts(schemaFile),
   );
 }
 
 export function schemaModuleProps2File(
   schemaMProps: SchemaModuleProps,
   vpath: string,
-  fname: string
+  fname: string,
 ) {
   const ext = ".schema.yml";
   return fs.writeFile(
     path.join(vpath, fname + ext),
-    SchemaUtils.serializeModuleProps(schemaMProps)
+    SchemaUtils.serializeModuleProps(schemaMProps),
   );
 }
 
@@ -371,12 +371,12 @@ export function assignJSONWithComment(jsonObj: any, dataToAdd: any) {
     {
       ...dataToAdd,
     },
-    jsonObj
+    jsonObj,
   );
 }
 
 export async function readJSONWithComments(
-  fpath: string
+  fpath: string,
 ): Promise<CommentJSONValue | null> {
   const content = await fs.readFile(fpath);
   const obj = parse(content.toString());
@@ -474,7 +474,6 @@ async function findFileInVault({
   for (const vault of vaults) {
     const fullPath = path.join(wsRoot, VaultUtils.getRelPath(vault), fpath);
     // Doing this sequentially to simulate how publishing handles conflicting assets.
-    // eslint-disable-next-line no-await-in-loop
     if (await fileExists(fullPath)) {
       return { vault, fullPath };
     }
@@ -506,7 +505,7 @@ export async function findNonNoteFile(opts: {
     const fullPath = path.join(
       opts.wsRoot,
       VaultUtils.getRelPath(opts.currentVault),
-      fpath
+      fpath,
     );
     if (await fileExists(fullPath))
       return { fullPath, vault: opts.currentVault };
@@ -559,12 +558,11 @@ class FileUtils {
         .on("error", (err) =>
           resolve({
             error: new DendronError({ innerError: err, message: "error" }),
-          })
+          }),
         )
         // we got to the end without a match
         .on("end", () => resolve({ data: false }))
         .on("data", (chunk: Buffer) => {
-          // eslint-disable-next-line no-plusplus
           for (let i = 0; i < chunk.length; i++) {
             const a = String.fromCharCode(chunk[i]);
             // not a match, return
@@ -587,7 +585,7 @@ export async function isSelfContainedVaultFolder(dir: string) {
     await Promise.all([
       fs.pathExists(path.join(dir, CONSTANTS.DENDRON_CONFIG_FILE)),
       fs.pathExists(path.join(dir, FOLDERS.NOTES)),
-    ])
+    ]),
   );
 }
 
@@ -614,7 +612,7 @@ export class FileExtensionUtils {
   private static ensureTextExtensions() {
     if (this.textExtensions === undefined) {
       this.textExtensions = new Set(
-        textextensionslist.map((extension) => extension.toLowerCase())
+        textextensionslist.map((extension) => extension.toLowerCase()),
       );
     }
   }

@@ -1,6 +1,5 @@
 import {
   assertUnreachable,
-  CLIEvents,
   DendronError,
   DVault,
   ERROR_STATUS,
@@ -12,13 +11,10 @@ import {
 import {
   DConfig,
   readYAML,
-  SegmentClient,
-  TelemetryStatus,
 } from "@dendronhq/common-server";
 import {
   MigrationChangeSetStatus,
   MigrationService,
-  MigrationUtils,
   MIGRATION_ENTRIES,
   WorkspaceService,
 } from "@dendronhq/engine-server";
@@ -26,7 +22,7 @@ import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
 import yargs from "yargs";
-import { CLIAnalyticsUtils, setupEngine } from "..";
+import { setupEngine } from "..";
 import {
   BuildUtils,
   ExtensionType,
@@ -51,9 +47,6 @@ export enum DevCommands {
   PREP_PLUGIN = "prep_plugin",
   PACKAGE_PLUGIN = "package_plugin",
   INSTALL_PLUGIN = "install_plugin",
-  ENABLE_TELEMETRY = "enable_telemetry",
-  DISABLE_TELEMETRY = "disable_telemetry",
-  SHOW_TELEMETRY = "show_telemetry",
   SHOW_MIGRATIONS = "show_migrations",
   RUN_MIGRATION = "run_migration",
 }
@@ -247,7 +240,6 @@ export class DevCLICommand extends CLICommand<CommandOpts, CommandOutput> {
     );
     const configType = "ConfigForSchemaGenerator";
     // NOTE: this is removed by webpack when building plugin which is why we're loading this dynamically
-    // eslint-disable-next-line global-require
     const tsj = require("ts-json-schema-generator");
     const schema = tsj
       .createGenerator({
@@ -372,18 +364,6 @@ export class DevCLICommand extends CLICommand<CommandOpts, CommandOutput> {
         case DevCommands.INSTALL_PLUGIN: {
           const currentVersion = BuildUtils.getCurrentVersion();
           await BuildUtils.installPluginLocally(currentVersion);
-          return { error: null };
-        }
-        case DevCommands.ENABLE_TELEMETRY: {
-          this.enableTelemetry();
-          return { error: null };
-        }
-        case DevCommands.DISABLE_TELEMETRY: {
-          this.disableTelemetry();
-          return { error: null };
-        }
-        case DevCommands.SHOW_TELEMETRY: {
-          CLIAnalyticsUtils.showTelemetryMessage();
           return { error: null };
         }
         case DevCommands.SHOW_MIGRATIONS: {
@@ -608,25 +588,6 @@ export class DevCLICommand extends CLICommand<CommandOpts, CommandOutput> {
     return true;
   }
 
-  enableTelemetry() {
-    const reason = TelemetryStatus.ENABLED_BY_CLI_COMMAND;
-    SegmentClient.enable(reason);
-    CLIAnalyticsUtils.track(CLIEvents.CLITelemetryEnabled, { reason });
-    const message = [
-      "Telemetry is enabled.",
-      "Thank you for helping us improve Dendron 🌱",
-    ].join("\n");
-    this.print(message);
-  }
-
-  disableTelemetry() {
-    const reason = TelemetryStatus.DISABLED_BY_CLI_COMMAND;
-    CLIAnalyticsUtils.track(CLIEvents.CLITelemetryDisabled, { reason });
-    SegmentClient.disable(reason);
-    const message = "Telemetry is disabled.";
-    this.print(message);
-  }
-
   showMigrations() {
     const headerMessage = [
       "",
@@ -688,14 +649,6 @@ export class DevCLICommand extends CLICommand<CommandOpts, CommandOutput> {
     // report
     if (changes.length > 0) {
       changes.forEach((change: MigrationChangeSetStatus) => {
-        const event = _.isUndefined(change.error)
-          ? CLIEvents.CLIMigrationSucceeded
-          : CLIEvents.CLIMigrationFailed;
-
-        CLIAnalyticsUtils.track(
-          event,
-          MigrationUtils.getMigrationAnalyticProps(change)
-        );
 
         if (change.error) {
           this.print("Migration failed.");

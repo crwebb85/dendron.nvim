@@ -70,9 +70,10 @@ describe("graphviz export pod", () => {
         });
 
         // check that graphviz file is created
-        let [expectedFiles, actualFiles] = FileTestUtils.cmpFiles(exportDest, [
-          "graphviz.dot",
-        ]);
+        const [expectedFiles, actualFiles] = FileTestUtils.cmpFiles(
+          exportDest,
+          ["graphviz.dot"],
+        );
         expect(expectedFiles).toEqual(actualFiles);
 
         // check contents of graphviz file
@@ -88,7 +89,7 @@ describe("graphviz export pod", () => {
         // 5. end of graph -> "}"
         await checkString(dotFile, "graph {", "note_", '[label="', "--", "}");
       },
-      { expect, preSetupHook: setupBasic }
+      { expect, preSetupHook: setupBasic },
     );
   });
 
@@ -118,7 +119,7 @@ describe("graphviz export pod", () => {
         await checkString(dotFile, "--");
         await checkNotInString(dotFile, "dotted");
       },
-      { expect, preSetupHook: setupBasic }
+      { expect, preSetupHook: setupBasic },
     );
   });
 
@@ -147,7 +148,7 @@ describe("graphviz export pod", () => {
         // check for link-specific elements
         await checkString(dotFile, "--", "dotted");
       },
-      { expect, preSetupHook: setupBasic }
+      { expect, preSetupHook: setupBasic },
     );
   });
 
@@ -176,7 +177,7 @@ describe("graphviz export pod", () => {
         // check for both hierarchical and link elements
         await checkString(dotFile, "--", "dotted");
       },
-      { expect, preSetupHook: setupBasic }
+      { expect, preSetupHook: setupBasic },
     );
   });
 });

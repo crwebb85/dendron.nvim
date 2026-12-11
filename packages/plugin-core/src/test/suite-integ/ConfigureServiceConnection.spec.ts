@@ -1,4 +1,3 @@
-/* eslint-disable no-undef */
 import { writeYAML } from "@dendronhq/common-server";
 import { ENGINE_HOOKS } from "@dendronhq/engine-test-utils";
 import { ExternalService, PodUtils } from "@dendronhq/pods-core";
@@ -30,12 +29,12 @@ suite("ConfigureServiceConnection", function () {
       () => {
         test("THEN new service config must be created", async () => {
           const cmd = new ConfigureServiceConnection(
-            ExtensionProvider.getExtension()
+            ExtensionProvider.getExtension(),
           );
           sinon.stub(vscode.window, "showQuickPick").returns(
             Promise.resolve({
               label: "Create New Service Connection",
-            }) as Thenable<vscode.QuickPickItem>
+            }) as Thenable<vscode.QuickPickItem>,
           );
           const serviceType = ExternalService.Airtable;
           sinon
@@ -49,11 +48,15 @@ suite("ConfigureServiceConnection", function () {
             VSCodeUtils.getActiveTextEditor()?.document.uri.fsPath;
           expect(
             activePath?.endsWith(
-              path.join("pods", "service-connections", "svcconfig.airtable.yml")
-            )
+              path.join(
+                "pods",
+                "service-connections",
+                "svcconfig.airtable.yml",
+              ),
+            ),
           ).toBeTruthy();
         });
-      }
+      },
     );
 
     describeMultiWS(
@@ -65,12 +68,12 @@ suite("ConfigureServiceConnection", function () {
       () => {
         test("THEN service config of selected connection Id must open", async () => {
           const cmd = new ConfigureServiceConnection(
-            ExtensionProvider.getExtension()
+            ExtensionProvider.getExtension(),
           );
           sinon.stub(vscode.window, "showQuickPick").returns(
             Promise.resolve({
               label: "airtable-2",
-            }) as Thenable<vscode.QuickPickItem>
+            }) as Thenable<vscode.QuickPickItem>,
           );
           //setup
           const { wsRoot } = ExtensionProvider.getDWorkspace();
@@ -92,12 +95,12 @@ suite("ConfigureServiceConnection", function () {
               path.join(
                 "pods",
                 "service-connections",
-                "svcconfig.airtable-2.yml"
-              )
-            )
+                "svcconfig.airtable-2.yml",
+              ),
+            ),
           ).toBeTruthy();
         });
-      }
+      },
     );
   });
 });

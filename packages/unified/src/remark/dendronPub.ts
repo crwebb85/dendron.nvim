@@ -98,7 +98,7 @@ function getVault({
  * reference ![[ref]] in children array is replaced with the given `data`. */
 function replacedUnrenderedRefWithConvertedData(
   data: Parent[],
-  children: Node[]
+  children: Node[],
 ) {
   if (children.length > 1) {
     const idx = _.findIndex(children, RemarkUtils.isNoteRefV2);
@@ -152,7 +152,7 @@ class NodeUrlHandler {
 
   static handle(
     node: Image | Link,
-    { proc, cOpts }: DendronUnifiedHandlerHandleOpts<PluginOpts>
+    { proc, cOpts }: DendronUnifiedHandlerHandleOpts<PluginOpts>,
   ): { node: Image | Link; nextAction?: DendronUnifiedHandlerNextAction } {
     if (!isWebUri(node.url) && !NodeUrlHandler.isSamePageHeaderUrl(node.url)) {
       const { config } = MDUtilsV5.getProcData(proc);
@@ -211,7 +211,7 @@ function plugin(this: Unified.Processor, opts?: PluginOpts): Transformer {
         // TODO: tmp
         throw new DendronError({
           message: `dendronPub - no fname or vault for node: ${JSON.stringify(
-            tree
+            tree,
           )}`,
         });
       }
@@ -228,7 +228,7 @@ function plugin(this: Unified.Processor, opts?: PluginOpts): Transformer {
         root.children.splice(
           idx,
           0,
-          u(DendronASTTypes.HEADING, { depth: 1 }, [u("text", note.title)])
+          u(DendronASTTypes.HEADING, { depth: 1 }, [u("text", note.title)]),
         );
       }
     }
@@ -267,7 +267,7 @@ function plugin(this: Unified.Processor, opts?: PluginOpts): Transformer {
           MDUtilsV5.shouldApplyPublishingRules(proc);
         const enableNoteTitleForLink = ConfigUtils.getEnableNoteTitleForLink(
           config,
-          shouldApplyPublishingRules
+          shouldApplyPublishingRules,
         );
 
         // If the target is Dendron, no processing of links is needed
@@ -279,7 +279,6 @@ function plugin(this: Unified.Processor, opts?: PluginOpts): Transformer {
         const valueOrig = value;
         let isPublished = true;
         const data = _node.data;
-        // eslint-disable-next-line prefer-const
         let { vault } = MDUtilsV5.getProcData(proc);
         vault = getVault({
           vault,
@@ -331,7 +330,7 @@ function plugin(this: Unified.Processor, opts?: PluginOpts): Transformer {
               message: "no note",
               code,
               severity: ERROR_SEVERITY.MINOR,
-            })
+            }),
           );
         } else if (note && opts?.transformNoPublish) {
           if (error) {
@@ -346,7 +345,7 @@ function plugin(this: Unified.Processor, opts?: PluginOpts): Transformer {
                 message: "no config",
                 code,
                 severity: ERROR_SEVERITY.MINOR,
-              })
+              }),
             );
           } else {
             isPublished = SiteUtils.isPublished({
@@ -472,7 +471,7 @@ function plugin(this: Unified.Processor, opts?: PluginOpts): Transformer {
         if (noteRefHAST) {
           parent.children = replacedUnrenderedRefWithConvertedData(
             noteRefHAST,
-            parent.children
+            parent.children,
           );
         }
       }
@@ -578,7 +577,7 @@ function plugin(this: Unified.Processor, opts?: PluginOpts): Transformer {
         parent.children.splice(
           index,
           1,
-          extendedImage2html(node as ExtendedImage)
+          extendedImage2html(node as ExtendedImage),
         );
       }
       return; // continue traversal

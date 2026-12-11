@@ -1,4 +1,3 @@
-/* eslint-disable no-empty-pattern */
 import { createServer, Server } from "http";
 import { parse } from "url";
 import { test as base } from "@playwright/test";
@@ -30,7 +29,6 @@ const test = base.extend<
   }
 >({
   options: [
-    // eslint-disable-next-line no-empty-pattern
     async ({}, use) => {
       const app = next({
         dev: false,

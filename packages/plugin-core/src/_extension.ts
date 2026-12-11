@@ -4,28 +4,19 @@ import {
   CONSTANTS,
   DWorkspaceV2,
   getStage,
-  GLOBAL_STATE_KEYS,
-  GraphEvents,
   GraphThemeEnum,
-  GraphThemeTestGroups,
-  GRAPH_THEME_TEST,
   InstallStatus,
   isDisposable,
-  VSCodeEvents,
-  WorkspaceEvents,
 } from "@dendronhq/common-all";
 import {
   getDurationMilliseconds,
   getOS,
-  initializeSentry,
-  SegmentClient,
 } from "@dendronhq/common-server";
 import {
   HistoryService,
   MetadataService,
   WorkspaceUtils,
 } from "@dendronhq/engine-server";
-import * as Sentry from "@sentry/node";
 import fs from "fs-extra";
 import os from "os";
 import path from "path";
@@ -64,7 +55,6 @@ import { Logger } from "./logger";
 import { StateService } from "./services/stateService";
 import { Extensions } from "./settings";
 import { FeatureShowcaseToaster } from "./showcase/FeatureShowcaseToaster";
-import { AnalyticsUtils, sentryReportingCallback } from "./utils/analytics";
 import { ExtensionUtils } from "./utils/ExtensionUtils";
 import { StartupPrompts } from "./utils/StartupPrompts";
 import { StartupUtils } from "./utils/StartupUtils";
@@ -153,48 +143,12 @@ export async function _activate(
     workspaceFolders: workspaceFolders?.map((fd) => fd.uri.fsPath),
   });
 
+
   // At this point, the segment client has not been created yet.
   // We need to check here if the uuid has been set for future references
   // because the Segment client constructor will go ahead and create one if it doesn't exist.
   const maybeUUIDPath = path.join(os.homedir(), CONSTANTS.DENDRON_ID);
   const UUIDPathExists = await fs.pathExists(maybeUUIDPath);
-
-  // this is the first time we are accessing the segment client instance.
-  // unlock Segment client.
-  SegmentClient.unlock();
-
-  // If telemetry is not disabled, we enable telemetry and error reporting ^rw8l1w51hnjz
-  // - NOTE: we do this outside of the try/catch block in case we run into an error with initialization
-  if (!SegmentClient.instance().hasOptedOut && getStage() === "prod") {
-    initializeSentry({
-      environment: getStage(),
-      sessionId: AnalyticsUtils.getSessionId(),
-      release: AnalyticsUtils.getVSCodeSentryRelease(),
-    });
-
-    // Temp: store the user's anonymous ID into global state so that we can link
-    // local ext users to web ext users. If one already exists in global state,
-    // then override that one with the segment client one.
-    context.globalState.setKeysForSync([GLOBAL_STATE_KEYS.ANONYMOUS_ID]);
-
-    const segmentAnonymousId = SegmentClient.instance().anonymousId;
-
-    const globalStateId = context.globalState.get<string | undefined>(
-      GLOBAL_STATE_KEYS.ANONYMOUS_ID
-    );
-
-    if (globalStateId !== segmentAnonymousId) {
-      if (globalStateId) {
-        AnalyticsUtils.track(WorkspaceEvents.MultipleTelemetryIdsDetected, {
-          ids: [segmentAnonymousId, globalStateId],
-        });
-      }
-      context.globalState.update(
-        GLOBAL_STATE_KEYS.ANONYMOUS_ID,
-        SegmentClient.instance().anonymousId
-      );
-    }
-  }
 
   try {
     // Setup the workspace trust callback to detect changes from the user's
@@ -220,13 +174,13 @@ export async function _activate(
       context.subscriptions.push(
         vscode.commands.registerCommand(
           DENDRON_COMMANDS.RELOAD_INDEX.key,
-          sentryReportingCallback(async (silent?: boolean) => {
+          async (silent?: boolean) => {
             const out = await new ReloadIndexCommand().run({ silent });
             if (!silent) {
               vscode.window.showInformationMessage(`finish reload`);
             }
             return out;
-          })
+          }
         )
       );
     }
@@ -264,26 +218,8 @@ export async function _activate(
       !isSecondaryInstall &&
       extensionInstallStatus === InstallStatus.INITIAL_INSTALL
     ) {
-      // For new users, we want to load graph with new graph themes as default
-      let graphTheme;
-      const ABUserGroup = GRAPH_THEME_TEST.getUserGroup(
-        SegmentClient.instance().anonymousId
-      );
-      switch (ABUserGroup) {
-        case GraphThemeTestGroups.monokai: {
-          graphTheme = GraphThemeEnum.Monokai;
-          break;
-        }
-        case GraphThemeTestGroups.block: {
-          graphTheme = GraphThemeEnum.Block;
-          break;
-        }
-        default:
-          graphTheme = GraphThemeEnum.Classic;
-      }
-      AnalyticsUtils.track(GraphEvents.GraphThemeChanged, {
-        setDuringInstall: true,
-      });
+      const graphTheme = GraphThemeEnum.Classic;
+
       MetadataService.instance().setGraphTheme(graphTheme);
     }
     const assetUri = VSCodeUtils.getAssetUri(context);
@@ -327,8 +263,6 @@ export async function _activate(
         vaults: wsImpl.vaults,
         engine: resp.data.engine,
       });
-      // initialize Segment client
-      AnalyticsUtils.setupSegmentWithCacheFlush({ context, ws: wsImpl });
 
       // show interactive elements when **extension starts**
       if (!opts?.skipInteractiveElements) {
@@ -346,9 +280,6 @@ export async function _activate(
           extensionInstallStatus,
         });
       }
-
-      // Re-use the id for error reporting too:
-      Sentry.setUser({ id: SegmentClient.instance().anonymousId });
 
       // stats
       const platform = getOS();
@@ -414,17 +345,11 @@ export async function _activate(
     } else {
       // ws not active
       Logger.info({ ctx, msg: "dendron not active" });
-      AnalyticsUtils.setupSegmentWithCacheFlush({ context });
-      Sentry.setUser({ id: SegmentClient.instance().anonymousId });
     }
 
     if (extensionInstallStatus === InstallStatus.INITIAL_INSTALL) {
       // if keybinding conflict is detected, let the users know and guide them how to resolve  ^rikhd9cc0rwb
       await KeybindingUtils.maybePromptKeybindingConflict();
-      // if user hasn't opted out of telemetry, notify them about it ^njhii5plxmxr
-      if (!SegmentClient.instance().hasOptedOut) {
-        AnalyticsUtils.showTelemetryNotice();
-      }
     }
 
     if (!opts?.skipInteractiveElements) {
@@ -457,7 +382,6 @@ export async function _activate(
     }
     return false;
   } catch (error) {
-    Sentry.captureException(error);
     throw error;
   }
 }
@@ -532,8 +456,6 @@ async function showWelcomeOrWhatsNew({
           ageOfCodeInstallInWeeks
         );
       }
-      // track how long install process took ^e8itkyfj2rn3
-      AnalyticsUtils.track(VSCodeEvents.Install, installTrackProps);
 
       metadataService.setGlobalVersion(version);
 
@@ -550,10 +472,6 @@ async function showWelcomeOrWhatsNew({
 
       metadataService.setGlobalVersion(version);
 
-      AnalyticsUtils.track(VSCodeEvents.Upgrade, {
-        previousVersion: previousExtensionVersion,
-        duration: getDurationMilliseconds(start),
-      });
 
       const buttonAction = "See what's new";
 
@@ -564,10 +482,6 @@ async function showWelcomeOrWhatsNew({
         )
         .then((resp) => {
           if (resp === buttonAction) {
-            AnalyticsUtils.track(VSCodeEvents.UpgradeSeeWhatsChangedClicked, {
-              previousVersion: previousExtensionVersion,
-              duration: getDurationMilliseconds(start),
-            });
             vscode.commands.executeCommand(
               "vscode.open",
               vscode.Uri.parse(
@@ -615,9 +529,9 @@ async function _setupCommands({
       context.subscriptions.push(
         vscode.commands.registerCommand(
           cmd.key,
-          sentryReportingCallback(async (args: any) => {
+          async (args: any) => {
             await cmd.run(args);
-          })
+          }
         )
       );
   });
@@ -627,9 +541,9 @@ async function _setupCommands({
       context.subscriptions.push(
         vscode.commands.registerCommand(
           DENDRON_COMMANDS.GO_NEXT_HIERARCHY.key,
-          sentryReportingCallback(async () => {
+          async () => {
             await new GoToSiblingCommand().execute({ direction: "next" });
-          })
+          }
         )
       );
     }
@@ -637,9 +551,9 @@ async function _setupCommands({
       context.subscriptions.push(
         vscode.commands.registerCommand(
           DENDRON_COMMANDS.GO_PREV_HIERARCHY.key,
-          sentryReportingCallback(async () => {
+          async () => {
             await new GoToSiblingCommand().execute({ direction: "prev" });
-          })
+          }
         )
       );
     }
@@ -650,12 +564,12 @@ async function _setupCommands({
       context.subscriptions.push(
         vscode.commands.registerCommand(
           DENDRON_COMMANDS.TOGGLE_PREVIEW.key,
-          sentryReportingCallback(async (args) => {
+          async (args) => {
             if (args === undefined) {
               args = {};
             }
             await new TogglePreviewCommand(preview).run(args);
-          })
+          }
         )
       );
     }
@@ -664,12 +578,12 @@ async function _setupCommands({
       context.subscriptions.push(
         vscode.commands.registerCommand(
           DENDRON_COMMANDS.TOGGLE_PREVIEW_LOCK.key,
-          sentryReportingCallback(async (args) => {
+          async (args) => {
             if (args === undefined) {
               args = {};
             }
             await new TogglePreviewLockCommand(preview).run(args);
-          })
+          }
         )
       );
     }
@@ -678,11 +592,11 @@ async function _setupCommands({
       context.subscriptions.push(
         vscode.commands.registerCommand(
           DENDRON_COMMANDS.SHOW_SCHEMA_GRAPH.key,
-          sentryReportingCallback(async () => {
+          async () => {
             await new ShowSchemaGraphCommand(
               SchemaGraphViewFactory.create(ext)
             ).run();
-          })
+          }
         )
       );
     }
@@ -691,11 +605,11 @@ async function _setupCommands({
       context.subscriptions.push(
         vscode.commands.registerCommand(
           DENDRON_COMMANDS.SHOW_NOTE_GRAPH.key,
-          sentryReportingCallback(async () => {
+          async () => {
             await new ShowNoteGraphCommand(
               NoteGraphPanelFactory.create(ext, ext.getEngine())
             ).run();
-          })
+          }
         )
       );
     }
@@ -704,11 +618,11 @@ async function _setupCommands({
       context.subscriptions.push(
         vscode.commands.registerCommand(
           DENDRON_COMMANDS.CONFIGURE_UI.key,
-          sentryReportingCallback(async () => {
+          async () => {
             await new ConfigureWithUICommand(
               ConfigureUIPanelFactory.create(ext)
             ).run();
-          })
+          }
         )
       );
     }
@@ -716,14 +630,14 @@ async function _setupCommands({
       context.subscriptions.push(
         vscode.commands.registerCommand(
           DENDRON_COMMANDS.TREEVIEW_GOTO_NOTE.key,
-          sentryReportingCallback(async (id: string) => {
+          async (id: string) => {
             const resp = await ext.getEngine().getNoteMeta(id);
             const { data } = resp;
             await new GotoNoteCommand(ext).run({
               qs: data?.fname,
               vault: data?.vault,
             });
-          })
+          }
         )
       );
     }
@@ -748,14 +662,14 @@ async function _setupCommands({
     context.subscriptions.push(
       vscode.commands.registerCommand(
         DENDRON_COMMANDS.SEED_BROWSE.key,
-        sentryReportingCallback(async () => {
+        async () => {
           const panel = WebViewPanelFactory.create(
             ext.workspaceService!.seedService
           );
           const cmd = new SeedBrowseCommand(panel);
 
           return cmd.run();
-        })
+        }
       )
     );
   }

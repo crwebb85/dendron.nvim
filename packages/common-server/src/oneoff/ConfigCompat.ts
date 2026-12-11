@@ -1,4 +1,3 @@
-/* eslint-disable camelcase */
 import {
   ConfigUtils,
   DendronConfig,
@@ -182,7 +181,6 @@ export const PATH_MAP = new Map<string, mappedConfigPath>([
   ["workspace.graph", { target: "graph", iteratee: "skip" }],
   ["workspace.graph.zoomSpeed", { target: "graph.zoomSpeed" }],
 
-  ["workspace.disableTelemetry", { target: "noTelemetry" }],
   [
     "workspace.enableAutoCreateOnDefinition",
     { target: "noAutoCreateOnDefinition", iteratee: FLIP },
@@ -293,10 +291,6 @@ type DendronConfigV4 = {
    *  When set this value must be greater than 0. */
   maxPreviewsCached?: number;
 
-  /**
-   * Disable telemetry
-   */
-  noTelemetry?: boolean;
   /**
    * Dendron version. Setup by plugin
    @deprecated
@@ -788,7 +782,7 @@ const v4ToV5 = ({ legacyConfig }: { legacyConfig: any }) => {
   // remove all null properties
   const cleanDendronConfig = MigrationUtils.deepCleanObjBy(
     rawDendronConfig,
-    _.isNull
+    _.isNull,
   );
 
   if (_.isUndefined(cleanDendronConfig.commands)) {

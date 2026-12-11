@@ -84,15 +84,6 @@ export class DendronError<TCode = StatusCodes | undefined>
     return JSON.stringify(payload);
   }
 
-  /** The output that may be sent to Sentry, or other telemetry service.
-   *
-   * This function will eventually check that the output is stripped of PII,
-   * but for now that's the same as these.
-   */
-  public stringifyForTelemetry() {
-    return this.stringifyForLogs();
-  }
-
   /** If false, this error does not necessarily mean the operation failed. It should be possible to recover and resume. */
   public get isFatal() {
     return this.severity === ERROR_SEVERITY.FATAL;
@@ -190,7 +181,7 @@ export class DendronCompositeError extends Error implements IDendronError {
   }
 
   static isDendronCompositeError(
-    error: IDendronError
+    error: IDendronError,
   ): error is DendronCompositeError {
     if (error.payload && _.isString(error.payload)) {
       try {

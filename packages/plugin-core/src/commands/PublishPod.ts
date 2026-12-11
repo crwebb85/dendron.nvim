@@ -55,7 +55,7 @@ export class PublishPodCommand extends BaseCommand<
       const configPath = PodUtils.genConfigFile({ podsDir, podClass });
       await VSCodeUtils.openFileInEditor(Uri.file(configPath));
       window.showInformationMessage(
-        "Looks like this is your first time running this pod. Please fill out the configuration and then run this command again. "
+        "Looks like this is your first time running this pod. Please fill out the configuration and then run this command again. ",
       );
       return;
     }
@@ -63,7 +63,7 @@ export class PublishPodCommand extends BaseCommand<
     let noteByName = VSCodeUtils.getActiveTextEditor()?.document.uri.fsPath;
     if (!noteByName) {
       window.showErrorMessage(
-        "you must have a note open to execute this command"
+        "you must have a note open to execute this command",
       );
       return;
     }
@@ -80,7 +80,7 @@ export class PublishPodCommand extends BaseCommand<
       config: dendronConfig,
       vaults,
     } = this.extension.getDWorkspace();
-    const pod = new podChoice.podClass() as PublishPod; // eslint-disable-line new-cap
+    const pod = new podChoice.podClass() as PublishPod;
     const vault = PickerUtilsV2.getVaultForOpenEditor();
     const utilityMethods = {
       showMessage,
@@ -112,13 +112,9 @@ export class PublishPodCommand extends BaseCommand<
     if (
       resp.trim() &&
       !resp.match(
-        "^(http://www.|https://www.|http://|https://)?[a-z0-9]+([-.]{1}[a-z0-9]+)*.[a-z]{2,5}(:[0-9]{1,5})?(/.*)?$"
+        "^(http://www.|https://www.|http://|https://)?[a-z0-9]+([-.]{1}[a-z0-9]+)*.[a-z]{2,5}(:[0-9]{1,5})?(/.*)?$",
       )
     )
       window.showInformationMessage("contents copied to clipboard");
-  }
-
-  addAnalyticsPayload(opts?: CommandOpts) {
-    return PodUtils.getAnalyticsPayload(opts);
   }
 }

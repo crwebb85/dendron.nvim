@@ -39,7 +39,6 @@ type CommandOpts = CommandInput & {
   /**
    * Open worksapce without reloading
    */
-  // eslint-disable-next-line camelcase
   EXPERIMENTAL_openNativeWorkspaceNoReload?: boolean;
 };
 
@@ -95,7 +94,7 @@ export class SetupWorkspaceCommand extends BasicCommand<
         {
           ignoreFocusOut: true,
           title: "Workspace type to initialize",
-        }
+        },
       );
       if (initNative === undefined) return;
       if (
@@ -165,12 +164,12 @@ export class SetupWorkspaceCommand extends BasicCommand<
           title: `${rootDir} already exists, how do you want to continue?`,
           ignoreFocusOut: true,
           canPickMany: false,
-        }
+        },
       );
 
       if (resp === undefined || resp.label === EXISTING_ROOT_ACTIONS.ABORT) {
         vscode.window.showInformationMessage(
-          "did not initialize dendron workspace"
+          "did not initialize dendron workspace",
         );
         return false;
       }
@@ -181,7 +180,7 @@ export class SetupWorkspaceCommand extends BasicCommand<
         } catch (err) {
           this.L.error(JSON.stringify(err));
           vscode.window.showErrorMessage(
-            `error removing ${rootDir}. please check that it's not currently open`
+            `error removing ${rootDir}. please check that it's not currently open`,
           );
           return false;
         }
@@ -191,20 +190,14 @@ export class SetupWorkspaceCommand extends BasicCommand<
     return true;
   };
 
-  addAnalyticsPayload(opts?: CommandOpts) {
-    return {
-      workspaceType: opts?.workspaceType,
-    };
-  }
-
   async execute(
-    opts: CommandOpts
+    opts: CommandOpts,
   ): Promise<{ wsVault?: DVault; additionalVaults?: DVault[] }> {
     const ctx = "SetupWorkspaceCommand";
     // This command can run before the extension is registered, especially during testing
     const defaultSelfContained =
       VSCodeUtils.getWorkspaceConfig().get<boolean>(
-        DENDRON_VSCODE_CONFIG_KEYS.ENABLE_SELF_CONTAINED_VAULTS_WORKSPACE
+        DENDRON_VSCODE_CONFIG_KEYS.ENABLE_SELF_CONTAINED_VAULTS_WORKSPACE,
       ) ?? false;
     const {
       rootDirRaw: rootDir,
@@ -230,7 +223,7 @@ export class SetupWorkspaceCommand extends BasicCommand<
 
     if (opts?.workspaceInitializer?.createVaults) {
       ({ wsVault, additionalVaults } = opts.workspaceInitializer.createVaults(
-        opts.vault
+        opts.vault,
       ));
     }
 
@@ -263,7 +256,7 @@ export class SetupWorkspaceCommand extends BasicCommand<
       vscode.window.showInformationMessage("opening dendron workspace");
       if (workspaceType === WorkspaceType.CODE) {
         VSCodeUtils.openWS(
-          vscode.Uri.file(path.join(rootDir, CONSTANTS.DENDRON_WS_NAME)).fsPath
+          vscode.Uri.file(path.join(rootDir, CONSTANTS.DENDRON_WS_NAME)).fsPath,
         );
       } else if (workspaceType === WorkspaceType.NATIVE) {
         if (opts.EXPERIMENTAL_openNativeWorkspaceNoReload) {

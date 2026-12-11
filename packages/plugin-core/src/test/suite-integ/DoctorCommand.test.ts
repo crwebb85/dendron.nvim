@@ -1,4 +1,3 @@
-/* eslint-disable no-undef */
 import { NotePropsMeta, NoteUtils, VaultUtils } from "@dendronhq/common-all";
 import { vault2Path } from "@dendronhq/common-server";
 import { AssertUtils, NoteTestUtilsV4 } from "@dendronhq/common-test-utils";
@@ -33,7 +32,7 @@ suite("DoctorCommandTest", function () {
         // create files without frontmatter
         const vaultDirRoot = path.join(
           wsRoot,
-          VaultUtils.getRelPath(vaults[0])
+          VaultUtils.getRelPath(vaults[0]),
         );
         const testFile = path.join(vaultDirRoot, "bar.md");
         fs.writeFileSync(testFile, "bar", { encoding: "utf8" });
@@ -48,7 +47,7 @@ suite("DoctorCommandTest", function () {
           Promise.resolve({
             action: DoctorActionsEnum.FIX_FRONTMATTER,
             scope: "workspace",
-          })
+          }),
         );
         await cmd.run();
         // check that frontmatter is added
@@ -62,7 +61,7 @@ suite("DoctorCommandTest", function () {
         expect(NoteUtils.RE_FM_UPDATED.exec(resp2)).toBeTruthy();
         expect(NoteUtils.RE_FM_CREATED.exec(resp2)).toBeTruthy();
       });
-    }
+    },
   );
 
   // TODO: Add back in once doctor is refactored
@@ -76,7 +75,7 @@ suite("DoctorCommandTest", function () {
         const { wsRoot, vaults } = ExtensionProvider.getDWorkspace();
         const vaultDirRoot = path.join(
           wsRoot,
-          VaultUtils.getRelPath(vaults[0])
+          VaultUtils.getRelPath(vaults[0]),
         );
         const testFile = path.join(vaultDirRoot, "bar.md");
         fs.writeFileSync(testFile, "bar", { encoding: "utf8" });
@@ -93,7 +92,7 @@ suite("DoctorCommandTest", function () {
           Promise.resolve({
             action: DoctorActionsEnum.FIX_FRONTMATTER,
             scope: "file",
-          })
+          }),
         );
         await cmd.run();
         // check that frontmatter is added
@@ -107,7 +106,7 @@ suite("DoctorCommandTest", function () {
         expect(NoteUtils.RE_FM_UPDATED.exec(resp2)).toBeFalsy();
         expect(NoteUtils.RE_FM_CREATED.exec(resp2)).toBeFalsy();
       });
-    }
+    },
   );
 
   let note: NotePropsMeta;
@@ -136,7 +135,7 @@ suite("DoctorCommandTest", function () {
           Promise.resolve({
             action: DoctorActionsEnum.FIX_FRONTMATTER,
             scope: "file",
-          })
+          }),
         );
         await cmd.run();
         note = (
@@ -144,7 +143,7 @@ suite("DoctorCommandTest", function () {
         )[0];
         expect(note.id === "-bad-id").toBeFalsy();
       });
-    }
+    },
   );
 });
 
@@ -172,7 +171,7 @@ suite("CREATE_MISSING_LINKED_NOTES", function () {
           Promise.resolve({
             action: DoctorActionsEnum.CREATE_MISSING_LINKED_NOTES,
             scope: "file",
-          })
+          }),
         );
         const quickPickStub = sinon.stub(VSCodeUtils, "showQuickPick");
 
@@ -180,13 +179,13 @@ suite("CREATE_MISSING_LINKED_NOTES", function () {
           quickPickStub
             .onCall(0)
             .returns(
-              Promise.resolve("cancelled") as Thenable<vscode.QuickPickItem>
+              Promise.resolve("cancelled") as Thenable<vscode.QuickPickItem>,
             );
           await cmd.run();
           const vaultPath = vault2Path({ vault, wsRoot });
           const containsNew = _.includes(
             fs.readdirSync(vaultPath),
-            "real.fake.md"
+            "real.fake.md",
           );
           expect(containsNew).toBeFalsy();
         } finally {
@@ -194,7 +193,7 @@ suite("CREATE_MISSING_LINKED_NOTES", function () {
           quickPickStub.restore();
         }
       });
-    }
+    },
   );
 
   describeSingleWS(
@@ -223,7 +222,7 @@ suite("CREATE_MISSING_LINKED_NOTES", function () {
           Promise.resolve({
             action: DoctorActionsEnum.CREATE_MISSING_LINKED_NOTES,
             scope: "file",
-          })
+          }),
         );
         const quickPickStub = sinon.stub(VSCodeUtils, "showQuickPick");
 
@@ -231,7 +230,7 @@ suite("CREATE_MISSING_LINKED_NOTES", function () {
           quickPickStub
             .onCall(0)
             .returns(
-              Promise.resolve("proceed") as Thenable<vscode.QuickPickItem>
+              Promise.resolve("proceed") as Thenable<vscode.QuickPickItem>,
             );
           await cmd.run();
           const vaultPath = vault2Path({ vault, wsRoot });
@@ -245,7 +244,7 @@ suite("CREATE_MISSING_LINKED_NOTES", function () {
           quickPickStub.restore();
         }
       });
-    }
+    },
   );
 
   describeMultiWS(
@@ -277,7 +276,7 @@ suite("CREATE_MISSING_LINKED_NOTES", function () {
           Promise.resolve({
             action: DoctorActionsEnum.CREATE_MISSING_LINKED_NOTES,
             scope: "file",
-          })
+          }),
         );
         const quickPickStub = sinon.stub(VSCodeUtils, "showQuickPick");
 
@@ -285,7 +284,7 @@ suite("CREATE_MISSING_LINKED_NOTES", function () {
           quickPickStub
             .onCall(0)
             .returns(
-              Promise.resolve("proceed") as Thenable<vscode.QuickPickItem>
+              Promise.resolve("proceed") as Thenable<vscode.QuickPickItem>,
             );
           await cmd.run();
           const sVaultPath = vault2Path({ vault: vault1, wsRoot });
@@ -302,7 +301,7 @@ suite("CREATE_MISSING_LINKED_NOTES", function () {
           quickPickStub.restore();
         }
       });
-    }
+    },
   );
 
   describeMultiWS(
@@ -343,14 +342,14 @@ suite("CREATE_MISSING_LINKED_NOTES", function () {
           Promise.resolve({
             action: DoctorActionsEnum.CREATE_MISSING_LINKED_NOTES,
             scope: "workspace",
-          })
+          }),
         );
         const quickPickStub = sinon.stub(VSCodeUtils, "showQuickPick");
         try {
           quickPickStub
             .onCall(0)
             .returns(
-              Promise.resolve("proceed") as Thenable<vscode.QuickPickItem>
+              Promise.resolve("proceed") as Thenable<vscode.QuickPickItem>,
             );
           await cmd.run();
           const firstVaultPath = vault2Path({ vault: vault1, wsRoot });
@@ -362,7 +361,7 @@ suite("CREATE_MISSING_LINKED_NOTES", function () {
           _.forEach(firstVaultFileNames, (fileName) => {
             const containsNew = _.includes(
               fs.readdirSync(firstVaultPath),
-              fileName
+              fileName,
             );
             expect(containsNew).toBeFalsy();
           });
@@ -375,7 +374,7 @@ suite("CREATE_MISSING_LINKED_NOTES", function () {
           _.forEach(secondVaultFileNames, (fileName) => {
             const containsNew = _.includes(
               fs.readdirSync(secondVaultPath),
-              fileName
+              fileName,
             );
             expect(containsNew).toBeFalsy();
           });
@@ -384,7 +383,7 @@ suite("CREATE_MISSING_LINKED_NOTES", function () {
           quickPickStub.restore();
         }
       });
-    }
+    },
   );
 
   describeMultiWS(
@@ -429,7 +428,7 @@ suite("CREATE_MISSING_LINKED_NOTES", function () {
           Promise.resolve({
             action: DoctorActionsEnum.CREATE_MISSING_LINKED_NOTES,
             scope: "workspace",
-          })
+          }),
         );
         const quickPickStub = sinon.stub(VSCodeUtils, "showQuickPick");
 
@@ -437,7 +436,7 @@ suite("CREATE_MISSING_LINKED_NOTES", function () {
           quickPickStub
             .onCall(0)
             .returns(
-              Promise.resolve("proceed") as Thenable<vscode.QuickPickItem>
+              Promise.resolve("proceed") as Thenable<vscode.QuickPickItem>,
             );
           await cmd.run();
           const firstVaultPath = vault2Path({ vault: vault1, wsRoot });
@@ -450,7 +449,7 @@ suite("CREATE_MISSING_LINKED_NOTES", function () {
           _.forEach(firstVaultFileNames, (fileName) => {
             const containsNew = _.includes(
               fs.readdirSync(firstVaultPath),
-              fileName
+              fileName,
             );
             expect(containsNew).toBeTruthy();
           });
@@ -464,7 +463,7 @@ suite("CREATE_MISSING_LINKED_NOTES", function () {
           _.forEach(secondVaultFileNames, (fileName) => {
             const containsNew = _.includes(
               fs.readdirSync(secondVaultPath),
-              fileName
+              fileName,
             );
             expect(containsNew).toBeTruthy();
           });
@@ -473,7 +472,7 @@ suite("CREATE_MISSING_LINKED_NOTES", function () {
           quickPickStub.restore();
         }
       });
-    }
+    },
   );
 });
 
@@ -501,7 +500,7 @@ suite("REGENERATE_NOTE_ID", function () {
           Promise.resolve({
             action: DoctorActionsEnum.REGENERATE_NOTE_ID,
             scope: "file",
-          })
+          }),
         );
         const quickPickStub = sinon.stub(VSCodeUtils, "showQuickPick");
 
@@ -509,7 +508,7 @@ suite("REGENERATE_NOTE_ID", function () {
           quickPickStub
             .onCall(0)
             .returns(
-              Promise.resolve("proceed") as Thenable<vscode.QuickPickItem>
+              Promise.resolve("proceed") as Thenable<vscode.QuickPickItem>,
             );
           await cmd.run();
           const note = (await engine.findNotesMeta({ fname: "foo", vault }))[0];
@@ -519,7 +518,7 @@ suite("REGENERATE_NOTE_ID", function () {
           quickPickStub.restore();
         }
       });
-    }
+    },
   );
 
   describeMultiWS(
@@ -556,7 +555,7 @@ suite("REGENERATE_NOTE_ID", function () {
           Promise.resolve({
             action: DoctorActionsEnum.REGENERATE_NOTE_ID,
             scope: "workspace",
-          })
+          }),
         );
         const quickPickStub = sinon.stub(VSCodeUtils, "showQuickPick");
 
@@ -564,7 +563,7 @@ suite("REGENERATE_NOTE_ID", function () {
           quickPickStub
             .onCall(0)
             .returns(
-              Promise.resolve("proceed") as Thenable<vscode.QuickPickItem>
+              Promise.resolve("proceed") as Thenable<vscode.QuickPickItem>,
             );
           await cmd.run();
           const root = (
@@ -581,7 +580,7 @@ suite("REGENERATE_NOTE_ID", function () {
           quickPickStub.restore();
         }
       });
-    }
+    },
   );
 
   describeMultiWS(
@@ -607,7 +606,7 @@ suite("REGENERATE_NOTE_ID", function () {
             action: DoctorActionsEnum.REGENERATE_NOTE_ID,
             scope: "file",
             data: { note: oldNote },
-          })
+          }),
         );
         const quickPickStub = sinon.stub(VSCodeUtils, "showQuickPick");
 
@@ -615,7 +614,7 @@ suite("REGENERATE_NOTE_ID", function () {
           quickPickStub
             .onCall(0)
             .returns(
-              Promise.resolve("proceed") as Thenable<vscode.QuickPickItem>
+              Promise.resolve("proceed") as Thenable<vscode.QuickPickItem>,
             );
           await cmd.run();
           const note = (await engine.findNotesMeta({ fname: "foo", vault }))[0];
@@ -625,7 +624,7 @@ suite("REGENERATE_NOTE_ID", function () {
           quickPickStub.restore();
         }
       });
-    }
+    },
   );
 });
 
@@ -659,7 +658,7 @@ suite("FIND_INCOMPATIBLE_EXTENSIONS", function () {
 
         const out = await previewSpy.returnValues[0];
         expect(
-          out.installStatus.every((status) => !status.installed)
+          out.installStatus.every((status) => !status.installed),
         ).toBeTruthy();
         expect(previewSpy.calledOnce).toBeTruthy();
       });
@@ -683,17 +682,17 @@ suite("FIND_INCOMPATIBLE_EXTENSIONS", function () {
 
         const out = await previewSpy.returnValues[0];
         expect(
-          out.installStatus.every((status) => status.installed)
+          out.installStatus.every((status) => status.installed),
         ).toBeTruthy();
         expect(
           await AssertUtils.assertInString({
             body: out.contents,
             match: ["[View Extension]"],
             nomatch: ["Not Installed"],
-          })
+          }),
         ).toBeTruthy();
       });
-    }
+    },
   );
 });
 
@@ -721,25 +720,28 @@ suite("FIX_AIRTABLE_METADATA", function () {
           Promise.resolve({
             action: DoctorActionsEnum.FIX_AIRTABLE_METADATA,
             scope: "workspace",
-          })
+          }),
         );
         const hierarchyQuickPickStub = sinon.stub(cmd, "getHierarchy");
         const podIdQuickPickStub = sinon.stub(
           PodUIControls,
-          "promptToSelectCustomPodId"
+          "promptToSelectCustomPodId",
         );
         try {
           hierarchyQuickPickStub
             .onFirstCall()
             .returns(
-              Promise.resolve({ hierarchy: "foo.bar", vault: engine.vaults[0] })
+              Promise.resolve({
+                hierarchy: "foo.bar",
+                vault: engine.vaults[0],
+              }),
             );
           podIdQuickPickStub.onCall(0).returns(Promise.resolve("dendron.task"));
           await cmd.run();
           const note = (await engine.getNoteMeta("foo.bar")).data!;
           expect(note?.custom.airtableId).toBeFalsy();
           expect(note?.custom.pods.airtable["dendron.task"]).toEqual(
-            "airtableId-one"
+            "airtableId-one",
           );
         } finally {
           gatherInputsStub.restore();
@@ -747,7 +749,7 @@ suite("FIX_AIRTABLE_METADATA", function () {
           podIdQuickPickStub.restore();
         }
       });
-    }
+    },
   );
 });
 
@@ -779,14 +781,14 @@ suite("FIX_INVALID_FILENAMES", function () {
             Promise.resolve({
               action: DoctorActionsEnum.FIX_INVALID_FILENAMES,
               scope: "workspace",
-            })
+            }),
           );
           const quickPickStub = sinon.stub(VSCodeUtils, "showQuickPick");
           try {
             quickPickStub
               .onCall(0)
               .returns(
-                Promise.resolve("proceed") as Thenable<vscode.QuickPickItem>
+                Promise.resolve("proceed") as Thenable<vscode.QuickPickItem>,
               );
             await cmd.run();
             const getNoteResp2 = await engine.getNote("bar..'(foo,)'");
@@ -799,6 +801,6 @@ suite("FIX_INVALID_FILENAMES", function () {
           }
         });
       });
-    }
+    },
   );
 });

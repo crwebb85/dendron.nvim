@@ -73,7 +73,6 @@ const DendronGraphPanel: DendronComponent = (props) => {
         },
       }));
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ide.graphTheme]);
 
   useEffect(() => {
@@ -87,7 +86,6 @@ const DendronGraphPanel: DendronComponent = (props) => {
         },
       }));
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ide.graphDepth]);
 
   useEffect(() => {

@@ -1,6 +1,6 @@
 import { NoteProps, NoteUtils } from "@dendronhq/common-all";
 import * as fs from "fs-extra";
-import * as _ from "lodash";
+import _ from "lodash";
 import * as path from "path";
 import { PreviewProxy } from "../components/views/PreviewProxy";
 import { DENDRON_COMMANDS } from "../constants";
@@ -41,10 +41,6 @@ export class TogglePreviewCommand extends InputArgCommand<
       return "No note currently open, and no note selected to open.";
     }
     return;
-  }
-
-  addAnalyticsPayload(opts?: TogglePreviewCommandOpts) {
-    return { providedFile: !_.isEmpty(opts) };
   }
 
   /**

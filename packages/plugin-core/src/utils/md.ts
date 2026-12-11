@@ -62,10 +62,7 @@ export const REGEX_FENCED_CODE_BLOCK =
   /^( {0,3}|\t)```[^`\r\n]*$[\w\W]+?^( {0,3}|\t)``` *$/gm;
 export { sortPaths };
 const REGEX_CODE_SPAN = /`[^`]*?`/gm;
-// export const RE_WIKI_LINK_ALIAS = "([^\\[\\]]+?\\|)?";
-// const isResourceAutocomplete = linePrefix.match(/\!\[\[\w*$/);
-//   const isDocsAutocomplete = linePrefix.match(/\[\[\w*$/);
-const uncPathRegex = /^[\\\/]{2,}[^\\\/]+[\\\/]+[^\\\/]+/; // eslint-disable-line no-useless-escape
+const uncPathRegex = /^[\\\/]{2,}[^\\\/]+[\\\/]+[^\\\/]+/;
 export const otherExts = [
   "doc",
   "docx",
@@ -104,7 +101,7 @@ export const containsOtherKnownExts = (pathParam: string): boolean =>
 export class MarkdownUtils {
   static hasLegacyPreview() {
     return !_.isUndefined(
-      extensions.getExtension("dendron.dendron-markdown-preview-enhanced")
+      extensions.getExtension("dendron.dendron-markdown-preview-enhanced"),
     );
   }
 
@@ -115,7 +112,7 @@ export class MarkdownUtils {
 
 export const isInFencedCodeBlock = (
   documentOrContent: TextDocument | string,
-  lineNum: number
+  lineNum: number,
 ): boolean => {
   const content =
     typeof documentOrContent === "string"
@@ -161,7 +158,7 @@ export const getURLAt = (editor: vscode.TextEditor | undefined): string => {
         if (selectUri) {
           editor.selection = new Selection(
             editor.document.positionAt(selectStart),
-            editor.document.positionAt(selectEnd)
+            editor.document.positionAt(selectEnd),
           );
           editor.revealRange(editor.selection);
         }
@@ -174,7 +171,7 @@ export const getURLAt = (editor: vscode.TextEditor | undefined): string => {
 
 export const positionToOffset = (
   content: string,
-  position: { line: number; column: number }
+  position: { line: number; column: number },
 ) => {
   if (position.line < 0) {
     throw new Error("Illegal argument: line must be non-negative");
@@ -211,7 +208,7 @@ export const lineBreakOffsetsByLineIndex = (value: string): number[] => {
 export const isInCodeSpan = (
   documentOrContent: TextDocument | string,
   lineNum: number,
-  offset: number
+  offset: number,
 ): boolean => {
   const content =
     typeof documentOrContent === "string"
@@ -265,7 +262,7 @@ export async function getReferenceAtPosition({
   // check if image
   const rangeForImage = document.getWordRangeAtPosition(
     position,
-    new RegExp(mdImageLinkPattern)
+    new RegExp(mdImageLinkPattern),
   );
   if (rangeForImage) {
     const docText = document.getText(rangeForImage);
@@ -279,20 +276,20 @@ export async function getReferenceAtPosition({
   const re = opts?.partial ? partialRefPattern : refPattern;
   const rangeWithLink = document.getWordRangeAtPosition(
     position,
-    new RegExp(re)
+    new RegExp(re),
   );
 
   // didn't find a ref
   // check if it is a user tag, a regular tag, or a frontmatter tag
   if (!rangeWithLink) {
     const { enableUserTags, enableHashTags } = ConfigUtils.getWorkspace(
-      ExtensionProvider.getDWorkspace().config
+      ExtensionProvider.getDWorkspace().config,
     );
     if (enableHashTags) {
       // if not, it could be a hashtag
       const rangeForHashTag = document.getWordRangeAtPosition(
         position,
-        HASHTAG_REGEX_BASIC
+        HASHTAG_REGEX_BASIC,
       );
       if (rangeForHashTag) {
         const docText = document.getText(rangeForHashTag);
@@ -311,7 +308,7 @@ export async function getReferenceAtPosition({
       // if not, it could be a user tag
       const rangeForUserTag = document.getWordRangeAtPosition(
         position,
-        USERTAG_REGEX_LOOSE
+        USERTAG_REGEX_LOOSE,
       );
       if (rangeForUserTag) {
         const docText = document.getText(rangeForUserTag);
@@ -379,7 +376,7 @@ export async function getReferenceAtPosition({
   // because
   const prefixRange = new Range(
     new Position(rangeWithLink.start.line, Math.max(0, startChar - 1)),
-    new Position(rangeWithLink.start.line, startChar + 2)
+    new Position(rangeWithLink.start.line, startChar + 2),
   );
   const prefix = document.getText(prefixRange);
   if (prefix.indexOf("![[") >= 0) {
@@ -417,7 +414,7 @@ export const parseRef = (rawRef: string): RefT => {
 };
 
 export const parseAnchor = (
-  anchorValue?: string
+  anchorValue?: string,
 ): DNoteAnchorBasic | undefined => {
   // If undefined or empty string
   if (!anchorValue) return undefined;
@@ -475,8 +472,8 @@ export const noteLinks2Locations = (note: NoteProps) => {
         vscode.Uri.file(fsPath),
         new vscode.Range(
           new vscode.Position(lineNum, 0),
-          new vscode.Position(lineNum + 1, 0)
-        )
+          new vscode.Position(lineNum + 1, 0),
+        ),
       ),
       matchText: lines.slice(-1)[0],
       link,
@@ -512,7 +509,7 @@ export async function findReferencesById(opts: {
       note.links
         .filter((link) => link.type === "backlink")
         .map((link) => link.from.id)
-        .filter(isNotUndefined)
+        .filter(isNotUndefined),
     );
 
     notesWithRefs = (await engine.bulkGetNotesMeta(notesRefIds)).data;
@@ -520,7 +517,7 @@ export async function findReferencesById(opts: {
 
   _.forEach(notesWithRefs, (noteWithRef) => {
     const linksMatch = noteWithRef.links.filter(
-      (l) => l.to?.fname?.toLowerCase() === note.fname.toLowerCase()
+      (l) => l.to?.fname?.toLowerCase() === note.fname.toLowerCase(),
     );
     const fsPath = NoteUtils.getFullPath({
       note: noteWithRef,
@@ -554,24 +551,24 @@ export async function findReferencesById(opts: {
           range = new vscode.Range(
             new vscode.Position(
               lineNum - 2,
-              (link.position?.start.column || 1) - 1
+              (link.position?.start.column || 1) - 1,
             ),
             new vscode.Position(
               lineNum - 2,
-              (link.position?.end.column || 1) - 1
-            )
+              (link.position?.end.column || 1) - 1,
+            ),
           );
           break;
         default:
           range = new vscode.Range(
             new vscode.Position(
               lineNum - 1,
-              (link.position?.start.column || 1) - 1
+              (link.position?.start.column || 1) - 1,
             ),
             new vscode.Position(
               lineNum - 1,
-              (link.position?.end.column || 1) - 1
-            )
+              (link.position?.end.column || 1) - 1,
+            ),
           );
       }
       const location = new vscode.Location(vscode.Uri.file(fsPath), range);
@@ -605,7 +602,7 @@ export const findReferences = async (fname: string): Promise<FoundRefT[]> => {
   const notes = await engine.findNotesMeta({ fname });
 
   const all = Promise.all(
-    notes.map((noteProps) => findReferencesById({ id: noteProps.id }))
+    notes.map((noteProps) => findReferencesById({ id: noteProps.id })),
   );
 
   return all.then((results) => {
@@ -644,7 +641,7 @@ export const fsPathToRef = ({
   }
 
   return trimLeadingSlash(
-    ref.includes(".") ? ref.slice(0, ref.lastIndexOf(".")) : ref
+    ref.includes(".") ? ref.slice(0, ref.lastIndexOf(".")) : ref,
   );
 };
 
@@ -677,7 +674,7 @@ function getFrontmatterEndingOffsetPosition(input: string): number | undefined {
  * @returns
  */
 export function getOneIndexedFrontmatterEndingLineNumber(
-  input: string
+  input: string,
 ): number | undefined {
   const offset = getFrontmatterEndingOffsetPosition(input);
 
@@ -697,7 +694,7 @@ export function getOneIndexedFrontmatterEndingLineNumber(
  */
 export function hasAnchorsToUpdate(
   ref: FoundRefT,
-  anchorNamesToUpdate: string[]
+  anchorNamesToUpdate: string[],
 ) {
   const matchText = ref.matchText;
   const wikiLinkRegEx = /\[\[(?<text>.+?)\]\]/;

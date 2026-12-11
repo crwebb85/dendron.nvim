@@ -1,4 +1,3 @@
-/* eslint-disable no-undef */
 import {
   asyncLoopOneAtATime,
   DVault,
@@ -212,7 +211,7 @@ export class SQLiteMetadataStore implements IDataStore<string, NotePropsMeta> {
     const prisma = getPrismaClient();
     const allVaultsMap = _.keyBy(
       await prisma.dVault.findMany(),
-      (ent) => ent.fsPath
+      (ent) => ent.fsPath,
     );
 
     const sqlBegin =
@@ -227,7 +226,6 @@ export class SQLiteMetadataStore implements IDataStore<string, NotePropsMeta> {
       })
       .join(",");
     const fullQuery = sqlBegin + sqlEnd;
-    // eslint-disable-next-line no-useless-catch
     try {
       await prisma.$queryRawUnsafe(fullQuery);
     } catch (error) {
@@ -244,13 +242,13 @@ export class SQLiteMetadataStore implements IDataStore<string, NotePropsMeta> {
   }
 
   static async search(
-    query: string
+    query: string,
   ): Promise<{ hits: NoteIndexLightProps[]; query: string }> {
     query = transformQuery(query).join(" ");
     const raw = `SELECT * FROM notes_fts WHERE notes_fts = '"fname" : NEAR(${query})'`;
     return {
       hits: (await getPrismaClient().$queryRawUnsafe(
-        raw
+        raw,
       )) as unknown as NoteIndexLightProps[],
       query: raw,
     };

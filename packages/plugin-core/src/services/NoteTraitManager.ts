@@ -7,7 +7,6 @@ import {
   OnCreateContext,
   ResponseUtil,
   RespV2,
-  VSCodeEvents,
 } from "@dendronhq/common-all";
 import path from "path";
 import { ExtensionProvider } from "../ExtensionProvider";
@@ -17,7 +16,6 @@ import { NoteTraitService } from "./NoteTraitService";
 import fs from "fs-extra";
 import { Logger } from "../logger";
 import * as vscode from "vscode";
-import { AnalyticsUtils } from "../utils/analytics";
 import _ from "lodash";
 
 export class NoteTraitManager implements NoteTraitService, vscode.Disposable {
@@ -25,7 +23,10 @@ export class NoteTraitManager implements NoteTraitService, vscode.Disposable {
   private L = Logger;
   private _watcher: vscode.FileSystemWatcher | undefined;
 
-  constructor(private _wsRoot: string, registrar: CommandRegistrar) {
+  constructor(
+    private _wsRoot: string,
+    registrar: CommandRegistrar,
+  ) {
     this.cmdRegistar = registrar;
     this.registeredTraits = new Map<string, NoteTrait>();
   }
@@ -151,7 +152,7 @@ export class NoteTraitManager implements NoteTraitService, vscode.Disposable {
           traitJSFileCount += 1;
 
           const resp = await this.setupTraitFromJSFile(
-            path.join(userTraitsPath, file)
+            path.join(userTraitsPath, file),
           );
 
           // Don't log an error at this point since we're just initializing - if
@@ -176,21 +177,11 @@ export class NoteTraitManager implements NoteTraitService, vscode.Disposable {
           }
         }
       });
-
-      if (traitJSFileCount > 0) {
-        AnalyticsUtils.track(VSCodeEvents.NoteTraitsInitialized, {
-          traitJSFileCount,
-          traitInitializedCount,
-          traitHasSetTitleImplCount,
-          traitHasSetNameModifierImplCount,
-          traitHasSetTemplateImplCount,
-        });
-      }
     }
   }
 
   private async setupTraitFromJSFile(
-    fsPath: string
+    fsPath: string,
   ): Promise<RespV2<NoteTrait>> {
     const traitId = path.basename(fsPath, ".js");
 
@@ -231,7 +222,7 @@ export class NoteTraitManager implements NoteTraitService, vscode.Disposable {
       pattern,
       false,
       false,
-      false
+      false,
     );
 
     this._watcher.onDidCreate((uri) => {
@@ -256,7 +247,7 @@ export class NoteTraitManager implements NoteTraitService, vscode.Disposable {
             vscode.window.showErrorMessage(errMessage);
           } else {
             vscode.window.showInformationMessage(
-              `Note trait ${traitId} successfully registered.`
+              `Note trait ${traitId} successfully registered.`,
             );
           }
         },
@@ -264,8 +255,8 @@ export class NoteTraitManager implements NoteTraitService, vscode.Disposable {
         {
           trailing: true,
           leading: false,
-        }
-      )
+        },
+      ),
     );
 
     this._watcher.onDidDelete((uri) => {

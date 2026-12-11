@@ -134,7 +134,7 @@ const TASK: DendronConfigEntryCollection<TaskConfig> = {
     Object.entries(SELECTION_MODES).map(([key, value]) => {
       value.desc = `When using Create Task Note, ${value.desc.toLowerCase()}`;
       return [key, value];
-    })
+    }),
   ),
   taskCompleteStatus: {
     label: "When is a task complete",
@@ -167,10 +167,6 @@ export const WORKSPACE: DendronConfigEntryCollection<DendronWorkspaceConfig> = {
   scratch: SCRATCH,
   task: TASK,
   graph: GRAPH,
-  disableTelemetry: {
-    label: `Disable Telemetry`,
-    desc: `Disable telemetry that collects usage data to help improve Dendron.`,
-  },
   enableAutoCreateOnDefinition: {
     label: "Enable auto create on definition",
     desc: "Automatically create note when looking up definition",
@@ -235,5 +231,5 @@ export const WORKSPACE: DendronConfigEntryCollection<DendronWorkspaceConfig> = {
   enablePerfMode: {
     label: "Enable Performance Mode",
     desc: "Performance mode turns off features like backlink refresh to improve performance",
-  }
+  },
 };

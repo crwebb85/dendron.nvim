@@ -1,6 +1,3 @@
-/* eslint-disable react/no-array-index-key */
-/* eslint-disable no-nested-ternary */
-/* eslint-disable react/require-default-props */
 import React, { useMemo, useRef, useState } from "react";
 import { FileType } from "./types";
 import countBy from "lodash/countBy";
@@ -118,8 +115,8 @@ export async function createTree() {
           range(0, colors.length).map(
             (i: any) =>
               +colorExtent[0] +
-              ((colorExtent[1] - colorExtent[0]) * i) / (colors.length - 1)
-          )
+              ((colorExtent[1] - colorExtent[0]) * i) / (colors.length - 1),
+          ),
         )
         .range(colors)
         .clamp(true);
@@ -145,7 +142,7 @@ export async function createTree() {
     const packedData = useMemo(() => {
       if (!data) return [];
       const hierarchicalData = hierarchy(
-        processChild(data, getColor, cachedOrders.current, 0, fileColors)
+        processChild(data, getColor, cachedOrders.current, 0, fileColors),
       )
         .sum((d: any) => d.value)
         .sort((a: any, b: any) => {
@@ -179,7 +176,7 @@ export async function createTree() {
       packedTree.children = reflowSiblings(
         packedTree.children,
         cachedPositions.current,
-        maxDepth
+        maxDepth,
       );
       const children = packedTree.descendants() as ProcessedDataItem[];
 
@@ -203,7 +200,7 @@ export async function createTree() {
       selectedNodeId && packedData.find((d) => d.data.path === selectedNodeId);
 
     const fileTypes = uniq(
-      packedData.map((d) => fileColors[d.data.extension!] && d.data.extension)
+      packedData.map((d) => fileColors[d.data.extension!] && d.data.extension),
     )
       .sort()
       .filter(Boolean);
@@ -292,7 +289,7 @@ export async function createTree() {
 
           const label = truncateString(
             data.label,
-            r < 30 ? Math.floor(r / 2.7) + 3 : 100
+            r < 30 ? Math.floor(r / 2.7) + 3 : 100,
           );
 
           const offsetR = r + 12 - depth * 4;
@@ -509,7 +506,7 @@ export async function createTree() {
     getColor: any,
     cachedOrders: any,
     i = 0,
-    fileColors: { [key: string]: string }
+    fileColors: { [key: string]: string },
   ): ExtendedFileType => {
     //TODO: Check if this produces any problem
     // if (!child) return;
@@ -517,7 +514,7 @@ export async function createTree() {
     let name = child.name;
     let path = child.path;
     let children = child?.children?.map((c, i) =>
-      processChild(c, getColor, cachedOrders, i, fileColors)
+      processChild(c, getColor, cachedOrders, i, fileColors),
     );
     if (children?.length === 1) {
       name = `${name}/${children[0].name}`;
@@ -551,21 +548,21 @@ export async function createTree() {
 
       size:
         (["woff", "woff2", "ttf", "otf", "png", "jpg", "svg"].includes(
-          extension
+          extension,
         )
           ? 100
           : Math.min(
               15000,
-              hasExtension ? child.size : Math.min(child.size, 9000)
+              hasExtension ? child.size : Math.min(child.size, 9000),
             )) + i, // stupid hack to stabilize circle order/position
       value:
         (["woff", "woff2", "ttf", "otf", "png", "jpg", "svg"].includes(
-          extension
+          extension,
         )
           ? 100
           : Math.min(
               15000,
-              hasExtension ? child.size : Math.min(child.size, 9000)
+              hasExtension ? child.size : Math.min(child.size, 9000),
             )) + i, // stupid hack to stabilize circle order/position
       color: "#fff",
       children,
@@ -581,7 +578,7 @@ export async function createTree() {
     cachedPositions: Record<string, [number, number]> = {},
     maxDepth: number,
     parentRadius?: number,
-    parentPosition?: [number, number]
+    parentPosition?: [number, number],
   ) => {
     if (!siblings) return;
     const items = [
@@ -602,43 +599,43 @@ export async function createTree() {
     const simulation = forceSimulation(items)
       .force(
         "centerX",
-        forceX(width / 2).strength(items[0].depth <= 2 ? 0.01 : 0)
+        forceX(width / 2).strength(items[0].depth <= 2 ? 0.01 : 0),
       )
       .force(
         "centerY",
-        forceY(height / 2).strength(items[0].depth <= 2 ? 0.01 : 0)
+        forceY(height / 2).strength(items[0].depth <= 2 ? 0.01 : 0),
       )
       .force(
         "centerX2",
-        forceX(parentPosition?.[0]).strength(parentPosition ? 0.3 : 0)
+        forceX(parentPosition?.[0]).strength(parentPosition ? 0.3 : 0),
       )
       .force(
         "centerY2",
-        forceY(parentPosition?.[1]).strength(parentPosition ? 0.8 : 0)
+        forceY(parentPosition?.[1]).strength(parentPosition ? 0.8 : 0),
       )
       .force(
         "x",
         forceX(
-          (d: any) => cachedPositions[d.data.path]?.[0] || width / 2
+          (d: any) => cachedPositions[d.data.path]?.[0] || width / 2,
         ).strength((d: any) =>
-          cachedPositions[d.data.path]?.[1] ? 0.5 : (width / height) * 0.3
-        )
+          cachedPositions[d.data.path]?.[1] ? 0.5 : (width / height) * 0.3,
+        ),
       )
       .force(
         "y",
         forceY(
-          (d: any) => cachedPositions[d.data.path]?.[1] || height / 2
+          (d: any) => cachedPositions[d.data.path]?.[1] || height / 2,
         ).strength((d: any) =>
-          cachedPositions[d.data.path]?.[0] ? 0.5 : (height / width) * 0.3
-        )
+          cachedPositions[d.data.path]?.[0] ? 0.5 : (height / width) * 0.3,
+        ),
       )
       .force(
         "collide",
         forceCollide((d: any) =>
-          d.children ? d.r + paddingScale(d.depth) : d.r + 1.6
+          d.children ? d.r + paddingScale(d.depth) : d.r + 1.6,
         )
           .iterations(8)
-          .strength(1)
+          .strength(1),
       )
       .stop();
 
@@ -655,7 +652,7 @@ export async function createTree() {
             parentPosition,
             d.r,
             [d.x, d.y],
-            !!d.children?.length
+            !!d.children?.length,
           );
           d.x = containedPosition[0];
           d.y = containedPosition[1];
@@ -669,7 +666,7 @@ export async function createTree() {
       newD.y += yDiff;
       if (newD.children) {
         newD.children = newD.children.map((c: any) =>
-          repositionChildren(c, xDiff, yDiff)
+          repositionChildren(c, xDiff, yDiff),
         );
       }
       return newD;
@@ -692,7 +689,7 @@ export async function createTree() {
         ];
 
         item.children = item.children.map((child) =>
-          repositionChildren(child, itemReflowDiff[0], itemReflowDiff[1])
+          repositionChildren(child, itemReflowDiff[0], itemReflowDiff[1]),
         );
         if (item.children.length > 4) {
           if (item.depth > maxDepth) return;
@@ -715,7 +712,7 @@ export async function createTree() {
             repositionedCachedPositions,
             maxDepth,
             item.r,
-            [item.x, item.y]
+            [item.x, item.y],
           )!;
         }
       }

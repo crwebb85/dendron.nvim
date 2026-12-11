@@ -2,7 +2,6 @@ import {
   ConfigUtils,
   DendronError,
   DVault,
-  EngagementEvents,
   ErrorFactory,
   ErrorMessages,
   ERROR_STATUS,
@@ -14,12 +13,8 @@ import {
   NoteProps,
   NoteQuickInput,
   NoteUtils,
-  VSCodeEvents,
 } from "@dendronhq/common-all";
-import {
-  getDurationMilliseconds,
-  TemplateUtils,
-} from "@dendronhq/common-server";
+import { TemplateUtils } from "@dendronhq/common-server";
 import { HistoryService, MetadataService } from "@dendronhq/engine-server";
 import _ from "lodash";
 import { Uri, window } from "vscode";
@@ -65,7 +60,6 @@ import { ExtensionProvider } from "../ExtensionProvider";
 import { Logger } from "../logger";
 import { IEngineAPIService } from "../services/EngineAPIServiceInterface";
 import { JournalNote } from "../traits/journal";
-import { AnalyticsUtils, getAnalyticsPayload } from "../utils/analytics";
 import { AutoCompleter } from "../utils/autoCompleter";
 import { AutoCompletableRegistrar } from "../utils/registers/AutoCompletableRegistrar";
 import { VSCodeUtils } from "../vsCodeUtils";
@@ -144,7 +138,7 @@ export class NoteLookupCommand extends BaseCommand<
     AutoCompletableRegistrar.OnAutoComplete(() => {
       if (this._quickPick) {
         this._quickPick.value = AutoCompleter.getAutoCompletedValue(
-          this._quickPick
+          this._quickPick,
         );
 
         this.provider.onUpdatePickerItems({
@@ -194,7 +188,6 @@ export class NoteLookupCommand extends BaseCommand<
 
   async gatherInputs(opts?: CommandRunOpts): Promise<CommandGatherOutput> {
     const extension = ExtensionProvider.getExtension();
-    const start = process.hrtime();
     const ws = extension.getDWorkspace();
     const lookupConfig = ConfigUtils.getCommands(ws.config).lookup;
     const noteLookupConfig = lookupConfig.note;
@@ -246,14 +239,14 @@ export class NoteLookupCommand extends BaseCommand<
           MultiSelectBtn.create({ pressed: copts.multiSelect }),
           CopyNoteLinkBtn.create(copts.copyNoteLink),
           DirectChildFilterBtn.create(
-            copts.filterMiddleware?.includes("directChildOnly")
+            copts.filterMiddleware?.includes("directChildOnly"),
           ),
           SelectionExtractBtn.create({
             pressed:
               copts.selectionType === LookupSelectionTypeEnum.selectionExtract,
           }),
           Selection2LinkBtn.create(
-            copts.selectionType === LookupSelectionTypeEnum.selection2link
+            copts.selectionType === LookupSelectionTypeEnum.selection2link,
           ),
           Selection2ItemsBtn.create({
             pressed:
@@ -267,7 +260,7 @@ export class NoteLookupCommand extends BaseCommand<
           }),
           TaskBtn.create(copts.noteType === LookupNoteTypeEnum.task),
           HorizontalSplitBtn.create(
-            copts.splitType === LookupSplitTypeEnum.horizontal
+            copts.splitType === LookupSplitTypeEnum.horizontal,
           ),
         ],
         enableLookupView: true,
@@ -302,11 +295,6 @@ export class NoteLookupCommand extends BaseCommand<
     });
     this._quickPick = quickpick;
 
-    const profile = getDurationMilliseconds(start);
-    AnalyticsUtils.track(VSCodeEvents.NoteLookup_Gather, {
-      duration: profile,
-    });
-
     return {
       controller: this.controller,
       provider: this.provider,
@@ -317,11 +305,11 @@ export class NoteLookupCommand extends BaseCommand<
   }
 
   async enrichInputs(
-    opts: CommandGatherOutput
+    opts: CommandGatherOutput,
   ): Promise<CommandOpts | undefined> {
     const ctx = "NoteLookupCommand:enrichInputs";
     let promiseResolve: (
-      value: CommandOpts | undefined
+      value: CommandOpts | undefined,
     ) => PromiseLike<CommandOpts | undefined>;
     HistoryService.instance().subscribev2("lookupProvider", {
       id: "lookup",
@@ -355,7 +343,7 @@ export class NoteLookupCommand extends BaseCommand<
                   DendronQuickPickState.PENDING_NEXT_PICK,
                   DendronQuickPickState.FULFILLED,
                 ],
-                quickpick.state
+                quickpick.state,
               )
             ) {
               this.cleanUp();
@@ -425,14 +413,14 @@ export class NoteLookupCommand extends BaseCommand<
              */
             const journalModifiedTitle = getJournalTitle(
               item.fname,
-              journalDateFormat
+              journalDateFormat,
             );
 
             if (journalModifiedTitle) {
               item.title = journalModifiedTitle;
 
               const journalTrait = new JournalNote(
-                ExtensionProvider.getDWorkspace().config
+                ExtensionProvider.getDWorkspace().config,
               );
               if (item.traits) {
                 item.traits.push(journalTrait.id);
@@ -446,10 +434,10 @@ export class NoteLookupCommand extends BaseCommand<
             item.title = NoteUtils.genTitleFromFullFname(item.fname);
           }
           return this.acceptItem(item);
-        })
+        }),
       );
       const notesToShow = out.filter(
-        (ent) => !_.isUndefined(ent)
+        (ent) => !_.isUndefined(ent),
       ) as OnDidAcceptReturn[];
       if (!_.isUndefined(quickpick.copyNoteLinkFunc)) {
         await quickpick.copyNoteLinkFunc!(notesToShow.map((item) => item.node));
@@ -460,7 +448,7 @@ export class NoteLookupCommand extends BaseCommand<
           await acc;
           return quickpick.showNote!(item.uri);
         },
-        Promise.resolve({})
+        Promise.resolve({}),
       );
     } finally {
       this.cleanUp();
@@ -481,10 +469,9 @@ export class NoteLookupCommand extends BaseCommand<
   }
 
   async acceptItem(
-    item: NoteQuickInput
+    item: NoteQuickInput,
   ): Promise<OnDidAcceptReturn | undefined> {
     let result: Promise<OnDidAcceptReturn | undefined>;
-    const start = process.hrtime();
     const isNew = PickerUtilsV2.isCreateNewNotePicked(item);
 
     const isNewWithTemplate =
@@ -498,12 +485,6 @@ export class NoteLookupCommand extends BaseCommand<
     } else {
       result = this.acceptExistingItem(item);
     }
-    const profile = getDurationMilliseconds(start);
-    AnalyticsUtils.track(VSCodeEvents.NoteLookup_Accept, {
-      duration: profile,
-      isNew,
-      isNewWithTemplate,
-    });
     const metaData = MetadataService.instance().getMeta();
     if (_.isUndefined(metaData.firstLookupTime)) {
       MetadataService.instance().setFirstLookupTime();
@@ -513,7 +494,7 @@ export class NoteLookupCommand extends BaseCommand<
   }
 
   async acceptExistingItem(
-    item: NoteQuickInput
+    item: NoteQuickInput,
   ): Promise<OnDidAcceptReturn | undefined> {
     const picker = this.controller.quickPick;
     const uri = node2Uri(item);
@@ -521,9 +502,8 @@ export class NoteLookupCommand extends BaseCommand<
     const originalNoteDeepCopy = _.cloneDeep(originalNoteFromItem);
 
     if (picker.selectionProcessFunc !== undefined) {
-      const processedNode = await picker.selectionProcessFunc(
-        originalNoteDeepCopy
-      );
+      const processedNode =
+        await picker.selectionProcessFunc(originalNoteDeepCopy);
       if (processedNode !== undefined) {
         if (!_.isEqual(originalNoteFromItem, processedNode)) {
           const engine = ExtensionProvider.getEngine();
@@ -556,7 +536,7 @@ export class NoteLookupCommand extends BaseCommand<
   }
 
   async acceptNewItem(
-    item: NoteQuickInput
+    item: NoteQuickInput,
   ): Promise<OnDidAcceptReturn | undefined> {
     const ctx = "acceptNewItem";
     const picker = this.controller.quickPick;
@@ -606,13 +586,8 @@ export class NoteLookupCommand extends BaseCommand<
 
     if (templateAppliedResp.error) {
       window.showWarningMessage(
-        `Warning: Problem with ${nodeNew.fname} schema. ${templateAppliedResp.error.message}`
+        `Warning: Problem with ${nodeNew.fname} schema. ${templateAppliedResp.error.message}`,
       );
-    } else if (templateAppliedResp.data) {
-      AnalyticsUtils.track(EngagementEvents.TemplateApplied, {
-        source: this.key,
-        ...TemplateUtils.genTrackPayload(nodeNew),
-      });
     }
 
     if (picker.onCreate) {
@@ -633,7 +608,7 @@ export class NoteLookupCommand extends BaseCommand<
   }
 
   async acceptNewWithTemplateItem(
-    item: NoteQuickInput
+    item: NoteQuickInput,
   ): Promise<OnDidAcceptReturn | undefined> {
     const ctx = "acceptNewWithTemplateItem";
     const picker = this.controller.quickPick;
@@ -660,7 +635,7 @@ export class NoteLookupCommand extends BaseCommand<
     } else {
       // template note is not selected. cancel note creation.
       window.showInformationMessage(
-        `No template selected. Cancelling note creation.`
+        `No template selected. Cancelling note creation.`,
       );
       return;
     }
@@ -709,7 +684,7 @@ export class NoteLookupCommand extends BaseCommand<
     const engine = ExtensionProvider.getEngine();
 
     const vaultsWithMatchingFile = new Set(
-      (await engine.findNotesMeta({ fname })).map((n) => n.vault.fsPath)
+      (await engine.findNotesMeta({ fname })).map((n) => n.vault.fsPath),
     );
 
     // Try to get the default vault value.
@@ -722,7 +697,7 @@ export class NoteLookupCommand extends BaseCommand<
     if (vault === undefined || vaultsWithMatchingFile.has(vault.fsPath)) {
       // Available vaults are vaults that do not have the desired file name.
       const availVaults = engine.vaults.filter(
-        (v) => !vaultsWithMatchingFile.has(v.fsPath)
+        (v) => !vaultsWithMatchingFile.has(v.fsPath),
       );
 
       if (availVaults.length > 1) {
@@ -741,7 +716,7 @@ export class NoteLookupCommand extends BaseCommand<
         // to the user when there are no available vaults.
         throw ErrorFactory.createInvalidStateError({
           message: ErrorMessages.formatShouldNeverOccurMsg(
-            `No available vaults for file name.`
+            `No available vaults for file name.`,
           ),
         });
       }
@@ -771,10 +746,5 @@ export class NoteLookupCommand extends BaseCommand<
 
   private isJournalButtonPressed() {
     return this.controller.isJournalButtonPressed();
-  }
-
-  addAnalyticsPayload(opts?: CommandOpts, resp?: CommandOpts) {
-    const { source } = { ...opts, ...resp };
-    return getAnalyticsPayload(source);
   }
 }

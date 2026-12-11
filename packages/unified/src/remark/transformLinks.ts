@@ -19,7 +19,7 @@ function plugin(this: Unified.Processor, opts: PluginOpts): Transformer {
   function transformer(tree: Node, _file: VFile) {
     visit(tree, (node, _idx, _parent) => {
       if (node.type === DendronASTTypes.WIKI_LINK) {
-        let cnode = node as WikiLinkNoteV4;
+        const cnode = node as WikiLinkNoteV4;
         if (cnode.value.toLowerCase() === opts.from.fname.toLowerCase()) {
           cnode.value = opts.to.fname;
           // if alias the same, change that to
@@ -31,7 +31,7 @@ function plugin(this: Unified.Processor, opts: PluginOpts): Transformer {
         }
       }
       if (node.type === DendronASTTypes.REF_LINK_V2) {
-        let cnode = node as NoteRefNoteV4;
+        const cnode = node as NoteRefNoteV4;
         if (
           cnode.data.link.from.fname.toLowerCase() ===
           opts.from.fname.toLowerCase()

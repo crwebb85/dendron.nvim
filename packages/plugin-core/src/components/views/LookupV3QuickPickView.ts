@@ -1,12 +1,10 @@
 import {
   assertUnreachable,
-  LookupEvents,
   LookupNoteTypeEnum,
   LookupSelectionTypeEnum,
 } from "@dendronhq/common-all";
 import _ from "lodash";
 import { Disposable, QuickInputButton } from "vscode";
-import { AnalyticsUtils } from "../../utils/analytics";
 import {
   ButtonType,
   DendronBtn,
@@ -24,22 +22,16 @@ export class LookupV3QuickPickView implements Disposable {
   private _quickPick: DendronQuickPickerV2;
   private _viewState: ILookupViewModel;
   private _disposables: Disposable[];
-  private _providerId?: string;
 
-  constructor(
-    quickPick: DendronQuickPickerV2,
-    viewModel: ILookupViewModel,
-    providerId?: string // For telemetry purposes only
-  ) {
+  constructor(quickPick: DendronQuickPickerV2, viewModel: ILookupViewModel) {
     this._quickPick = quickPick;
     this._viewState = viewModel;
-    this._providerId = providerId;
     this._disposables = [];
 
     this.setupViewModel();
 
     this._disposables.push(
-      this._quickPick.onDidTriggerButton(this.onTriggerButton)
+      this._quickPick.onDidTriggerButton(this.onTriggerButton),
     );
   }
 
@@ -91,7 +83,7 @@ export class LookupV3QuickPickView implements Disposable {
         if (ToItemsBtn) buttons.push(ToItemsBtn);
 
         this.updateButtonsOnQuickPick(...buttons);
-      })
+      }),
     );
 
     const vaultSelectionBtn = this.getButton("selectVault");
@@ -101,7 +93,7 @@ export class LookupV3QuickPickView implements Disposable {
           vaultSelectionBtn.pressed =
             newValue === VaultSelectionMode.alwaysPrompt;
           this.updateButtonsOnQuickPick(vaultSelectionBtn);
-        })
+        }),
       );
     }
 
@@ -111,7 +103,7 @@ export class LookupV3QuickPickView implements Disposable {
         this._viewState.isMultiSelectEnabled.bind(async (newValue) => {
           multiSelectBtn.pressed = newValue;
           this.updateButtonsOnQuickPick(multiSelectBtn);
-        })
+        }),
       );
     }
 
@@ -121,7 +113,7 @@ export class LookupV3QuickPickView implements Disposable {
         this._viewState.isCopyNoteLinkEnabled.bind(async (enabled) => {
           copyLinkBtn.pressed = enabled;
           this.updateButtonsOnQuickPick(copyLinkBtn);
-        })
+        }),
       );
     }
 
@@ -131,7 +123,7 @@ export class LookupV3QuickPickView implements Disposable {
         this._viewState.isApplyDirectChildFilter.bind(async (newValue) => {
           directChildBtn.pressed = newValue;
           this.updateButtonsOnQuickPick(directChildBtn);
-        })
+        }),
       );
     }
 
@@ -177,7 +169,7 @@ export class LookupV3QuickPickView implements Disposable {
         if (taskBtn) validButtons.push(taskBtn);
 
         this.updateButtonsOnQuickPick(...validButtons);
-      })
+      }),
     );
 
     const horizontalBtn = this.getButton("horizontal");
@@ -187,7 +179,7 @@ export class LookupV3QuickPickView implements Disposable {
           horizontalBtn.pressed = splitHorizontally;
 
           this.updateButtonsOnQuickPick(horizontalBtn);
-        })
+        }),
       );
     }
   }
@@ -323,11 +315,5 @@ export class LookupV3QuickPickView implements Disposable {
       default:
         break;
     }
-
-    AnalyticsUtils.track(LookupEvents.LookupModifierToggledByUser, {
-      command: this._providerId,
-      type: (btn as IDendronQuickInputButton).type,
-      pressed: (btn as IDendronQuickInputButton).pressed,
-    });
   };
 }

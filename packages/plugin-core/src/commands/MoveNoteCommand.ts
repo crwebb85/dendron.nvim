@@ -1,7 +1,6 @@
 import {
   DendronError,
   DEngineClient,
-  extractNoteChangeEntryCounts,
   NoteChangeEntry,
   NoteProps,
   RefactoringCommandUsedPayload,
@@ -30,7 +29,6 @@ import { ProceedCancel, QuickPickUtil } from "../utils/quickPick";
 import { BasicCommand } from "./base";
 import { ExtensionProvider } from "../ExtensionProvider";
 import { NoteLookupProviderSuccessResp } from "../components/lookup/LookupProviderV3Interface";
-import { ProxyMetricUtils } from "../utils/ProxyMetricUtils";
 import { IDendronExtension } from "../dendronExtensionInterface";
 import { AutoCompletableRegistrar } from "../utils/registers/AutoCompletableRegistrar";
 import { AutoCompleter } from "../utils/autoCompleter";
@@ -136,10 +134,11 @@ export class MoveNoteCommand extends BasicCommand<CommandOpts, CommandOutput> {
     provider.registerOnAcceptHook(ProviderAcceptHooks.oldNewLocationHook);
     const initialValue = path.basename(
       VSCodeUtils.getActiveTextEditor()?.document.uri.fsPath || "",
-      ".md"
+      ".md",
     );
 
     return new Promise((resolve) => {
+      // eslint-disable-next-line prefer-const
       let disposable: Disposable;
 
       NoteLookupProviderUtils.subscribe({
@@ -183,7 +182,7 @@ export class MoveNoteCommand extends BasicCommand<CommandOpts, CommandOutput> {
       disposable = AutoCompletableRegistrar.OnAutoComplete(() => {
         if (lc.quickPick) {
           lc.quickPick.value = AutoCompleter.getAutoCompletedValue(
-            lc.quickPick
+            lc.quickPick,
           );
 
           lc.provider.onUpdatePickerItems({
@@ -195,7 +194,7 @@ export class MoveNoteCommand extends BasicCommand<CommandOpts, CommandOutput> {
   }
 
   private async prepareProxyMetricPayload(
-    data: NoteLookupProviderSuccessResp<OldNewLocation>
+    data: NoteLookupProviderSuccessResp<OldNewLocation>,
   ) {
     const ctx = `${this.key}:prepareProxyMetricPayload`;
     const engine = ExtensionProvider.getEngine();
@@ -216,7 +215,7 @@ export class MoveNoteCommand extends BasicCommand<CommandOpts, CommandOutput> {
       }
     } else {
       const notes = data.selectedItems.map(
-        (item): NoteProps => _.omit(item, ["label", "detail", "alwaysShow"])
+        (item): NoteProps => _.omit(item, ["label", "detail", "alwaysShow"]),
       );
       items = notes;
     }
@@ -230,7 +229,7 @@ export class MoveNoteCommand extends BasicCommand<CommandOpts, CommandOutput> {
     const { numChildren, numLinks, numChars, noteDepth, ...rest } = basicStats;
 
     const traitsAcc = items.flatMap((item) =>
-      item.traits && item.traits.length > 0 ? item.traits : []
+      item.traits && item.traits.length > 0 ? item.traits : [],
     );
     const traitsSet = new Set(traitsAcc);
 
@@ -250,7 +249,7 @@ export class MoveNoteCommand extends BasicCommand<CommandOpts, CommandOutput> {
   }
 
   private getDesiredMoves(
-    data: NoteLookupProviderSuccessResp<OldNewLocation>
+    data: NoteLookupProviderSuccessResp<OldNewLocation>,
   ): RenameNoteOpts[] {
     if (data.selectedItems.length === 1) {
       // If there is only a single element that we are working on then we can allow
@@ -319,7 +318,7 @@ export class MoveNoteCommand extends BasicCommand<CommandOpts, CommandOutput> {
         async () => {
           const allChanges = await this.moveNotes(engine, opts.moves);
           return allChanges;
-        }
+        },
       );
 
       if (opts.closeAndOpenFile) {
@@ -343,7 +342,7 @@ export class MoveNoteCommand extends BasicCommand<CommandOpts, CommandOutput> {
   /** Performs the actual move of the notes. */
   private async moveNotes(
     engine: DEngineClient,
-    moves: RenameNoteOpts[]
+    moves: RenameNoteOpts[],
   ): Promise<NoteChangeEntry[]> {
     const necessaryMoves = moves.filter((move) => isMoveNecessary(move));
 
@@ -351,7 +350,6 @@ export class MoveNoteCommand extends BasicCommand<CommandOpts, CommandOutput> {
 
     for (const move of necessaryMoves) {
       // We need to wait for a rename to finish before triggering another rename
-      // eslint-disable-next-line no-await-in-loop
       const changes = await engine.renameNote(move);
 
       allChanges.push(...(changes.data as NoteChangeEntry[]));
@@ -373,7 +371,7 @@ export class MoveNoteCommand extends BasicCommand<CommandOpts, CommandOutput> {
     const necessaryMoves = moves.filter((m) => isMoveNecessary(m));
     const movesBySourceVaultName = _.groupBy(
       necessaryMoves,
-      "oldLoc.vaultName"
+      "oldLoc.vaultName",
     );
 
     function formatRowFileName(move: RenameNoteOpts) {
@@ -389,7 +387,7 @@ export class MoveNoteCommand extends BasicCommand<CommandOpts, CommandOutput> {
           contentLines.push(formatRowFileName(move));
         });
         contentLines.push("---");
-      }
+      },
     );
 
     // When we are doing multi select move we don't support renaming file name
@@ -408,61 +406,16 @@ export class MoveNoteCommand extends BasicCommand<CommandOpts, CommandOutput> {
       "noteMovePreview", // Identifies the type of the webview. Used internally
       "Move Notes Preview", // Title of the panel displayed to the user
       ViewColumn.One, // Editor column to show the new webview panel in.
-      {} // Webview options. More on these later.
+      {}, // Webview options. More on these later.
     );
     panel.webview.html = md.render(contentLines.join("\n"));
-  }
-
-  trackProxyMetrics({
-    opts,
-    noteChangeEntryCounts,
-  }: {
-    opts: CommandOpts;
-    noteChangeEntryCounts: {
-      createdCount: number;
-      deletedCount: number;
-      updatedCount: number;
-    };
-  }) {
-    if (this._proxyMetricPayload === undefined) {
-      // something went wrong during prep. don't track.
-      return;
-    }
-    const { extra, ...props } = this._proxyMetricPayload;
-
-    ProxyMetricUtils.trackRefactoringProxyMetric({
-      props,
-      extra: {
-        ...extra,
-        ...noteChangeEntryCounts,
-        isMultiMove: isMultiMove(opts.moves),
-      },
-    });
-  }
-
-  addAnalyticsPayload(opts: CommandOpts, out: CommandOutput) {
-    const noteChangeEntryCounts =
-      out !== undefined
-        ? { ...extractNoteChangeEntryCounts(out.changed) }
-        : {
-            createdCount: 0,
-            updatedCount: 0,
-            deletedCount: 0,
-          };
-    try {
-      this.trackProxyMetrics({ opts, noteChangeEntryCounts });
-    } catch (error) {
-      this.L.error({ error });
-    }
-
-    return noteChangeEntryCounts;
   }
 }
 
 async function closeCurrentFileOpenMovedFile(
   engine: DEngineClient,
   moveOpts: RenameNoteOpts,
-  wsRoot: string
+  wsRoot: string,
 ) {
   const vault = VaultUtils.getVaultByName({
     vaults: engine.vaults,

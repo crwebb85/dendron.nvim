@@ -1,7 +1,6 @@
 // For all new additions to the telemetry events, follow UpperCamelCasing and
 // use noun+verb for the event name.
 
-/* eslint-disable camelcase */
 export enum VSCodeEvents {
   ServerCrashed = "ServerCrashed",
   InitializeWorkspace = "InitializeWorkspace",
@@ -16,8 +15,6 @@ export enum VSCodeEvents {
   Upgrade = "Upgrade",
   UpgradeSeeWhatsChangedClicked = "UpgradeSeeWhatsChangedClicked",
   UpgradeViewClosed = "UpgradeViewClosed",
-  DisableTelemetry = "DisableTelemetry",
-  EnableTelemetry = "EnableTelemetry",
   Uninstall = "Uninstall",
   ShowLapsedUserMessage = "Show_Lapsed_User_Msg",
   LapsedUserMessageAccepted = "Lapsed_User_Msg_Accepted",
@@ -34,8 +31,6 @@ export enum VSCodeEvents {
 }
 
 export enum CLIEvents {
-  CLITelemetryEnabled = "CLI_Telemetry_Enabled",
-  CLITelemetryDisabled = "CLI_Telemetry_Disabled",
   CLIMigrationSucceeded = "CLI_Migration_Succeeded",
   CLIMigrationFailed = "CLI_Migration_Failed",
   CLIClientConfigMismatch = "CLI_Client_Config_Mismatch",
@@ -171,7 +166,6 @@ export enum WorkspaceEvents {
   AutoFix = "AutoFix",
   DuplicateNoteFound = "DuplicateNoteFound",
   TransitiveDepsWarningShow = "TransitiveDepsWarningShow",
-  MultipleTelemetryIdsDetected = "MultipleTelemetryIdsDetected",
 }
 
 export enum NativeWorkspaceEvents {
@@ -209,22 +203,6 @@ export enum TreeViewEvents {
   NoteOmittedErrorMessageShow = "NoteOmittedErrorMessageShow",
   NoteOmittedErrorMessageConfirm = "NoteOmittedErrorMessageConfirm",
 }
-
-export const DendronEvents = {
-  VSCodeEvents,
-  CLIEvents,
-  GitEvents,
-  TutorialEvents,
-  ExtensionEvents,
-  SurveyEvents,
-  ConfigEvents,
-  ContextualUIEvents,
-  NativeWorkspaceEvents,
-  WorkspaceEvents,
-  EngagementEvents,
-  GraphEvents,
-  TreeViewEvents,
-};
 
 /**
  * User Profile.
@@ -282,7 +260,6 @@ export type VSCodeIdentifyProps = {
   appHost: string;
   userAgent: string;
   isNewAppInstall: boolean;
-  isTelemetryEnabled: boolean;
   language: string;
   machineId: string;
   shell: string;

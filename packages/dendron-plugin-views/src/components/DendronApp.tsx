@@ -60,7 +60,6 @@ function DendronVSCodeApp({ Component }: { Component: DendronComponent }) {
       source: DMessageSource.webClient,
     });
     logger.info({ ctx, msg: "postVSCodeMessage:post" });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // register a listener for vscode messages
@@ -103,7 +102,7 @@ function DendronVSCodeApp({ Component }: { Component: DendronComponent }) {
 
         const updatePreviewMsg = msg as OnUpdatePreviewHTMLMsg;
         ideDispatch(
-          ideSlice.actions.setPreviewHTML(updatePreviewMsg.data.html)
+          ideSlice.actions.setPreviewHTML(updatePreviewMsg.data.html),
         );
         const noteToActivate = updatePreviewMsg.data.note;
         ideDispatch(ideSlice.actions.setNoteActive(noteToActivate));

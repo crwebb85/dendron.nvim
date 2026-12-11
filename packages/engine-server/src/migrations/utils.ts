@@ -134,7 +134,6 @@ export const PATH_MAP = new Map<string, mappedConfigPath>([
   ["workspace.graph", { target: "graph", iteratee: "skip" }],
   ["workspace.graph.zoomSpeed", { target: "graph.zoomSpeed" }],
 
-  ["workspace.disableTelemetry", { target: "noTelemetry" }],
   [
     "workspace.enableAutoCreateOnDefinition",
     { target: "noAutoCreateOnDefinition", iteratee: FLIP },

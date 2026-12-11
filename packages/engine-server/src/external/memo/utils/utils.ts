@@ -1,6 +1,3 @@
-/* eslint-disable no-cond-assign */
-/* eslint-disable no-restricted-syntax */
-/* eslint-disable no-use-before-define */
 import { sort as sortPaths } from "cross-path-sort";
 import _ from "lodash";
 import path from "path";
@@ -75,7 +72,7 @@ export const lineBreakOffsetsByLineIndex = (value: string): number[] => {
 
 export const positionToOffset = (
   content: string,
-  position: { line: number; column: number }
+  position: { line: number; column: number },
 ) => {
   if (position.line < 0) {
     throw new Error("Illegal argument: line must be non-negative");
@@ -100,7 +97,7 @@ export const getFileUrlForMarkdownPreview = (filePath: string): string =>
 
 export const isInFencedCodeBlock = (
   content: string,
-  lineNum: number
+  lineNum: number,
 ): boolean => {
   const textBefore = content
     .slice(0, positionToOffset(content, { line: lineNum, column: 0 }))
@@ -133,7 +130,7 @@ export const fsPathToRef = ({
   }
 
   return trimLeadingSlash(
-    ref.includes(".") ? ref.slice(0, ref.lastIndexOf(".")) : ref
+    ref.includes(".") ? ref.slice(0, ref.lastIndexOf(".")) : ref,
   );
 };
 
@@ -183,7 +180,7 @@ export const getWorkspaceCache = (): WorkspaceCache => workspaceCache;
 
 export const matchAll = (
   pattern: RegExp,
-  text: string
+  text: string,
 ): Array<RegExpMatchArray> => {
   let match: RegExpMatchArray | null;
   const out: RegExpMatchArray[] = [];

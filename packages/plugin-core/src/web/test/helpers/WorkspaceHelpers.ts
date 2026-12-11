@@ -1,4 +1,3 @@
-/* eslint-disable global-require */
 import { CONSTANTS } from "@dendronhq/common-all";
 import YAML from "js-yaml";
 import * as vscode from "vscode";
@@ -42,7 +41,7 @@ export class WorkspaceHelpers {
 
     await vscode.workspace.fs.writeFile(
       Utils.joinPath(wsRoot, CONSTANTS.DENDRON_CONFIG_FILE),
-      new Uint8Array(Buffer.from(out, "utf-8"))
+      new Uint8Array(Buffer.from(out, "utf-8")),
     );
   }
 }

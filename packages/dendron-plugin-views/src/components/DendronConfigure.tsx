@@ -49,7 +49,7 @@ const DendronConfigure: DendronComponent = ({ engine }: DendronProps) => {
   });
   const menuItems = items.filter(
     (value, index, self) =>
-      index === self.findIndex((t) => t.label === value.label)
+      index === self.findIndex((t) => t.label === value.label),
   );
 
   const cleanTitle = (title: string) => {
@@ -83,6 +83,7 @@ const DendronConfigure: DendronComponent = ({ engine }: DendronProps) => {
           <Card
             title={cleanTitle(conf.substring(conf.lastIndexOf(".") + 1))}
             id={conf}
+            key={conf}
           >
             <Typography.Paragraph>
               {dendronConfig[conf]?.type !== "boolean"
@@ -156,7 +157,7 @@ const DendronConfigure: DendronComponent = ({ engine }: DendronProps) => {
                 >
                   {getSortedConfig()
                     .filter((conf) =>
-                      _.lowerCase(conf).includes(_.lowerCase(searchString))
+                      _.lowerCase(conf).includes(_.lowerCase(searchString)),
                     )
                     .map((conf) => {
                       const submenu = conf.substring(0, conf.lastIndexOf("."));

@@ -93,7 +93,7 @@ export class TextDocumentService implements ITextDocumentService {
    * @returns
    */
   private async onDidSave(
-    document: TextDocument
+    document: TextDocument,
   ): Promise<NoteProps | undefined> {
     const ctx = "TextDocumentService:onDidSave";
     const uri = document.uri;
@@ -223,7 +223,7 @@ export class TextDocumentService implements ITextDocumentService {
    */
   public async applyTextDocumentToNoteProps(
     note: NoteProps,
-    textDocument: TextDocument
+    textDocument: TextDocument,
   ) {
     const ctx = "TextDocumentService:applyTextDocument";
     const uri = textDocument.uri;
@@ -267,7 +267,6 @@ export class TextDocumentService implements ITextDocumentService {
     return true;
   }
 
-  // eslint-disable-next-line camelcase
   __DO_NOT_USE_IN_PROD_exposePropsForTesting() {
     return {
       onDidSave: this.onDidSave.bind(this),

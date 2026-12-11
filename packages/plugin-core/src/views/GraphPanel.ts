@@ -4,7 +4,6 @@ import {
   DMessage,
   DMessageEnum,
   DMessageSource,
-  GraphEvents,
   GraphViewMessage,
   GraphViewMessageEnum,
   NoteProps,
@@ -19,7 +18,6 @@ import { DendronContext } from "../constants";
 import { IDendronExtension } from "../dendronExtensionInterface";
 import { Logger } from "../logger";
 import { GraphStyleService } from "../styles";
-import { AnalyticsUtils } from "../utils/analytics";
 import { VSCodeUtils } from "../vsCodeUtils";
 import { WebViewUtils } from "./utils";
 
@@ -35,7 +33,7 @@ export class GraphPanel implements vscode.WebviewViewProvider {
   constructor(extension: IDendronExtension) {
     this._ext = extension;
     this._ext.context.subscriptions.push(
-      vscode.window.onDidChangeActiveTextEditor(this.onOpenTextDocument, this)
+      vscode.window.onDidChangeActiveTextEditor(this.onOpenTextDocument, this),
     );
     // Set default
     this.showBacklinks =
@@ -79,7 +77,7 @@ export class GraphPanel implements vscode.WebviewViewProvider {
       this._showBacklinks = displayBacklinks;
       VSCodeUtils.setContext(
         DendronContext.GRAPH_PANEL_SHOW_BACKLINKS,
-        displayBacklinks
+        displayBacklinks,
       );
       this.postMessage({
         type: GraphViewMessageEnum.toggleGraphEdges,
@@ -105,7 +103,7 @@ export class GraphPanel implements vscode.WebviewViewProvider {
       this._showOutwardLinks = displayOutwardLinks;
       VSCodeUtils.setContext(
         DendronContext.GRAPH_PANEL_SHOW_OUTWARD_LINKS,
-        displayOutwardLinks
+        displayOutwardLinks,
       );
       this.postMessage({
         type: GraphViewMessageEnum.toggleGraphEdges,
@@ -132,7 +130,7 @@ export class GraphPanel implements vscode.WebviewViewProvider {
       this._showHierarchy = displayHierarchy;
       VSCodeUtils.setContext(
         DendronContext.GRAPH_PANEL_SHOW_HIERARCHY,
-        displayHierarchy
+        displayHierarchy,
       );
       this.postMessage({
         type: GraphViewMessageEnum.toggleGraphEdges,
@@ -165,7 +163,7 @@ export class GraphPanel implements vscode.WebviewViewProvider {
   public async resolveWebviewView(
     webviewView: vscode.WebviewView,
     _context: vscode.WebviewViewResolveContext<unknown>,
-    _token: vscode.CancellationToken
+    _token: vscode.CancellationToken,
   ) {
     this._view = webviewView;
     await WebViewUtils.prepareTreeView({
@@ -175,28 +173,20 @@ export class GraphPanel implements vscode.WebviewViewProvider {
     });
     webviewView.webview.onDidReceiveMessage(
       this.onDidReceiveMessageHandler,
-      this
+      this,
     );
 
     webviewView.onDidChangeVisibility(() => {
       if (this.graphDepth && !webviewView.visible) {
         MetadataService.instance().graphDepth = this.graphDepth;
-        AnalyticsUtils.track(GraphEvents.GraphPanelUsed, {
-          type: "DepthChanged",
-          state: this.graphDepth,
-        });
       }
-      AnalyticsUtils.track(GraphEvents.GraphPanelUsed, {
-        type: "VisibilityChanged",
-        state: webviewView.visible ? "Visible" : "Collapsed",
-      });
     });
   }
   async onDidReceiveMessageHandler(msg: GraphViewMessage) {
     const ctx = "GraphPanel(side):onDidReceiveMessage";
     Logger.info({ ctx, data: msg });
     const createStub = ConfigUtils.getWorkspace(
-      this._ext.getDWorkspace().config
+      this._ext.getDWorkspace().config,
     ).graph.createStub;
     switch (msg.type) {
       case GraphViewMessageEnum.onSelect: {
@@ -220,9 +210,6 @@ export class GraphPanel implements vscode.WebviewViewProvider {
             vault: note.vault,
           });
         }
-        AnalyticsUtils.track(GraphEvents.GraphPanelUsed, {
-          type: "NodeClicked",
-        });
         break;
       }
       case GraphViewMessageEnum.onGetActiveEditor: {

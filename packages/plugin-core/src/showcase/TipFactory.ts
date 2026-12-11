@@ -1,5 +1,3 @@
-/* eslint-disable no-empty-function */
-/* eslint-disable no-useless-constructor */
 import { ShowcaseEntry } from "@dendronhq/engine-server";
 import {
   DisplayLocation,
@@ -15,7 +13,7 @@ import * as vscode from "vscode";
  */
 export function createSimpleTipOfDayMsg(
   showcaseEntry: ShowcaseEntry,
-  displayMessage: string
+  displayMessage: string,
 ): IFeatureShowcaseMessage {
   return new TipOnlyMessage(showcaseEntry, displayMessage, undefined, () => {});
 }
@@ -31,7 +29,7 @@ export function createTipOfDayMsgWithDocsLink(
     showcaseEntry: ShowcaseEntry;
     displayMessage: string;
     docsUrl: string;
-  }
+  },
 ): IFeatureShowcaseMessage {
   return new TipOnlyMessage(
     input.showcaseEntry,
@@ -39,7 +37,7 @@ export function createTipOfDayMsgWithDocsLink(
     input.confirmText,
     () => {
       vscode.commands.executeCommand("vscode.open", input.docsUrl);
-    }
+    },
   );
 }
 
@@ -48,7 +46,7 @@ class TipOnlyMessage implements IFeatureShowcaseMessage {
     private _showcaseEntry: ShowcaseEntry,
     private _displayMessage: string,
     private _confirmText: string | undefined,
-    private _onConfirm: () => void
+    private _onConfirm: () => void,
   ) {}
 
   shouldShow(displayLocation: DisplayLocation): boolean {

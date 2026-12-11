@@ -2,13 +2,11 @@ import {
   ConfigUtils,
   DNodeUtils,
   InvalidFilenameReason,
-  LookupEvents,
   NoteLookupUtils,
   NoteProps,
   NoteQuickInput,
   NoteUtils,
   SchemaUtils,
-  VSCodeEvents,
 } from "@dendronhq/common-all";
 import { getDurationMilliseconds } from "@dendronhq/common-server";
 import { HistoryService } from "@dendronhq/engine-server";
@@ -16,9 +14,7 @@ import _ from "lodash";
 import { CancellationTokenSource, window } from "vscode";
 import { IDendronExtension } from "../../dendronExtensionInterface";
 import { Logger } from "../../logger";
-import { AnalyticsUtils } from "../../utils/analytics";
 import { NotePickerUtils } from "./NotePickerUtils";
-import { IDendronQuickInputButton } from "./ButtonTypes";
 import {
   CREATE_NEW_LABEL,
   CREATE_NEW_NOTE_DETAIL,
@@ -47,7 +43,7 @@ export class NoteLookupProvider implements ILookupProviderV3 {
   constructor(
     public id: string,
     opts: ILookupProviderOptsV3,
-    extension: IDendronExtension
+    extension: IDendronExtension,
   ) {
     this.extension = extension;
     this._onAcceptHooks = [];
@@ -80,7 +76,7 @@ export class NoteLookupProvider implements ILookupProviderV3 {
         // Use trailing to make sure we get the latest letters typed by the user
         // before accepting.
         leading: false,
-      }
+      },
     );
     quickpick.onDidChangeValue(onUpdateDebounced);
 
@@ -108,7 +104,7 @@ export class NoteLookupProvider implements ILookupProviderV3 {
       if (
         quickpick.selectedItems.length === 1 &&
         [CREATE_NEW_LABEL, CREATE_NEW_WITH_TEMPLATE_LABEL].includes(
-          quickpick.selectedItems[0].label
+          quickpick.selectedItems[0].label,
         )
       ) {
         quickpick.selectedItems[0].fname = quickpick.value;
@@ -156,14 +152,6 @@ export class NoteLookupProvider implements ILookupProviderV3 {
     return async () => {
       const ctx = "NoteLookupProvider:onDidAccept";
       const { quickpick: picker, cancellationToken } = opts;
-
-      picker.buttons.forEach((button) => {
-        AnalyticsUtils.track(LookupEvents.LookupModifiersSetOnAccept, {
-          command: this.id,
-          type: (button as IDendronQuickInputButton).type,
-          pressed: (button as IDendronQuickInputButton).pressed,
-        });
-      });
 
       let selectedItems = NotePickerUtils.getSelection(picker);
       const { preAcceptValidators } = this.opts;
@@ -236,8 +224,8 @@ export class NoteLookupProvider implements ILookupProviderV3 {
       }
       const onAcceptHookResp = await Promise.all(
         this._onAcceptHooks.map((hook) =>
-          hook({ quickpick: picker, selectedItems })
-        )
+          hook({ quickpick: picker, selectedItems }),
+        ),
       );
       const errors = _.filter(onAcceptHookResp, (ent) => ent.error);
       if (!_.isEmpty(errors)) {
@@ -400,13 +388,13 @@ export class NoteLookupProvider implements ILookupProviderV3 {
           let candidatesToAdd = _.differenceBy(
             candidates,
             updatedItems,
-            (ent) => ent.fname
+            (ent) => ent.fname,
           );
           const { wsRoot, vaults } = this.extension.getDWorkspace();
 
           candidatesToAdd = sortBySimilarity(
             candidatesToAdd,
-            transformedQuery.originalQuery
+            transformedQuery.originalQuery,
           );
 
           const itemsToAdd = await Promise.all(
@@ -419,7 +407,7 @@ export class NoteLookupProvider implements ILookupProviderV3 {
                   : undefined,
                 vaults,
               });
-            })
+            }),
           );
           updatedItems = updatedItems.concat(itemsToAdd);
         }
@@ -439,7 +427,7 @@ export class NoteLookupProvider implements ILookupProviderV3 {
       // then we should not allow create new option.
       const queryOrigLowerCase = queryOrig.toLowerCase();
       const numberOfExactMatches = updatedItems.filter(
-        (item) => item.fname.toLowerCase() === queryOrigLowerCase
+        (item) => item.fname.toLowerCase() === queryOrigLowerCase,
       ).length;
       const vaultsHaveSpaceForExactMatch =
         this.extension.getDWorkspace().engine.vaults.length >
@@ -521,10 +509,7 @@ export class NoteLookupProvider implements ILookupProviderV3 {
         numItems: picker.items.length,
         cancelled: token?.isCancellationRequested,
       });
-      AnalyticsUtils.track(VSCodeEvents.NoteLookup_Update, {
-        duration: profile,
-      });
-      return; // eslint-disable-line no-unsafe-finally -- probably can be just removed
+      return;
     }
   }
 

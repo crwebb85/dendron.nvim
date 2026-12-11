@@ -1,24 +1,17 @@
 import { launchv2, ServerUtils } from "@dendronhq/api-server";
 import {
-  ConfigEvents,
   ConfigUtils,
   CONSTANTS,
-  CURRENT_AB_TESTS,
   DendronConfig,
   getStage,
   InstallStatus,
   TaskNoteUtils,
   Time,
   VaultUtils,
-  VSCodeEvents,
 } from "@dendronhq/common-all";
-import {
-  DConfig,
-  getDurationMilliseconds,
-  SegmentClient,
-} from "@dendronhq/common-server";
+import { DConfig, getDurationMilliseconds } from "@dendronhq/common-server";
 import { MetadataService, WorkspaceService } from "@dendronhq/engine-server";
-import { ExecaChildProcess } from "execa";
+import {} from "execa";
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
@@ -29,18 +22,11 @@ import { ExtensionProvider } from "../ExtensionProvider";
 import { Logger } from "../logger";
 import { IBaseCommand } from "../types";
 import { GOOGLE_OAUTH_ID, GOOGLE_OAUTH_SECRET } from "../types/global";
-import { AnalyticsUtils, sentryReportingCallback } from "../utils/analytics";
-import * as Sentry from "@sentry/node";
 import { MarkdownUtils } from "../utils/md";
 import { VSCodeUtils } from "../vsCodeUtils";
 import { URI, Utils } from "vscode-uri";
 import { VersionProvider } from "../versionProvider";
 import { Duration } from "luxon";
-
-/** Before sending saved telemetry events, wait this long (in ms) to make sure
- * the workspace will likely remain open long enough for us to send everything.
- */
-const DELAY_TO_SEND_SAVED_TELEMETRY = 15 * 1000;
 
 async function startServerProcess(): Promise<{
   port: number;
@@ -100,7 +86,7 @@ function handleServerProcess({
 }: {
   subprocess: ExecaChildProcess;
   context: vscode.ExtensionContext;
-  onExit: Parameters<typeof ServerUtils["onProcessExit"]>[0]["cb"];
+  onExit: Parameters<(typeof ServerUtils)["onProcessExit"]>[0]["cb"];
 }) {
   const ctx = "handleServerProcess";
   Logger.info({ ctx, msg: "subprocess running", pid: subprocess.pid });
@@ -112,7 +98,7 @@ function handleServerProcess({
         process.kill(subprocess.pid);
       }
       Logger.info({ ctx, msg: "kill server end" });
-    })
+    }),
   );
   // if server process has issues, prompt user to restart
   ServerUtils.onProcessExit({
@@ -141,12 +127,9 @@ export class ExtensionUtils {
   }) => {
     if (!existingCommands.includes(key)) {
       context.subscriptions.push(
-        vscode.commands.registerCommand(
-          key,
-          sentryReportingCallback(async (args) => {
-            cmd.run(args);
-          })
-        )
+        vscode.commands.registerCommand(key, async (args) => {
+          cmd.run(args);
+        }),
       );
     }
   };
@@ -163,8 +146,7 @@ export class ExtensionUtils {
   static _TUTORIAL_IDS: Set<string> | undefined;
   static getTutorialIds(): Set<string> {
     if (_.isUndefined(ExtensionUtils._TUTORIAL_IDS)) {
-      // Note IDs that are part of our tutorial(s). We want to exclude these from
-      // our 'numNotes' telemetry.
+      // Note IDs that are part of our tutorial(s).
       ExtensionUtils._TUTORIAL_IDS = new Set<string>([
         "ks3b4u7gnd6yiw68qu6ba4m",
         "mycf53kz1r7swcttcobwbdl",
@@ -196,25 +178,20 @@ export class ExtensionUtils {
       vscode.commands.executeCommand(
         "setContext",
         DendronContext.DEV_MODE,
-        true
+        true,
       );
     }
     // used for enablement of legacy show preview command.
     VSCodeUtils.setContext(
       DendronContext.HAS_LEGACY_PREVIEW,
-      MarkdownUtils.hasLegacyPreview()
+      MarkdownUtils.hasLegacyPreview(),
     );
 
     //used for enablement of export pod v2 command
     VSCodeUtils.setContext(
       DendronContext.ENABLE_EXPORT_PODV2,
-      dendronConfig.dev?.enableExportPodV2 ?? false
+      dendronConfig.dev?.enableExportPodV2 ?? false,
     );
-
-    // @deprecate: should track as property of workspace init instead
-    if (dendronConfig.dev?.enableExportPodV2) {
-      AnalyticsUtils.track(ConfigEvents.EnabledExportPodV2);
-    }
   }
 
   /**
@@ -231,7 +208,7 @@ export class ExtensionUtils {
     context: vscode.ExtensionContext;
     wsService: WorkspaceService;
     start: [number, number];
-    onExit: Parameters<typeof ServerUtils["onProcessExit"]>[0]["cb"];
+    onExit: Parameters<(typeof ServerUtils)["onProcessExit"]>[0]["cb"];
   }) {
     const ctx = "startServerProcess";
     const { port, subprocess } = await startServerProcess();
@@ -322,8 +299,7 @@ export class ExtensionUtils {
     let numTutorialNotes = 0;
     let numTaskNotes = 0;
 
-    // Note IDs that are part of our tutorial(s). We want to exclude these from
-    // our 'numNotes' telemetry.
+    // Note IDs that are part of our tutorial(s).
     const tutorialIds = new Set<string>([
       "ks3b4u7gnd6yiw68qu6ba4m",
       "mycf53kz1r7swcttcobwbdl",
@@ -391,7 +367,7 @@ export class ExtensionUtils {
 
     const numSchemas = _.size(await (await engine.querySchema("*")).data);
     const codeWorkspacePresent = await fs.pathExists(
-      path.join(wsRoot, CONSTANTS.DENDRON_WS_NAME)
+      path.join(wsRoot, CONSTANTS.DENDRON_WS_NAME),
     );
     const publishigConfig = ConfigUtils.getPublishing(dendronConfig);
     const siteUrl = publishigConfig.siteUrl;
@@ -424,7 +400,7 @@ export class ExtensionUtils {
       numSelfContainedVaults: vaults.filter(VaultUtils.isSelfContained).length,
       numRemoteVaults: vaults.filter(VaultUtils.isRemote).length,
       numWorkspaceVaults: vaults.filter(
-        (vault) => vault.workspace !== undefined
+        (vault) => vault.workspace !== undefined,
       ).length,
       numSeedVaults: vaults.filter((vault) => vault.seed !== undefined).length,
       activationSucceeded: activatedSuccess,
@@ -441,14 +417,6 @@ export class ExtensionUtils {
 
     if (dendronConfigChanged) {
       _.set(trackProps, "numConfigChanged", configDiff.length);
-      /**
-       * This is a separate event because {@link VSCodeEvents.InitializeWorkspace} is getting a little crowded.
-       * The payload will be stored in a _single column_ with a `text` type, and there is no to the length.
-       * There is a hard limit of 1GB per field, but not a concern here.
-       */
-      AnalyticsUtils.track(ConfigEvents.ConfigChangeDetected, {
-        changed: JSON.stringify(configDiff),
-      });
     }
 
     if (siteUrl !== undefined) {
@@ -483,7 +451,6 @@ export class ExtensionUtils {
       }
     } catch (error) {
       // something went wrong don't track extension detail
-      Sentry.captureException(error);
     }
 
     // NOTE: this will not be accurate in dev mode
@@ -506,23 +473,6 @@ export class ExtensionUtils {
           maybeLocalConfig.data.workspace.vaults.length;
       }
     }
-
-    AnalyticsUtils.identify({
-      numNotes,
-      // Which side of all currently running tests is this user on?
-      splitTests: CURRENT_AB_TESTS.map(
-        (test) =>
-          // Formatted as `testName.groupName` since group names are not necessarily unique
-          `${test.name}.${test.getUserGroup(
-            SegmentClient.instance().anonymousId
-          )}`
-      ),
-    });
-    AnalyticsUtils.track(VSCodeEvents.InitializeWorkspace, trackProps);
-    setTimeout(() => {
-      Logger.info("sendSavedAnalytics"); // TODO
-      AnalyticsUtils.sendSavedAnalytics();
-    }, DELAY_TO_SEND_SAVED_TELEMETRY);
   }
 
   /**
@@ -538,7 +488,7 @@ export class ExtensionUtils {
       // that should be the case for almost all cases, but vscode provides a way to
       // customize install location so this might not be the case in those rare cases.
       const installPath = Utils.dirname(
-        Utils.dirname(URI.file(context.extensionPath))
+        Utils.dirname(URI.file(context.extensionPath)),
       ).fsPath;
       const fd = fs.openSync(installPath, "r");
       const stat = fs.fstatSync(fd);
@@ -549,7 +499,7 @@ export class ExtensionUtils {
       const currentTime = Duration.fromMillis(Time.now().toMillis());
       const birthTime = Duration.fromMillis(birthtimeMs);
       const ageOfCodeInstallInWeeks = Math.round(
-        currentTime.minus(birthTime).as("weeks")
+        currentTime.minus(birthTime).as("weeks"),
       );
       return {
         codeFolderCreated: birthtimeMs,
@@ -557,7 +507,6 @@ export class ExtensionUtils {
       };
     } catch (error: any) {
       // something went wrong. don't track. Send to sentry silently.
-      Sentry.captureException(error);
       return {};
     }
   }

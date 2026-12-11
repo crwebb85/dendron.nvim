@@ -1,13 +1,10 @@
-import { VSCodeEvents } from "@dendronhq/common-all";
 import { MetadataService } from "@dendronhq/engine-server";
 import _md from "markdown-it";
 import * as vscode from "vscode";
 import {
   DisplayLocation,
-  FeatureShowcaseUserResponse,
   IFeatureShowcaseMessage,
 } from "../showcase/IFeatureShowcaseMessage";
-import { AnalyticsUtils } from "../utils/analytics";
 
 /**
  * Side Panel webview that shows the tip of the day
@@ -49,7 +46,7 @@ export default class TipOfTheDayWebview implements vscode.WebviewViewProvider {
   resolveWebviewView(
     webviewView: vscode.WebviewView,
     _context: vscode.WebviewViewResolveContext<unknown>,
-    _token: vscode.CancellationToken
+    _token: vscode.CancellationToken,
   ): void {
     this._webview = webviewView;
 
@@ -64,19 +61,9 @@ export default class TipOfTheDayWebview implements vscode.WebviewViewProvider {
       async (messageFromWebview) => {
         switch (messageFromWebview.command) {
           case this.TIP_SHOWN_MSG:
-            AnalyticsUtils.track(VSCodeEvents.FeatureShowcaseDisplayed, {
-              messageType: this._currentTip.showcaseEntry,
-              displayLocation: DisplayLocation.TipOfTheDayView,
-            });
             return;
 
           case this.BUTTON_CLICKED_MSG: {
-            AnalyticsUtils.track(VSCodeEvents.FeatureShowcaseResponded, {
-              messageType: this._currentTip.showcaseEntry,
-              displayLocation: DisplayLocation.TipOfTheDayView,
-              userResponse: FeatureShowcaseUserResponse.confirmed,
-            });
-
             if (this._currentTip.onConfirm) {
               const fn = this._currentTip.onConfirm.bind(this._currentTip);
               fn();
@@ -89,7 +76,7 @@ export default class TipOfTheDayWebview implements vscode.WebviewViewProvider {
         }
       },
       undefined,
-      undefined
+      undefined,
     );
 
     this.showNextTip();
@@ -100,7 +87,7 @@ export default class TipOfTheDayWebview implements vscode.WebviewViewProvider {
 
     if (this._webview && this._webview.visible) {
       this._webview.webview.html = this.getContent(
-        this._tips[this._curTipIndex]
+        this._tips[this._curTipIndex],
       );
 
       MetadataService.instance().TipOfDayIndex = this._curTipIndex;

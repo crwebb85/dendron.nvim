@@ -82,13 +82,13 @@ export class ImportPodCommand extends BaseCommand<
       ) {
         await launchGoogleOAuthFlow();
         window.showInformationMessage(
-          "Google OAuth is a beta feature. Please contact us at support@dendron.so or on Discord to first gain access. Then, try again and authenticate with Google on your browser to continue."
+          "Google OAuth is a beta feature. Please contact us at support@dendron.so or on Discord to first gain access. Then, try again and authenticate with Google on your browser to continue.",
         );
         await VSCodeUtils.openFileInEditor(Uri.file(configPath));
       } else {
         await VSCodeUtils.openFileInEditor(Uri.file(configPath));
         window.showInformationMessage(
-          "Looks like this is your first time running this pod. Please fill out the configuration and then run this command again."
+          "Looks like this is your first time running this pod. Please fill out the configuration and then run this command again.",
         );
         return;
       }
@@ -97,7 +97,7 @@ export class ImportPodCommand extends BaseCommand<
       // The user's import configuration has YAML syntax errors:
       if (e.name === "YAMLException")
         window.showErrorMessage(
-          "The configuration is invalid YAML. Please fix and run this command again."
+          "The configuration is invalid YAML. Please fix and run this command again.",
         );
       else {
         throw e;
@@ -121,7 +121,7 @@ export class ImportPodCommand extends BaseCommand<
     if (!wsRoot) {
       throw Error("ws root not defined");
     }
-    const pod = new opts.podChoice.podClass() as ImportPod; // eslint-disable-line new-cap
+    const pod = new opts.podChoice.podClass() as ImportPod;
     const fileWatcher = ExtensionProvider.getExtension().fileWatcher;
     if (fileWatcher) {
       fileWatcher.pause = true;
@@ -145,10 +145,10 @@ export class ImportPodCommand extends BaseCommand<
                 ? await window.showInformationMessage(
                     "Do you want to overwrite",
                     { modal: true },
-                    { title: "Yes" }
+                    { title: "Yes" },
                   )
                 : window.showInformationMessage(
-                    "Note is already in sync with the google doc"
+                    "Note is already in sync with the google doc",
                   );
             return resp;
           },
@@ -163,23 +163,16 @@ export class ImportPodCommand extends BaseCommand<
         }
 
         return importedNotes;
-      }
+      },
     );
     await new ReloadIndexCommand().execute();
     if (fileWatcher) {
       fileWatcher.pause = false;
     }
     window.showInformationMessage(
-      `${importedNotes.length} notes imported successfully.`
+      `${importedNotes.length} notes imported successfully.`,
     );
 
     return importedNotes;
-  }
-
-  addAnalyticsPayload(opts?: CommandOpts, out?: NoteProps[]) {
-    return {
-      ...PodUtils.getAnalyticsPayload(opts),
-      importCount: out?.length,
-    };
   }
 }

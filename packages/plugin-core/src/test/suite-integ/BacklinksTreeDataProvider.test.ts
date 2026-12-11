@@ -37,7 +37,7 @@ const getRootChildrenBacklinks = async (sortOrder?: BacklinkPanelSortOrder) => {
   const mockEvents = new MockEngineEvents();
   const backlinksTreeDataProvider = new BacklinksTreeDataProvider(
     mockEvents,
-    ExtensionProvider.getDWorkspace().config
+    ExtensionProvider.getDWorkspace().config,
   );
 
   if (sortOrder) {
@@ -51,7 +51,6 @@ const getRootChildrenBacklinks = async (sortOrder?: BacklinkPanelSortOrder) => {
     for (const parent of parents) {
       parentsWithChildren.push({
         ...parent,
-        // eslint-disable-next-line no-await-in-loop
         children: await backlinksTreeDataProvider.getChildren(parent),
       });
     }
@@ -64,7 +63,7 @@ const getRootChildrenBacklinks = async (sortOrder?: BacklinkPanelSortOrder) => {
 };
 
 async function getRootChildrenBacklinksAsPlainObject(
-  sortOrder?: BacklinkPanelSortOrder
+  sortOrder?: BacklinkPanelSortOrder,
 ) {
   const value = await getRootChildrenBacklinks(sortOrder);
 
@@ -77,7 +76,7 @@ async function getRootChildrenBacklinksAsPlainObject(
 
 /** Refer to {@link cleanOutParentPointers} */
 function cleanOutParentPointersFromList(
-  backlinks: BacklinkWithChildren[]
+  backlinks: BacklinkWithChildren[],
 ): BacklinkWithChildren[] {
   return backlinks.map((backlink) => {
     return cleanOutParentPointers(backlink);
@@ -90,7 +89,7 @@ function cleanOutParentPointersFromList(
  *  to serialize the backlinks within our tests (our existing tests serialize
  *  the backlinks for their assertion checks). */
 function cleanOutParentPointers(
-  backlink: BacklinkWithChildren
+  backlink: BacklinkWithChildren,
 ): BacklinkWithChildren {
   const copy = { ...backlink };
 
@@ -121,7 +120,7 @@ function assertAreEqual(actual: ProviderResult<Backlink>, expected: Backlink) {
     actual = cleanOutParentPointers(actual);
   } else {
     throw new Error(
-      `Actual type was '${typeof actual}'. Must be Backlink type for this assert.`
+      `Actual type was '${typeof actual}'. Must be Backlink type for this assert.`,
     );
   }
   expected = cleanOutParentPointers(expected);
@@ -157,10 +156,10 @@ suite("BacklinksTreeDataProvider", function () {
         await ExtensionProvider.getWSUtils().openNote(note);
         const { out } = await getRootChildrenBacklinksAsPlainObject();
         const expectedPath = vscode.Uri.file(
-          path.join(wsRoot, VaultUtils.getRelPath(vaults[0]), "beta.md")
+          path.join(wsRoot, VaultUtils.getRelPath(vaults[0]), "beta.md"),
         ).path;
         expect(
-          out[0].command.arguments[0].path.toLowerCase() as string
+          out[0].command.arguments[0].path.toLowerCase() as string,
         ).toEqual(expectedPath.toLowerCase());
         expect(out.length).toEqual(1);
       });
@@ -195,14 +194,14 @@ suite("BacklinksTreeDataProvider", function () {
 
         const { out } = await getRootChildrenBacklinksAsPlainObject();
         const expectedPath = vscode.Uri.file(
-          path.join(wsRoot, VaultUtils.getRelPath(vaults[0]), "beta.md")
+          path.join(wsRoot, VaultUtils.getRelPath(vaults[0]), "beta.md"),
         ).path;
         expect(
-          out[0].command.arguments[0].path.toLowerCase() as string
+          out[0].command.arguments[0].path.toLowerCase() as string,
         ).toEqual(expectedPath.toLowerCase());
         expect(out.length).toEqual(1);
       });
-    }
+    },
   );
 
   describeMultiWS(
@@ -239,7 +238,7 @@ suite("BacklinksTreeDataProvider", function () {
         )[0];
         await checkNoteBacklinks({ wsRoot, vaults, noteWithTarget });
       });
-    }
+    },
   );
 
   describeMultiWS(
@@ -292,7 +291,7 @@ suite("BacklinksTreeDataProvider", function () {
           )[0],
         });
       });
-    }
+    },
   );
 
   describeMultiWS(
@@ -338,7 +337,7 @@ suite("BacklinksTreeDataProvider", function () {
         const { wsRoot, vaults } = ExtensionProvider.getDWorkspace();
         function buildVault1Path(fileName: string) {
           return vscode.Uri.file(
-            path.join(wsRoot, vaults[1].fsPath, fileName)
+            path.join(wsRoot, vaults[1].fsPath, fileName),
           ).path.toLowerCase();
         }
 
@@ -348,10 +347,10 @@ suite("BacklinksTreeDataProvider", function () {
         // Test Last Updated sort order
         {
           const { out } = await getRootChildrenBacklinksAsPlainObject(
-            BacklinkPanelSortOrder.LastUpdated
+            BacklinkPanelSortOrder.LastUpdated,
           );
           expect(
-            out[0].command.arguments[0].path.toLowerCase() as string
+            out[0].command.arguments[0].path.toLowerCase() as string,
           ).toEqual(buildVault1Path("omega.md"));
           expect(out.length).toEqual(2);
         }
@@ -359,10 +358,10 @@ suite("BacklinksTreeDataProvider", function () {
         // Test PathNames sort order
         {
           const { out } = await getRootChildrenBacklinksAsPlainObject(
-            BacklinkPanelSortOrder.PathNames
+            BacklinkPanelSortOrder.PathNames,
           );
           expect(
-            out[0].command.arguments[0].path.toLowerCase() as string
+            out[0].command.arguments[0].path.toLowerCase() as string,
           ).toEqual(buildVault1Path("beta.md"));
           expect(out.length).toEqual(2);
         }
@@ -374,14 +373,14 @@ suite("BacklinksTreeDataProvider", function () {
         await ExtensionProvider.getWSUtils().openNote(note);
         const { out } = await getRootChildrenBacklinksAsPlainObject();
         const expectedPath = vscode.Uri.file(
-          path.join(wsRoot, vaults[1].fsPath, "beta.md")
+          path.join(wsRoot, vaults[1].fsPath, "beta.md"),
         ).path;
         expect(
-          out[0].command.arguments[0].path.toLowerCase() as string
+          out[0].command.arguments[0].path.toLowerCase() as string,
         ).toEqual(expectedPath.toLowerCase());
         expect(out.length).toEqual(2);
       });
-    }
+    },
   );
 
   describeMultiWS(
@@ -422,7 +421,7 @@ suite("BacklinksTreeDataProvider", function () {
         expect(gammaOut).toEqual([]);
         expect(gamma.links).toEqual([]);
       });
-    }
+    },
   );
 
   describeSingleWS(
@@ -461,7 +460,7 @@ suite("BacklinksTreeDataProvider", function () {
         const betaOutObj = backlinksToPlainObject(betaOut) as any;
         expect(betaOutObj[0].children.length).toEqual(1);
       });
-    }
+    },
   );
 
   describeSingleWS(
@@ -507,7 +506,7 @@ suite("BacklinksTreeDataProvider", function () {
         // it should have all links and references in a flat list
         expect(sourceTreeItem.children.length).toEqual(8);
       });
-    }
+    },
   );
 
   describeMultiWS(
@@ -542,14 +541,14 @@ suite("BacklinksTreeDataProvider", function () {
         await ExtensionProvider.getWSUtils().openNote(alpha);
         const { out } = await getRootChildrenBacklinksAsPlainObject();
         const expectedPath = vscode.Uri.file(
-          path.join(wsRoot, vaults[1].fsPath, "beta.md")
+          path.join(wsRoot, vaults[1].fsPath, "beta.md"),
         ).path;
         expect(
-          out[0].command.arguments[0].path.toLowerCase() as string
+          out[0].command.arguments[0].path.toLowerCase() as string,
         ).toEqual(expectedPath.toLowerCase());
         expect(out.length).toEqual(1);
       });
-    }
+    },
   );
 
   describeSingleWS(
@@ -576,15 +575,15 @@ suite("BacklinksTreeDataProvider", function () {
           NoteUtils.getFullPath({
             note: (await engine.getNote("beta")).data!,
             wsRoot,
-          })
+          }),
         ).path;
 
         expect(
-          out[0].command.arguments[0].path.toLowerCase() as string
+          out[0].command.arguments[0].path.toLowerCase() as string,
         ).toEqual(expectedPath.toLowerCase());
         expect(out.length).toEqual(1);
       });
-    }
+    },
   );
 
   describeSingleWS(
@@ -615,14 +614,14 @@ suite("BacklinksTreeDataProvider", function () {
           NoteUtils.getFullPath({
             note: (await engine.getNote("beta")).data!,
             wsRoot,
-          })
+          }),
         ).path;
         expect(
-          out[0].command.arguments[0].path.toLowerCase() as string
+          out[0].command.arguments[0].path.toLowerCase() as string,
         ).toEqual(expectedPath.toLowerCase());
         expect(out.length).toEqual(1);
       });
-    }
+    },
   );
 
   describeSingleWS(
@@ -652,14 +651,14 @@ suite("BacklinksTreeDataProvider", function () {
           NoteUtils.getFullPath({
             note: (await engine.getNote("test")).data!,
             wsRoot,
-          })
+          }),
         ).path;
         expect(
-          out[0].command.arguments[0].path.toLowerCase() as string
+          out[0].command.arguments[0].path.toLowerCase() as string,
         ).toEqual(expectedPath.toLowerCase());
         expect(out.length).toEqual(1);
       });
-    }
+    },
   );
 
   describeMultiWS(
@@ -676,7 +675,7 @@ suite("BacklinksTreeDataProvider", function () {
         mockEvents = new MockEngineEvents();
         backlinksTreeDataProvider = new BacklinksTreeDataProvider(
           mockEvents,
-          DConfig.readConfigSync(ExtensionProvider.getDWorkspace().wsRoot)
+          DConfig.readConfigSync(ExtensionProvider.getDWorkspace().wsRoot),
         );
 
         updateSortOrder = sinon
@@ -742,7 +741,7 @@ suite("BacklinksTreeDataProvider", function () {
 
         mockEvents.testFireOnNoteChanged([entry]);
       });
-    }
+    },
   );
 });
 
@@ -760,10 +759,10 @@ async function checkNoteBacklinks({
 
   const { out } = await getRootChildrenBacklinksAsPlainObject();
   const expectedPath = vscode.Uri.file(
-    path.join(wsRoot, vaults[0].fsPath, "gamma.md")
+    path.join(wsRoot, vaults[0].fsPath, "gamma.md"),
   ).path;
   expect(out[0].command.arguments[0].path.toLowerCase() as string).toEqual(
-    expectedPath.toLowerCase()
+    expectedPath.toLowerCase(),
   );
   const ref = out[0].refs[0];
   expect(ref.isCandidate).toBeTruthy();

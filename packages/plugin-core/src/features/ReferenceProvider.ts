@@ -1,5 +1,4 @@
 import { getSlugger } from "@dendronhq/common-all";
-import * as Sentry from "@sentry/node";
 import _ from "lodash";
 import vscode from "vscode";
 import { ExtensionProvider } from "../ExtensionProvider";
@@ -10,7 +9,7 @@ import { WSUtilsV2 } from "../WSUtilsV2";
 export default class ReferenceProvider implements vscode.ReferenceProvider {
   public async provideReferences(
     document: vscode.TextDocument,
-    position: vscode.Position
+    position: vscode.Position,
   ) {
     try {
       // No-op if dendron isn't active
@@ -25,7 +24,7 @@ export default class ReferenceProvider implements vscode.ReferenceProvider {
       const header = EditorUtils.getHeaderAt({ document, position });
       if (!_.isUndefined(header)) {
         const note = await new WSUtilsV2(
-          ExtensionProvider.getExtension()
+          ExtensionProvider.getExtension(),
         ).getNoteFromDocument(document);
         const references = await findReferences(note!.fname);
         return references
@@ -55,7 +54,6 @@ export default class ReferenceProvider implements vscode.ReferenceProvider {
         ? (await findReferences(refAtPos.ref)).map(({ location }) => location)
         : [];
     } catch (error) {
-      Sentry.captureException(error);
       throw error;
     }
   }

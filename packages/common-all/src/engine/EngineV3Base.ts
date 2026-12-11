@@ -1,5 +1,3 @@
-/* eslint-disable no-useless-constructor */
-/* eslint-disable no-empty-function */
 import _ from "lodash";
 import { BacklinkUtils } from "../BacklinkUtils";
 import { ERROR_SEVERITY, ERROR_STATUS } from "../constants";
@@ -132,7 +130,7 @@ export abstract class EngineV3Base implements ReducedDEngine {
    */
   async bulkWriteNotes(opts: BulkWriteNotesOpts): Promise<BulkWriteNotesResp> {
     const writeResponses = await Promise.all(
-      opts.notes.map((note) => this.writeNote(note, opts.opts))
+      opts.notes.map((note) => this.writeNote(note, opts.opts)),
     );
     const errors = writeResponses
       .flatMap((response) => response.error)
@@ -151,7 +149,7 @@ export abstract class EngineV3Base implements ReducedDEngine {
    */
   async deleteNote(
     id: string,
-    opts?: EngineDeleteOpts
+    opts?: EngineDeleteOpts,
   ): Promise<DeleteNoteResp> {
     const ctx = "DEngine:deleteNote";
     if (id === "root") {
@@ -215,7 +213,7 @@ export abstract class EngineV3Base implements ReducedDEngine {
 
       // Move children to new note
       changes = changes.concat(
-        await this.updateChildrenWithNewParent(noteToDelete, replacingStub)
+        await this.updateChildrenWithNewParent(noteToDelete, replacingStub),
       );
 
       changes.push({ note: replacingStub, status: "create" });
@@ -231,7 +229,6 @@ export abstract class EngineV3Base implements ReducedDEngine {
             }),
           };
         }
-        // eslint-disable-next-line no-await-in-loop
         const parentResp = await this.noteStore.get(parentNote.parent);
         if (parentResp.data) {
           prevNote = { ...parentNote };
@@ -274,7 +271,7 @@ export abstract class EngineV3Base implements ReducedDEngine {
 
     // Remove backlinks if applicable
     const backlinkChanges = await Promise.all(
-      noteToDelete.links.map((link) => this.removeBacklink(link))
+      noteToDelete.links.map((link) => this.removeBacklink(link)),
     );
     changes = changes.concat(backlinkChanges.flat());
 
@@ -340,7 +337,7 @@ export abstract class EngineV3Base implements ReducedDEngine {
    */
   abstract writeNote(
     note: NoteProps,
-    opts?: EngineWriteOptsV2
+    opts?: EngineWriteOptsV2,
   ): Promise<WriteNoteResp>;
 
   /**
@@ -349,7 +346,7 @@ export abstract class EngineV3Base implements ReducedDEngine {
    */
   protected async updateChildrenWithNewParent(
     oldParent: NotePropsMeta,
-    newParent: NotePropsMeta
+    newParent: NotePropsMeta,
   ) {
     const changes: NoteChangeEntry[] = [];
     // Move existing note's children to new note
@@ -377,7 +374,7 @@ export abstract class EngineV3Base implements ReducedDEngine {
    * @returns
    */
   protected async updateNoteMetadataStore(
-    changes: NoteChangeEntry[]
+    changes: NoteChangeEntry[],
   ): Promise<RespV3<string>[]> {
     return Promise.all(
       changes.map((change) => {
@@ -395,7 +392,7 @@ export abstract class EngineV3Base implements ReducedDEngine {
           default:
             return { data: "" };
         }
-      })
+      }),
     );
   }
 
@@ -431,7 +428,7 @@ export abstract class EngineV3Base implements ReducedDEngine {
               note,
               status: "update",
             };
-          })
+          }),
         );
       }
     }
@@ -473,7 +470,7 @@ export abstract class EngineV3Base implements ReducedDEngine {
               note,
               status: "update",
             };
-          })
+          }),
         );
       }
     }

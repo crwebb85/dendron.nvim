@@ -20,7 +20,7 @@ import { describeMultiWS, runTestButSkipForWindows } from "../testUtilsV3";
 function isTextDecorated(
   text: string,
   decorations: vscode.DecorationOptions[],
-  document: vscode.TextDocument
+  document: vscode.TextDocument,
 ) {
   for (const decoration of decorations) {
     if (document.getText(decoration.range) === text) return true;
@@ -34,7 +34,7 @@ async function getNote(opts: { fname: string }) {
 
   const note = (await engine.findNotesMeta({ fname, vault: vaults[0] }))[0];
   const editor = await new WSUtilsV2(ExtensionProvider.getExtension()).openNote(
-    note
+    note,
   );
   return { note, editor };
 }
@@ -150,7 +150,7 @@ suite("GIVEN a text document with decorations", function () {
           });
           await writeFile(
             path.join(wsRoot, "test.txt"),
-            "et\nnam\nvelit\nlaboriosam\n"
+            "et\nnam\nvelit\nlaboriosam\n",
           );
         },
       },
@@ -165,18 +165,18 @@ suite("GIVEN a text document with decorations", function () {
           checkTimestampsDecorated({ decorations, document });
 
           const blockAnchorDecorations = allDecorations!.get(
-            EDITOR_DECORATION_TYPES.blockAnchor
+            EDITOR_DECORATION_TYPES.blockAnchor,
           );
           expect(blockAnchorDecorations!.length).toEqual(3);
           // check that the decorations are at the right locations
           expect(
-            isTextDecorated("^anchor-1", blockAnchorDecorations!, document)
+            isTextDecorated("^anchor-1", blockAnchorDecorations!, document),
           ).toBeTruthy();
           expect(
-            isTextDecorated("^anchor-2", blockAnchorDecorations!, document)
+            isTextDecorated("^anchor-2", blockAnchorDecorations!, document),
           ).toBeTruthy();
           expect(
-            isTextDecorated("^anchor-3", blockAnchorDecorations!, document)
+            isTextDecorated("^anchor-3", blockAnchorDecorations!, document),
           ).toBeTruthy();
 
           const wikilinkDecorations = getDecorations({
@@ -185,74 +185,74 @@ suite("GIVEN a text document with decorations", function () {
           });
           expect(wikilinkDecorations!.length).toEqual(8);
           expect(
-            isTextDecorated("[[root]]", wikilinkDecorations!, document)
+            isTextDecorated("[[root]]", wikilinkDecorations!, document),
           ).toBeTruthy();
           expect(
             isTextDecorated(
               "[[with alias|root]]",
               wikilinkDecorations!,
-              document
-            )
+              document,
+            ),
           ).toBeTruthy();
           expect(
-            isTextDecorated("#bar", wikilinkDecorations!, document)
+            isTextDecorated("#bar", wikilinkDecorations!, document),
           ).toBeTruthy();
           expect(
-            isTextDecorated("![[root.*#head]]", wikilinkDecorations!, document)
+            isTextDecorated("![[root.*#head]]", wikilinkDecorations!, document),
           ).toBeTruthy();
           expect(
             isTextDecorated(
               "[[withHeader#ipsam-adipisci]]",
               wikilinkDecorations!,
-              document
-            )
+              document,
+            ),
           ).toBeTruthy();
           expect(
-            isTextDecorated("[[/test.txt]]", wikilinkDecorations!, document)
+            isTextDecorated("[[/test.txt]]", wikilinkDecorations!, document),
           ).toBeTruthy();
           expect(
-            isTextDecorated("[[/test.txt#L3]]", wikilinkDecorations!, document)
+            isTextDecorated("[[/test.txt#L3]]", wikilinkDecorations!, document),
           ).toBeTruthy();
 
           const aliasDecorations = allDecorations!.get(
-            EDITOR_DECORATION_TYPES.alias
+            EDITOR_DECORATION_TYPES.alias,
           );
           expect(aliasDecorations!.length).toEqual(1);
           expect(
-            isTextDecorated("with alias", aliasDecorations!, document)
+            isTextDecorated("with alias", aliasDecorations!, document),
           ).toBeTruthy();
 
           const brokenWikilinkDecorations = allDecorations!.get(
-            EDITOR_DECORATION_TYPES.brokenWikilink
+            EDITOR_DECORATION_TYPES.brokenWikilink,
           );
           expect(brokenWikilinkDecorations!.length).toEqual(5);
           expect(
             isTextDecorated(
               "[[does.not.exist]]",
               brokenWikilinkDecorations!,
-              document
-            )
+              document,
+            ),
           ).toBeTruthy();
           expect(
             isTextDecorated(
               "[[withHeader#does-not-exist]]",
               brokenWikilinkDecorations!,
-              document
-            )
+              document,
+            ),
           ).toBeTruthy();
           expect(
             isTextDecorated(
               "@Hamilton.Margaret",
               brokenWikilinkDecorations!,
-              document
-            )
+              document,
+            ),
           ).toBeTruthy();
           expect(
-            isTextDecorated("#foo", brokenWikilinkDecorations!, document)
+            isTextDecorated("#foo", brokenWikilinkDecorations!, document),
           ).toBeTruthy();
           return;
         });
-      }
+      },
     );
   });
 
@@ -320,41 +320,41 @@ suite("GIVEN a text document with decorations", function () {
           const { allDecorations } = (await updateDecorations(editor))!;
 
           const taskDecorations = allDecorations!.get(
-            EDITOR_DECORATION_TYPES.taskNote
+            EDITOR_DECORATION_TYPES.taskNote,
           );
           taskDecorations?.sort((decoration) => decoration.range.start.line); // for easier testing
           expect(taskDecorations!.length).toEqual(3);
           // check that the decorations are at the right locations
           expect(
-            isTextDecorated("[[with.all]]", taskDecorations!, document)
+            isTextDecorated("[[with.all]]", taskDecorations!, document),
           ).toBeTruthy();
           expect(
-            isTextDecorated("[[without.status]]", taskDecorations!, document)
+            isTextDecorated("[[without.status]]", taskDecorations!, document),
           ).toBeTruthy();
           expect(
-            isTextDecorated("[[without.due]]", taskDecorations!, document)
+            isTextDecorated("[[without.due]]", taskDecorations!, document),
           ).toBeTruthy();
 
           expect(
-            taskDecorations![0].renderOptions?.before?.contentText
+            taskDecorations![0].renderOptions?.before?.contentText,
           ).toEqual("[ ] ");
           expect(taskDecorations![0].renderOptions?.after?.contentText).toEqual(
-            " priority:low"
+            " priority:low",
           );
           expect(
-            taskDecorations![1].renderOptions?.before?.contentText
+            taskDecorations![1].renderOptions?.before?.contentText,
           ).toEqual("[x] ");
           expect(taskDecorations![1].renderOptions?.after?.contentText).toEqual(
-            " due:2021.10.29 @grace priority:high #foo"
+            " due:2021.10.29 @grace priority:high #foo",
           );
           expect(
-            taskDecorations![2].renderOptions?.before?.contentText
+            taskDecorations![2].renderOptions?.before?.contentText,
           ).toBeFalsy();
           expect(taskDecorations![2].renderOptions?.after?.contentText).toEqual(
-            " @grace priority:high #foo #bar"
+            " @grace priority:high #foo #bar",
           );
         });
-      }
+      },
     );
   });
 
@@ -412,39 +412,39 @@ suite("GIVEN a text document with decorations", function () {
           ];
           shouldBeDecorated.forEach((text) => {
             expect(
-              isTextDecorated(text, wikilinkDecorations, document)
+              isTextDecorated(text, wikilinkDecorations, document),
             ).toBeTruthy();
           });
 
           const brokenWikilinkDecorations = allDecorations!
             .get(EDITOR_DECORATION_TYPES.brokenWikilink)!
             .concat(
-              allDecorations!.get(EDITOR_DECORATION_TYPES.brokenNoteRef)!
+              allDecorations!.get(EDITOR_DECORATION_TYPES.brokenNoteRef)!,
             );
           expect(brokenWikilinkDecorations!.length).toEqual(3);
           expect(
             isTextDecorated(
               "[[#^anchor-not-exists]]",
               brokenWikilinkDecorations!,
-              document
-            )
+              document,
+            ),
           ).toBeTruthy();
           expect(
             isTextDecorated(
               "![[#^anchor-not-exists]]",
               brokenWikilinkDecorations!,
-              document
-            )
+              document,
+            ),
           ).toBeTruthy();
           expect(
             isTextDecorated(
               "![[#^anchor-not-exists]]",
               brokenWikilinkDecorations!,
-              document
-            )
+              document,
+            ),
           ).toBeTruthy();
         });
-      }
+      },
     );
   });
 
@@ -472,10 +472,10 @@ suite("GIVEN a text document with decorations", function () {
           ).concat(allDecorations!.get(EDITOR_DECORATION_TYPES.noteRef) || []);
           expect(wikilinkDecorations!.length).toEqual(1);
           expect(
-            isTextDecorated("![[foo.bar.*]]", wikilinkDecorations!, document)
+            isTextDecorated("![[foo.bar.*]]", wikilinkDecorations!, document),
           ).toBeTruthy();
         });
-      }
+      },
     );
   });
 
@@ -503,25 +503,25 @@ suite("GIVEN a text document with decorations", function () {
 
           // This note is really long, so not all links in it will be decorated (there are repeat * 2 many links)
           const brokenWikilinkDecorations = allDecorations!.get(
-            EDITOR_DECORATION_TYPES.brokenWikilink
+            EDITOR_DECORATION_TYPES.brokenWikilink,
           );
           expect(brokenWikilinkDecorations!.length < repeat * 2).toBeTruthy();
           expect(
             isTextDecorated(
               "[[does.not.exist]]",
               brokenWikilinkDecorations!,
-              document
-            )
+              document,
+            ),
           ).toBeTruthy();
           expect(
             isTextDecorated(
               "#does.not.exist",
               brokenWikilinkDecorations!,
-              document
-            )
+              document,
+            ),
           ).toBeTruthy();
         });
-      }
+      },
     );
   });
 
@@ -546,14 +546,13 @@ suite("GIVEN a text document with decorations", function () {
         test("THEN decorations are not displayed ", async () => {
           const { editor } = await getNote({ fname: FNAME });
 
-          const { allDecorations, allWarnings } = (await updateDecorations(
-            editor
-          ))!;
+          const { allDecorations, allWarnings } =
+            (await updateDecorations(editor))!;
 
           expect(allDecorations).toBeFalsy();
           expect(allWarnings).toBeFalsy();
         });
-      }
+      },
     );
   });
 
@@ -583,10 +582,10 @@ suite("GIVEN a text document with decorations", function () {
             AssertUtils.assertInString({
               body: allWarnings![0].message,
               match: ["frontmatter", "missing"],
-            })
+            }),
           );
         });
-      }
+      },
     );
 
     describeMultiWS(
@@ -612,10 +611,10 @@ suite("GIVEN a text document with decorations", function () {
             AssertUtils.assertInString({
               body: allWarnings![0].message,
               match: ["id", "bad"],
-            })
+            }),
           );
         });
-      }
+      },
     );
 
     describeMultiWS(
@@ -631,7 +630,7 @@ suite("GIVEN a text document with decorations", function () {
           const path = NoteUtils.getFullPath({ note, wsRoot });
           await writeFile(
             path,
-            ["---", "updated: 234", "created: 123", "---"].join("\n")
+            ["---", "updated: 234", "created: 123", "---"].join("\n"),
           );
         },
       },
@@ -644,10 +643,10 @@ suite("GIVEN a text document with decorations", function () {
             AssertUtils.assertInString({
               body: allWarnings![0].message,
               match: ["id", "missing"],
-            })
+            }),
           );
         });
-      }
+      },
     );
 
     describeMultiWS("AND frontmatter is not visible", {}, () => {
@@ -665,7 +664,7 @@ suite("GIVEN a text document with decorations", function () {
           path,
           ["---", "updated: 234", "created: 123", "---"]
             .join("\n")
-            .concat("\n".repeat(200))
+            .concat("\n".repeat(200)),
         );
 
         const editor = await WSUtils.openNote(note);
@@ -674,14 +673,14 @@ suite("GIVEN a text document with decorations", function () {
 
       test("THEN still warns for frontmatter issues", async () => {
         const { allWarnings } = (await updateDecorations(
-          VSCodeUtils.getActiveTextEditorOrThrow()
+          VSCodeUtils.getActiveTextEditorOrThrow(),
         ))!;
         expect(allWarnings!.length).toEqual(1);
         expect(
           AssertUtils.assertInString({
             body: allWarnings![0].message,
             match: ["id", "missing"],
-          })
+          }),
         );
       });
 
@@ -693,13 +692,13 @@ suite("GIVEN a text document with decorations", function () {
           const schemaFile = path.join(
             wsRoot,
             schema.vault.fsPath,
-            `${schema.fname}.schema.yml`
+            `${schema.fname}.schema.yml`,
           );
           const schemaURI = vscode.Uri.parse(schemaFile);
           const editor = await VSCodeUtils.openFileInEditor(schemaURI);
 
           const { allDecorations, allWarnings } = (await updateDecorations(
-            editor!
+            editor!,
           ))!;
 
           expect(allWarnings).toEqual(undefined);
@@ -710,13 +709,12 @@ suite("GIVEN a text document with decorations", function () {
   });
 });
 
-// eslint-disable-next-line func-names
 function checkRanges(
   range: vscode.Range | undefined,
   startLine: number,
   startChar: number,
   endLine: number,
-  endChar: number
+  endChar: number,
 ): boolean {
   expect(range?.start.line).toEqual(startLine);
   expect(range?.start.character).toEqual(startChar);
@@ -809,6 +807,6 @@ suite("GIVEN NoteReference", () => {
         const lastNoteRefThreadMap = inlineNoteRefs.get(docKey);
         expect(lastNoteRefThreadMap.size).toEqual(1);
       });
-    }
+    },
   );
 });

@@ -1,14 +1,9 @@
-import {
-  DendronError,
-  ERROR_SEVERITY,
-  ExtensionEvents,
-  KeybindingConflictDetectedSource,
-} from "@dendronhq/common-all";
+import { DendronError, ERROR_SEVERITY } from "@dendronhq/common-all";
 import {
   CommentJSONValue,
   readJSONWithCommentsSync,
 } from "@dendronhq/common-server";
-import { CommentJSONArray, parse } from "comment-json";
+import { CommentArray, parse } from "comment-json";
 import _md from "markdown-it";
 import fs from "fs-extra";
 import _ from "lodash";
@@ -27,13 +22,12 @@ import {
   CopyToClipboardCommandOpts,
   CopyToClipboardSourceEnum,
 } from "./commands/CopyToClipboardCommand";
-import { AnalyticsUtils } from "./utils/analytics";
 
 type Keybindings = Record<string, string>;
 export class KeybindingUtils {
   static async openDefaultKeybindingFileAndGetJSON(opts: { close?: boolean }) {
     await vscode.commands.executeCommand(
-      "workbench.action.openDefaultKeybindingsFile"
+      "workbench.action.openDefaultKeybindingsFile",
     );
     const editor = VSCodeUtils.getActiveTextEditor();
     const defaultKeybindingText = editor?.document.getText();
@@ -41,7 +35,7 @@ export class KeybindingUtils {
       await VSCodeUtils.closeCurrentFileEditor();
     }
     const defaultKeybindingJSON = defaultKeybindingText
-      ? (parse(defaultKeybindingText) as CommentJSONArray<Keybindings>)
+      ? (parse(defaultKeybindingText) as CommentArray<Keybindings>)
       : undefined;
 
     return defaultKeybindingJSON;
@@ -49,7 +43,7 @@ export class KeybindingUtils {
 
   static async openGlobalKeybindingFileAndGetJSON(opts: { close?: boolean }) {
     await vscode.commands.executeCommand(
-      "workbench.action.openGlobalKeybindingsFile"
+      "workbench.action.openGlobalKeybindingsFile",
     );
     const editor = VSCodeUtils.getActiveTextEditor();
     const globalKeybindingText = editor?.document.getText();
@@ -57,7 +51,7 @@ export class KeybindingUtils {
       await VSCodeUtils.closeCurrentFileEditor();
     }
     const globalKeybindingJSON = globalKeybindingText
-      ? (parse(globalKeybindingText) as CommentJSONArray<Keybindings>)
+      ? (parse(globalKeybindingText) as CommentArray<Keybindings>)
       : undefined;
 
     return globalKeybindingJSON;
@@ -100,8 +94,8 @@ export class KeybindingUtils {
     }
 
     const userKeybindingConfig = readJSONWithCommentsSync(
-      keybindingConfigPath
-    ) as CommentJSONArray<Keybindings>;
+      keybindingConfigPath,
+    ) as CommentArray<Keybindings>;
 
     const alreadyResolved: KeybindingConflict[] = [];
 
@@ -112,7 +106,7 @@ export class KeybindingUtils {
       if (keybinding.command.startsWith("-")) {
         const command = keybinding.command.substring(1);
         const resolvedConflict = conflicts.find(
-          (conflict) => conflict.commandId === command
+          (conflict) => conflict.commandId === command,
         );
         if (resolvedConflict) {
           alreadyResolved.push(resolvedConflict);
@@ -197,12 +191,12 @@ export class KeybindingUtils {
           const conflictKeybindingEntry = defaultKeybindingJSON.find(
             (keybinding) => {
               return keybinding.command === conflict.commandId;
-            }
+            },
           );
           const dendronKeybindingEntry = defaultKeybindingJSON.find(
             (keybinding) => {
               return keybinding.command === conflict.conflictsWith;
-            }
+            },
           );
           if (conflictKeybindingEntry === undefined) {
             return undefined;
@@ -218,7 +212,7 @@ export class KeybindingUtils {
 
           const copyCommandUri = (args: CopyToClipboardCommandOpts) =>
             `command:dendron.copyToClipboard?${encodeURIComponent(
-              JSON.stringify(args)
+              JSON.stringify(args),
             )}`;
 
           const out = [
@@ -249,7 +243,7 @@ export class KeybindingUtils {
       vscode.ViewColumn.Beside,
       {
         enableCommandUris: true,
-      }
+      },
     );
     panel.webview.html = md.render(contents);
   }
@@ -264,10 +258,7 @@ export class KeybindingUtils {
       .showWarningMessage(message, action)
       .then(async (resp) => {
         if (resp === action) {
-          AnalyticsUtils.track(ExtensionEvents.ShowKeybindingConflictAccepted);
           await this.showKeybindingConflictPreview(opts);
-        } else {
-          AnalyticsUtils.track(ExtensionEvents.ShowKeybindingConflictRejected);
         }
       });
   }
@@ -277,9 +268,6 @@ export class KeybindingUtils {
       knownConflicts: KNOWN_KEYBINDING_CONFLICTS,
     });
     if (conflicts.length > 0) {
-      AnalyticsUtils.track(ExtensionEvents.KeybindingConflictDetected, {
-        source: KeybindingConflictDetectedSource.activation,
-      });
       await KeybindingUtils.showKeybindingConflictConfirmationMessage({
         conflicts,
       });
@@ -287,8 +275,8 @@ export class KeybindingUtils {
   }
 
   static checkKeybindingsExist(
-    val: CommentJSONValue
-  ): val is CommentJSONArray<Keybindings> {
+    val: CommentJSONValue,
+  ): val is CommentArray<Keybindings> {
     if (_.isNull(val)) {
       return false;
     }
@@ -337,7 +325,7 @@ export class KeybindingUtils {
       (item) =>
         item.command &&
         item.command === DENDRON_COMMANDS.EXPORT_POD_V2.key &&
-        item.args === podId
+        item.args === podId,
     );
 
     if (result.length === 1 && result[0].key) {

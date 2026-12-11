@@ -9,7 +9,6 @@ import {
 } from "@dendronhq/common-all";
 import { findNonNoteFile, vault2Path } from "@dendronhq/common-server";
 import { AnchorUtils, DendronASTDest, ProcFlavor } from "@dendronhq/unified";
-import * as Sentry from "@sentry/node";
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
@@ -83,7 +82,7 @@ export default class ReferenceHoverProvider implements vscode.HoverProvider {
           validationResp.reason
         }\`.\n\n Maybe you meant \`${NoteUtils.cleanFname({
           fname: refAtPos.ref,
-        })}\`?`
+        })}\`?`,
       );
     }
   }
@@ -101,7 +100,7 @@ export default class ReferenceHoverProvider implements vscode.HoverProvider {
 
   private async maybeFindNonNoteFile(
     refAtPos: NonNullable<getReferenceAtPositionResp>,
-    vault?: DVault
+    vault?: DVault,
   ) {
     const { vaults, wsRoot } = ExtensionProvider.getDWorkspace();
     // This could be a non-note file
@@ -116,7 +115,7 @@ export default class ReferenceHoverProvider implements vscode.HoverProvider {
 
   public async provideHover(
     document: vscode.TextDocument,
-    position: vscode.Position
+    position: vscode.Position,
   ): Promise<vscode.Hover | null> {
     try {
       const ctx = "provideHover";
@@ -140,7 +139,7 @@ export default class ReferenceHoverProvider implements vscode.HoverProvider {
       const { range } = refAtPos;
       const hoverRange = new vscode.Range(
         new vscode.Position(range.start.line, range.start.character + 2),
-        new vscode.Position(range.end.line, range.end.character - 2)
+        new vscode.Position(range.end.line, range.end.character - 2),
       );
 
       const engine = ExtensionProvider.getEngine();
@@ -160,7 +159,7 @@ export default class ReferenceHoverProvider implements vscode.HoverProvider {
           });
           return new vscode.Hover(
             `Vault ${refAtPos.vaultName} does not exist.`,
-            hoverRange
+            hoverRange,
           );
         }
         vault = maybeVault;
@@ -177,13 +176,13 @@ export default class ReferenceHoverProvider implements vscode.HoverProvider {
         // If it isn't, then it might be an image, a URL like https://example.com, or some other file that we can't preview.
         return new vscode.Hover(
           await this.provideHoverNonNote({ refAtPos }),
-          hoverRange
+          hoverRange,
         );
       } else if (maybeNotes.length > 1) {
         // If there are multiple notes with this fname, default to one that's in the same vault first.
         const currentVault = PickerUtilsV2.getVaultForOpenEditor();
         const sameVaultNote = _.filter(maybeNotes, (note) =>
-          VaultUtils.isEqual(note.vault, currentVault, engine.wsRoot)
+          VaultUtils.isEqual(note.vault, currentVault, engine.wsRoot),
         )[0];
         if (!_.isUndefined(sameVaultNote)) {
           // There is a note that's within the same vault, let's go with that.
@@ -204,11 +203,11 @@ export default class ReferenceHoverProvider implements vscode.HoverProvider {
       referenceText.push(refAtPos.ref);
       if (refAtPos.anchorStart)
         referenceText.push(
-          `#${AnchorUtils.anchor2string(refAtPos.anchorStart)}`
+          `#${AnchorUtils.anchor2string(refAtPos.anchorStart)}`,
         );
       if (refAtPos.anchorEnd)
         referenceText.push(
-          `:#${AnchorUtils.anchor2string(refAtPos.anchorEnd)}`
+          `:#${AnchorUtils.anchor2string(refAtPos.anchorEnd)}`,
         );
       referenceText.push("]]");
       const reference = referenceText.join("");
@@ -237,7 +236,6 @@ export default class ReferenceHoverProvider implements vscode.HoverProvider {
                 message: "Error while rendering hover",
                 payload: rendered.error,
               });
-        Sentry.captureException(error);
         Logger.error({
           ctx,
           msg: "Error while rendering the hover",
@@ -253,7 +251,6 @@ export default class ReferenceHoverProvider implements vscode.HoverProvider {
       }
       return null;
     } catch (error) {
-      Sentry.captureException(error);
       throw error;
     }
   }

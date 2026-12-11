@@ -72,7 +72,6 @@ export class TestSeedUtils {
     });
     try {
       await GitTestUtils.addRepoToWorkspace(opts.wsRoot);
-      // eslint-disable-next-line no-empty
     } catch (err) {}
     return seed;
   }

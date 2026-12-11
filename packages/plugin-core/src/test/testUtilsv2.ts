@@ -76,7 +76,7 @@ export function genDefaultSettings() {
       "files.autoSave": "onFocusChange",
       "markdown-preview-enhanced.enableWikiLinkSyntax": true,
       "markdown-preview-enhanced.wikiLinkFileExtension": ".md",
-      "pasteImage.path": "${currentFileDir}/assets/images", // eslint-disable-line no-template-curly-in-string
+      "pasteImage.path": "${currentFileDir}/assets/images",
       "pasteImage.prefix": "/",
     },
   };
@@ -153,7 +153,7 @@ export class LocationTestUtils {
   }) =>
     new Selection(
       LocationTestUtils.getPresetWikiLinkPosition(opts),
-      LocationTestUtils.getPresetWikiLinkPosition(opts)
+      LocationTestUtils.getPresetWikiLinkPosition(opts),
     );
 
   static getBasenameFromLocation = (loc: Location) =>

@@ -1,4 +1,3 @@
-/* eslint-disable no-console */
 import fs from "fs-extra";
 import _ from "lodash";
 import {
@@ -50,7 +49,7 @@ function updateCommandPalettes() {
         command: key,
         when,
       };
-    }
+    },
   );
   return commandPalette;
 }
@@ -72,7 +71,7 @@ function updateKeybindings() {
   console.log("update keybindings...");
   const bindings = _.filter(
     DENDRON_COMMANDS,
-    (ent) => !_.isEmpty(ent.keybindings)
+    (ent) => !_.isEmpty(ent.keybindings),
   ).map((keyEnt) => {
     let configProps = keyEnt.keybindings;
     const key = keyEnt["key"];

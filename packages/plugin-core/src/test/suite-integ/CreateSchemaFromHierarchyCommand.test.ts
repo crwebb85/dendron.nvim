@@ -3,7 +3,6 @@ import {
   HierarchyLevel,
   SchemaCandidate,
   SchemaCreator,
-  StopReason,
   UserQueries,
 } from "../../commands/CreateSchemaFromHierarchyCommand";
 import { TestNoteFactory } from "@dendronhq/common-test-utils";
@@ -31,7 +30,6 @@ const noteFactory = new TestNoteFactory({
 async function createSchemaCandidates(fnames: string[]) {
   const candidates = [];
   for (const fname of fnames) {
-    // eslint-disable-next-line no-await-in-loop
     const note = await noteFactory.createForFName(fname);
     candidates.push({
       note,
@@ -54,17 +52,13 @@ async function createTestSchemaCandidatesDefault() {
   return createSchemaCandidates(fnames);
 }
 
-function buildCmd() {
-  return new CreateSchemaFromHierarchyCommand();
-}
-
 suite("CreateSchemaFromHierarchyCommand tests", () => {
   const ctx: vscode.ExtensionContext = setupBeforeAfter(this, {
     noSetTimeout: true,
   });
 
   function runTestWithInlineSchemaSetup(
-    func: ({ vaults }: { vaults: any }) => Promise<void>
+    func: ({ vaults }: { vaults: any }) => Promise<void>,
   ) {
     runLegacyMultiWorkspaceTest({
       ctx,
@@ -92,7 +86,7 @@ suite("CreateSchemaFromHierarchyCommand tests", () => {
             input.out ? "do match" : "do NOT match"
           }.`, () => {
             expect(level.isCandidateNote(input.in)).toEqual(input.out);
-          })
+          }),
         );
       });
     });
@@ -130,10 +124,10 @@ suite("CreateSchemaFromHierarchyCommand tests", () => {
           },
         ].forEach((input) =>
           it(`WHEN fname is '${input.in}' THEN tokenize to '${JSON.stringify(
-            input.out
+            input.out,
           )}'.`, () => {
             expect(level.tokenize(input.in)).toEqual(input.out);
-          })
+          }),
         );
       });
 
@@ -149,7 +143,7 @@ suite("CreateSchemaFromHierarchyCommand tests", () => {
             input.out ? "do match" : "do NOT match"
           }.`, () => {
             expect(level.isCandidateNote(input.in)).toEqual(input.out);
-          })
+          }),
         );
       });
     });
@@ -214,42 +208,14 @@ schemas:
 
           schemaCandidates = cmd.formatSchemaCandidates(
             notes,
-            new HierarchyLevel(1, ["h1", "h2", "h3a"])
+            new HierarchyLevel(1, ["h1", "h2", "h3a"]),
           );
         });
 
         it(`THEN include 'h1.*.h3a' label`, () => {
           expect(
-            schemaCandidates.some((cand) => cand.label === "h1.*.h3a")
+            schemaCandidates.some((cand) => cand.label === "h1.*.h3a"),
           ).toBeTruthy();
-        });
-      });
-    });
-
-    describe(`addAnalyticsPayload tests`, () => {
-      it(`WHEN successfully created THEN format success`, () => {
-        const actual = buildCmd().addAnalyticsPayload(
-          { isHappy: true },
-          { successfullyCreated: true }
-        );
-        expect(actual).toEqual({ successfullyCreated: true });
-      });
-
-      it(`WHEN input was not happy THEN format the stop reason`, () => {
-        const actual = buildCmd().addAnalyticsPayload({
-          isHappy: false,
-          stopReason: StopReason.DID_NOT_PICK_SCHEMA_FILE_NAME,
-        });
-        expect(actual).toEqual({
-          successfullyCreated: false,
-          stopReason: StopReason.DID_NOT_PICK_SCHEMA_FILE_NAME,
-        });
-      });
-
-      it("WHEN stop reason is not present but create is not happy THEN format create not happy", () => {
-        const actual = buildCmd().addAnalyticsPayload({ isHappy: false });
-        expect(actual).toEqual({
-          successfullyCreated: false,
         });
       });
     });
@@ -274,7 +240,7 @@ schemas:
 
           const actual = await UserQueries.promptUserForSchemaFileName(
             new HierarchyLevel(1, ["languages", "python", "data"]),
-            vault
+            vault,
           );
 
           expect(actual).toEqual("happy");
@@ -294,7 +260,7 @@ schemas:
 
           const actual = await UserQueries.promptUserForSchemaFileName(
             TEST_HIERARCHY_LVL,
-            vault
+            vault,
           );
 
           expect(actual).toEqual("happy");
@@ -313,7 +279,7 @@ schemas:
       it(`WHEN happy input THEN return user picked hierarchy level`, (done) => {
         runTestWithInlineSchemaSetup(async () => {
           const actual = await UserQueries.promptUserToSelectHierarchyLevel(
-            "/tmp/languages.python.data.md"
+            "/tmp/languages.python.data.md",
           );
 
           expect(actual.hierarchyLevel).toEqual(TEST_HIERARCHY_LVL);
@@ -325,7 +291,7 @@ schemas:
       it.skip(`WHEN hierarchy depth of current file is too small THEN undefined`, (done) => {
         runTestWithInlineSchemaSetup(async () => {
           const actual = await UserQueries.promptUserToSelectHierarchyLevel(
-            "/tmp/languages.data.md"
+            "/tmp/languages.data.md",
           );
 
           expect(actual.hierarchyLevel).toEqual(undefined);
@@ -337,7 +303,7 @@ schemas:
       it.skip(`WHEN top id is already used by existing schema THEN undefined`, (done) => {
         runTestWithInlineSchemaSetup(async () => {
           const actual = await UserQueries.promptUserToSelectHierarchyLevel(
-            "/tmp/daily.python.data.md"
+            "/tmp/daily.python.data.md",
           );
 
           expect(actual.hierarchyLevel).toEqual(undefined);
@@ -349,19 +315,19 @@ schemas:
     describe(`hasSelected tests:`, () => {
       it(`WHEN curr is greater than prev THEN true`, () => {
         expect(
-          UserQueries.hasSelected(ONE_SCHEMA_CAND, TWO_SCHEMA_CAND)
+          UserQueries.hasSelected(ONE_SCHEMA_CAND, TWO_SCHEMA_CAND),
         ).toEqual(true);
       });
 
       it(`WHEN curr is equal to prev THEN false`, () => {
         expect(
-          UserQueries.hasSelected(ONE_SCHEMA_CAND, ONE_SCHEMA_CAND)
+          UserQueries.hasSelected(ONE_SCHEMA_CAND, ONE_SCHEMA_CAND),
         ).toEqual(false);
       });
 
       it(`WHEN curr is less than prev THEN false`, () => {
         expect(
-          UserQueries.hasSelected(TWO_SCHEMA_CAND, ONE_SCHEMA_CAND)
+          UserQueries.hasSelected(TWO_SCHEMA_CAND, ONE_SCHEMA_CAND),
         ).toEqual(false);
       });
     });
@@ -369,19 +335,19 @@ schemas:
     describe(`hasUnselected tests:`, () => {
       it("WHEN curr is greater thhan prev THEN false", () => {
         expect(
-          UserQueries.hasUnselected(ONE_SCHEMA_CAND, TWO_SCHEMA_CAND)
+          UserQueries.hasUnselected(ONE_SCHEMA_CAND, TWO_SCHEMA_CAND),
         ).toEqual(false);
       });
 
       it(`WHEN curr is equal to prev THEN false`, () => {
         expect(
-          UserQueries.hasUnselected(ONE_SCHEMA_CAND, ONE_SCHEMA_CAND)
+          UserQueries.hasUnselected(ONE_SCHEMA_CAND, ONE_SCHEMA_CAND),
         ).toEqual(false);
       });
 
       it(`WHEN curr is less than prev THEN true`, () => {
         expect(
-          UserQueries.hasUnselected(TWO_SCHEMA_CAND, ONE_SCHEMA_CAND)
+          UserQueries.hasUnselected(TWO_SCHEMA_CAND, ONE_SCHEMA_CAND),
         ).toEqual(true);
       });
     });
@@ -390,7 +356,7 @@ schemas:
       it(`WHEN unchecked THEN get the candidate`, () => {
         const actual = UserQueries.findUncheckedItem(
           TWO_SCHEMA_CAND,
-          ONE_SCHEMA_CAND
+          ONE_SCHEMA_CAND,
         );
         expect(actual.note.fname).toEqual("2");
       });
@@ -400,7 +366,7 @@ schemas:
       it(`WHEN checked THEN get the candidate`, () => {
         const actual = UserQueries.findCheckedItem(
           ONE_SCHEMA_CAND,
-          TWO_SCHEMA_CAND
+          TWO_SCHEMA_CAND,
         );
         expect(actual.note.fname).toEqual("2");
       });
@@ -436,7 +402,7 @@ schemas:
 
         it("THEN retain the checked items", () => {
           expect(
-            actual.some((c) => c.note.fname === "otherHierarchy.h2")
+            actual.some((c) => c.note.fname === "otherHierarchy.h2"),
           ).toBeTruthy();
           expect(actual.some((c) => c.note.fname === "h1.h2.h3c")).toBeTruthy();
         });
@@ -474,7 +440,7 @@ schemas:
 
         it(`THEN keep another hierarchy as is`, () => {
           expect(
-            actual.some((c) => c.note.fname === "otherHierarchy.h2")
+            actual.some((c) => c.note.fname === "otherHierarchy.h2"),
           ).toBeTruthy();
         });
 

@@ -56,7 +56,7 @@ export class ExportPodCommand extends BaseCommand<
       const configPath = PodUtils.genConfigFile({ podsDir, podClass });
       await VSCodeUtils.openFileInEditor(Uri.file(configPath));
       window.showInformationMessage(
-        "Looks like this is your first time running this pod. Please fill out the configuration and then run this command again. "
+        "Looks like this is your first time running this pod. Please fill out the configuration and then run this command again. ",
       );
       return;
     }
@@ -74,7 +74,7 @@ export class ExportPodCommand extends BaseCommand<
       getSelectionFromQuickpick,
       withProgressOpts,
     };
-    const pod = new opts.podChoice.podClass(); // eslint-disable-line new-cap
+    const pod = new opts.podChoice.podClass();
     const engine = this.extension.getEngine();
     await pod.execute({
       config: opts.config,
@@ -87,9 +87,5 @@ export class ExportPodCommand extends BaseCommand<
     if (!opts.quiet) {
       window.showInformationMessage(`done exporting. destination: ${dest}`);
     }
-  }
-
-  addAnalyticsPayload(opts?: CommandOpts) {
-    return PodUtils.getAnalyticsPayload(opts);
   }
 }

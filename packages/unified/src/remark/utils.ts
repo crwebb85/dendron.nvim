@@ -100,10 +100,10 @@ export function addError(proc: Processor, err: DendronError) {
 
 export function getNoteOrError(
   notes: NoteProps[],
-  hint: any
+  hint: any,
 ): { error: DendronError | undefined; note: undefined | NoteProps } {
   let error: DendronError | undefined;
-  let note: NoteProps | undefined;
+  const note: NoteProps | undefined;
   if (_.isUndefined(notes)) {
     error = new DendronError({ message: `no note found. ${hint}` });
     return { error, note };
@@ -168,7 +168,7 @@ export function userTag2WikiLinkNoteV4(userTag: UserTag): WikiLinkNoteV4 {
 
 export function frontmatterTag2WikiLinkNoteV4(
   tag: string,
-  useHashSymbol?: boolean
+  useHashSymbol?: boolean,
 ): WikiLinkNoteV4 {
   return {
     type: DendronASTTypes.WIKI_LINK,
@@ -314,7 +314,7 @@ const getLinkCandidates = async ({
       if (parent?.type === "paragraph" || parent?.type === "tableCell") {
         textNodes.push(node);
       }
-    }
+    },
   );
 
   const linkCandidates: DLink[] = [];
@@ -360,11 +360,11 @@ const getLinkCandidates = async ({
                   vaultName: VaultUtils.getName(candidate.vault),
                 },
               };
-            })
+            }),
           );
-        })
+        }),
       );
-    })
+    }),
   );
   return linkCandidates;
 };
@@ -393,7 +393,7 @@ const getLinkCandidatesSync = ({
       if (parent?.type === "paragraph" || parent?.type === "tableCell") {
         textNodes.push(node);
       }
-    }
+    },
   );
 
   const linkCandidates: DLink[] = [];
@@ -441,7 +441,7 @@ const getLinkCandidatesSync = ({
               vaultName: VaultUtils.getName(candidate.vault),
             },
           };
-        })
+        }),
       );
     });
   });
@@ -542,7 +542,7 @@ export class LinkUtils {
         vault: note.vault,
         dest: DendronASTDest.MD_DENDRON,
         config,
-      }
+      },
     );
     const out = remark.parse(content) as DendronASTNode;
     const links: DLink[] = getLinks({
@@ -638,7 +638,7 @@ export class LinkUtils {
           : undefined;
 
         return engine.findNotes({ fname, vault });
-      })
+      }),
     );
     return resps.flat();
   }
@@ -677,10 +677,10 @@ export class LinkUtils {
               /#?/.source +
               `(?<anchorStart>${wikiFileName})` +
               // anchor stop
-              `(:#(?<anchorEnd>${wikiFileName}))?`
+              `(:#(?<anchorEnd>${wikiFileName}))?`,
           ).source
         })?`,
-      "i"
+      "i",
     );
 
     // pre-parse alias if it exists
@@ -873,7 +873,7 @@ export class LinkUtils {
         vault: note.vault,
         dest: DendronASTDest.MD_DENDRON,
         config,
-      }
+      },
     );
     const tree = remark.parse(content) as DendronASTNode;
     const linkCandidates: DLink[] = await getLinkCandidates({
@@ -910,7 +910,7 @@ export class LinkUtils {
         vault: note.vault,
         dest: DendronASTDest.MD_DENDRON,
         config,
-      }
+      },
     );
     const tree = remark.parse(content) as DendronASTNode;
     const linkCandidates: DLink[] = getLinkCandidatesSync({
@@ -964,7 +964,7 @@ export class LinkUtils {
       (link: DNoteLink) => {
         return link.position?.start.offset;
       },
-      "desc"
+      "desc",
     );
     const modifiedNote = await _.reduce<DNoteLink, Promise<NoteProps>>(
       linksToUpdateDesc,
@@ -1017,7 +1017,7 @@ export class LinkUtils {
         acc.body = newBody;
         return acc;
       },
-      Promise.resolve(note)
+      Promise.resolve(note),
     );
 
     note.body = modifiedNote.body;
@@ -1083,7 +1083,7 @@ export class AnchorUtils {
         }
         if (_.isUndefined(start)) start = node.position!.start;
         end = node.position!.end;
-      }
+      },
     );
     if (_.isUndefined(start) || _.isUndefined(end))
       throw new DendronError({
@@ -1096,7 +1096,7 @@ export class AnchorUtils {
   /** Given a *parsed* anchor node, returns the anchor id ("header" or "^block" and positioned anchor object for it. */
   static anchorNode2anchor(
     node: Anchor,
-    slugger: ReturnType<typeof getSlugger>
+    slugger: ReturnType<typeof getSlugger>,
   ): [string, DNoteAnchorPositioned] | undefined {
     if (_.isUndefined(node.position)) return undefined;
 
@@ -1217,7 +1217,7 @@ export class RemarkUtils {
   static getNodePositionPastFrontmatter(fileText: string) {
     const proc = MDUtilsV5.procRemarkParseNoData(
       {},
-      { dest: DendronASTDest.MD_DENDRON }
+      { dest: DendronASTDest.MD_DENDRON },
     );
     const parsed = proc.parse(fileText);
     let out: Position | undefined;
@@ -1251,7 +1251,7 @@ export class RemarkUtils {
   static findAnchors(content: string): Anchor[] {
     const parser = MDUtilsV5.procRemarkParseNoData(
       {},
-      { dest: DendronASTDest.HTML }
+      { dest: DendronASTDest.HTML },
     );
     const parsed = parser.parse(content);
     return [
@@ -1362,7 +1362,7 @@ export class RemarkUtils {
   }
 
   static isNodeWithPosition<N extends Node>(
-    node: N
+    node: N,
   ): node is N & { position: Position } {
     return node.position !== undefined;
   }
@@ -1371,7 +1371,7 @@ export class RemarkUtils {
 
   static convertLinksFromDotNotation(
     note: NoteProps,
-    changes: NoteChangeEntry[]
+    changes: NoteChangeEntry[],
   ) {
     const prevNote = { ...note };
     return function (this: Processor) {
@@ -1379,7 +1379,7 @@ export class RemarkUtils {
         const root = tree as DendronASTRoot;
         const wikiLinks: WikiLinkNoteV4[] = selectAll(
           DendronASTTypes.WIKI_LINK,
-          root
+          root,
         ) as WikiLinkNoteV4[];
 
         let dirty = false;
@@ -1422,16 +1422,15 @@ export class RemarkUtils {
     note: NoteProps,
     changes: NoteChangeEntry[],
     engine: DEngineClient,
-    dendronConfig: DendronConfig
+    dendronConfig: DendronConfig,
   ) {
     const prevNote = { ...note };
-    // eslint-disable-next-line func-names
     return function (this: Processor) {
       return async (tree: Node, _vfile: VFile) => {
         const root = tree as DendronASTRoot;
         const wikiLinks: WikiLinkNoteV4[] = selectAll(
           DendronASTTypes.WIKI_LINK,
-          root
+          root,
         ) as WikiLinkNoteV4[];
         let dirty = false;
         await asyncLoop(wikiLinks, async (linkNode) => {
@@ -1478,7 +1477,7 @@ export class RemarkUtils {
         const root = tree as Root;
         const idx = _.findIndex(
           root.children,
-          (ent) => ent.type === DendronASTTypes.HEADING && ent.depth === 1
+          (ent) => ent.type === DendronASTTypes.HEADING && ent.depth === 1,
         );
         if (idx >= 0) {
           const head = root.children.splice(idx, 1)[0] as Heading;
@@ -1502,7 +1501,7 @@ export class RemarkUtils {
         const root = tree as Root;
         const idx = _.findIndex(
           root.children,
-          (ent) => ent.type === DendronASTTypes.HEADING && ent.depth === 1
+          (ent) => ent.type === DendronASTTypes.HEADING && ent.depth === 1,
         );
         if (idx >= 0) {
           const head = root.children[idx] as Heading;
@@ -1538,7 +1537,7 @@ export class RemarkUtils {
               // @ts-ignore
               const bChild = (b.children as Node[])[aIndex];
               return RemarkUtils.hasIdenticalChildren(aChild, bChild);
-            }
+            },
           );
         }
         return true;
@@ -1563,7 +1562,7 @@ export class RemarkUtils {
     tree: Node,
     startHeaderDepth: number,
     startHeaderIndex: number,
-    stopAtFirstHeader?: boolean
+    stopAtFirstHeader?: boolean,
   ) {
     let nextHeaderIndex: number | undefined;
     if (!RemarkUtils.isParent(tree)) {
@@ -1625,7 +1624,7 @@ export class RemarkUtils {
     if (_.isUndefined(noteAST.children)) return [];
     // @ts-ignore
     const nodesToSearch = _.filter(noteAST.children as Node[], (node) =>
-      _.includes(NODE_TYPES_TO_EXTRACT, node.type)
+      _.includes(NODE_TYPES_TO_EXTRACT, node.type),
     );
 
     // Extract the blocks
@@ -1666,10 +1665,10 @@ export class RemarkUtils {
               [, anchor] =
                 AnchorUtils.anchorNode2anchor(
                   inListItem as BlockAnchor,
-                  slugger
+                  slugger,
                 ) || [];
               return;
-            }
+            },
           );
 
           blocks.push({
@@ -1712,7 +1711,7 @@ export class RemarkUtils {
 
   static extractFootnoteDefs(root: Node): FootnoteDefinition[] {
     return selectAll(DendronASTTypes.FOOTNOTE_DEFINITION, root).filter(
-      RemarkUtils.isFootnoteDefinition
+      RemarkUtils.isFootnoteDefinition,
     );
   }
 
@@ -1725,7 +1724,7 @@ export class RemarkUtils {
     let parsed: ReturnType<typeof parseFrontmatter> | undefined;
     const noteAST = MDUtilsV5.procRemarkParseNoData(
       {},
-      { dest: DendronASTDest.MD_DENDRON }
+      { dest: DendronASTDest.MD_DENDRON },
     ).parse(body);
     visit(noteAST, [DendronASTTypes.FRONTMATTER], (frontmatter: YAML) => {
       parsed = parseFrontmatter(frontmatter);

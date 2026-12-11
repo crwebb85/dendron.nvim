@@ -1,4 +1,3 @@
-/* eslint-disable */
 import { ConfigUtils, Time, GitUtils } from "@dendronhq/common-all";
 import { Row, Col, Typography } from "antd";
 import _ from "lodash";

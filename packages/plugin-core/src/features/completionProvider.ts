@@ -44,7 +44,6 @@ import {
 } from "vscode";
 import { ExtensionProvider } from "../ExtensionProvider";
 import { Logger } from "../logger";
-import { sentryReportingCallback } from "../utils/analytics";
 import { VSCodeUtils } from "../vsCodeUtils";
 import { DendronExtension } from "../workspace";
 import { WSUtils } from "../WSUtils";
@@ -170,172 +169,169 @@ async function provideCompletionsForTag({
         lblTransform: (note) => `${note.fname.slice(prefix.length)}`,
         insertTextTransform: (note) =>
           Promise.resolve(`${note.fname.slice(prefix.length)}`),
-      })
-    )
+      }),
+    ),
   );
 }
 
-export const provideCompletionItems = sentryReportingCallback(
-  async (
-    document: TextDocument,
-    position: Position
-  ): Promise<CompletionList | undefined> => {
-    const ctx = "provideCompletionItems";
-    const startTime = process.hrtime();
-    // No-op if we're not in a Dendron Workspace
-    if (!ExtensionProvider.getExtension().isActive()) {
-      return;
-    }
-
-    const line = document.lineAt(position).text;
-    Logger.info({ ctx, position, msg: "enter" });
-
-    // get all matches
-    let found: RegExpMatchArray | undefined;
-    const matches = line.matchAll(NOTE_AUTOCOMPLETEABLE_REGEX);
-    for (const match of matches) {
-      if (_.isUndefined(match.groups) || _.isUndefined(match.index)) continue;
-      const { entireLink } = match.groups;
-      if (
-        match.index <= position.character &&
-        position.character <= match.index + entireLink.length
-      ) {
-        found = match;
-      }
-    }
-
-    // if no match found, exit early
-    if (
-      _.isUndefined(found) ||
-      _.isUndefined(found.index) ||
-      _.isUndefined(found.groups)
-    )
-      return;
-
-    Logger.debug({ ctx, regexMatch: found });
-
-    // if match is hash, delegate to block auto complete
-    if (
-      (found.groups.hash || found.groups.hashNoSpace) &&
-      found.index + (found.groups.beforeAnchor?.length || 0) >
-        position.character
-    ) {
-      Logger.info({ ctx, msg: "letting block autocomplete take over" });
-      return;
-    }
-
-    // do autocomplete
-    let start: number;
-    let end: number;
-    if (found.groups.hashTag || found.groups.userTag) {
-      // This is a hashtag or user tag
-      start = found.index + 1 /* for the # or @ symbol */;
-      end =
-        start +
-        (found.groups.tagContents?.length ||
-          found.groups.userTagContents?.length ||
-          0);
-    } else {
-      // This is a wikilink or a reference
-      start = found.index + (found.groups.beforeNote?.length || 0);
-      end =
-        start +
-        (found.groups.note?.length || found.groups.noteNoSpace?.length || 0);
-    }
-    const range = new Range(position.line, start, position.line, end);
-
-    const engine = ExtensionProvider.getEngine();
-    const { wsRoot } = engine;
-    let completionItems: CompletionItem[];
-    const completionsIncomplete = true;
-    const currentVault = WSUtils.getVaultFromDocument(document);
-
-    if (found?.groups?.hashTag) {
-      completionItems = await provideCompletionsForTag({
-        type: "hashtag",
-        engine,
-        found,
-        range,
-      });
-    } else if (found?.groups?.userTag) {
-      completionItems = await provideCompletionsForTag({
-        type: "usertag",
-        engine,
-        found,
-        range,
-      });
-    } else {
-      let qsRaw: string;
-      if (found?.groups?.note) {
-        qsRaw = found?.groups?.note;
-      } else if (found?.groups?.noteNoSpace) {
-        qsRaw = found?.groups?.noteNoSpace;
-      } else {
-        qsRaw = "";
-      }
-      const insertTextTransform = async (note: NoteProps) => {
-        let resp = note.fname;
-        if (found?.groups?.noBracket !== undefined) {
-          resp += "]]";
-        }
-        if (
-          currentVault &&
-          !VaultUtils.isEqual(currentVault, note.vault, wsRoot)
-        ) {
-          const sameNameNotes = (
-            await engine.findNotesMeta({ fname: note.fname })
-          ).length;
-          if (sameNameNotes > 1) {
-            // There are multiple notes with the same name in multiple vaults,
-            // and this note is in a different vault than the current note.
-            // To generate a link to this note, we have to do an xvault link.
-            resp = `${VaultUtils.toURIPrefix(note.vault)}/${resp}`;
-          }
-        }
-        return resp;
-      };
-
-      const notes = await NoteLookupUtils.lookup({
-        qsRaw,
-        engine,
-      });
-
-      completionItems = await Promise.all(
-        notes.map((note) =>
-          noteToCompletionItem({
-            note,
-            range,
-            insertTextTransform,
-            sortTextTransform: (note) => {
-              if (
-                currentVault &&
-                !VaultUtils.isEqual(currentVault, note.vault, wsRoot)
-              ) {
-                // For notes from other vaults than the current note, sort them after notes from the current vault.
-                // x will get sorted after numbers, so these will appear after notes without x
-                return `x${note.fname}`;
-              }
-              return;
-            },
-          })
-        )
-      );
-    }
-
-    const duration = getDurationMilliseconds(startTime);
-    const completionList = new CompletionList(
-      completionItems,
-      completionsIncomplete
-    );
-    Logger.debug({
-      ctx,
-      completionItemsLength: completionList.items.length,
-      incomplete: completionList.isIncomplete,
-      duration,
-    });
-    return completionList;
+export const provideCompletionItems = async (
+  document: TextDocument,
+  position: Position,
+): Promise<CompletionList | undefined> => {
+  const ctx = "provideCompletionItems";
+  const startTime = process.hrtime();
+  // No-op if we're not in a Dendron Workspace
+  if (!ExtensionProvider.getExtension().isActive()) {
+    return;
   }
-);
+
+  const line = document.lineAt(position).text;
+  Logger.info({ ctx, position, msg: "enter" });
+
+  // get all matches
+  let found: RegExpMatchArray | undefined;
+  const matches = line.matchAll(NOTE_AUTOCOMPLETEABLE_REGEX);
+  for (const match of matches) {
+    if (_.isUndefined(match.groups) || _.isUndefined(match.index)) continue;
+    const { entireLink } = match.groups;
+    if (
+      match.index <= position.character &&
+      position.character <= match.index + entireLink.length
+    ) {
+      found = match;
+    }
+  }
+
+  // if no match found, exit early
+  if (
+    _.isUndefined(found) ||
+    _.isUndefined(found.index) ||
+    _.isUndefined(found.groups)
+  )
+    return;
+
+  Logger.debug({ ctx, regexMatch: found });
+
+  // if match is hash, delegate to block auto complete
+  if (
+    (found.groups.hash || found.groups.hashNoSpace) &&
+    found.index + (found.groups.beforeAnchor?.length || 0) > position.character
+  ) {
+    Logger.info({ ctx, msg: "letting block autocomplete take over" });
+    return;
+  }
+
+  // do autocomplete
+  let start: number;
+  let end: number;
+  if (found.groups.hashTag || found.groups.userTag) {
+    // This is a hashtag or user tag
+    start = found.index + 1 /* for the # or @ symbol */;
+    end =
+      start +
+      (found.groups.tagContents?.length ||
+        found.groups.userTagContents?.length ||
+        0);
+  } else {
+    // This is a wikilink or a reference
+    start = found.index + (found.groups.beforeNote?.length || 0);
+    end =
+      start +
+      (found.groups.note?.length || found.groups.noteNoSpace?.length || 0);
+  }
+  const range = new Range(position.line, start, position.line, end);
+
+  const engine = ExtensionProvider.getEngine();
+  const { wsRoot } = engine;
+  let completionItems: CompletionItem[];
+  const completionsIncomplete = true;
+  const currentVault = WSUtils.getVaultFromDocument(document);
+
+  if (found?.groups?.hashTag) {
+    completionItems = await provideCompletionsForTag({
+      type: "hashtag",
+      engine,
+      found,
+      range,
+    });
+  } else if (found?.groups?.userTag) {
+    completionItems = await provideCompletionsForTag({
+      type: "usertag",
+      engine,
+      found,
+      range,
+    });
+  } else {
+    let qsRaw: string;
+    if (found?.groups?.note) {
+      qsRaw = found?.groups?.note;
+    } else if (found?.groups?.noteNoSpace) {
+      qsRaw = found?.groups?.noteNoSpace;
+    } else {
+      qsRaw = "";
+    }
+    const insertTextTransform = async (note: NoteProps) => {
+      let resp = note.fname;
+      if (found?.groups?.noBracket !== undefined) {
+        resp += "]]";
+      }
+      if (
+        currentVault &&
+        !VaultUtils.isEqual(currentVault, note.vault, wsRoot)
+      ) {
+        const sameNameNotes = (
+          await engine.findNotesMeta({ fname: note.fname })
+        ).length;
+        if (sameNameNotes > 1) {
+          // There are multiple notes with the same name in multiple vaults,
+          // and this note is in a different vault than the current note.
+          // To generate a link to this note, we have to do an xvault link.
+          resp = `${VaultUtils.toURIPrefix(note.vault)}/${resp}`;
+        }
+      }
+      return resp;
+    };
+
+    const notes = await NoteLookupUtils.lookup({
+      qsRaw,
+      engine,
+    });
+
+    completionItems = await Promise.all(
+      notes.map((note) =>
+        noteToCompletionItem({
+          note,
+          range,
+          insertTextTransform,
+          sortTextTransform: (note) => {
+            if (
+              currentVault &&
+              !VaultUtils.isEqual(currentVault, note.vault, wsRoot)
+            ) {
+              // For notes from other vaults than the current note, sort them after notes from the current vault.
+              // x will get sorted after numbers, so these will appear after notes without x
+              return `x${note.fname}`;
+            }
+            return;
+          },
+        }),
+      ),
+    );
+  }
+
+  const duration = getDurationMilliseconds(startTime);
+  const completionList = new CompletionList(
+    completionItems,
+    completionsIncomplete,
+  );
+  Logger.debug({
+    ctx,
+    completionItemsLength: completionList.items.length,
+    incomplete: completionList.isIncomplete,
+    duration,
+  });
+  return completionList;
+};
 
 /**
  * Debounced version of {@link provideCompletionItems}.
@@ -349,68 +345,62 @@ export const provideCompletionItems = sentryReportingCallback(
 export const debouncedProvideCompletionItems = _.debounce(
   provideCompletionItems,
   100,
-  { leading: true, trailing: true }
+  { leading: true, trailing: true },
 );
 
-export const resolveCompletionItem = sentryReportingCallback(
-  async (
-    item: CompletionItem,
-    token: CancellationToken
-  ): Promise<CompletionItem | undefined> => {
-    const ctx = "resolveCompletionItem";
-    const { label: fname, detail: vname } = item;
-    if (
-      !_.isString(fname) ||
-      !_.isString(vname) ||
-      token.isCancellationRequested
-    )
-      return;
+export const resolveCompletionItem = async (
+  item: CompletionItem,
+  token: CancellationToken,
+): Promise<CompletionItem | undefined> => {
+  const ctx = "resolveCompletionItem";
+  const { label: fname, detail: vname } = item;
+  if (!_.isString(fname) || !_.isString(vname) || token.isCancellationRequested)
+    return;
 
-    const engine = ExtensionProvider.getEngine();
-    const { vaults, wsRoot } = engine;
-    const vault = VaultUtils.getVaultByName({ vname, vaults });
-    if (_.isUndefined(vault)) {
-      Logger.info({ ctx, msg: "vault not found", fname, vault, wsRoot });
-      return;
-    }
-
-    const note = (await engine.findNotesMeta({ fname, vault }))[0];
-
-    if (_.isUndefined(note)) {
-      Logger.info({ ctx, msg: "note not found", fname, vault, wsRoot });
-      return;
-    }
-
-    try {
-      // Render a preview of this note
-      const proc = MDUtilsV5.procRemarkFull(
-        {
-          noteToRender: note,
-          dest: DendronASTDest.MD_REGULAR,
-          vault: note.vault,
-          fname: note.fname,
-          config: DConfig.readConfigSync(engine.wsRoot, true),
-          wsRoot,
-        },
-        {
-          flavor: ProcFlavor.HOVER_PREVIEW,
-        }
-      );
-      const rendered = await proc.process(
-        `![[${VaultUtils.toURIPrefix(note.vault)}/${note.fname}]]`
-      );
-      if (token.isCancellationRequested) return;
-      item.documentation = new MarkdownString(rendered.toString());
-      Logger.debug({ ctx, msg: "rendered note" });
-    } catch (err) {
-      // Failed creating preview of the note
-      Logger.info({ ctx, err, msg: "failed to render note" });
-      return;
-    }
-
-    return item;
+  const engine = ExtensionProvider.getEngine();
+  const { vaults, wsRoot } = engine;
+  const vault = VaultUtils.getVaultByName({ vname, vaults });
+  if (_.isUndefined(vault)) {
+    Logger.info({ ctx, msg: "vault not found", fname, vault, wsRoot });
+    return;
   }
-);
+
+  const note = (await engine.findNotesMeta({ fname, vault }))[0];
+
+  if (_.isUndefined(note)) {
+    Logger.info({ ctx, msg: "note not found", fname, vault, wsRoot });
+    return;
+  }
+
+  try {
+    // Render a preview of this note
+    const proc = MDUtilsV5.procRemarkFull(
+      {
+        noteToRender: note,
+        dest: DendronASTDest.MD_REGULAR,
+        vault: note.vault,
+        fname: note.fname,
+        config: DConfig.readConfigSync(engine.wsRoot, true),
+        wsRoot,
+      },
+      {
+        flavor: ProcFlavor.HOVER_PREVIEW,
+      },
+    );
+    const rendered = await proc.process(
+      `![[${VaultUtils.toURIPrefix(note.vault)}/${note.fname}]]`,
+    );
+    if (token.isCancellationRequested) return;
+    item.documentation = new MarkdownString(rendered.toString());
+    Logger.debug({ ctx, msg: "rendered note" });
+  } catch (err) {
+    // Failed creating preview of the note
+    Logger.info({ ctx, err, msg: "failed to render note" });
+    return;
+  }
+
+  return item;
+};
 
 // prettier-ignore
 const PARTIAL_WIKILINK_WITH_ANCHOR_REGEX = new RegExp("" +
@@ -441,7 +431,7 @@ const PARTIAL_WIKILINK_WITH_ANCHOR_REGEX = new RegExp("" +
 export async function provideBlockCompletionItems(
   document: TextDocument,
   position: Position,
-  token?: CancellationToken
+  token?: CancellationToken,
 ): Promise<CompletionItem[] | undefined> {
   const ctx = "provideBlockCompletionItems";
 
@@ -510,9 +500,9 @@ export async function provideBlockCompletionItems(
           position.line,
           found.index + 2,
           position.line,
-          found.index + 2 + found.groups.trigger.length
+          found.index + 2 + found.groups.trigger.length,
         ),
-        ""
+        "",
       )
     : undefined;
 
@@ -583,7 +573,7 @@ export async function provideBlockCompletionItems(
           value: genUUIDInsecure(),
         };
         const blockPosition = VSCodeUtils.point2VSCodePosition(
-          block.position.end
+          block.position.end,
         );
         edits.push(
           new TextEdit(
@@ -592,8 +582,8 @@ export async function provideBlockCompletionItems(
             block.type === DendronASTTypes.LIST
               ? `\n\n${AnchorUtils.anchor2string(anchor)}\n`
               : // To represent any other block, the anchor can be placed at the end of the block
-                ` ${AnchorUtils.anchor2string(anchor)}`
-          )
+                ` ${AnchorUtils.anchor2string(anchor)}`,
+          ),
         );
       }
       return {
@@ -626,8 +616,8 @@ export const activate = (context: ExtensionContext) => {
       "[", // for wikilinks and references
       "#", // for hashtags
       "@", // for user tags
-      "" // for new levels in the hieirarchy
-    )
+      "", // for new levels in the hieirarchy
+    ),
   );
   context.subscriptions.push(
     languages.registerCompletionItemProvider(
@@ -640,8 +630,8 @@ export const activate = (context: ExtensionContext) => {
         provideCompletionItems: provideBlockCompletionItems,
       },
       "#",
-      "^"
-    )
+      "^",
+    ),
   );
 };
 

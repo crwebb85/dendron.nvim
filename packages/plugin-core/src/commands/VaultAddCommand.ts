@@ -10,7 +10,6 @@ import {
   SelfContainedVault,
   VaultRemoteSource,
   VaultUtils,
-  WorkspaceEvents,
 } from "@dendronhq/common-all";
 import {
   DConfig,
@@ -31,7 +30,6 @@ import { PickerUtilsV2 } from "../components/lookup/utils";
 import { DENDRON_COMMANDS, DENDRON_REMOTE_VAULTS } from "../constants";
 import { ExtensionProvider } from "../ExtensionProvider";
 import { Logger } from "../logger";
-import { AnalyticsUtils } from "../utils/analytics";
 import { PluginFileUtils } from "../utils/files";
 import { MessageSeverity, VSCodeUtils } from "../vsCodeUtils";
 import { BasicCommand } from "./base";
@@ -62,7 +60,7 @@ export class VaultAddCommand extends BasicCommand<CommandOpts, CommandOutput> {
     return DENDRON_REMOTE_VAULTS.map(
       ({ name: label, description, data: src }): SourceQuickPickEntry => {
         return { label, description, src };
-      }
+      },
     ).concat([
       {
         label: "custom",
@@ -75,13 +73,12 @@ export class VaultAddCommand extends BasicCommand<CommandOpts, CommandOutput> {
 
   /** A regular, non-self contained vault. */
   async gatherVaultStandard(
-    sourceType: VaultRemoteSource
+    sourceType: VaultRemoteSource,
   ): Promise<CommandOpts | undefined> {
     const localVaultPathPlaceholder = "vault2";
     let sourcePath: string;
     let sourceName: string | undefined;
     if (sourceType === VaultType.REMOTE) {
-      // eslint-disable-next-line  no-async-promise-executor
       const out = new Promise<CommandOpts | undefined>(async (resolve) => {
         const qp = VSCodeUtils.createQuickPick<SourceQuickPickEntry>();
         qp.ignoreFocusOut = true;
@@ -147,7 +144,7 @@ export class VaultAddCommand extends BasicCommand<CommandOpts, CommandOutput> {
   }
 
   async gatherVaultSelfContained(
-    sourceType: VaultRemoteSource
+    sourceType: VaultRemoteSource,
   ): Promise<CommandOpts | undefined> {
     // If the vault name already exists, creating a vault with the same name would break things
 
@@ -170,7 +167,7 @@ export class VaultAddCommand extends BasicCommand<CommandOpts, CommandOutput> {
         path: path.join(
           FOLDERS.DEPENDENCIES,
           FOLDERS.LOCAL_DEPENDENCY,
-          vaultName
+          vaultName,
         ),
         isSelfContained: true,
       };
@@ -196,7 +193,7 @@ export class VaultAddCommand extends BasicCommand<CommandOpts, CommandOutput> {
           GitUtils.remoteUrlToDependencyPath({
             vaultName,
             url: remote,
-          })
+          }),
         ),
         pathRemote: remote,
         isSelfContained: true,
@@ -208,7 +205,7 @@ export class VaultAddCommand extends BasicCommand<CommandOpts, CommandOutput> {
     window.showWarningMessage(
       `This command will be deprecated in future releases. 
       Please use Dendron: Create New Vault to create a new vault and 
-      Dendron: Add Existing Vault to add an existing vault to your workspace.`
+      Dendron: Add Existing Vault to add an existing vault to your workspace.`,
     );
     const sourceTypeSelected = await VSCodeUtils.showQuickPick([
       { label: VaultType.LOCAL, picked: true },
@@ -229,7 +226,7 @@ export class VaultAddCommand extends BasicCommand<CommandOpts, CommandOutput> {
   }
 
   async handleRemoteRepo(
-    opts: CommandOpts
+    opts: CommandOpts,
   ): Promise<{ vaults: DVault[]; workspace?: DWorkspace }> {
     const { vaults, workspace } = await window.withProgress(
       {
@@ -265,20 +262,18 @@ export class VaultAddCommand extends BasicCommand<CommandOpts, CommandOutput> {
         } else {
           // Some things, like updating config, can't be parallelized so needs to be done one at a time
           for (const vault of vaults) {
-            // eslint-disable-next-line no-await-in-loop
             await wsService.createVault({ vault });
-            // eslint-disable-next-line no-await-in-loop
             await this.addVaultToWorkspace(vault);
           }
         }
         return { vaults, workspace };
-      }
+      },
     );
     return { vaults, workspace };
   }
 
   async handleRemoteRepoSelfContained(
-    opts: CommandOpts
+    opts: CommandOpts,
   ): Promise<{ vaults: DVault[] }> {
     return window.withProgress(
       {
@@ -361,7 +356,7 @@ export class VaultAddCommand extends BasicCommand<CommandOpts, CommandOutput> {
         }
         wsService.dispose();
         return { vaults, workspace };
-      }
+      },
     );
   }
 
@@ -379,14 +374,11 @@ export class VaultAddCommand extends BasicCommand<CommandOpts, CommandOutput> {
     try {
       if (
         await fs.pathExists(
-          path.join(vaultRootPath, CONSTANTS.DENDRON_CONFIG_FILE)
+          path.join(vaultRootPath, CONSTANTS.DENDRON_CONFIG_FILE),
         )
       ) {
         const vaultConfig = DConfig.getRaw(vaultRootPath) as DendronConfig;
         if (ConfigUtils.getVaults(vaultConfig)?.length > 1) {
-          await AnalyticsUtils.trackForNextRun(
-            WorkspaceEvents.TransitiveDepsWarningShow
-          );
           // Wait for the user to accept the prompt, otherwise window will
           // reload before they see the warning
           const openDocsOption = "Open documentation & continue";
@@ -402,13 +394,13 @@ export class VaultAddCommand extends BasicCommand<CommandOpts, CommandOutput> {
               title: "Continue",
               isCloseAffordance: true,
             },
-            { title: openDocsOption }
+            { title: openDocsOption },
           );
           if (select?.title === openDocsOption) {
             // Open a page in the default browser that describes what transitive
             // dependencies are, and how to add them.
             await PluginFileUtils.openWithDefaultApp(
-              "https://wiki.dendron.so/notes/q9yo0y7czv8mxlkbnw1ugj1"
+              "https://wiki.dendron.so/notes/q9yo0y7czv8mxlkbnw1ugj1",
             );
           }
         }
@@ -428,7 +420,6 @@ export class VaultAddCommand extends BasicCommand<CommandOpts, CommandOutput> {
     const vaults = workspace.vaults;
     // Some things, like updating workspace file, can't be parallelized so needs to be done one at a time
     for (const vault of vaults) {
-      // eslint-disable-next-line no-await-in-loop
       await this.addVaultToWorkspace(vault);
     }
     // add to gitignore

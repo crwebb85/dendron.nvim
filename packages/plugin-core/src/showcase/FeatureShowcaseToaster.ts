@@ -1,12 +1,8 @@
-import { VSCodeEvents } from "@dendronhq/common-all";
 import { MetadataService, ShowcaseEntry } from "@dendronhq/engine-server";
 import _ from "lodash";
 import * as vscode from "vscode";
-import { AnalyticsUtils } from "../utils/analytics";
-import { ALL_FEATURE_SHOWCASES } from "./AllFeatureShowcases";
 import {
   DisplayLocation,
-  FeatureShowcaseUserResponse,
   IFeatureShowcaseMessage,
 } from "./IFeatureShowcaseMessage";
 
@@ -21,26 +17,6 @@ export class FeatureShowcaseToaster {
    * @returns whether a toast was shown or not
    */
   public showToast(): boolean {
-    // Don't show tips for users in their first week.
-    if (AnalyticsUtils.isFirstWeek()) {
-      return false;
-    }
-
-    for (const message of ALL_FEATURE_SHOWCASES) {
-      // Keep cycling through messages until there's one that should be shown
-      if (
-        !this.hasShownMessage(message.showcaseEntry) &&
-        message.shouldShow(DisplayLocation.InformationMessage)
-      ) {
-        this.showInformationMessage(
-          DisplayLocation.InformationMessage,
-          message
-        );
-
-        return true;
-      }
-    }
-
     return false;
   }
 
@@ -56,7 +32,7 @@ export class FeatureShowcaseToaster {
       !this.hasShownMessage(message.showcaseEntry) &&
       message.shouldShow(DisplayLocation.InformationMessage)
     ) {
-      this.showInformationMessage(DisplayLocation.InformationMessage, message);
+      this.showInformationMessage(message);
 
       return true;
     }
@@ -75,45 +51,21 @@ export class FeatureShowcaseToaster {
     );
   }
 
-  private showInformationMessage(
-    displayLocation: DisplayLocation,
-    message: IFeatureShowcaseMessage
-  ) {
-    AnalyticsUtils.track(VSCodeEvents.FeatureShowcaseDisplayed, {
-      messageType: message.showcaseEntry,
-      displayLocation,
-    });
-
+  private showInformationMessage(message: IFeatureShowcaseMessage) {
     const options = _.without(
       [message.confirmText, message.deferText],
-      undefined
+      undefined,
     ) as string[];
 
     vscode.window
       .showInformationMessage(
         message.getDisplayMessage(DisplayLocation.InformationMessage),
-        ...options
+        ...options,
       )
       .then((resp) => {
-        let userResponse;
         MetadataService.instance().setFeatureShowcaseStatus(
-          message.showcaseEntry
+          message.showcaseEntry,
         );
-        if (resp === undefined) {
-          userResponse = FeatureShowcaseUserResponse.dismissed;
-        } else if (resp === message.confirmText) {
-          userResponse = FeatureShowcaseUserResponse.confirmed;
-        } else {
-          // Don't set the metadata because the user deferred let's toast the
-          // user again later.
-          userResponse = FeatureShowcaseUserResponse.deferred;
-        }
-
-        AnalyticsUtils.track(VSCodeEvents.FeatureShowcaseResponded, {
-          messageType: message.showcaseEntry,
-          displayLocation: DisplayLocation.InformationMessage,
-          userResponse,
-        });
 
         if (resp === message.confirmText && message.onConfirm) {
           message.onConfirm.bind(message)();

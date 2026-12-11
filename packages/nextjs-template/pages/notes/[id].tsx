@@ -55,7 +55,6 @@ export const getStaticProps: GetStaticProps<
       props,
     };
   } catch (err) {
-    // eslint-disable-next-line no-console
     console.log(error2PlainObject(err as DendronError));
     throw err;
   }

@@ -152,7 +152,7 @@ export const getConfig = (opts: { wsRoot: string }) => {
 
 export const withConfig = (
   func: (config: DendronConfig) => DendronConfig,
-  opts: { wsRoot: string }
+  opts: { wsRoot: string },
 ) => {
   const config = getConfig(opts);
 
@@ -169,10 +169,10 @@ export const writeConfig = (opts: {
   return writeYAML(configPath, opts.config);
 };
 
-export async function setupWorkspace() {} // eslint-disable-line no-empty-function
+export async function setupWorkspace() {}
 
 export async function setupLegacyWorkspace(
-  opts: SetupLegacyWorkspaceOpts
+  opts: SetupLegacyWorkspaceOpts,
 ): Promise<WorkspaceOpts> {
   const copts = _.defaults(opts, {
     setupWsOverride: {
@@ -211,7 +211,7 @@ export async function setupLegacyWorkspace(
       selfContained: copts.selfContained,
     });
   const vaults = [wsVault, ...(additionalVaults || [])].filter(
-    (v) => !_.isUndefined(v)
+    (v) => !_.isUndefined(v),
   ) as DVault[];
   stubWorkspaceFolders(wsRoot, vaults);
 
@@ -231,7 +231,7 @@ export async function setupLegacyWorkspace(
 
 //  ^bq7n7azzkpj2
 export async function setupLegacyWorkspaceMulti(
-  opts: SetupLegacyWorkspaceMultiOpts
+  opts: SetupLegacyWorkspaceMultiOpts,
 ) {
   const copts = _.defaults(opts, {
     setupWsOverride: {
@@ -257,7 +257,7 @@ export async function setupLegacyWorkspaceMulti(
   let workspaceFolders: readonly WorkspaceFolder[] | undefined;
 
   const { wsRoot, vaults } = await EngineTestUtilsV4.setupWS();
-  new StateService(opts.ctx!); // eslint-disable-line no-new
+  new StateService(opts.ctx!);
   setupCodeConfiguration(opts);
   if (copts.workspaceType === WorkspaceType.CODE) {
     stubWorkspace({ wsRoot, vaults });
@@ -309,7 +309,7 @@ export async function setupLegacyWorkspaceMulti(
  * @deprecated please use {@link describeSingleWS} instead
  */
 export async function runLegacySingleWorkspaceTest(
-  opts: SetupLegacyWorkspaceOpts & { onInit: OnInitHook }
+  opts: SetupLegacyWorkspaceOpts & { onInit: OnInitHook },
 ) {
   const { wsRoot, vaults } = await setupLegacyWorkspace(opts);
   await _activate(opts.ctx!, {
@@ -331,7 +331,7 @@ export async function runLegacyMultiWorkspaceTest(
   opts: SetupLegacyWorkspaceMultiOpts & {
     onInit: OnInitHook;
     skipMigrations?: boolean;
-  }
+  },
 ) {
   const { wsRoot, vaults } = await setupLegacyWorkspaceMulti(opts);
   await _activate(opts.ctx!, {
@@ -372,7 +372,7 @@ export function setupBeforeAfter(
     afterHook?: any;
     noSetInstallStatus?: boolean;
     noSetTimeout?: boolean;
-  }
+  },
 ) {
   // allows for
   if (!opts?.noSetTimeout) {
@@ -433,10 +433,10 @@ type EngineOverride = {
 };
 
 export const createEngineFactory = (
-  overrides?: Partial<EngineOverride>
+  overrides?: Partial<EngineOverride>,
 ): CreateEngineFunction => {
   const createEngine: CreateEngineFunction = (
-    opts: WorkspaceOpts
+    opts: WorkspaceOpts,
   ): DEngineClient => {
     const engine = new FakeEngine() as DEngineClient;
     _.map(overrides || {}, (method, key: keyof DEngine) => {
@@ -462,7 +462,7 @@ export const stubVaultInput = (opts: {
         name: opts.sourceName,
         path: opts.sourcePath,
         pathRemote: opts.sourcePathRemote,
-      })
+      }),
     );
   }
 
@@ -548,7 +548,7 @@ export function describeMultiWS(
     noSetInstallStatus?: boolean;
     skipMigrations?: boolean;
   },
-  fn: (ctx: ExtensionContext) => void
+  fn: (ctx: ExtensionContext) => void,
 ) {
   describe(title, function () {
     if (opts.timeout) {
@@ -626,7 +626,7 @@ export function describeSingleWS(
     // added to calculate activation time for performance testing
     perflogs?: { [key: string]: number };
   },
-  fn: (ctx: ExtensionContext) => void
+  fn: (ctx: ExtensionContext) => void,
 ) {
   describe(title, function () {
     if (opts.timeout) {
@@ -683,7 +683,7 @@ function assertTestFnNotAsync(testFnResult: any) {
     typeof testFnResult.then === "function"
   ) {
     throw new Error(
-      "test fn passed to DescribeWS cannot be async! Please re-write the test"
+      "test fn passed to DescribeWS cannot be async! Please re-write the test",
     );
   }
 }
@@ -730,7 +730,7 @@ export function cleanupWorkspaceStubs(ctx: ExtensionContext): void {
  * @returns Disposable
  */
 export function subscribeToEngineStateChange(
-  callback: (noteChangeEntries: NoteChangeEntry[]) => void
+  callback: (noteChangeEntries: NoteChangeEntry[]) => void,
 ): Disposable {
   const engineClient = toDendronEngineClient(ExtensionProvider.getEngine());
   return engineClient.onEngineNoteStateChanged(callback);
@@ -749,7 +749,7 @@ async function gitInitializeRepo(dir: string) {
 
 export async function createWorkspaceWithGit(
   dir: string,
-  opts?: Partial<SetupWorkspaceOpts>
+  opts?: Partial<SetupWorkspaceOpts>,
 ) {
   await fs.ensureDir(dir);
   const setup = new SetupWorkspaceCommand();

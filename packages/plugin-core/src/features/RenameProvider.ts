@@ -1,9 +1,6 @@
 import {
   assertUnreachable,
   DendronError,
-  DNodeUtils,
-  EngagementEvents,
-  extractNoteChangeEntryCounts,
   NoteChangeEntry,
   NoteProps,
   VaultUtils,
@@ -14,7 +11,6 @@ import _ from "lodash";
 import vscode from "vscode";
 import { RenameNoteV2aCommand } from "../commands/RenameNoteV2a";
 import { ExtensionProvider } from "../ExtensionProvider";
-import { AnalyticsUtils } from "../utils/analytics";
 import {
   getReferenceAtPosition,
   getReferenceAtPositionResp,
@@ -80,11 +76,14 @@ export default class RenameProvider implements vscode.RenameProvider {
           const anchorOffset = anchorLength + 2;
           const start = new vscode.Position(
             range.start.line,
-            range.start.character + startOffset
+            range.start.character + startOffset,
           );
           const end = new vscode.Position(
             range.end.line,
-            range.end.character - anchorOffset + vaultPrefixOffset + labelOffset
+            range.end.character -
+              anchorOffset +
+              vaultPrefixOffset +
+              labelOffset,
           );
           return new vscode.Range(start, end);
         }
@@ -92,7 +91,7 @@ export default class RenameProvider implements vscode.RenameProvider {
         case "usertag": {
           const start = new vscode.Position(
             reference.range.start.line,
-            reference.range.start.character + 1
+            reference.range.start.character + 1,
           );
           const end = reference.range.end;
           return new vscode.Range(start, end);
@@ -113,34 +112,6 @@ export default class RenameProvider implements vscode.RenameProvider {
         }
       }
     }
-    return;
-  }
-
-  trackProxyMetrics({
-    note,
-    noteChangeEntryCounts,
-  }: {
-    note: NoteProps;
-    noteChangeEntryCounts: {
-      createdCount?: number;
-      deletedCount?: number;
-      updatedCount?: number;
-    };
-  }) {
-    const extension = ExtensionProvider.getExtension();
-    const engine = extension.getEngine();
-    const { vaults } = engine;
-
-    AnalyticsUtils.track(EngagementEvents.RefactoringCommandUsed, {
-      command: "RenameProvider",
-      ...noteChangeEntryCounts,
-      numVaults: vaults.length,
-      traits: note.traits ?? [],
-      numChildren: note.children.length,
-      numLinks: note.links.length,
-      numChars: note.body.length,
-      noteDepth: DNodeUtils.getDepth(note),
-    });
   }
 
   public async executeRename(opts: { newName: string }): Promise<
@@ -159,7 +130,7 @@ export default class RenameProvider implements vscode.RenameProvider {
       const rootUri = vscode.Uri.file(vpath);
       const oldUri = VSCodeUtils.joinPath(
         rootUri,
-        `${this._targetNote.fname}.md`
+        `${this._targetNote.fname}.md`,
       );
       let newNamePrefix = "";
       if (
@@ -172,7 +143,7 @@ export default class RenameProvider implements vscode.RenameProvider {
       }
       const newUri = VSCodeUtils.joinPath(
         rootUri,
-        `${newNamePrefix}${newName}.md`
+        `${newNamePrefix}${newName}.md`,
       );
       const resp = await renameCmd.execute({
         files: [{ oldUri, newUri }],
@@ -182,26 +153,16 @@ export default class RenameProvider implements vscode.RenameProvider {
         noModifyWatcher: true,
       });
 
-      const noteChangeEntryCounts = extractNoteChangeEntryCounts(resp.changed);
-      try {
-        this.trackProxyMetrics({
-          note: this._targetNote,
-          noteChangeEntryCounts,
-        });
-      } catch (error) {
-        this.L.error({ error });
-      }
-
       const changed = resp.changed;
       if (changed.length > 0) {
         const createdCount = changed.filter(
-          (change) => change.status === "create"
+          (change) => change.status === "create",
         ).length;
         const updatedCount = changed.filter(
-          (change) => change.status === "update"
+          (change) => change.status === "update",
         ).length;
         const deletedCount = changed.filter(
-          (change) => change.status === "delete"
+          (change) => change.status === "delete",
         ).length;
         const msg = `Created ${createdCount}, updated ${updatedCount}, and deleted ${deletedCount} files.`;
         vscode.window.showInformationMessage(msg);
@@ -213,7 +174,7 @@ export default class RenameProvider implements vscode.RenameProvider {
 
   public async prepareRename(
     document: vscode.TextDocument,
-    position: vscode.Position
+    position: vscode.Position,
   ) {
     if (
       !(await ExtensionProvider.isActiveAndIsDendronNote(document.uri.fsPath))
@@ -243,7 +204,7 @@ export default class RenameProvider implements vscode.RenameProvider {
   public async provideRenameEdits(
     _document: vscode.TextDocument,
     _position: vscode.Position,
-    newName: string
+    newName: string,
   ) {
     await this.executeRename({ newName });
     // return a dummy edit.

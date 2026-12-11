@@ -16,7 +16,7 @@ export class ConfigureUIPanelFactory {
   static create(ext: DendronExtension): vscode.WebviewPanel {
     if (!this.panel) {
       const { bundleName: name, label } = getWebEditorViewEntry(
-        DendronEditorViewKey.CONFIGURE
+        DendronEditorViewKey.CONFIGURE,
       );
       this.panel = vscode.window.createWebviewPanel(
         name, // Identifies the type of the webview. Used internally
@@ -31,11 +31,10 @@ export class ConfigureUIPanelFactory {
           enableCommandUris: true,
           enableFindWidget: false,
           localResourceRoots: WebViewUtils.getLocalResourceRoots(ext.context),
-        }
+        },
       );
       this.panel.webview.onDidReceiveMessage(
         async (msg: ConfigureUIMessage) => {
-          // eslint-disable-next-line default-case
           switch (msg.type) {
             case ConfigureUIMessageEnum.onUpdateConfig:
               {
@@ -54,7 +53,7 @@ export class ConfigureUIPanelFactory {
             default:
               return;
           }
-        }
+        },
       );
 
       this.panel.onDidDispose(() => {

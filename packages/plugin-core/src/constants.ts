@@ -44,7 +44,7 @@ const treeViewConfig2VSCodeEntry = (id: DendronTreeViewKey) => {
 };
 
 /**
- * Invocation point for the LaunchTutorialCommand. Used for telemetry purposes
+ * Invocation point for the LaunchTutorialCommand.
  */
 export enum LaunchTutorialCommandInvocationPoint {
   RecentWorkspacesPanel = "RecentWorkspacesPanel",
@@ -929,16 +929,6 @@ export const DENDRON_COMMANDS: { [key: string]: CommandEntry } = {
     when: "shellExecutionSupported",
   },
   // --- Misc
-  ENABLE_TELEMETRY: {
-    key: "dendron.enableTelemetry",
-    title: `${CMD_PREFIX} Enable Telemetry`,
-    when: "shellExecutionSupported",
-  },
-  DISABLE_TELEMETRY: {
-    key: "dendron.disableTelemetry",
-    title: `${CMD_PREFIX} Disable Telemetry`,
-    when: "shellExecutionSupported",
-  },
   OPEN_LINK: {
     key: "dendron.openLink",
     title: `${CMD_PREFIX} Open Link`,

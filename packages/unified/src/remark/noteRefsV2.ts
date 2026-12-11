@@ -1,5 +1,3 @@
-/* eslint-disable no-console */
-/* eslint-disable func-names */
 import {
   ConfigUtils,
   CONSTANTS,
@@ -105,12 +103,12 @@ function gatherNoteRefs({
       Object.values(noteDicts.notesById),
       (ent) =>
         VaultUtils.isEqualV2(vault, ent.vault) &&
-        DUtils.minimatch(ent.fname, link.from.fname)
+        DUtils.minimatch(ent.fname, link.from.fname),
     );
 
     noteRefs = _.sortBy(
       out.map((ent) => NoteUtils.toNoteLoc(ent)),
-      "fname"
+      "fname",
     );
   } else {
     noteRefs.push(link.from);
@@ -242,7 +240,7 @@ const MAX_REF_LVL = 3;
  * This exists because {@link dendronPub} converts note refs using the AST
  */
 export function convertNoteRefToHAST(
-  opts: ConvertNoteRefOpts & { procOpts: any }
+  opts: ConvertNoteRefOpts & { procOpts: any },
 ): { error: DendronError | undefined; data: Parent[] | undefined } {
   const errors: IDendronError[] = [];
   const { link, proc, compilerOpts, procOpts } = opts;
@@ -258,7 +256,7 @@ export function convertNoteRefToHAST(
   function processRef(
     ref: DNoteLoc,
     note: NoteProps,
-    fname: string
+    fname: string,
   ): Parent<Node<any>, any> {
     try {
       if (
@@ -456,7 +454,7 @@ export function convertNoteRefToHAST(
         error: undefined,
         data: [
           MdastUtils.genMDErrorMsg(
-            `No note with name ${fname} found in cache during parsing.`
+            `No note with name ${fname} found in cache during parsing.`,
           ),
         ],
       };
@@ -471,7 +469,7 @@ export function convertNoteRefToHAST(
           error: undefined,
           data: [
             MdastUtils.genMDErrorMsg(
-              `Error rendering note reference. There are multiple notes with the name ${link.from.fname}. Please specify the vault prefix.`
+              `Error rendering note reference. There are multiple notes with the name ${link.from.fname}. Please specify the vault prefix.`,
             ),
           ],
         };
@@ -493,7 +491,7 @@ export function convertNoteRefToHAST(
             error: undefined,
             data: [
               MdastUtils.genMDErrorMsg(
-                `Error rendering note reference for ${link.from.fname}`
+                `Error rendering note reference for ${link.from.fname}`,
               ),
             ],
           };
@@ -534,27 +532,26 @@ function removeListItems({
   nodes: ParentWithIndex[];
   remove: "before-index" | "after-index";
 }): void {
-  // eslint-disable-next-line no-plusplus
   for (let i = 0; i < nodes.length; i++) {
     const list = nodes[i];
     const listItem = nodes[i + 1];
     if (list.ancestor.type !== DendronASTTypes.LIST) continue;
     if (_.isUndefined(listItem)) {
       console.error(
-        "Found a list that has a list anchor in it, but no list items"
+        "Found a list that has a list anchor in it, but no list items",
       );
       continue; // Should never happen, but let's try to render at least the whole list if it does
     }
     if (remove === "after-index") {
       list.ancestor.children = list.ancestor.children.slice(
         undefined,
-        listItem.index + 1
+        listItem.index + 1,
       );
     } else {
       // keep === after-index
       list.ancestor.children = list.ancestor.children.slice(
         listItem.index,
-        undefined
+        undefined,
       );
     }
   }
@@ -572,14 +569,13 @@ function removeExceptSingleItem(nodes: ParentWithIndex[]) {
   if (_.isUndefined(closestListItem)) return;
   // If this list item has any nested lists, remove them to get rid of the children
   closestListItem.children = closestListItem.children.filter(
-    (node) => !(node.type === DendronASTTypes.LIST)
+    (node) => !(node.type === DendronASTTypes.LIST),
   );
 }
 
 /** If there are nested lists with a single item in them, replaces the outer single-item lists with the first multi-item list. */
 function removeSingleItemNestedLists(nodes: ParentWithIndex[]): void {
   let outermost: ParentWithIndex | undefined;
-  // eslint-disable-next-line no-plusplus
   for (let i = 0; i < nodes.length; i++) {
     const list = nodes[i];
     if (list.ancestor.type !== DendronASTTypes.LIST) continue;
@@ -635,7 +631,7 @@ export function prepareNoteRefIndices<T>({
     if (start?.type === "block-end") {
       return {
         data: makeErrorData(
-          "the '^end' anchor cannot be used as the starting anchor"
+          "the '^end' anchor cannot be used as the starting anchor",
         ),
         start: null,
         end: null,
@@ -699,7 +695,7 @@ export function prepareNoteRefIndices<T>({
       startHeaderDepth,
       start.index,
       // stop at first header
-      start.type === "block-begin"
+      start.type === "block-begin",
     );
     // TODO: diff behavior if we fail at extracting header block
     end = { index: start.index + nodes.length - 1, type: "header" };
@@ -740,7 +736,7 @@ export function prepareNoteRefIndices<T>({
 }
 
 function convertNoteRefToMDAST(
-  opts: ConvertNoteRefHelperOpts & { procOpts: any }
+  opts: ConvertNoteRefHelperOpts & { procOpts: any },
 ): Required<RespV2<Parent>> {
   const { proc, refLvl, link, note } = opts;
   let noteRefProc: Processor;
@@ -759,14 +755,14 @@ function convertNoteRefToMDAST(
       noteCacheForRenderDict,
       config,
     },
-    MDUtilsV5.getProcOpts(proc)
+    MDUtilsV5.getProcOpts(proc),
   );
 
   noteRefProc = noteRefProc.data("fm", MDUtilsV5.getFM({ note }));
   MDUtilsV5.setNoteRefLvl(noteRefProc, refLvl);
 
   const bodyAST: DendronASTNode = noteRefProc.parse(
-    note.body
+    note.body,
   ) as DendronASTNode;
   // Make sure to get all footnote definitions, including ones not within the range, in case they are used inside the range
   const footnotes = RemarkUtils.extractFootnoteDefs(bodyAST);
@@ -789,8 +785,8 @@ function convertNoteRefToMDAST(
     const out = root(
       bodyAST.children.slice(
         (start ? start.index : 0) + anchorStartOffset,
-        end ? end.index + 1 : undefined
-      )
+        end ? end.index + 1 : undefined,
+      ),
     );
     // Add all footnote definitions back. We might be adding duplicates if the definition was already in range, but rendering handles this correctly.
     // We also might be adding definitions that weren't used in this range, but rendering will simply ignore those.
@@ -969,7 +965,7 @@ function getTitle(opts: {
   const { alias, fname } = loc;
   const enableNoteTitleForLink = ConfigUtils.getEnableNoteTitleForLink(
     config,
-    shouldApplyPublishRules
+    shouldApplyPublishRules,
   );
 
   return enableNoteTitleForLink ? note.title : alias || fname || "no title";
@@ -1001,8 +997,8 @@ const genRefAsIFrame = ({
   const assetsPrefix = ConfigUtils.getPublishing(config).assetsPrefix ?? "";
   return paragraph(
     html(
-      `<iframe class="noteref-iframe" src="${assetsPrefix}/refs/${refId}" title="Reference to the note called ${title}">Your browser does not support iframes.</iframe>`
-    )
+      `<iframe class="noteref-iframe" src="${assetsPrefix}/refs/${refId}" title="Reference to the note called ${title}">Your browser does not support iframes.</iframe>`,
+    ),
   );
 };
 

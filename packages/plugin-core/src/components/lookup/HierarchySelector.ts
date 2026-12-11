@@ -47,14 +47,15 @@ export class QuickPickHierarchySelector implements HierarchySelector {
           {
             allowNewNote: false,
             forceAsIsPickerValueUsage: true,
-          }
+          },
         );
 
         const defaultNoteName = path.basename(
           VSCodeUtils.getActiveTextEditor()?.document.uri.fsPath || "",
-          ".md"
+          ".md",
         );
 
+        // eslint-disable-next-line prefer-const
         let disposable: Disposable;
 
         NoteLookupProviderUtils.subscribe({
@@ -108,7 +109,7 @@ export class QuickPickHierarchySelector implements HierarchySelector {
         disposable = AutoCompletableRegistrar.OnAutoComplete(() => {
           if (lc.quickPick) {
             lc.quickPick.value = AutoCompleter.getAutoCompletedValue(
-              lc.quickPick
+              lc.quickPick,
             );
 
             lc.provider.onUpdatePickerItems({
@@ -116,7 +117,7 @@ export class QuickPickHierarchySelector implements HierarchySelector {
             });
           }
         });
-      }
+      },
     );
   }
 }

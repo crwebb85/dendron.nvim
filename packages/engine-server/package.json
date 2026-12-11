@@ -24,11 +24,10 @@
   "types": "lib/index.d.ts",
   "scripts": {
     "clean": "rimraf lib && rimraf coverage && rimraf src/drivers/generated-prisma-client",
-    "format": "echo nop",
     "lint": "echo stub",
     "buildPrismaClient": "npx prisma generate && node copyPrismaClient.js",
     "prepublishOnly": "npm run build",
-    "prebuild": "npm run clean && npm run format && npm run lint && echo Using TypeScript && tsc --version",
+    "prebuild": "npm run clean && npm run lint && echo Using TypeScript && tsc --version",
     "build": "npm run compile && npm run buildPrismaClient",
     "buildCI": "npm run compile && npm run buildPrismaClient",
     "compile": "tsc -p tsconfig.build.json ",
@@ -95,7 +94,6 @@
     "@types/sqlite3": "^3.1.8",
     "@types/through2": "^2.0.36",
     "@types/unist": "^2.0.3",
-    "coveralls": "^3.0.2",
     "prisma": "4.1.1"
   },
   "engines": {

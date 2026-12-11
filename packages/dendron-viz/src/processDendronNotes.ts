@@ -28,7 +28,7 @@ export const processDir = async ({
   /* Get absolute paths to files to be excluded from visualization */
   const foldersToIgnore = [".git", ...excludedPaths];
   const fullPathFoldersToIgnore = new Set(
-    foldersToIgnore.map((d) => nodePath.join(rootPath, d))
+    foldersToIgnore.map((d) => nodePath.join(rootPath, d)),
   );
 
   /* Given a file name, get corresponding Dendron note */
@@ -67,7 +67,6 @@ export const processDir = async ({
     const notes = (await engine.bulkGetNotes(note.children)).data;
     const children = [];
     for (const cnote of notes) {
-      // eslint-disable-next-line no-await-in-loop
       const stats = await addItemToTree(cnote);
       if (stats) children.push(stats);
     }
@@ -83,7 +82,7 @@ export const processDir = async ({
   /* If file stats of the root note cannot be obtained, throw an error */
   if (tree === null) {
     throw Error(
-      "Error: Issue processing workspace. Check if --wsRoot is set correctly.`"
+      "Error: Issue processing workspace. Check if --wsRoot is set correctly.`",
     );
   }
 

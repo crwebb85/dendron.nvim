@@ -23,10 +23,8 @@ import { VaultSelectionMode } from "../components/lookup/types";
 import { PickerUtilsV2 } from "../components/lookup/utils";
 import { DENDRON_COMMANDS } from "../constants";
 import { IDendronExtension } from "../dendronExtensionInterface";
-import { getAnalyticsPayload } from "../utils/analytics";
 import { EditorUtils } from "../utils/EditorUtils";
 import { PluginFileUtils } from "../utils/files";
-import { maybeSendMeetingNoteTelemetry } from "../utils/MeetingTelemHelper";
 import { VSCodeUtils } from "../vsCodeUtils";
 import { WSUtilsV2 } from "../WSUtilsV2";
 import { IWSUtilsV2 } from "../WSUtilsV2Interface";
@@ -86,7 +84,7 @@ export class GotoNoteCommand extends BasicCommand<
 
   private async getQs(
     opts: GoToNoteCommandOpts,
-    link: FoundLinkSelection
+    link: FoundLinkSelection,
   ): Promise<GoToNoteCommandOpts> {
     if (link.value) {
       // Reference to another file
@@ -103,7 +101,7 @@ export class GotoNoteCommand extends BasicCommand<
         // Same file link within non-note file
         opts.qs = path.relative(
           wsRoot,
-          VSCodeUtils.getActiveTextEditorOrThrow().document.fileName
+          VSCodeUtils.getActiveTextEditorOrThrow().document.fileName,
         );
         opts.vault = VaultUtils.getVaultByFilePath({
           wsRoot,
@@ -118,7 +116,7 @@ export class GotoNoteCommand extends BasicCommand<
   private async maybeSetOptsFromExistingNote(opts: GoToNoteCommandOpts) {
     const engine = this.extension.getEngine();
     const notes = (await engine.findNotesMeta({ fname: opts.qs })).filter(
-      (note) => !note.id.startsWith(NoteUtils.FAKE_ID_PREFIX)
+      (note) => !note.id.startsWith(NoteUtils.FAKE_ID_PREFIX),
     );
     if (notes.length === 1) {
       // There's just one note, so that's the one we'll go with.
@@ -127,7 +125,7 @@ export class GotoNoteCommand extends BasicCommand<
       // It's ambiguous which note the user wants to go to, so we have to
       // guess or prompt.
       const resp = await PickerUtilsV2.promptVault(
-        notes.map((ent) => ent.vault)
+        notes.map((ent) => ent.vault),
       );
       if (_.isUndefined(resp)) return null;
       opts.vault = resp;
@@ -258,12 +256,12 @@ export class GotoNoteCommand extends BasicCommand<
           Uri.from({ scheme: "file", path: qs }),
           {
             column: opts.column,
-          }
+          },
         );
         if (editor && opts.anchor) {
           await this.extension.wsUtils.trySelectRevealNonNoteAnchor(
             editor,
-            opts.anchor
+            opts.anchor,
           );
         }
       } else {
@@ -325,10 +323,6 @@ export class GotoNoteCommand extends BasicCommand<
               });
             }
             await client.writeNote(note);
-
-            // check if we should send meeting note telemetry.
-            const type = qs.startsWith("user.") ? "userTag" : "general";
-            maybeSendMeetingNoteTelemetry(type);
           } else {
             // should not create note if fname is invalid.
             // let the user know and exit early.
@@ -360,22 +354,9 @@ export class GotoNoteCommand extends BasicCommand<
           editor.revealRange(editor.selection);
         }
         return { kind: TargetKind.NOTE, note, pos, source: opts.source };
-      }
+      },
     );
     return out;
-  }
-
-  addAnalyticsPayload(
-    opts?: GoToNoteCommandOpts,
-    resp?: GoToNoteCommandOutput
-  ) {
-    const { source, type } = {
-      type: undefined,
-      ...opts,
-      ...resp,
-    };
-    const payload = { ...getAnalyticsPayload(source), fileType: type };
-    return payload;
   }
 
   private displayInvalidFilenameError(opts: {
@@ -403,7 +384,7 @@ export class GotoNoteCommand extends BasicCommand<
     const originLinks = originNote.links;
 
     const linkToNote = originLinks.find(
-      (link) => link.to?.fname === note.fname
+      (link) => link.to?.fname === note.fname,
     );
     if (linkToNote) {
       const backlinkToOrigin = BacklinkUtils.createFromDLink(linkToNote);

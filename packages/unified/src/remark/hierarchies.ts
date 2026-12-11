@@ -33,7 +33,7 @@ function footnote2html(reference: FootnoteReference) {
       `class="${FOOTNOTE_REF_CLASS}"` +
       `href="#${FOOTNOTE_DEF_ID_PREFIX}${reference.identifier}">` +
       (reference.label || reference.identifier) +
-      `</a>`
+      `</a>`,
   );
 }
 
@@ -42,7 +42,7 @@ function footnoteDef2html(definition: FootnoteDefinition) {
   // footnote reference. We have to inject the back arrow into the text inside
   // the definition, otherwise it renders in a different line than the definition.
   const backArrow = html(
-    `<a class="${FOOTNOTE_DEF_CLASS}" href="#${FOOTNOTE_REF_ID_PREFIX}${definition.identifier}">${FOOTNOTE_RETURN_SYMBOL}</a>`
+    `<a class="${FOOTNOTE_DEF_CLASS}" href="#${FOOTNOTE_REF_ID_PREFIX}${definition.identifier}">${FOOTNOTE_RETURN_SYMBOL}</a>`,
   );
   const lastChild = _.last(definition.children);
   if (lastChild && RemarkUtils.isParent(lastChild)) {
@@ -54,14 +54,13 @@ function footnoteDef2html(definition: FootnoteDefinition) {
   return paragraph([
     // Put the ID target first, so even if the footnote is multiple lines long, it jumps to the start
     html(
-      `<span id="${FOOTNOTE_DEF_ID_PREFIX}${definition.identifier}" style="width: 0; height: 0;"></span>`
+      `<span id="${FOOTNOTE_DEF_ID_PREFIX}${definition.identifier}" style="width: 0; height: 0;"></span>`,
     ),
     ...definition.children,
   ]);
 }
 
 /** Adds the "Children", "Tags", and "Footnotes" items to the end of the note. Also renders footnotes. */
-// eslint-disable-next-line func-names
 const plugin: Plugin = function (this: Unified.Processor, _opts?: PluginOpts) {
   const proc = this;
   const { config } = MDUtilsV5.getProcData(this);
@@ -107,7 +106,7 @@ const plugin: Plugin = function (this: Unified.Processor, _opts?: PluginOpts) {
         RemarkUtils.extractFootnoteDefs(root).map((definition) => [
           definition.identifier,
           definition,
-        ])
+        ]),
       );
       /** All footnote definitions that have been referenced in this document. */
       const usedFootnotes = new Set<FootnoteDefinition>();
@@ -120,7 +119,7 @@ const plugin: Plugin = function (this: Unified.Processor, _opts?: PluginOpts) {
             parent.children[index] = footnote2html(reference);
             usedFootnotes.add(definition);
           }
-        }
+        },
       );
       if (usedFootnotes.size > 0) {
         addBreak();
@@ -173,11 +172,11 @@ const plugin: Plugin = function (this: Unified.Processor, _opts?: PluginOpts) {
           _.map(tags, (tag) =>
             listItem(
               paragraph(
-                frontmatterTag2WikiLinkNoteV4(tag, enableHashesForFMTags)
-              )
-            )
+                frontmatterTag2WikiLinkNoteV4(tag, enableHashesForFMTags),
+              ),
+            ),
           ),
-          ["custom.nav_order", "title"]
+          ["custom.nav_order", "title"],
         );
         root.children.push(list("ordered", tagLinks) as Content);
       }
@@ -205,14 +204,14 @@ const plugin: Plugin = function (this: Unified.Processor, _opts?: PluginOpts) {
           .filter(
             (note) =>
               _.isUndefined(note.custom?.nav_exclude) ||
-              !note.custom?.nav_exclude
+              !note.custom?.nav_exclude,
           );
       }
 
       if (!_.isEmpty(children)) {
         addBreak();
         root.children.push(
-          u("strong", [{ type: "text", value: hierarchyDisplayTitle }])
+          u("strong", [{ type: "text", value: hierarchyDisplayTitle }]),
         );
         root.children.push(
           list(
@@ -227,10 +226,10 @@ const plugin: Plugin = function (this: Unified.Processor, _opts?: PluginOpts) {
                     vaultName: VaultUtils.getName(note.vault),
                   },
                   children: [],
-                } as WikiLinkNoteV4)
+                } as WikiLinkNoteV4),
               );
-            })
-          ) as Content
+            }),
+          ) as Content,
         );
       }
     }

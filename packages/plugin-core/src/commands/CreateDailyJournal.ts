@@ -72,9 +72,8 @@ export class CreateDailyJournalCommand extends CreateNoteWithTraitCommand {
         // Check if a schema file exists, and if it doesn't, then create it first.
         isSchemaCreated = await this.makeSchemaFileIfNotExisting(journalConfig);
         // same with template file:
-        isTemplateCreated = await this.createTemplateFileIfNotExisting(
-          journalConfig
-        );
+        isTemplateCreated =
+          await this.createTemplateFileIfNotExisting(journalConfig);
       }
     }
 
@@ -84,20 +83,13 @@ export class CreateDailyJournalCommand extends CreateNoteWithTraitCommand {
   }
 
   /**
-   * Track whether new schema or template files were created
-   */
-  addAnalyticsPayload(_opts: CommandOpts, resp: CreateDailyJournalData) {
-    return { resp };
-  }
-
-  /**
    * Create the pre-canned schema so that we can apply a template to the user's
    * daily journal notes if the schema with the daily journal domain doesn't exist yet.
    *
    * @returns whether a new schema file was made
    */
   private async makeSchemaFileIfNotExisting(
-    journalConfig: JournalConfig
+    journalConfig: JournalConfig,
   ): Promise<boolean> {
     const dailyDomain = journalConfig.dailyDomain;
     if (
@@ -121,7 +113,7 @@ export class CreateDailyJournalCommand extends CreateNoteWithTraitCommand {
     });
 
     const uri = vscode.Uri.file(
-      SchemaUtils.getPath({ root: vaultPath, fname: `dendron.${dailyDomain}` })
+      SchemaUtils.getPath({ root: vaultPath, fname: `dendron.${dailyDomain}` }),
     );
 
     const topLevel = {
@@ -181,7 +173,7 @@ export class CreateDailyJournalCommand extends CreateNoteWithTraitCommand {
    * @returns whether a new template file was made
    */
   private async createTemplateFileIfNotExisting(
-    journalConfig: JournalConfig
+    journalConfig: JournalConfig,
   ): Promise<boolean> {
     const fname =
       CreateDailyJournalCommand.DENDRON_TEMPLATES_FNAME +
@@ -236,7 +228,7 @@ export class CreateDailyJournalCommand extends CreateNoteWithTraitCommand {
     await this._extension.getEngine().writeNote(templateNoteProps);
 
     vscode.window.showInformationMessage(
-      `Created template for your daily journal notes at ${fname}`
+      `Created template for your daily journal notes at ${fname}`,
     );
 
     return true;

@@ -19,7 +19,6 @@ export class Logger {
     if (msg.ctx) {
       ctx = msg.ctx;
     }
-    // eslint-disable-next-line no-console
     console.log(this.name, ctx, msg);
   }
   debug = (msg: any) => {
@@ -38,7 +37,7 @@ function createLogger(
   name?: string,
   dest?: string,
   // TODO: not using pretty option
-  opts?: { lvl?: LogLvl }
+  opts?: { lvl?: LogLvl },
 ): pino.Logger {
   const level = opts?.lvl || env("LOG_LEVEL", { shouldThrow: false }) || "info";
   const nameClean = name || env("LOG_NAME", { shouldThrow: false }) || "logger";
@@ -56,7 +55,7 @@ function createDisposableLogger(
   name?: string,
   dest?: string,
   // TODO: not using pretty option
-  opts?: { lvl?: LogLvl }
+  opts?: { lvl?: LogLvl },
 ): { logger: pino.Logger } & Disposable {
   const level = opts?.lvl || env("LOG_LEVEL", { shouldThrow: false }) || "info";
   const nameClean = name || env("LOG_NAME", { shouldThrow: false }) || "logger";

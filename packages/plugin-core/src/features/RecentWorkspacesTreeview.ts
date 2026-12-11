@@ -1,4 +1,4 @@
-import { DendronTreeViewKey, VSCodeEvents } from "@dendronhq/common-all";
+import { DendronTreeViewKey } from "@dendronhq/common-all";
 import { MetadataService } from "@dendronhq/engine-server";
 import * as vscode from "vscode";
 import {
@@ -20,9 +20,7 @@ type DendronWorkspaceMenuItem = {
 /**
  * Data provider for the Recent Workspaces Tree View
  */
-class RecentWorkspacesTreeDataProvider
-  implements TreeDataProvider<DendronWorkspaceMenuItem>
-{
+class RecentWorkspacesTreeDataProvider implements TreeDataProvider<DendronWorkspaceMenuItem> {
   getTreeItem(element: DendronWorkspaceMenuItem): TreeItem {
     const commandArgs: InstrumentedWrapperCommandArgs = {
       command: {
@@ -30,7 +28,6 @@ class RecentWorkspacesTreeDataProvider
         command: "vscode.openFolder",
         arguments: [Uri.file(element.fsPath)],
       },
-      event: VSCodeEvents.RecentWorkspacesPanelUsed,
     };
 
     return {
@@ -42,7 +39,7 @@ class RecentWorkspacesTreeDataProvider
   }
 
   getChildren(
-    element?: DendronWorkspaceMenuItem
+    element?: DendronWorkspaceMenuItem,
   ): ProviderResult<DendronWorkspaceMenuItem[]> {
     switch (element) {
       case undefined:
@@ -51,7 +48,7 @@ class RecentWorkspacesTreeDataProvider
             return {
               fsPath: workspacePath,
             };
-          }
+          },
         );
       default:
         return [];
@@ -69,7 +66,7 @@ export default function setupRecentWorkspacesTreeView(): vscode.TreeView<Dendron
     DendronTreeViewKey.RECENT_WORKSPACES,
     {
       treeDataProvider: new RecentWorkspacesTreeDataProvider(),
-    }
+    },
   );
   return treeView;
 }

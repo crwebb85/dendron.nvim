@@ -25,7 +25,7 @@ export const createEngineFactoryFactory = ({
   overrides?: Partial<EngineOverride>;
 }): CreateEngineFunction => {
   const createEngine: CreateEngineFunction = (
-    opts: WorkspaceOpts
+    opts: WorkspaceOpts,
   ): DEngineClient => {
     const engine = new EngineClass() as DEngineClient;
     _.map(overrides || {}, (method, key: keyof DEngineClient) => {
@@ -38,7 +38,6 @@ export const createEngineFactoryFactory = ({
 };
 
 class MockEngineClass {
-  // eslint-disable-next-line no-empty-function
   async init() {}
 }
 export const createMockEngine = createEngineFactoryFactory({
@@ -65,7 +64,7 @@ export class TestPresetEntryV4 {
       genTestResults?: GenTestResults;
       vaults?: DVault[];
       workspaces?: DWorkspace[];
-    }
+    },
   ) {
     const {
       preSetupHook,

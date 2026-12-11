@@ -14,9 +14,7 @@ import { expect } from "../testUtilsv2";
 import { runLegacyMultiWorkspaceTest, setupBeforeAfter } from "../testUtilsV3";
 
 suite("PasteFile", function () {
-  let ctx: vscode.ExtensionContext;
-
-  ctx = setupBeforeAfter(this, {});
+  const ctx: vscode.ExtensionContext = setupBeforeAfter(this, {});
 
   test("no active editor", (done) => {
     runLegacyMultiWorkspaceTest({
@@ -52,7 +50,7 @@ suite("PasteFile", function () {
         const dstPath = path.join(
           vault2Path({ vault: note.vault, wsRoot }),
           "assets",
-          "apples.pdf"
+          "apples.pdf",
         );
         expect(fs.existsSync(dstPath)).toBeTruthy();
         expect(fs.readFileSync(dstPath, { encoding: "utf8" })).toEqual("data");
@@ -60,7 +58,7 @@ suite("PasteFile", function () {
         const pos1 = new vscode.Position(7, 0);
         const pos2 = new vscode.Position(7, 43);
         expect(editor.document.getText(new vscode.Range(pos1, pos2))).toEqual(
-          `foo body[apples.pdf](${path.join("assets", "apples.pdf")})`
+          `foo body[apples.pdf](${path.join("assets", "apples.pdf")})`,
         );
         done();
       },
@@ -87,7 +85,7 @@ suite("PasteFile", function () {
         const dstPath = path.join(
           vault2Path({ vault: note.vault, wsRoot }),
           "assets",
-          cleanFileName
+          cleanFileName,
         );
         expect(fs.existsSync(dstPath)).toBeTruthy();
         expect(fs.readFileSync(dstPath, { encoding: "utf8" })).toEqual("data");
@@ -95,7 +93,7 @@ suite("PasteFile", function () {
         const pos1 = new vscode.Position(7, 0);
         const pos2 = new vscode.Position(7, 50);
         expect(editor.document.getText(new vscode.Range(pos1, pos2))).toEqual(
-          `foo body[red-apples.pdf](${path.join("assets", cleanFileName)})`
+          `foo body[red-apples.pdf](${path.join("assets", cleanFileName)})`,
         );
         done();
       },

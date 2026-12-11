@@ -2,7 +2,6 @@ import { DVault, NoteUtils, ReducedDEngine } from "@dendronhq/common-all";
 import assert from "assert";
 import sinon, { stubInterface } from "ts-sinon";
 import * as vscode from "vscode";
-import { DummyTelemetryClient } from "../../../../telemetry/common/DummyTelemetryClient";
 import { CopyNoteURLCmd } from "../../../commands/CopyNoteURLCmd";
 import { SiteUtilsWeb } from "../../../utils/SiteUtilsWeb";
 import { WSUtilsWeb } from "../../../utils/WSUtils";
@@ -41,17 +40,13 @@ suite("GIVEN a CopyNoteURLCmd", () => {
       siteUrl,
       siteIndex,
       assetsPrefix,
-      enablePrettyLinks
+      enablePrettyLinks,
     );
     const vaultStub = sinon
       .stub(wsUtils, "getVaultFromDocument")
       .returns(vault[0]);
     const NoteStub = sinon.stub(wsUtils, "getNoteFromDocument").resolves([foo]);
-    const cmd = new CopyNoteURLCmd(
-      wsUtils,
-      new DummyTelemetryClient(),
-      siteUtils
-    );
+    const cmd = new CopyNoteURLCmd(wsUtils, siteUtils);
     const activeTextEditorStub = sinon
       .stub(cmd, "getActiveTextEditor")
       .returns("fakeEditor");
@@ -70,17 +65,13 @@ suite("GIVEN a CopyNoteURLCmd", () => {
       siteUrl,
       siteIndex,
       assetsPrefix,
-      enablePrettyLinks
+      enablePrettyLinks,
     );
     const vaultStub = sinon
       .stub(wsUtils, "getVaultFromDocument")
       .returns(vault[0]);
     const NoteStub = sinon.stub(wsUtils, "getNoteFromDocument").resolves([foo]);
-    const cmd = new CopyNoteURLCmd(
-      wsUtils,
-      new DummyTelemetryClient(),
-      siteUtils
-    );
+    const cmd = new CopyNoteURLCmd(wsUtils, siteUtils);
     const activeTextEditorStub = sinon
       .stub(cmd, "getActiveTextEditor")
       .returns("fakeEditor");
@@ -99,17 +90,13 @@ suite("GIVEN a CopyNoteURLCmd", () => {
       siteUrl,
       siteIndex,
       assetsPrefix,
-      enablePrettyLinks
+      enablePrettyLinks,
     );
     const vaultStub = sinon
       .stub(wsUtils, "getVaultFromDocument")
       .returns(vault[0]);
     const NoteStub = sinon.stub(wsUtils, "getNoteFromDocument").resolves([foo]);
-    const cmd = new CopyNoteURLCmd(
-      wsUtils,
-      new DummyTelemetryClient(),
-      siteUtils
-    );
+    const cmd = new CopyNoteURLCmd(wsUtils, siteUtils);
     const activeTextEditorStub = sinon
       .stub(cmd, "getActiveTextEditor")
       .returns("fakeEditor");
@@ -127,17 +114,13 @@ suite("GIVEN a CopyNoteURLCmd", () => {
       siteUrl,
       siteIndex,
       assetsPrefix,
-      enablePrettyLinks
+      enablePrettyLinks,
     );
     const vaultStub = sinon
       .stub(wsUtils, "getVaultFromDocument")
       .returns(vault[0]);
     const NoteStub = sinon.stub(wsUtils, "getNoteFromDocument").resolves([foo]);
-    const cmd = new CopyNoteURLCmd(
-      wsUtils,
-      new DummyTelemetryClient(),
-      siteUtils
-    );
+    const cmd = new CopyNoteURLCmd(wsUtils, siteUtils);
     const activeTextEditorStub = sinon
       .stub(cmd, "getActiveTextEditor")
       .returns("fakeEditor");
@@ -155,18 +138,14 @@ suite("GIVEN a CopyNoteURLCmd", () => {
       siteUrl,
       siteIndex,
       assetsPrefix,
-      enablePrettyLinks
+      enablePrettyLinks,
     );
     foo.fname = "root";
     const vaultStub = sinon
       .stub(wsUtils, "getVaultFromDocument")
       .returns(vault[0]);
     const NoteStub = sinon.stub(wsUtils, "getNoteFromDocument").resolves([foo]);
-    const cmd = new CopyNoteURLCmd(
-      wsUtils,
-      new DummyTelemetryClient(),
-      siteUtils
-    );
+    const cmd = new CopyNoteURLCmd(wsUtils, siteUtils);
     const activeTextEditorStub = sinon
       .stub(cmd, "getActiveTextEditor")
       .returns("fakeEditor");

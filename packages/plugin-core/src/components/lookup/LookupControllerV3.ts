@@ -114,7 +114,7 @@ export class LookupControllerV3 implements ILookupControllerV3 {
        */
       initialValue?: string;
       provider: ILookupProviderV3;
-    }
+    },
   ): Promise<DendronQuickPickerV2> {
     const { quickpick } = await this.prepareQuickPick(opts);
     return this.showQuickPick({ ...opts, quickpick });
@@ -158,7 +158,7 @@ export class LookupControllerV3 implements ILookupControllerV3 {
    * Wire up quickpick and initialize buttons
    */
   public async prepareQuickPick(
-    opts: PrepareQuickPickOpts
+    opts: PrepareQuickPickOpts,
   ): Promise<{ quickpick: DendronQuickPickerV2 }> {
     const ctx = "prepareQuickPick";
     Logger.info({ ctx, msg: "enter" });
@@ -182,7 +182,7 @@ export class LookupControllerV3 implements ILookupControllerV3 {
     // Now Create the Views:
     this._disposables.push(
       // TODO: Maybe cache the view to prevent flicker / improve load time.
-      new LookupV3QuickPickView(quickpick, this._viewModel, this._provider.id)
+      new LookupV3QuickPickView(quickpick, this._viewModel),
     );
 
     // Set the initial View Model State from the initial Button state:
@@ -324,7 +324,7 @@ export class LookupControllerV3 implements ILookupControllerV3 {
             default:
               assertUnreachable(newValue);
           }
-        })
+        }),
       );
     }
 
@@ -333,7 +333,7 @@ export class LookupControllerV3 implements ILookupControllerV3 {
       this._disposables.push(
         this._viewModel.vaultSelectionMode.bind(async (newValue) => {
           this.setNextPicker({ quickPick: this.quickPick, mode: newValue });
-        })
+        }),
       );
     }
 
@@ -342,7 +342,7 @@ export class LookupControllerV3 implements ILookupControllerV3 {
       this._disposables.push(
         this._viewModel.isMultiSelectEnabled.bind(async (newValue) => {
           this.quickPick.canSelectMany = newValue;
-        })
+        }),
       );
     }
 
@@ -351,7 +351,7 @@ export class LookupControllerV3 implements ILookupControllerV3 {
       this._disposables.push(
         this._viewModel.isCopyNoteLinkEnabled.bind(async (enabled) => {
           this.onCopyNoteLinkBtnToggled(enabled);
-        })
+        }),
       );
     }
 
@@ -373,7 +373,7 @@ export class LookupControllerV3 implements ILookupControllerV3 {
             token: this.cancelToken.token,
             forceUpdate: true,
           });
-        })
+        }),
       );
     }
 
@@ -413,7 +413,7 @@ export class LookupControllerV3 implements ILookupControllerV3 {
             default:
               assertUnreachable(newValue);
           }
-        })
+        }),
       );
     }
 
@@ -430,7 +430,7 @@ export class LookupControllerV3 implements ILookupControllerV3 {
             this.quickPick.showNote = async (uri) =>
               vscode.window.showTextDocument(uri);
           }
-        })
+        }),
       );
     }
   }
@@ -474,29 +474,29 @@ export class LookupControllerV3 implements ILookupControllerV3 {
 
     this._viewModel.vaultSelectionMode.value = this.getButtonFromArray(
       "selectVault",
-      buttons
+      buttons,
     )?.pressed
       ? VaultSelectionMode.alwaysPrompt
       : VaultSelectionMode.smart;
 
     this._viewModel.isMultiSelectEnabled.value = !!this.getButtonFromArray(
       "multiSelect",
-      buttons
+      buttons,
     )?.pressed;
 
     this._viewModel.isCopyNoteLinkEnabled.value = !!this.getButtonFromArray(
       "copyNoteLink",
-      buttons
+      buttons,
     )?.pressed;
 
     this._viewModel.isApplyDirectChildFilter.value = !!this.getButtonFromArray(
       "directChildOnly",
-      buttons
+      buttons,
     )?.pressed;
 
     this._viewModel.isSplitHorizontally.value = !!this.getButtonFromArray(
       "horizontal",
-      buttons
+      buttons,
     )?.pressed;
   }
 
@@ -540,7 +540,7 @@ export class LookupControllerV3 implements ILookupControllerV3 {
 
       quickPick.noteModifierValue = _.difference(
         noteName.split("."),
-        prefix.split(".")
+        prefix.split("."),
       ).join(".");
       quickPick.prevValue = quickPick.value;
       quickPick.prefix = prefix;
@@ -569,7 +569,7 @@ export class LookupControllerV3 implements ILookupControllerV3 {
       const { noteName, prefix } = quickPick.modifyPickerValueFunc();
       quickPick.noteModifierValue = _.difference(
         noteName.split("."),
-        prefix.split(".")
+        prefix.split("."),
       ).join(".");
       quickPick.prefix = prefix;
       quickPick.value = NotePickerUtils.getPickerValue(quickPick);
@@ -596,7 +596,7 @@ export class LookupControllerV3 implements ILookupControllerV3 {
       const { noteName, prefix } = quickPick.modifyPickerValueFunc();
       quickPick.noteModifierValue = _.difference(
         noteName.split("."),
-        prefix.split(".")
+        prefix.split("."),
       ).join(".");
       quickPick.prefix = prefix;
       quickPick.value = NotePickerUtils.getPickerValue(quickPick);
@@ -612,7 +612,7 @@ export class LookupControllerV3 implements ILookupControllerV3 {
         note.custom = {
           ...TaskNoteUtils.genDefaultTaskNoteProps(
             note,
-            ConfigUtils.getTask(ExtensionProvider.getDWorkspace().config)
+            ConfigUtils.getTask(ExtensionProvider.getDWorkspace().config),
           ).custom,
           ...note.custom,
         };
@@ -649,7 +649,7 @@ export class LookupControllerV3 implements ILookupControllerV3 {
     if (enabled) {
       quickPick.copyNoteLinkFunc = async (items: NoteProps[]) => {
         const links = items.map((note) =>
-          NoteUtils.createWikiLink({ note, alias: { mode: "title" } })
+          NoteUtils.createWikiLink({ note, alias: { mode: "title" } }),
         );
         if (_.isEmpty(links)) {
           vscode.window.showInformationMessage(`no items selected`);
@@ -748,7 +748,7 @@ export class LookupControllerV3 implements ILookupControllerV3 {
           .filter((anchor) => {
             const anchorPosition: vscode.Position = new vscode.Position(
               anchor.line,
-              anchor.column
+              anchor.column,
             );
             return selection?.contains(anchorPosition);
           });
@@ -759,7 +759,7 @@ export class LookupControllerV3 implements ILookupControllerV3 {
           return anchor.value;
         });
         const refsToUpdate = foundReferences.filter((ref) =>
-          hasAnchorsToUpdate(ref, anchorNamesToUpdate)
+          hasAnchorsToUpdate(ref, anchorNamesToUpdate),
         );
         let changes: NoteChangeEntry[] = [];
 
@@ -854,7 +854,7 @@ export class LookupControllerV3 implements ILookupControllerV3 {
             const link = NoteUtils.createWikiLink({
               note,
               useVaultPrefix: DendronClientUtilsV2.shouldUseVaultPrefix(
-                ExtensionProvider.getEngine()
+                ExtensionProvider.getEngine(),
               ),
               alias: { mode: "title" },
             });
@@ -901,7 +901,7 @@ export class LookupControllerV3 implements ILookupControllerV3 {
               if (!_.isUndefined(selection) && !selection.isEmpty) {
                 builder.replace(
                   selection,
-                  `[[${text?.replace(/\n/g, "")}|${link}]]`
+                  `[[${text?.replace(/\n/g, "")}|${link}]]`,
                 );
               }
             });
@@ -915,7 +915,6 @@ export class LookupControllerV3 implements ILookupControllerV3 {
     }
   }
 
-  // eslint-disable-next-line camelcase
   __DO_NOT_USE_IN_PROD_exposePropsForTesting() {
     return {
       onSelect2ItemsBtnToggled: this.onSelect2ItemsBtnToggled.bind(this),

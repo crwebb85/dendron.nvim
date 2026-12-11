@@ -92,7 +92,7 @@ export class DoctorService implements Disposable {
   findBrokenLinks(
     note: NoteProps,
     noteDicts: NoteDicts,
-    engine: DEngineClient
+    engine: DEngineClient,
   ) {
     const { vaults } = engine;
     const links = note.links;
@@ -162,7 +162,7 @@ export class DoctorService implements Disposable {
           fname: link.to!.fname!,
           vault: destVault!,
         });
-      }
+      },
     );
     return uniqueCandidates;
   }
@@ -178,7 +178,7 @@ export class DoctorService implements Disposable {
             return vault;
           }
           return;
-        })
+        }),
       )
     ).filter(isNotUndefined);
   }
@@ -243,7 +243,7 @@ export class DoctorService implements Disposable {
         if (pathsToDelete.length > 0) {
           const backupPath = await this.createBackup(
             wsRoot,
-            DoctorActionsEnum.REMOVE_DEPRECATED_CONFIGS
+            DoctorActionsEnum.REMOVE_DEPRECATED_CONFIGS,
           );
           if (backupPath instanceof DendronError) {
             return {
@@ -281,7 +281,7 @@ export class DoctorService implements Disposable {
             // back up dendron.yml first
             const backupPath = await this.createBackup(
               wsRoot,
-              DoctorActionsEnum.ADD_MISSING_DEFAULT_CONFIGS
+              DoctorActionsEnum.ADD_MISSING_DEFAULT_CONFIGS,
             );
             if (backupPath instanceof DendronError) {
               return {
@@ -304,11 +304,10 @@ export class DoctorService implements Disposable {
       }
       case DoctorActionsEnum.FIX_FRONTMATTER: {
         this.print(
-          "the CLI currently doesn't support this action. please run this using the plugin"
+          "the CLI currently doesn't support this action. please run this using the plugin",
         );
         return { exit };
       }
-      // eslint-disable-next-line no-fallthrough
       case DoctorActionsEnum.H1_TO_TITLE: {
         doctorAction = async (note: NoteProps) => {
           const changes: NoteChangeEntry[] = [];
@@ -323,7 +322,7 @@ export class DoctorService implements Disposable {
               fname: note.fname,
               vault: note.vault,
               config: DConfig.readConfigSync(engine.wsRoot),
-            }
+            },
           );
           const newBody = await proc()
             .use(RemarkUtils.h1ToTitle(note, changes))
@@ -354,7 +353,7 @@ export class DoctorService implements Disposable {
               fname: note.fname,
               vault: note.vault,
               config: DConfig.readConfigSync(engine.wsRoot),
-            }
+            },
           );
           const newBody = await proc()
             .use(RemarkUtils.h1ToH2(note, changes))
@@ -384,7 +383,7 @@ export class DoctorService implements Disposable {
             await engineDelete(note.id);
             const vname = VaultUtils.getName(note.vault);
             this.L.info(
-              `doctor ${DoctorActionsEnum.REMOVE_STUBS} ${note.fname} ${vname}`
+              `doctor ${DoctorActionsEnum.REMOVE_STUBS} ${note.fname} ${vname}`,
             );
             numChanges += 1;
             return;
@@ -459,14 +458,14 @@ export class DoctorService implements Disposable {
               if (!remoteUrl) return;
 
               return { vault, remoteUrl };
-            })
+            }),
           )
         ).filter(isNotUndefined);
 
         if (vaultsToFix.length > 0) {
           const out = await this.createBackup(
             wsRoot,
-            DoctorActionsEnum.FIX_SELF_CONTAINED_VAULT_CONFIG
+            DoctorActionsEnum.FIX_SELF_CONTAINED_VAULT_CONFIG,
           );
           if (out instanceof DendronError) {
             return {
@@ -488,9 +487,9 @@ export class DoctorService implements Disposable {
               });
               await workspaceService.markVaultAsRemoteInConfig(
                 vault,
-                remoteUrl
+                remoteUrl,
               );
-            }
+            },
           );
         }
         return { exit: true };
@@ -503,7 +502,7 @@ export class DoctorService implements Disposable {
         const workspaceService = new WorkspaceService({ wsRoot });
         const vaultsToFix = await this.findMisconfiguredSelfContainedVaults(
           wsRoot,
-          vaults
+          vaults,
         );
         this.L.info({
           ctx,
@@ -515,7 +514,7 @@ export class DoctorService implements Disposable {
           // We'll be modifying the config so take a backup first
           const out = await this.createBackup(
             wsRoot,
-            DoctorActionsEnum.FIX_SELF_CONTAINED_VAULT_CONFIG
+            DoctorActionsEnum.FIX_SELF_CONTAINED_VAULT_CONFIG,
           );
           if (out instanceof DendronError) {
             return {
@@ -545,7 +544,7 @@ export class DoctorService implements Disposable {
         // Converts the airtable id in note frontmatter from a single scalar value to a hashmap
         if (!podId) {
           assertInvalidState(
-            "Please provide the pod Id that was used to export the note(s)."
+            "Please provide the pod Id that was used to export the note(s).",
           );
         }
         // we get vault name(string) as parameter from cli and vault(DVault) from plugin
@@ -556,7 +555,7 @@ export class DoctorService implements Disposable {
         // Plugin already checks for selected hierarchy. This check is useful when fixAirtableMetadata action is ran from cli
         if (!selectedHierarchy || !selectedVault) {
           assertInvalidState(
-            "Please provide the hierarchy(with --query arg) and vault(--vault) of notes you would like to update with new Airtable Metadata"
+            "Please provide the hierarchy(with --query arg) and vault(--vault) of notes you would like to update with new Airtable Metadata",
           );
         }
         //finding candidate notes
@@ -565,7 +564,7 @@ export class DoctorService implements Disposable {
             value.fname.startsWith(selectedHierarchy) &&
             value.stub !== true &&
             VaultUtils.isEqualV2(value.vault, selectedVault) &&
-            value.custom.airtableId
+            value.custom.airtableId,
         );
         this.L.info({
           msg: `${DoctorActionsEnum.FIX_FRONTMATTER} ${notes.length} Notes will be Affected`,
@@ -603,7 +602,7 @@ export class DoctorService implements Disposable {
             const { fname, vault } = note;
             const vaultName = VaultUtils.getName(vault);
             this.print(
-              `Note "${fname}" in ${vaultName} (reason: ${resp.reason})`
+              `Note "${fname}" in ${vaultName} (reason: ${resp.reason})`,
             );
             this.print(`  Can be automatically fixed to "${cleanedFname}"`);
           });
@@ -618,14 +617,14 @@ export class DoctorService implements Disposable {
 
         if (cantRename.length > 0) {
           this.print(
-            "These notes' filenames cannot be automatically fixed because it will result in duplicate notes:"
+            "These notes' filenames cannot be automatically fixed because it will result in duplicate notes:",
           );
           cantRename.forEach((item) => {
             const { note, resp, cleanedFname } = item;
             const { fname, vault } = note;
             const vaultName = VaultUtils.getName(vault);
             this.print(
-              `Note "${fname}" in ${vaultName} (reason: ${resp.reason})`
+              `Note "${fname}" in ${vaultName} (reason: ${resp.reason})`,
             );
             this.print(`  Note "${cleanedFname}" already exists.`);
           });
@@ -648,7 +647,6 @@ export class DoctorService implements Disposable {
       for (const note of notes) {
         if (numChanges >= limit) break;
         this.L.debug({ msg: `processing ${note.fname}` });
-        // eslint-disable-next-line no-await-in-loop
         await doctorAction(note);
       }
     }
@@ -662,7 +660,7 @@ export class DoctorService implements Disposable {
   /** Returns the path for the backup if it was able to create one, or a DendronError if one occurred during backup. */
   async createBackup(
     wsRoot: string,
-    backupInfix: string
+    backupInfix: string,
   ): Promise<string | DendronError> {
     try {
       const path = await DConfig.createBackup(wsRoot, backupInfix);
@@ -691,19 +689,19 @@ export class DoctorService implements Disposable {
         };
       });
     const invalidResps = validationResps.filter(
-      (validationResp) => !validationResp.resp.isValid
+      (validationResp) => !validationResp.resp.isValid,
     );
     const stats = {
       numEmptyHierarchy: invalidResps.filter(
-        (item) => item.resp.reason === InvalidFilenameReason.EMPTY_HIERARCHY
+        (item) => item.resp.reason === InvalidFilenameReason.EMPTY_HIERARCHY,
       ).length,
       numIllegalCharacter: invalidResps.filter(
-        (item) => item.resp.reason === InvalidFilenameReason.ILLEGAL_CHARACTER
+        (item) => item.resp.reason === InvalidFilenameReason.ILLEGAL_CHARACTER,
       ).length,
       numLeadingOrTrailingWhitespace: invalidResps.filter(
         (item) =>
           item.resp.reason ===
-          InvalidFilenameReason.LEADING_OR_TRAILING_WHITESPACE
+          InvalidFilenameReason.LEADING_OR_TRAILING_WHITESPACE,
       ).length,
     };
 
@@ -726,7 +724,7 @@ export class DoctorService implements Disposable {
           canRename,
         };
       }),
-      (item) => item.canRename
+      (item) => item.canRename,
     );
 
     return {
@@ -765,12 +763,12 @@ export class DoctorService implements Disposable {
         if (out.data) {
           changes = changes.concat(out.data);
           this.print(
-            `Note "${fname}" in ${vaultName} renamed to "${cleanedFname}"`
+            `Note "${fname}" in ${vaultName} renamed to "${cleanedFname}"`,
           );
         }
         if (out.error) {
           this.print(
-            `Error encountered while renaming "${fname}" in vault ${vaultName}. The filename of this note is still invalid. Please manually rename this note.`
+            `Error encountered while renaming "${fname}" in vault ${vaultName}. The filename of this note is still invalid. Please manually rename this note.`,
           );
         }
       });

@@ -39,7 +39,7 @@ import { MdastUtils } from "..";
 
 /** Dispatches the correct decorator based on the type of AST node. */
 function runDecorator(
-  opts: DecoratorIn
+  opts: DecoratorIn,
 ): DecoratorOut | Promise<DecoratorOut> | undefined {
   const { node } = opts;
   switch (node.type) {
@@ -66,7 +66,7 @@ export async function runAllDecorators(
     note: NoteProps;
     engine: DEngine;
     config: DendronConfig;
-  }
+  },
 ) {
   const { note, ranges, config } = opts;
 
@@ -84,7 +84,7 @@ export async function runAllDecorators(
       vault: note.vault,
       fname: note.fname,
       config,
-    }
+    },
   );
   const maxNoteLength = ConfigUtils.getWorkspace(config).maxNoteLength;
 
@@ -101,7 +101,6 @@ export async function runAllDecorators(
     }
     const tree = proc.parse(text);
 
-    // eslint-disable-next-line no-await-in-loop
     await MdastUtils.visitAsync(tree, [], async (nodeIn) => {
       // This was parsed, it must have a position
       const node = nodeIn as NonOptional<DendronASTNode, "position">;
@@ -122,7 +121,7 @@ export async function runAllDecorators(
               line: range.start.line,
             });
             return decoration;
-          })
+          }),
         );
         if (errors) allErrors.push(...errors);
       }
@@ -141,7 +140,7 @@ export async function runAllDecorators(
   } else {
     const { diagnostics, errors } = checkAndWarnBadFrontmatter(
       note,
-      frontmatter
+      frontmatter,
     );
     allDiagnostics.push(...diagnostics);
     if (errors) allErrors.push(...errors);

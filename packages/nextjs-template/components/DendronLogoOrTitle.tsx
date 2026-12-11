@@ -17,7 +17,7 @@ export default function DendronLogoOrTitle() {
 
   return (
     <Link href={getRootUrl(publishingConfig)}>
-      {/* eslint-disable-next-line jsx-a11y/anchor-is-valid -- `href` will be provided by `Link` */}
+      {}
       <a
         style={{
           display: "inline-block",

@@ -12,7 +12,6 @@ import path from "path";
 import * as vscode from "vscode";
 import { Uri, ViewColumn, window } from "vscode";
 import { Logger } from "../../logger";
-import { sentryReportingCallback } from "../../utils/analytics";
 import { WebViewUtils } from "../../views/utils";
 import { VSCodeUtils } from "../../vsCodeUtils";
 import { DendronExtension } from "../../workspace";
@@ -27,7 +26,7 @@ export class SchemaGraphViewFactory {
       return this._panel;
     }
     const { bundleName: name, label } = getWebEditorViewEntry(
-      DendronEditorViewKey.SCHEMA_GRAPH
+      DendronEditorViewKey.SCHEMA_GRAPH,
     );
     this._panel = window.createWebviewPanel(
       name, // Identifies the type of the webview. Used internally
@@ -41,7 +40,7 @@ export class SchemaGraphViewFactory {
         retainContextWhenHidden: true,
         enableFindWidget: true,
         localResourceRoots: WebViewUtils.getLocalResourceRoots(ext.context),
-      }
+      },
     );
 
     // Listener
@@ -57,18 +56,18 @@ export class SchemaGraphViewFactory {
           const wsRoot = ext.getEngine().wsRoot;
 
           await vscode.commands.executeCommand(
-            "workbench.action.focusFirstEditorGroup"
+            "workbench.action.focusFirstEditorGroup",
           );
           if (msg.data.vault && wsRoot) {
             const vaults = engine.vaults.filter(
-              (v) => VaultUtils.getName(v) === msg.data.vault
+              (v) => VaultUtils.getName(v) === msg.data.vault,
             );
             if (_.isEmpty(vaults)) return;
 
             const schemaPath = path.join(
               wsRoot,
               vaults[0].fsPath,
-              `root.schema.yml`
+              `root.schema.yml`,
             );
             const uri = Uri.file(schemaPath);
 
@@ -80,7 +79,7 @@ export class SchemaGraphViewFactory {
             const schemaPath = path.join(
               wsRoot,
               schema.vault.fsPath,
-              `${fname}.schema.yml`
+              `${fname}.schema.yml`,
             );
             const uri = Uri.file(schemaPath);
 
@@ -105,7 +104,7 @@ export class SchemaGraphViewFactory {
     });
 
     this._vsCodeCallback = vscode.window.onDidChangeActiveTextEditor(
-      sentryReportingCallback(async (editor: vscode.TextEditor | undefined) => {
+      async (editor: vscode.TextEditor | undefined) => {
         if (
           SchemaGraphViewFactory._panel &&
           SchemaGraphViewFactory._panel.visible
@@ -125,7 +124,7 @@ export class SchemaGraphViewFactory {
             source: "vscode",
           } as OnDidChangeActiveTextEditorMsg);
         }
-      })
+      },
     );
 
     ext.addDisposable(this._vsCodeCallback);

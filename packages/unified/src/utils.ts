@@ -1,4 +1,3 @@
-/* eslint-disable no-plusplus */
 import {
   ConfigUtils,
   FIFOQueue,
@@ -16,9 +15,7 @@ import path from "path";
 // @ts-ignore
 // @ts-ignore
 // @ts-ignore
-// eslint-disable-next-line import/no-named-default
 import { Node, Parent } from "unist";
-// import { normalizev2 } from "../utils";
 import { RemarkUtils } from "./remark";
 import { DendronASTNode, DendronASTTypes } from "./types";
 
@@ -103,7 +100,7 @@ export class MdastUtils {
           foundNode = node;
         }
         return out;
-      }
+      },
     );
     if (foundIndex < 0) return null;
     return {
@@ -145,7 +142,7 @@ export class MdastUtils {
   }) {
     function recursiveTraversal(
       nodes: Node[],
-      ancestors: ParentWithIndex[]
+      ancestors: ParentWithIndex[],
     ): boolean | undefined {
       for (let i = 0; i < nodes.length; i++) {
         // visit the current node
@@ -185,19 +182,18 @@ export class MdastUtils {
     tree: Node,
     test: string[],
     visitor: (
-      node: Node
+      node: Node,
     ) =>
       | void
       | undefined
       | boolean
       | "skip"
-      | Promise<void | undefined | boolean | "skip">
+      | Promise<void | undefined | boolean | "skip">,
   ) {
     const visitQueue = new FIFOQueue([tree]);
     while (visitQueue.length > 0) {
       const node = visitQueue.dequeue()!;
       if (test.length === 0 || test.includes(node.type)) {
-        // eslint-disable-next-line no-await-in-loop
         const out = await visitor(node);
         if (out === false) return;
         if (out === "skip") continue;
@@ -209,7 +205,7 @@ export class MdastUtils {
   static matchHeading(
     node: Node,
     matchText: string,
-    opts: { depth?: number; slugger: ReturnType<typeof getSlugger> }
+    opts: { depth?: number; slugger: ReturnType<typeof getSlugger> },
   ) {
     const { depth, slugger } = opts;
     if (node.type !== DendronASTTypes.HEADING) {
@@ -246,7 +242,7 @@ export class PublishUtils {
     if (assetsPrefix) {
       sitePrefix = _.join(
         [_.trimEnd(siteUrl, "/"), _.trim(assetsPrefix, "/")],
-        "/"
+        "/",
       );
     }
     const out = _.trimEnd(_.join([sitePrefix, _.trim(suffix, "/")], "/"), "/");

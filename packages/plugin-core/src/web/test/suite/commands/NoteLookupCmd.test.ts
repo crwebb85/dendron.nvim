@@ -7,7 +7,6 @@ import assert from "assert";
 import sinon from "sinon";
 import { stubInterface } from "ts-sinon";
 import * as vscode from "vscode";
-import { DummyTelemetryClient } from "../../../../telemetry/common/DummyTelemetryClient";
 import { ILookupProvider } from "../../../commands/lookup/ILookupProvider";
 import {
   LookupAcceptPayload,
@@ -42,7 +41,6 @@ suite("GIVEN a NoteLookupCmd", () => {
       wsRoot,
       mockEngine,
       mockNoteProvider,
-      new DummyTelemetryClient()
     );
 
     await cmd.run();
@@ -89,7 +87,6 @@ suite("GIVEN a NoteLookupCmd", () => {
       wsRoot,
       mockEngine,
       mockNoteProvider,
-      new DummyTelemetryClient()
     );
 
     await cmd.run();
@@ -139,7 +136,6 @@ suite("GIVEN a NoteLookupCmd", () => {
       wsRoot,
       mockEngine,
       mockNoteProvider,
-      new DummyTelemetryClient()
     );
 
     await cmd.run();
@@ -149,12 +145,12 @@ suite("GIVEN a NoteLookupCmd", () => {
     assert.strictEqual(
       openTextDocumentFake.callCount,
       1,
-      "OpenTextDocument called once"
+      "OpenTextDocument called once",
     );
     assert.strictEqual(
       showTextDocumentFake.callCount,
       1,
-      "ShowTextDocument called once"
+      "ShowTextDocument called once",
     );
 
     sinon.restore();

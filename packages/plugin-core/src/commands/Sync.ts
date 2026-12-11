@@ -1,5 +1,4 @@
 import {
-  ConfigEvents,
   ConfigUtils,
   DendronError,
   ERROR_SEVERITY,
@@ -17,7 +16,6 @@ import { ProgressLocation, window } from "vscode";
 import { DENDRON_COMMANDS } from "../constants";
 import { ExtensionProvider } from "../ExtensionProvider";
 import { Logger } from "../logger";
-import { AnalyticsUtils } from "../utils/analytics";
 import { MessageSeverity, VSCodeUtils } from "../vsCodeUtils";
 import { BasicCommand } from "./base";
 
@@ -46,11 +44,10 @@ export async function detectOutOfDateSeeds({
         // The path specified in the seed has changed compared to what's in the
         // users config. User won't be able to read the notes in that vault, we
         // should prompt to fix it.
-        AnalyticsUtils.track(ConfigEvents.OutdatedSeedVaultMessageShow);
         const select = await VSCodeUtils.showMessage(
           MessageSeverity.WARN,
           `The configuration for the seed vault ${VaultUtils.getName(
-            seedVault
+            seedVault,
           )} has changed. You may be unable to access the vault until you update your configuration.`,
           {},
           {
@@ -58,12 +55,9 @@ export async function detectOutOfDateSeeds({
           },
           {
             title: "Skip for now",
-          }
+          },
         );
         if (select?.title === UPDATE_SEED_CONFIG_PROMPT) {
-          await AnalyticsUtils.trackForNextRun(
-            ConfigEvents.OutdatedSeedVaultMessageAccept
-          );
           await DConfig.createBackup(wsRoot, "update-seed");
           const config = DConfig.getOrCreate(wsRoot);
           ConfigUtils.updateVault(config, seedVault, (vault) => {
@@ -74,7 +68,7 @@ export async function detectOutOfDateSeeds({
           VSCodeUtils.reloadWindow();
         }
       }
-    })
+    }),
   );
 }
 
@@ -111,7 +105,7 @@ export class SyncCommand extends BasicCommand<CommandOpts, CommandReturns> {
       fn: (repos: string) => {
         msg: string;
         severity: MessageSeverity;
-      }
+      },
     ) => {
       const uniqResults = _.uniq(_.flattenDeep(results));
       const repos = WorkspaceUtils.getFilteredRepoNames(uniqResults, status);
@@ -149,7 +143,7 @@ export class SyncCommand extends BasicCommand<CommandOpts, CommandReturns> {
           msg: `Skipped ${repos} because they have merge conflicts that must be resolved manually.`,
           severity: MessageSeverity.WARN,
         };
-      }
+      },
     );
     makeMessage(
       SyncActionStatus.MERGE_CONFLICT_AFTER_PULL,
@@ -159,7 +153,7 @@ export class SyncCommand extends BasicCommand<CommandOpts, CommandReturns> {
           msg: `Pulled ${repos} but they have merge conflicts that must be resolved.`,
           severity: MessageSeverity.WARN,
         };
-      }
+      },
     );
     makeMessage(
       SyncActionStatus.MERGE_CONFLICT_AFTER_RESTORE,
@@ -169,7 +163,7 @@ export class SyncCommand extends BasicCommand<CommandOpts, CommandReturns> {
           msg: `Pulled ${repos} but encountered merge conflicts when restoring local changes.`,
           severity: MessageSeverity.WARN,
         };
-      }
+      },
     );
     makeMessage(
       SyncActionStatus.MERGE_CONFLICT_LOSES_CHANGES,
@@ -179,7 +173,7 @@ export class SyncCommand extends BasicCommand<CommandOpts, CommandReturns> {
           msg: `Can't pull ${repos} because there are local changes, and pulling will cause a merge conflict. You must commit your local changes first.`,
           severity: MessageSeverity.WARN,
         };
-      }
+      },
     );
     makeMessage(
       SyncActionStatus.REBASE_IN_PROGRESS,
@@ -189,7 +183,7 @@ export class SyncCommand extends BasicCommand<CommandOpts, CommandReturns> {
           msg: `Skipped ${repos} because there's a rebase in progress that must be resolved.`,
           severity: MessageSeverity.WARN,
         };
-      }
+      },
     );
     makeMessage(SyncActionStatus.NO_UPSTREAM, [pulled, pushed], (repos) => {
       return {
@@ -205,18 +199,6 @@ export class SyncCommand extends BasicCommand<CommandOpts, CommandReturns> {
     });
 
     return { message, maxMessageSeverity };
-  }
-
-  addAnalyticsPayload(_opts: CommandOpts, resp: CommandReturns) {
-    const allActions = [
-      ...(resp?.committed ?? []),
-      ...(resp?.pulled ?? []),
-      ...(resp?.pushed ?? []),
-    ];
-
-    return {
-      hasMultiVaultRepo: allActions.some((action) => action.vaults.length > 1),
-    };
   }
 
   async execute(opts?: CommandOpts) {
@@ -250,7 +232,7 @@ export class SyncCommand extends BasicCommand<CommandOpts, CommandReturns> {
         L.info(pushed);
 
         return { committed, pulled, pushed };
-      }
+      },
     );
 
     const { message, maxMessageSeverity } = SyncCommand.generateReportMessage({

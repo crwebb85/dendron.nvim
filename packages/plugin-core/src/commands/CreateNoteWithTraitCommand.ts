@@ -4,7 +4,6 @@ import {
   NoteTrait,
   OnCreateContext,
   cleanName,
-  EngagementEvents,
   NoteUtils,
   SetNameModifierResp,
   parseDendronURI,
@@ -23,7 +22,6 @@ import { ExtensionProvider } from "../ExtensionProvider";
 import { VaultSelectionModeConfigUtils } from "../components/lookup/vaultSelectionModeConfigUtils";
 import { NoteLookupProviderUtils } from "../components/lookup/NoteLookupProviderUtils";
 import { TemplateUtils } from "@dendronhq/common-server";
-import { AnalyticsUtils } from "../utils/analytics";
 import { TraitUtils } from "../traits/TraitUtils";
 import _ from "lodash";
 import { Disposable } from "vscode";
@@ -54,7 +52,7 @@ export class CreateNoteWithTraitCommand extends BaseCommand<
     ext: IDendronExtension,
     commandId: string,
     // TODO: refactor trait to `initTratCb` and remove static initialization of trait
-    trait: NoteTrait | (() => NoteTrait)
+    trait: NoteTrait | (() => NoteTrait),
   ) {
     super();
     this.key = commandId;
@@ -170,7 +168,7 @@ export class CreateNoteWithTraitCommand extends BaseCommand<
           VSCodeUtils.showMessage(
             MessageSeverity.ERROR,
             "Vault specified in the note trait does not exist",
-            {}
+            {},
           );
           return;
         }
@@ -265,10 +263,6 @@ export class CreateNoteWithTraitCommand extends BaseCommand<
 
         body = dummy.body;
         custom = dummy.custom;
-
-        AnalyticsUtils.track(EngagementEvents.TemplateApplied, {
-          source: "Trait",
-        });
       } else {
         this.L.error({
           ctx: "trait.OnCreate.setTemplate",
@@ -287,7 +281,7 @@ export class CreateNoteWithTraitCommand extends BaseCommand<
   }
 
   private async getNoteNameFromLookup(
-    initialValue?: string
+    initialValue?: string,
   ): Promise<string | undefined> {
     return new Promise<string | undefined>((resolve) => {
       const lookupCreateOpts: LookupControllerV3CreateOpts = {
@@ -302,15 +296,16 @@ export class CreateNoteWithTraitCommand extends BaseCommand<
         {
           allowNewNote: true,
           forceAsIsPickerValueUsage: true,
-        }
+        },
       );
 
       const defaultNoteName =
         initialValue ??
         path.basename(
           VSCodeUtils.getActiveTextEditor()?.document.uri.fsPath || "",
-          ".md"
+          ".md",
         );
+      // eslint-disable-next-line prefer-const
       let disposable: Disposable;
 
       NoteLookupProviderUtils.subscribe({
@@ -363,7 +358,7 @@ export class CreateNoteWithTraitCommand extends BaseCommand<
       disposable = AutoCompletableRegistrar.OnAutoComplete(() => {
         if (lc.quickPick) {
           lc.quickPick.value = AutoCompleter.getAutoCompletedValue(
-            lc.quickPick
+            lc.quickPick,
           );
 
           lc.provider.onUpdatePickerItems({
@@ -383,7 +378,7 @@ export class CreateNoteWithTraitCommand extends BaseCommand<
     const openNoteName = vscode.window.activeTextEditor?.document.uri.fsPath
       ? path.basename(
           vscode.window.activeTextEditor?.document.uri.fsPath,
-          ".md"
+          ".md",
         )
       : "";
 

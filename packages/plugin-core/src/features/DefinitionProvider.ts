@@ -6,7 +6,6 @@ import {
   VaultUtils,
 } from "@dendronhq/common-all";
 import { DConfig, findNonNoteFile } from "@dendronhq/common-server";
-import * as Sentry from "@sentry/node";
 import vscode, { Location, Position, Uri } from "vscode";
 import { findAnchorPos, GotoNoteCommand } from "../commands/GotoNote";
 import { TargetKind } from "../commands/GoToNoteInterface";
@@ -36,7 +35,7 @@ export default class DefinitionProvider implements vscode.DefinitionProvider {
   }
 
   private async provideForNewNote(
-    refAtPos: NonNullable<Awaited<ReturnType<typeof getReferenceAtPosition>>>
+    refAtPos: NonNullable<Awaited<ReturnType<typeof getReferenceAtPosition>>>,
   ) {
     const wsRoot = ExtensionProvider.getDWorkspace().wsRoot;
     const config = DConfig.readConfigSync(wsRoot);
@@ -46,7 +45,7 @@ export default class DefinitionProvider implements vscode.DefinitionProvider {
       return;
     }
     const out = await new GotoNoteCommand(
-      ExtensionProvider.getExtension()
+      ExtensionProvider.getExtension(),
     ).execute({
       qs: refAtPos.ref,
       anchor: refAtPos.anchorStart,
@@ -58,14 +57,14 @@ export default class DefinitionProvider implements vscode.DefinitionProvider {
     const { note, pos } = out;
     return new Location(
       NoteUtils.getURI({ note, wsRoot }),
-      pos || new Position(0, 0)
+      pos || new Position(0, 0),
     );
   }
 
   public async provideDefinition(
     document: vscode.TextDocument,
     position: vscode.Position,
-    _token: vscode.CancellationToken
+    _token: vscode.CancellationToken,
   ): Promise<vscode.Location | vscode.Location[] | undefined> {
     try {
       // No-op if we're not in a Dendron Workspace
@@ -124,7 +123,6 @@ export default class DefinitionProvider implements vscode.DefinitionProvider {
         else return this.provideForNewNote(refAtPos);
       }
     } catch (error) {
-      Sentry.captureException(error);
       throw error;
     }
   }

@@ -20,7 +20,6 @@ export const DendronSideBar: React.FC<any> = (props) => {
       style={{
         flex: "0 0 auto",
         width: `calc(max((100% - ${LAYOUT.BREAKPOINTS.lg}) / 2, 0px) + ${
-          // eslint-disable-next-line no-nested-ternary
           isResponsive
             ? isSidebarCollapsed
               ? SIDER.COLLAPSED_WIDTH

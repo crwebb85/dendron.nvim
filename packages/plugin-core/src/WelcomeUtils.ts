@@ -1,16 +1,13 @@
-import { TutorialEvents } from "@dendronhq/common-all";
 import { readMD } from "@dendronhq/common-server";
 import _ from "lodash";
 import semver from "semver";
 import * as vscode from "vscode";
 import { LaunchTutorialWorkspaceCommand } from "./commands/LaunchTutorialWorkspaceCommand";
 import { LaunchTutorialCommandInvocationPoint } from "./constants";
-import { AnalyticsUtils } from "./utils/analytics";
 import { VSCodeUtils } from "./vsCodeUtils";
 
 async function initWorkspace() {
   // ^z5hpzc3fdkxs
-  await AnalyticsUtils.trackForNextRun(TutorialEvents.ClickStart);
 
   await new LaunchTutorialWorkspaceCommand().run({
     invocationPoint: LaunchTutorialCommandInvocationPoint.WelcomeWebview,
@@ -36,7 +33,7 @@ export function showWelcome(assetUri: vscode.Uri) {
         assetUri,
         "dendron-ws",
         "vault",
-        "welcome_video.html"
+        "welcome_video.html",
       );
       content = readMD(videoUri.fsPath).content;
       testgroup = WelcomePageMedia.video;
@@ -46,7 +43,7 @@ export function showWelcome(assetUri: vscode.Uri) {
         assetUri,
         "dendron-ws",
         "vault",
-        "welcome.html"
+        "welcome.html",
       );
       content = readMD(uri.fsPath).content;
       testgroup = WelcomePageMedia.gif;
@@ -60,7 +57,7 @@ export function showWelcome(assetUri: vscode.Uri) {
       vscode.ViewColumn.One,
       {
         enableScripts: true,
-      }
+      },
     );
 
     panel.webview.html = content;
@@ -69,7 +66,6 @@ export function showWelcome(assetUri: vscode.Uri) {
       async (message) => {
         switch (message.command) {
           case "loaded":
-            AnalyticsUtils.track(TutorialEvents.WelcomeShow, { testgroup });
             return;
 
           case "initializeWorkspace": {
@@ -82,7 +78,7 @@ export function showWelcome(assetUri: vscode.Uri) {
         }
       },
       undefined,
-      undefined
+      undefined,
     );
     return;
   } catch (err) {

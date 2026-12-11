@@ -1,5 +1,3 @@
-/* eslint-disable no-console */
-
 /**
  * Compiles all code for Dendron Plugin
  */

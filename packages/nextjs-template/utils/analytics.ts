@@ -1,4 +1,4 @@
-import { initialize, set, pageview, event, exception } from "react-ga";
+import { initialize, set, pageview } from "react-ga";
 import ReactGA from "react-ga4";
 
 export enum GAType {
@@ -23,9 +23,3 @@ export const logPageView = (gaType: GAType) => {
     ReactGA.send("pageview");
   }
 };
-
-export const logEvent = (category = "", action = "") =>
-  event({ category, action });
-
-export const logException = (description = "", fatal = false) =>
-  exception({ description, fatal });
