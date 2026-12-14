@@ -13,7 +13,6 @@ import {
 import { createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
 import _ from "lodash";
 import { EngineSliceState, LoadingStatus } from "../../types";
-import { createLogger } from "../../utils";
 // @ts-ignore
 import internal from "@reduxjs/toolkit/node_modules/immer/dist/internal";
 
@@ -23,23 +22,18 @@ import internal from "@reduxjs/toolkit/node_modules/immer/dist/internal";
 export const initNotes = createAsyncThunk(
   "engine/init",
   async ({ url, ws }: { url: string; ws: string }, { dispatch }) => {
-    const logger = createLogger("initNotesThunk");
     const endpoint = url;
     const api = new DendronApiV2({
       endpoint,
       apiPath: "api",
-      logger,
     });
-    logger.info({ state: "pre:workspaceSync" });
     const resp = await api.workspaceSync({ ws });
     const schemaQueryResp = await api.schemaQuery({ qs: "*" });
-    logger.info({ state: "post:workspaceSync" });
     if (resp.error) {
       dispatch(setError(stringifyError(resp.error)));
       return resp;
     }
     const data = resp.data!;
-    logger.info({ state: "pre:setNotes" });
 
     const schemaDict: SchemaModuleDict = {};
 
@@ -49,9 +43,8 @@ export const initNotes = createAsyncThunk(
 
     dispatch(setFromInit({ ...data, schemas: schemaDict }));
     dispatch(setError(undefined));
-    logger.info({ state: "post:setNotes" });
     return resp;
-  }
+  },
 );
 
 /**
@@ -60,62 +53,46 @@ export const initNotes = createAsyncThunk(
 export const syncConfig = createAsyncThunk(
   "engine/syncConfig",
   async ({ url, ws }: { url: string; ws: string }, { dispatch }) => {
-    const logger = createLogger("syncConfigThunk");
     const endpoint = url;
     const api = new DendronApiV2({
       endpoint,
       apiPath: "api",
-      logger,
     });
-    logger.info({ state: "pre:initConfig" });
     const resp = await api.configGet({ ws });
-    logger.info({ state: "post:initConfig" });
     if (resp.error) {
       dispatch(setError(stringifyError(resp.error)));
       return resp;
     }
     const data = resp.data!;
-    logger.info({ state: "pre:setConfig" });
     dispatch(setConfig(data));
     dispatch(setError(undefined));
-    logger.info({ state: "post:setConfig" });
     return resp;
-  }
+  },
 );
 
 export const syncNote = createAsyncThunk(
   "engine/sync",
   async (
     { url, ws, note }: { url: string; ws: string; note: NoteProps },
-    { dispatch }
+    { dispatch },
   ) => {
-    const logger = createLogger("syncNoteThunk");
     const endpoint = url;
     const api = new DendronApiV2({
       endpoint,
       apiPath: "api",
-      logger,
     });
-    logger.info({ state: "pre:query" });
     const resp = await api.noteQuery({ qs: note.fname, ws, vault: note.vault });
-    logger.info({ state: "post:query" });
     if (resp.error) {
       dispatch(setError(stringifyError(resp.error)));
       return resp;
     }
     const data = resp.data!;
-    logger.debug({
-      state: "pre:setNotes",
-      // Logging notes, but avoiding it if there's too many notes to avoid any performance impact
-      notes: data.length < 10 ? data.map(NoteUtils.toLogObj) : null,
-    });
     if (data?.length) {
       dispatch(updateNote(data[0]));
       dispatch(setError(undefined));
     }
-    logger.info({ state: "post:setNotes" });
     return resp;
-  }
+  },
 );
 
 export const renderNote = createAsyncThunk(
@@ -127,14 +104,12 @@ export const renderNote = createAsyncThunk(
       id,
       note,
     }: { url: string; ws: string; id: string; note?: NoteProps },
-    { dispatch }
+    { dispatch },
   ) => {
     const endpoint = url;
-    const logger = createLogger("renderNoteThunk");
     const api = new DendronApiV2({
       endpoint,
       apiPath: "api",
-      logger,
     });
     const resp = await api.noteRender({ id, ws, note });
     if (resp.error) {
@@ -145,7 +120,7 @@ export const renderNote = createAsyncThunk(
     dispatch(setRenderNote({ id, body: data }));
     dispatch(setError(undefined));
     return resp;
-  }
+  },
 );
 
 export type InitNoteOpts = Parameters<typeof initNotes>[0];
@@ -172,7 +147,7 @@ export const engineSlice = createSlice({
   reducers: {
     setFromInit: (
       state,
-      action: PayloadAction<DEngineInitPayload & { schemas: SchemaModuleDict }>
+      action: PayloadAction<DEngineInitPayload & { schemas: SchemaModuleDict }>,
     ) => {
       const { notes, wsRoot, schemas, vaults, config } = action.payload;
       state.notes = notes;
@@ -206,7 +181,7 @@ export const engineSlice = createSlice({
     },
     setRenderNote: (
       state,
-      action: PayloadAction<{ id: string; body: string }>
+      action: PayloadAction<{ id: string; body: string }>,
     ) => {
       const { id, body } = action.payload;
       state.notesRendered[id] = body;
@@ -228,16 +203,14 @@ export const engineSlice = createSlice({
           createStubs: true,
         });
         changed.forEach((noteChangeEntry) =>
-          NoteDictsUtils.add(noteChangeEntry.note, noteDicts)
+          NoteDictsUtils.add(noteChangeEntry.note, noteDicts),
         );
       }
       NoteDictsUtils.add(note, noteDicts);
     },
   },
   extraReducers: (builder) => {
-    const logger = createLogger("engineSlice");
     builder.addCase(initNotes.pending, (state, { meta }) => {
-      logger.info({ state: "start:initNotes", requestId: meta.requestId });
       if (state.loading === "idle") {
         state.loading = LoadingStatus.PENDING;
         state.currentRequestId = meta.requestId;
@@ -245,10 +218,6 @@ export const engineSlice = createSlice({
     });
     builder.addCase(initNotes.fulfilled, (state, { meta }) => {
       const { requestId } = meta;
-      logger.info({
-        state: "fin:initNotes",
-        requestId: state.currentRequestId,
-      });
       if (state.loading === "pending" && state.currentRequestId === requestId) {
         state.loading = LoadingStatus.IDLE;
         state.currentRequestId = undefined;

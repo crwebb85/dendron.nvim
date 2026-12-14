@@ -32,7 +32,6 @@
     "watch": "npm run compile -- --watch"
   },
   "dependencies": {
-    "@aws-amplify/core": "^4.0.2",
     "@dendronhq/common-all": "^0.124.0",
     "@reduxjs/toolkit": "1.7.2",
     "lodash": "^4.17.20",
