@@ -12,7 +12,7 @@ lint:
 
 watch:
 	echo "Watching for changes..."
-	./bootstrap/scripts/watch.sh
+	npm run watch --workspaces --if-present --scope @dendronhq/common-all --scope @dendronhq/unified --scope @dendronhq/common-server --scope @dendronhq/dendron-viz --scope @dendronhq/engine-server --scope @dendronhq/plugin-core --scope @dendronhq/dendron-cli --scope @dendronhq/pods-core --scope @dendronhq/api-server --scope @dendronhq/common-test-utils --scope @dendronhq/engine-test-utils --scope @dendronhq/bootstrap
 
 cleanBuild:
 	echo "Clean building..."
