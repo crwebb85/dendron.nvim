@@ -25,7 +25,6 @@ import {
   NoteRefDecorator,
   NoteRefUtils,
 } from "@dendronhq/unified";
-import * as Sentry from "@sentry/node";
 import _ from "lodash";
 import {
   DecorationOptions,
@@ -57,7 +56,7 @@ const VISIBLE_RANGE_MARGIN = 20;
 
 /** Color used to highlight the decorator text portions ([x], priority:high etc.) of task notes. */
 const TASK_NOTE_DECORATION_COLOR = new ThemeColor(
-  "editorLink.activeForeground"
+  "editorLink.activeForeground",
 );
 
 /** Color used for the border of the colored square of hashtags. */
@@ -148,7 +147,7 @@ function renderNoteRef({
 }
 
 export function delayedUpdateDecorations(
-  updateDelay: number = DECORATION_UPDATE_DELAY
+  updateDelay: number = DECORATION_UPDATE_DELAY,
 ) {
   const beforeTimerPath =
     VSCodeUtils.getActiveTextEditor()?.document.uri.fsPath;
@@ -246,7 +245,7 @@ async function addInlineNoteRefs(opts: {
             note: ent.data.noteMeta,
             engine,
           }),
-          (err) => err
+          (err) => err,
         );
         if (renderResult.isErr()) {
           return;
@@ -256,13 +255,13 @@ async function addInlineNoteRefs(opts: {
         const thread = noteRefCommentController.createCommentThread(
           opts.document.uri,
           ent.decoration.range,
-          [new NoteRefComment(renderResp)]
+          [new NoteRefComment(renderResp)],
         );
         thread.canReply = false;
         thread.label = ent.data.noteMeta.title;
         newNoteRefThreadMap.set(key, thread);
       }
-    })
+    }),
   );
   Logger.debug({
     ctx,
@@ -296,8 +295,8 @@ export async function updateDecorations(editor: TextEditor): Promise<{
             range,
             padding: VISIBLE_RANGE_MARGIN,
             zeroCharacter: true,
-          })
-        )
+          }),
+        ),
       );
 
       return inputRanges.map((range) => {
@@ -319,7 +318,7 @@ export async function updateDecorations(editor: TextEditor): Promise<{
       // come in.
       return (
         debouncedUpdateDecorations.states.get(
-          updateDecorationsKeyFunction(editor)
+          updateDecorationsKeyFunction(editor),
         ) === "trailing"
       );
     };
@@ -328,7 +327,7 @@ export async function updateDecorations(editor: TextEditor): Promise<{
     let note: NoteProps | undefined;
     try {
       note = await ExtensionProvider.getWSUtils().getNoteFromDocument(
-        editor.document
+        editor.document,
       );
       if (_.isUndefined(note)) return {};
     } catch (error) {
@@ -374,7 +373,7 @@ export async function updateDecorations(editor: TextEditor): Promise<{
     // NOTE: we group decorations so we can use `editor.setDecorations(type, decorations)` to apply values in bulk
     const activeDecorations = mapValues(
       groupBy(vscodeDecorations, (decoration) => decoration.type),
-      (decorations) => decorations.map((item) => item.decoration)
+      (decorations) => decorations.map((item) => item.decoration),
     );
     for (const [type, payload] of activeDecorations.entries()) {
       editor.setDecorations(type, payload);
@@ -412,7 +411,7 @@ export async function updateDecorations(editor: TextEditor): Promise<{
         const diagnosticObject = new Diagnostic(
           VSCodeUtils.toRangeObject(diagnostic.range),
           diagnostic.message,
-          diagnostic.severity
+          diagnostic.severity,
         );
         diagnosticObject.code = diagnostic.code;
         return diagnosticObject;
@@ -424,7 +423,6 @@ export async function updateDecorations(editor: TextEditor): Promise<{
       allWarnings,
     };
   } catch (err) {
-    Sentry.captureException(err);
     throw err;
   }
 }
@@ -449,7 +447,7 @@ function mapDecoration(decoration: Decoration): DendronDecoration | undefined {
 }
 
 function mapBasicDecoration(
-  decoration: Decoration
+  decoration: Decoration,
 ): DendronDecoration | undefined {
   const type = EDITOR_DECORATION_TYPES[decoration.type];
   if (!type) return undefined;
@@ -465,7 +463,7 @@ function mapBasicDecoration(
 
 function mapTimestamp(decoration: DecorationTimestamp): DendronDecoration {
   const tsConfig = ExtensionProvider.getWorkspaceConfig().get(
-    CodeConfigKeys.DEFAULT_TIMESTAMP_DECORATION_FORMAT
+    CodeConfigKeys.DEFAULT_TIMESTAMP_DECORATION_FORMAT,
   ) as DateTimeFormat;
   const formatOption = DateTime[tsConfig];
   const timestamp = DateTime.fromMillis(decoration.timestamp);
@@ -483,13 +481,13 @@ function mapTimestamp(decoration: DecorationTimestamp): DendronDecoration {
 }
 
 function mapNoteRefLink(
-  decoration: NoteRefDecorator
+  decoration: NoteRefDecorator,
 ): DendronNoteRefDecoration | undefined {
   return mapBasicDecoration(decoration) as DendronNoteRefDecoration;
 }
 
 function mapWikilink(
-  decoration: DecorationWikilink | DecorationHashTag
+  decoration: DecorationWikilink | DecorationHashTag,
 ): DendronDecoration | undefined {
   if (isDecorationHashTag(decoration)) {
     const type = EDITOR_DECORATION_TYPES[decoration.type];
@@ -516,7 +514,7 @@ function mapWikilink(
 }
 
 function mapTaskNote(
-  decoration: DecorationTaskNote
+  decoration: DecorationTaskNote,
 ): DendronDecoration | undefined {
   return {
     type: EDITOR_DECORATION_TYPES.taskNote,

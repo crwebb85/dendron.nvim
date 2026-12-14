@@ -162,14 +162,11 @@ export class BuildUtils {
 
   static async compilePlugin({
     quiet,
-    skipSentry,
   }: {
     quiet?: boolean;
-    skipSentry?: boolean;
   }) {
     await $$(`npm run build:prod`, {
       cwd: this.getPluginRootPath(),
-      env: skipSentry ? { SKIP_SENTRY: "true" } : {},
       quiet,
     });
   }
@@ -179,17 +176,14 @@ export class BuildUtils {
    * @returns
    */
   static async packagePluginDependencies({
-    skipSentry,
     quiet,
     extensionTarget,
   }: {
-    skipSentry?: boolean;
     quiet?: boolean;
     extensionTarget?: string;
   }) {
     const execOpts = {
       cwd: this.getPluginRootPath(),
-      env: skipSentry ? { SKIP_SENTRY: "true" } : {},
       quiet,
     };
 

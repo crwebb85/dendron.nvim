@@ -126,7 +126,6 @@ export class Logger {
 
   /** Log an error.
    *
-   * If an `error` is attached to log payload, the error is also sent to Sentry.
    * This should be used for internal Dendron errors that we can fix, or for
    * problems we assume should never happen.
    *
@@ -136,7 +135,7 @@ export class Logger {
    * If the error is unexpected, but also not something we could fix (i.e. the
    * user misconfigured something), you'll probably want to use
    * {@link Logger.warn} instead. That way we can debug the issue in a bug
-   * report by looking at the logs, but it doesn't clog up Sentry.
+   * report by looking at the logs
    */
   static error(payload: LogPayload) {
     Logger.log(payload, "error");
@@ -150,7 +149,7 @@ export class Logger {
     Logger.log(payload, "debug");
   }
 
-  /** Use this to log an error without submitting it to Sentry.
+  /** Use this to log an error 
    *
    * This should be used for errors related to users setup etc., where
    * we wouldn't be able to do anything on our part to fix the problem.

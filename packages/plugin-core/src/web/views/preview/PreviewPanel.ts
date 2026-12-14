@@ -53,7 +53,7 @@ export class PreviewPanel implements PreviewProxy, vscode.Disposable {
     private wsUtils: WSUtilsWeb,
     private webViewUtils: WebViewUtils,
     @inject("IPreviewPanelConfig") private config: IPreviewPanelConfig,
-    @inject("INoteRenderer") private noteRenderer: INoteRenderer
+    @inject("INoteRenderer") private noteRenderer: INoteRenderer,
   ) {
     this._linkHandler = linkHandler;
     this._textDocumentService = textDocumentService;
@@ -76,7 +76,7 @@ export class PreviewPanel implements PreviewProxy, vscode.Disposable {
       const preserveFocus = true;
 
       const { bundleName: name, label } = getWebEditorViewEntry(
-        DendronEditorViewKey.NOTE_PREVIEW
+        DendronEditorViewKey.NOTE_PREVIEW,
       );
 
       this._panel = vscode.window.createWebviewPanel(
@@ -94,7 +94,7 @@ export class PreviewPanel implements PreviewProxy, vscode.Disposable {
           localResourceRoots: this.webViewUtils
             .getLocalResourceRoots()
             .concat(this.wsRoot),
-        }
+        },
       );
 
       const webViewAssets = this.webViewUtils.getJsAndCss();
@@ -251,7 +251,6 @@ export class PreviewPanel implements PreviewProxy, vscode.Disposable {
     // shown in the preview
     this._onDidChangeActiveTextEditor =
       vscode.window.onDidChangeActiveTextEditor(
-        // sentryReportingCallback(
         async (editor: vscode.TextEditor | undefined) => {
           if (
             !editor ||
@@ -275,22 +274,21 @@ export class PreviewPanel implements PreviewProxy, vscode.Disposable {
           // }
 
           const maybeNote = await this.wsUtils.getNoteFromDocument(
-            editor.document
+            editor.document,
           );
 
           if (!maybeNote || maybeNote.length !== 1) {
             return;
           }
           this.sendRefreshMessage(this._panel!, maybeNote[0], true);
-        }
-        // )
+        },
       );
 
     // If the text document contents have changed, update the preview with the new
     // contents. This call is debounced every 200 ms
     this._onTextChanged = vscode.workspace.onDidChangeTextDocument(
       _.debounce(this.updatePreviewPanel, 200),
-      this
+      this,
     );
   }
 
@@ -344,7 +342,7 @@ export class PreviewPanel implements PreviewProxy, vscode.Disposable {
   private async sendRefreshMessage(
     panel: vscode.WebviewPanel,
     note: NoteProps,
-    isFullRefresh: boolean
+    isFullRefresh: boolean,
   ) {
     if (this.isVisible()) {
       // Engine state has not changed so do not sync. This is for displaying updated text only
@@ -354,7 +352,7 @@ export class PreviewPanel implements PreviewProxy, vscode.Disposable {
       if (textDocument && isFullRefresh) {
         note = await this._textDocumentService.applyTextDocumentToNoteProps(
           note,
-          textDocument
+          textDocument,
         );
       }
       // TODO: Add back once mdutils works in web ext.
@@ -368,7 +366,7 @@ export class PreviewPanel implements PreviewProxy, vscode.Disposable {
 
       if (resp.error) {
         vscode.window.showErrorMessage(
-          `Problem Rendering Note: ${resp.error?.message}`
+          `Problem Rendering Note: ${resp.error?.message}`,
         );
         // TODO: log error
         html = `Problem Rendering Note: ${resp.error?.message}`;
@@ -401,7 +399,7 @@ export class PreviewPanel implements PreviewProxy, vscode.Disposable {
 
   private sendLockMessage(
     panel: vscode.WebviewPanel | undefined,
-    isLocked: boolean
+    isLocked: boolean,
   ) {
     try {
       return panel?.webview.postMessage({
@@ -424,7 +422,7 @@ export class PreviewPanel implements PreviewProxy, vscode.Disposable {
    * If panel is visible, update preview panel with text document changes
    */
   private async updatePreviewPanel(
-    textDocument: vscode.TextDocumentChangeEvent
+    textDocument: vscode.TextDocumentChangeEvent,
   ) {
     if (textDocument.document.isDirty === false) {
       return;
@@ -432,7 +430,7 @@ export class PreviewPanel implements PreviewProxy, vscode.Disposable {
     if (this.isVisible() && !(await this.isLockedAndDirty())) {
       const note =
         await this._textDocumentService.processTextDocumentChangeEvent(
-          textDocument
+          textDocument,
         );
       if (note) {
         return this.sendRefreshMessage(this._panel!, note, false);

@@ -506,7 +506,7 @@ export class ExtensionUtils {
         ageOfCodeInstallInWeeks,
       };
     } catch (error: any) {
-      // something went wrong. don't track. Send to sentry silently.
+      // something went wrong. don't track.
       return {};
     }
   }

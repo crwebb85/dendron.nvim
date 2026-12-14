@@ -1466,7 +1466,7 @@
     ]
   },
   "scripts": {
-    "webpack": "cross-env SKIP_SENTRY=1 DETECT_CIRCULAR_DEPS=1 webpack --config webpack.dev.js",
+    "webpack": "cross-env DETECT_CIRCULAR_DEPS=1 webpack --config webpack.dev.js",
     "webpack:dev:watch": "npm run webpack -- --watch",
     "webpack:prod": "webpack --config webpack.prod.js",
     "watch": "npm run compile -- --watch",
@@ -1496,7 +1496,6 @@
   "devDependencies": {
     "@dendronhq/common-test-utils": "^0.124.0",
     "@dendronhq/engine-test-utils": "^0.124.0",
-    "@sentry/webpack-plugin": "^1.17.1",
     "@types/fs-extra": "^9.0.1",
     "@types/glob": "^7.1.1",
     "@types/is-url": "^1.2.30",
