@@ -68,10 +68,8 @@
     "webpack-bundle-analyzer": "^4.4.2",
     "webpack-cli": "^4.8.0",
     "webpack-dev-server": "^6.2.0",
-    "webpack-manifest-plugin": "6.0.1",
     "webpack-merge": "^5.8.0",
-    "webpack-sources": "3.2.3",
-    "workbox-webpack-plugin": "7.4.1"
+    "webpack-sources": "3.2.3"
   },
   "scripts": {
     "setup": "npm run bootstrap:bootstrap && npm run bootstrap:build && npm run setup:cli",
