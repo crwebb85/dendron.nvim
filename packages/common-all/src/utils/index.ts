@@ -667,10 +667,6 @@ export class ConfigUtils {
     return ConfigUtils.getPublishing(config).enablePrettyLinks;
   }
 
-  static getGATracking(config: DendronConfig): string | undefined {
-    return ConfigUtils.getPublishing(config).ga?.tracking;
-  }
-
   static getSiteLastModified(config: DendronConfig): boolean | undefined {
     return ConfigUtils.getPublishing(config).enableSiteLastModified;
   }

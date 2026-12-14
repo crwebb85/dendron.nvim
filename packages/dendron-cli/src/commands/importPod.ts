@@ -15,7 +15,7 @@ type CommandOpts = CommandCLIOpts &
     podClass: any;
     config: any;
     onPrompt?: (
-      arg0?: PROMPT
+      arg0?: PROMPT,
     ) => Promise<string | { title: string } | undefined>;
   } & SetupEngineResp;
 
@@ -39,7 +39,6 @@ export class ImportPodCLICommand extends CLICommand<
   }
 
   async enrichArgs(args: CommandCLIOpts) {
-    this.addArgsToPayload({ podId: args.podId });
     return enrichPodArgs({ pods: getAllImportPods(), podType: "import" })(args);
   }
 
@@ -68,8 +67,7 @@ export class ImportPodCLICommand extends CLICommand<
                     ? true
                     : `Enter either Yes or No`,
               })
-            : 
-              console.log("Note is already in sync with the google doc");
+            : console.log("Note is already in sync with the google doc");
 
         return resp;
       },

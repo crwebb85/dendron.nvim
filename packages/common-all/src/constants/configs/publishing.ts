@@ -2,10 +2,7 @@ import {
   DendronConfigEntry,
   DendronConfigEntryCollection,
 } from "../../types/configs/base";
-import {
-  DendronPublishingConfig,
-  GoogleAnalyticsConfig,
-} from "../../types/configs/publishing/publishing";
+import { DendronPublishingConfig } from "../../types/configs/publishing/publishing";
 import { SEOConfig, SEOImage } from "../../types/configs/publishing/seo";
 import {
   GithubConfig,
@@ -125,13 +122,6 @@ const GISCUS: DendronConfigEntryCollection<GiscusConfig> = {
   },
 };
 
-const GA: DendronConfigEntryCollection<GoogleAnalyticsConfig> = {
-  tracking: {
-    label: "Tracking",
-    desc: "Google Analytics tracking number",
-  },
-};
-
 const IMAGE: DendronConfigEntryCollection<SEOImage> = {
   url: {
     label: "URL",
@@ -193,7 +183,6 @@ export const PUBLISHING: DendronConfigEntryCollection<DendronPublishingConfig> =
       label: "Custom Header Path",
       desc: "Path to the custom header file to include in each published notes.",
     },
-    ga: GA,
     siteFaviconPath: {
       label: "Site Favicon Path",
       desc: "Path to favicon relative to the workspace.",

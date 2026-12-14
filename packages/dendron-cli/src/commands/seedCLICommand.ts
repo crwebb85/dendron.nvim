@@ -64,7 +64,6 @@ export class SeedCLICommand extends CLICommand<CommandOpts, CommandOutput> {
   }
 
   async enrichArgs(args: CommandCLIOpts) {
-    this.addArgsToPayload({ cmd: args.cmd, id: args.id, mode: args.mode });
     const engineOpts: SetupEngineCLIOpts = { ...args, init: false };
     if (
       args.cmd === SeedCommands.INIT &&
@@ -106,7 +105,7 @@ export class SeedCLICommand extends CLICommand<CommandOpts, CommandOutput> {
             {},
             {
               name: path.basename(process.cwd()),
-            }
+            },
           );
           const seed = SeedUtils.genDefaultConfig({
             id: opts.id,

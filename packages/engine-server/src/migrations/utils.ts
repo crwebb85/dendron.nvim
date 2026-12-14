@@ -1,6 +1,5 @@
 import { HierarchyConfig } from "@dendronhq/common-all";
 import _ from "lodash";
-import { MigrationChangeSetStatus } from "./types";
 
 type mappedConfigPath = {
   /**
@@ -181,7 +180,6 @@ export const PATH_MAP = new Map<string, mappedConfigPath>([
   ["publishing.copyAssets", { target: "site.copyAssets" }],
   ["publishing.canonicalBaseUrl", { target: "site.canonicalBaseUrl" }],
   ["publishing.customHeaderPath", { target: "site.customHeaderPath" }],
-  ["publishing.ga.tracking", { target: "site.ga_tracking" }],
   ["publishing.logoPath", { target: "site.logo" }],
   ["publishing.siteFaviconPath", { target: "site.siteFaviconPath" }],
   ["publishing.siteIndex", { target: "site.siteIndex" }],
@@ -269,17 +267,5 @@ export class MigrationUtils {
       }
     });
     return out;
-  }
-
-  static getMigrationAnalyticProps({
-    data: { changeName, status, version },
-  }: MigrationChangeSetStatus) {
-    return {
-      data: {
-        changeName,
-        status,
-        version,
-      },
-    };
   }
 }

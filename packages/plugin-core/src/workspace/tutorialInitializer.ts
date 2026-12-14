@@ -4,7 +4,6 @@ import {
   ErrorUtils,
   getStage,
   MAIN_TUTORIAL_TYPE_NAME,
-  TutorialNoteViewedPayload,
   VaultUtils,
 } from "@dendronhq/common-all";
 import { file2Note, vault2Path } from "@dendronhq/common-server";
@@ -77,30 +76,6 @@ export class TutorialInitializer
     );
   }
 
-  private getAnalyticsPayloadFromDocument(opts: {
-    document: vscode.TextDocument;
-    ws: DWorkspaceV2;
-  }): TutorialNoteViewedPayload {
-    const { document, ws } = opts;
-    const tutorialType = TutorialInitializer.getTutorialType();
-    const fsPath = document.uri.fsPath;
-    const { vaults, wsRoot } = ws;
-    const vault = VaultUtils.getVaultByFilePath({ vaults, wsRoot, fsPath });
-    const resp = file2Note(fsPath, vault);
-    if (ErrorUtils.isErrorResp(resp)) {
-      throw resp.error;
-    }
-    const note = resp.data;
-    const { fname, custom } = note;
-    const { currentStep, totalSteps } = custom;
-    return {
-      tutorialType,
-      fname,
-      currentStep,
-      totalSteps,
-    };
-  }
-
   async onWorkspaceOpen(opts: { ws: DWorkspaceV2 }): Promise<void> {
     const ctx = "TutorialInitializer.onWorkspaceOpen";
 
@@ -112,14 +87,25 @@ export class TutorialInitializer
 
       if (document !== undefined) {
         try {
-          const payload = this.getAnalyticsPayloadFromDocument({
-            document,
-            ws: opts.ws,
+          const { ws } = opts;
+          const fsPath = document.uri.fsPath;
+          const { vaults, wsRoot } = ws;
+          const vault = VaultUtils.getVaultByFilePath({
+            vaults,
+            wsRoot,
+            fsPath,
           });
-          const { fname } = payload;
+          const resp = file2Note(fsPath, vault);
+          if (ErrorUtils.isErrorResp(resp)) {
+            throw resp.error;
+          }
+          const note = resp.data;
+          const { fname, custom } = note;
+          const { currentStep, totalSteps } = custom;
+
           if (fname.includes("tutorial")) {
             // Show import notes tip when they're on the final page of the tutorial.
-            if (payload.currentStep === payload.totalSteps) {
+            if (currentStep === totalSteps) {
               this.tryShowImportNotesFeatureToaster();
             }
           }

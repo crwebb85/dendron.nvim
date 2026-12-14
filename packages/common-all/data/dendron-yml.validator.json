@@ -124,10 +124,6 @@
           "type": "string",
           "description": "If set, path to a custom header to include in published sites"
         },
-        "ga_tracking": {
-          "type": "string",
-          "description": "If set, use google analytics to track users"
-        },
         "siteFaviconPath": {
           "type": "string",
           "description": "Path to favicon. Relative to workspace. Default: \"favicon.ico\""
@@ -1004,9 +1000,6 @@
         "customHeaderPath": {
           "type": "string"
         },
-        "ga": {
-          "$ref": "#/definitions/GoogleAnalyticsConfig"
-        },
         "logoPath": {
           "type": "string"
         },
@@ -1111,15 +1104,6 @@
       ],
       "additionalProperties": false,
       "description": "Namespace for all publishing related configurations"
-    },
-    "GoogleAnalyticsConfig": {
-      "type": "object",
-      "properties": {
-        "tracking": {
-          "type": "string"
-        }
-      },
-      "additionalProperties": false
     },
     "HierarchyConfig": {
       "type": "object",

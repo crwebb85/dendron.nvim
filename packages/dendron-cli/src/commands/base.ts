@@ -46,7 +46,6 @@ export abstract class CLICommand<
   // TODO: hackish
   protected wsRootOptional?: boolean;
   protected skipValidation?: boolean;
-  protected _analyticsPayload: any = {};
 
   constructor(opts: { name: string; desc: string } & BaseCommandOpts) {
     super(opts.name, opts);
@@ -75,9 +74,6 @@ export abstract class CLICommand<
   buildCmd(yargs: yargs.Argv): yargs.Argv {
     return yargs.command(this.name, this.desc, this.buildArgs, this.eval);
   }
-
-  //TODO is this still used
-  addAnalyticsPayload?(opts?: TOpts, out?: TOut): any;
 
   async validateConfig(opts: { wsRoot: string }) {
     const { wsRoot } = opts;
@@ -139,18 +135,6 @@ export abstract class CLICommand<
         );
       }
     }
-  }
-
-  addArgsToPayload(data: any) {
-    this.addToPayload({
-      key: "args",
-      value: data,
-    });
-  }
-
-  addToPayload(opts: { key: string; value: any }) {
-    const { key, value } = opts;
-    _.set(this._analyticsPayload, key, value);
   }
 
   /**

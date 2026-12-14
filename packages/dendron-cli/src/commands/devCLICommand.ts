@@ -8,10 +8,7 @@ import {
   stringifyError,
   TimeUtils,
 } from "@dendronhq/common-all";
-import {
-  DConfig,
-  readYAML,
-} from "@dendronhq/common-server";
+import { DConfig, readYAML } from "@dendronhq/common-server";
 import {
   MigrationChangeSetStatus,
   MigrationService,
@@ -162,7 +159,6 @@ export class DevCLICommand extends CLICommand<CommandOpts, CommandOutput> {
   }
 
   async enrichArgs(args: CommandCLIOpts) {
-    this.addArgsToPayload({ cmd: args.cmd });
     return { data: { ...args } };
   }
 
@@ -191,7 +187,7 @@ export class DevCLICommand extends CLICommand<CommandOpts, CommandOutput> {
 
     const ratioTotal = _.values(payload.ratios).reduce(
       (acc, cur) => acc + cur,
-      0
+      0,
     );
     const vaultTotal = payload.numVaults;
     const { engine, server } = await setupEngine({ wsRoot });
@@ -202,17 +198,17 @@ export class DevCLICommand extends CLICommand<CommandOpts, CommandOutput> {
         const numNotes = Math.round(
           (payload.ratios[key as keyof JsonDataForCreateTestVault["ratios"]] /
             ratioTotal) *
-            payload.numNotes
+            payload.numNotes,
         );
         this.print(`creating ${numNotes} ${key} notes...`);
         const vault = svc.vaults[_.random(0, vaultTotal - 1)];
         const notes: NoteProps[] = await Promise.all(
           _.times(numNotes, async (i) => {
             return NoteUtils.create({ fname: `${key}.${i}`, vault });
-          })
+          }),
         );
         await engine.bulkWriteNotes({ notes });
-      })
+      }),
     );
     return { server };
   }
@@ -225,14 +221,14 @@ export class DevCLICommand extends CLICommand<CommandOpts, CommandOutput> {
       "packages",
       "common-all",
       "data",
-      "dendron-yml.validator.json"
+      "dendron-yml.validator.json",
     );
     const pluginOutputPath = path.join(
       repoRoot,
       "packages",
       "plugin-core",
       "dist",
-      "dendron-yml.validator.json"
+      "dendron-yml.validator.json",
     );
     const configType = "ConfigForSchemaGenerator";
     // NOTE: this is removed by webpack when building plugin which is why we're loading this dynamically
@@ -285,7 +281,7 @@ export class DevCLICommand extends CLICommand<CommandOpts, CommandOutput> {
           }
           const { wsRoot, jsonData } = opts;
           const payload = fs.readJSONSync(
-            jsonData
+            jsonData,
           ) as JsonDataForCreateTestVault;
           this.print(`reading json data from ${jsonData}`);
           const { server } = await this.createTestVault({ wsRoot, payload });
@@ -436,13 +432,13 @@ export class DevCLICommand extends CLICommand<CommandOpts, CommandOutput> {
 
     if (!shouldPublishLocal) {
       this.print(
-        "sleeping 2 mins for remote npm registry to have packages ready"
+        "sleeping 2 mins for remote npm registry to have packages ready",
       );
       await TimeUtils.sleep(2 * 60 * 1000);
     } else {
       const localSleepSeconds = 15;
       this.print(
-        `sleeping ${localSleepSeconds}s for local npm registry to have packages ready`
+        `sleeping ${localSleepSeconds}s for local npm registry to have packages ready`,
       );
       await TimeUtils.sleep(localSleepSeconds * 1000);
     }
@@ -491,14 +487,14 @@ export class DevCLICommand extends CLICommand<CommandOpts, CommandOutput> {
       "docs",
       "seeds",
       "dendron.dendron-site",
-      "vault"
+      "vault",
     );
 
     const tutorialDirPath = path.join(
       BuildUtils.getPluginRootPath(),
       "assets",
       "dendron-ws",
-      "tutorial"
+      "tutorial",
     );
 
     const commonDirPath = path.join(tutorialDirPath, "common");
@@ -521,7 +517,7 @@ export class DevCLICommand extends CLICommand<CommandOpts, CommandOutput> {
       });
     // determine treatment name
     const treatmentNames = _.uniq(
-      tutorialNotePaths.map((basename) => basename.split(".")[1])
+      tutorialNotePaths.map((basename) => basename.split(".")[1]),
     );
 
     treatmentNames.forEach((treatmentName) => {
@@ -537,7 +533,7 @@ export class DevCLICommand extends CLICommand<CommandOpts, CommandOutput> {
           const src = path.join(dendronSiteVaultPath, basename);
           const dest = path.join(
             treatmentNameDirPath,
-            basename.replace(`tutorial.${treatmentName}`, "tutorial")
+            basename.replace(`tutorial.${treatmentName}`, "tutorial"),
           );
           fs.copyFileSync(src, dest);
         });
@@ -578,7 +574,7 @@ export class DevCLICommand extends CLICommand<CommandOpts, CommandOutput> {
     }
     if (opts.migrationVersion) {
       return MIGRATION_ENTRIES.map((m) => m.version).includes(
-        opts.migrationVersion
+        opts.migrationVersion,
       );
     }
     return true;
@@ -617,7 +613,7 @@ export class DevCLICommand extends CLICommand<CommandOpts, CommandOutput> {
   async runMigration(opts: CommandOpts) {
     // grab the migration we want to run
     const migrationsToRun = MIGRATION_ENTRIES.filter(
-      (m) => m.version === opts.migrationVersion
+      (m) => m.version === opts.migrationVersion,
     );
 
     // run it
@@ -645,7 +641,6 @@ export class DevCLICommand extends CLICommand<CommandOpts, CommandOutput> {
     // report
     if (changes.length > 0) {
       changes.forEach((change: MigrationChangeSetStatus) => {
-
         if (change.error) {
           this.print("Migration failed.");
           this.print(change.error.message);

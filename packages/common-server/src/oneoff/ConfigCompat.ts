@@ -38,18 +38,6 @@ class MigrationUtils {
     });
     return out;
   }
-
-  static getMigrationAnalyticProps({
-    data: { changeName, status, version },
-  }: MigrationChangeSetStatus) {
-    return {
-      data: {
-        changeName,
-        status,
-        version,
-      },
-    };
-  }
 }
 
 const toBoolean = (value: string): boolean =>
@@ -228,7 +216,6 @@ export const PATH_MAP = new Map<string, mappedConfigPath>([
   ["publishing.copyAssets", { target: "site.copyAssets" }],
   ["publishing.canonicalBaseUrl", { target: "site.canonicalBaseUrl" }],
   ["publishing.customHeaderPath", { target: "site.customHeaderPath" }],
-  ["publishing.ga.tracking", { target: "site.ga_tracking" }],
   ["publishing.logoPath", { target: "site.logo" }],
   ["publishing.siteFaviconPath", { target: "site.siteFaviconPath" }],
   ["publishing.siteIndex", { target: "site.siteIndex" }],
@@ -472,16 +459,16 @@ type DendronConfigV4 = {
 };
 
 enum LegacyNoteAddBehavior {
-  "childOfDomain" = "childOfDomain",
-  "childOfDomainNamespace" = "childOfDomainNamespace",
-  "childOfCurrent" = "childOfCurrent",
-  "asOwnDomain" = "asOwnDomain",
+  childOfDomain = "childOfDomain",
+  childOfDomainNamespace = "childOfDomainNamespace",
+  childOfCurrent = "childOfCurrent",
+  asOwnDomain = "asOwnDomain",
 }
 
 enum LegacyLookupSelectionType {
-  "selection2link" = "selection2link",
-  "selectionExtract" = "selectionExtract",
-  "none" = "none",
+  selection2link = "selection2link",
+  selectionExtract = "selectionExtract",
+  none = "none",
 }
 
 type LegacyNoteLookupConfig = {
@@ -494,11 +481,11 @@ type LegacyLookupConfig = {
 };
 
 enum LegacyInsertNoteLinkAliasMode {
-  "snippet" = "snippet",
-  "selection" = "selection",
-  "title" = "title",
-  "prompt" = "prompt",
-  "none" = "none",
+  snippet = "snippet",
+  selection = "selection",
+  title = "title",
+  prompt = "prompt",
+  none = "none",
 }
 
 type LegacyInsertNoteLinkConfig = {
@@ -564,11 +551,6 @@ type DendronSiteConfig = {
    * If set, path to a custom header to include in published sites
    */
   customHeaderPath?: string;
-
-  /**
-   * If set, use google analytics to track users
-   */
-  ga_tracking?: string;
 
   /**
    * Path to favicon. Relative to workspace.

@@ -260,19 +260,6 @@ export class PodUtils {
     return hasReqOpts;
   }
 
-  static getAnalyticsPayload(opts?: { config: any; podChoice: PodItemV4 }) {
-    if (!opts || !opts.config) {
-      return {
-        configured: false,
-      };
-    }
-
-    return {
-      configured: true,
-      podId: opts.podChoice.id,
-    };
-  }
-
   static readPodConfigFromDisk<T>(podConfigPath: string): RespV3<T> {
     if (!fs.existsSync(podConfigPath)) {
       return {

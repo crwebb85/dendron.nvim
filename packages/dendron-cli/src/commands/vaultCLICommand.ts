@@ -65,7 +65,6 @@ export class VaultCLICommand extends CLICommand<CommandOpts> {
   }
 
   async enrichArgs(args: CommandCLIOpts) {
-    this.addArgsToPayload({ cmd: args.cmd });
     const engineArgs = await setupEngine(args);
     return { data: { ...args, ...engineArgs } };
   }
@@ -107,7 +106,7 @@ export class VaultCLICommand extends CLICommand<CommandOpts> {
         case VaultCommands.CONVERT: {
           // Find the full vault object because convert commands will need it to correctly edit `dendron.yml`
           const vault = opts.engine.vaults.find(
-            (vault) => vault.fsPath === vaultPath
+            (vault) => vault.fsPath === vaultPath,
           );
           if (!vault)
             throw new DendronError({

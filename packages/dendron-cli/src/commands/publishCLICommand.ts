@@ -145,7 +145,6 @@ export class PublishCLICommand extends CLICommand<CommandOpts, CommandOutput> {
   }
 
   async enrichArgs(args: CommandCLIOpts) {
-    this.addArgsToPayload({ cmd: args.cmd });
     let error: DendronError | undefined;
     const coverrides: BuildOverrides = {};
     if (!_.isUndefined(args.overrides)) {
@@ -272,7 +271,7 @@ export class PublishCLICommand extends CLICommand<CommandOpts, CommandOutput> {
         _.set(
           opts.config.overrides as Partial<DendronPublishingConfig>,
           "siteUrl",
-          "localhost:3000"
+          "localhost:3000",
         );
       }
     }

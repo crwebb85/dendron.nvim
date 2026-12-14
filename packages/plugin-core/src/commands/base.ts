@@ -15,10 +15,6 @@ export type CodeCommandInstance = {
   run: (opts?: any) => Promise<void>;
 };
 
-export type AnalyticProps = {
-  props?: any;
-};
-
 /** Anything other than `undefined` is an error and will stop the command. "cancel" will stop the command without displaying an error. */
 export type SanityCheckResults = undefined | string | "cancel";
 
@@ -52,7 +48,6 @@ export abstract class BaseCommand<
   static requireActiveWorkspace = false;
 
   abstract key: string;
-  skipAnalytics?: boolean;
 
   async gatherInputs(_opts?: TRunOpts): Promise<TGatherOutput | undefined> {
     return {} as any;

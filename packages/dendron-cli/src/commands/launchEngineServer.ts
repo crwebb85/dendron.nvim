@@ -125,13 +125,6 @@ export class LaunchEngineServerCommand extends CLICommand<
       //     "delete"
       //   ).length;
 
-      //   CLIAnalyticsUtils.track(EngagementEvents.EngineStateChanged, {
-      //     created: createCount,
-      //     updated: updateCount,
-      //     deleted: deleteCount,
-      //   });
-      // });
-
       if (out.error) {
         this.printError(out.error);
       }

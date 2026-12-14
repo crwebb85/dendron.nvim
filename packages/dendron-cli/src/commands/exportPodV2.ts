@@ -64,7 +64,6 @@ export class ExportPodV2CLICommand extends CLICommand<
   }
 
   async enrichArgs(args: CommandCLIOpts) {
-    this.addArgsToPayload({ podType: args.configValues?.podType });
     return enrichPodArgs(args);
   }
 
@@ -200,13 +199,13 @@ export class ExportPodV2CLICommand extends CLICommand<
 
     if (ResponseUtil.hasError(exportReturnValue)) {
       const errorMsg = `Finished Airtable Export. ${createdCount} records created; ${updatedCount} records updated. Error encountered: ${ErrorFactory.safeStringify(
-        exportReturnValue.error
+        exportReturnValue.error,
       )}`;
 
       this.L.error(errorMsg);
     } else {
       this.print(
-        `Finished Airtable Export. ${createdCount} records created; ${updatedCount} records updated.`
+        `Finished Airtable Export. ${createdCount} records created; ${updatedCount} records updated.`,
       );
     }
   }
@@ -225,25 +224,25 @@ export class ExportPodV2CLICommand extends CLICommand<
       await GoogleDocsUtils.updateNotesWithCustomFrontmatter(
         createdDocs,
         engine,
-        config.parentFolderId
+        config.parentFolderId,
       );
     }
     if (updatedDocs && updatedCount > 0) {
       await GoogleDocsUtils.updateNotesWithCustomFrontmatter(
         updatedDocs,
         engine,
-        config.parentFolderId
+        config.parentFolderId,
       );
     }
     if (ResponseUtil.hasError(exportReturnValue)) {
       const errorMsg = `Finished GoogleDocs Export. ${createdCount} docs created; ${updatedCount} docs updated. Error encountered: ${ErrorFactory.safeStringify(
-        exportReturnValue.error?.message
+        exportReturnValue.error?.message,
       )}`;
 
       this.L.error(errorMsg);
     } else {
       this.print(
-        `Finished GoogleDocs Export. ${createdCount} docs created; ${updatedCount} docs updated.`
+        `Finished GoogleDocs Export. ${createdCount} docs created; ${updatedCount} docs updated.`,
       );
     }
   }
@@ -257,19 +256,19 @@ export class ExportPodV2CLICommand extends CLICommand<
     if (data?.created) {
       await NotionUtils.updateNotionIdForNewlyCreatedNotes(
         data.created,
-        engine
+        engine,
       );
     }
     const createdCount = data?.created?.length ?? 0;
     if (ResponseUtil.hasError(exportReturnValue)) {
       const errorMsg = `Finished Notion Export. ${createdCount} notes created in Notion; Error encountered: ${ErrorFactory.safeStringify(
-        exportReturnValue.error
+        exportReturnValue.error,
       )}`;
 
       this.L.error(errorMsg);
     } else {
       this.print(
-        `Finished Notion Export. ${createdCount} notes created in Notion`
+        `Finished Notion Export. ${createdCount} notes created in Notion`,
       );
     }
   }
@@ -286,7 +285,7 @@ export class ExportPodV2CLICommand extends CLICommand<
     const count = content?.length ?? 0;
     if (ResponseUtil.hasError(exportReturnValue)) {
       const errorMsg = `Finished Markdown Export. ${count} notes exported; Error encountered: ${ErrorFactory.safeStringify(
-        exportReturnValue.error
+        exportReturnValue.error,
       )}`;
       this.L.error(errorMsg);
     } else {
@@ -305,7 +304,7 @@ export class ExportPodV2CLICommand extends CLICommand<
     }
     if (ResponseUtil.hasError(exportReturnValue)) {
       const errorMsg = `Finished JSON Export. Error encountered: ${ErrorFactory.safeStringify(
-        exportReturnValue.error
+        exportReturnValue.error,
       )}`;
       this.L.error(errorMsg);
     } else {

@@ -49,13 +49,6 @@ export type TutorialPreviewLinkClickedPayload = {
   href: string;
 };
 
-export type TutorialNoteViewedPayload = {
-  tutorialType: string;
-  fname: string;
-  currentStep: number;
-  totalSteps: number;
-};
-
 export enum KeybindingConflictDetectedSource {
   activation = "activation",
   doctor = "doctor",

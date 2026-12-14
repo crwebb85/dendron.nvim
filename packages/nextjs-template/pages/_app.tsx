@@ -18,7 +18,6 @@ import Head from "next/head";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import { ThemeSwitcherProvider } from "react-css-theme-switcher";
-import { useDendronGATracking } from "../components/DendronGATracking";
 import DendronLayout from "../components/DendronLayout";
 import { DendronRef } from "../components/DendronRef";
 import DendronProvider from "../context/DendronProvider";
@@ -86,7 +85,6 @@ function DendronApp({
   const logger = createLogger("App");
   const dendronRouter = useDendronRouter();
   const dispatch = useCombinedDispatch();
-  useDendronGATracking();
   useIFrameHeightAdjuster();
 
   useEffect(() => {

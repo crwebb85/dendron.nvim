@@ -118,7 +118,7 @@ async function formatNotes({
   const resp = await Promise.all(
     _.map(notes, (note) => {
       return formatNote({ note, output, engine });
-    })
+    }),
   );
   if (output === NoteCLIOutput.JSON) {
     return JSON.stringify(resp, null, 4);
@@ -212,8 +212,6 @@ export class NoteCLICommand extends CLICommand<CommandOpts, CommandOutput> {
   }
 
   async enrichArgs(args: CommandCLIOpts) {
-    this.addArgsToPayload({ cmd: args.cmd, output: args.output });
-
     // TODO remove after migration to new engine
     if (args.cmd !== NoteCommands.LOOKUP_LEGACY) {
       args.newEngine = true;
@@ -227,7 +225,7 @@ export class NoteCLICommand extends CLICommand<CommandOpts, CommandOutput> {
       opts,
       {
         output: NoteCLIOutput.JSON,
-      }
+      },
     );
 
     try {
