@@ -1,4 +1,4 @@
-import Airtable, { Base, FieldSet, Record, Records } from "@dendronhq/airtable";
+import Airtable, { Base, FieldSet, Record, Records } from "airtable";
 import {
   DendronCompositeError,
   DendronError,
@@ -55,7 +55,7 @@ class AirtableUtilsV2 {
   static async chunkAndCall(
     allRecords: AirtableFieldsMap[],
     limiter: RateLimiter,
-    func: (record: any[]) => Promise<Records<FieldSet>>
+    func: (record: any[]) => Promise<Records<FieldSet>>,
   ) {
     const chunks = _.chunk(allRecords, 10);
     const errors: IDendronError[] = [];
@@ -75,7 +75,7 @@ class AirtableUtilsV2 {
               const value = airtableError.message.split('""')[1];
               const field = _.findKey(
                 record[0].fields,
-                _.partial(_.isEqual, value)
+                _.partial(_.isEqual, value),
               );
               message = field
                 ? `The choice ${value} for field ${field} does not exactly match with an existing option. Please check what values are allowed in Airtable`
@@ -92,11 +92,11 @@ class AirtableUtilsV2 {
           errors.push(_error);
           return;
         }
-      })
+      }),
     );
     return {
       data: _.flatten(out).filter(
-        (ent): ent is Record<FieldSet> => !_.isUndefined(ent)
+        (ent): ent is Record<FieldSet> => !_.isUndefined(ent),
       ),
       errors,
     };
@@ -107,9 +107,7 @@ class AirtableUtilsV2 {
  * Airtable Export Pod (V2 - for compatibility with Pod V2 workflow). This pod
  * will export data to a table row in Airtable.
  */
-export class AirtableExportPodV2
-  implements ExportPodV2<AirtableExportReturnType>
-{
+export class AirtableExportPodV2 implements ExportPodV2<AirtableExportReturnType> {
   private _config: RunnableAirtableV2PodConfig;
   private _airtableBase: Base;
   private _engine: DEngineClient;
@@ -143,12 +141,12 @@ export class AirtableExportPodV2
     const createRequest = await AirtableUtilsV2.chunkAndCall(
       create,
       limiter,
-      this._airtableBase(this._config.tableName).create
+      this._airtableBase(this._config.tableName).create,
     );
     const updateRequest = await AirtableUtilsV2.chunkAndCall(
       update,
       limiter,
-      this._airtableBase(this._config.tableName).update
+      this._airtableBase(this._config.tableName).update,
     );
 
     const errors = createRequest.errors.concat(updateRequest.errors);

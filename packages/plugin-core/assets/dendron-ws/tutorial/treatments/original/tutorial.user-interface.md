@@ -14,7 +14,6 @@ Let's do a brief overview on how to navigate the Dendron UI.
 _Quick note on running commands in VS Code:_
 
 > If you're unfamiliar with VS Code, the command palette is used to quickly run commands, including the commands for Dendron. To bring up the command palette, use `Cmd / Ctrl + Shift + P` and start typing the command. Throughout the tutorial, if you see instructions telling you to run a command, remember to bring up the command palette and then type the command name to run it.
-> ![Basic UI](https://org-dendron-public-assets.s3.amazonaws.com/images/tutorial-layout.png)
 
 #### 1. Editor Pane
 

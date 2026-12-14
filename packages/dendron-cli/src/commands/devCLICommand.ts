@@ -39,7 +39,6 @@ export enum DevCommands {
   CREATE_TEST_VAULT = "create_test_vault",
   BUMP_VERSION = "bump_version",
   PUBLISH = "publish",
-  SYNC_ASSETS = "sync_assets",
   SYNC_TUTORIAL = "sync_tutorial",
   PREP_PLUGIN = "prep_plugin",
   PACKAGE_PLUGIN = "package_plugin",
@@ -302,10 +301,6 @@ export class DevCLICommand extends CLICommand<CommandOpts, CommandOutput> {
           await this.bumpVersion(opts);
           return { error: null };
         }
-        case DevCommands.SYNC_ASSETS: {
-          await this.syncAssets(opts);
-          return { error: null };
-        }
         case DevCommands.SYNC_TUTORIAL: {
           this.syncTutorial();
           return { error: null };
@@ -424,9 +419,6 @@ export class DevCLICommand extends CLICommand<CommandOpts, CommandOutput> {
     this.print("publish version...");
     await NpmUtils.publishVersion(opts.publishEndpoint);
 
-    this.print("sync assets...");
-    await this.syncAssets(opts);
-
     this.print("prep repo...");
     await BuildUtils.prepPluginPkg(opts.extensionType);
 
@@ -463,22 +455,6 @@ export class DevCLICommand extends CLICommand<CommandOpts, CommandOutput> {
     }
 
     this.L.info("done");
-  }
-
-  /**
-   * Takes assets from different monorepo packages and copies them over to the plugin
-   * @param param0
-   * @returns
-   */
-  async syncAssets({ fast }: { fast?: boolean }) {
-    if (!fast) {
-      this.print("build plugin views for prod...");
-      BuildUtils.buildPluginViews();
-    }
-    this.print("sync static...");
-    const { staticPath } = await BuildUtils.syncStaticAssets();
-    await BuildUtils.syncStaticAssetsToNextjsTemplate();
-    return { staticPath };
   }
 
   syncTutorial() {

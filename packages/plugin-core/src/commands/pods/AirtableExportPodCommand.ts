@@ -1,4 +1,4 @@
-import Airtable from "@dendronhq/airtable";
+import Airtable from "airtable";
 import { ErrorFactory, ResponseUtil } from "@dendronhq/common-all";
 import {
   AirtableConnection,
@@ -42,7 +42,7 @@ export class AirtableExportPodCommand extends BaseExportPodCommand<
   }
 
   public createPod(
-    config: RunnableAirtableV2PodConfig
+    config: RunnableAirtableV2PodConfig,
   ): ExportPodV2<AirtableExportReturnType> {
     return new AirtableExportPodV2({
       airtable: new Airtable({ apiKey: config.apiKey }),
@@ -56,7 +56,7 @@ export class AirtableExportPodCommand extends BaseExportPodCommand<
   }
 
   async gatherInputs(
-    opts?: Partial<AirtableV2PodConfig & AirtableConnection>
+    opts?: Partial<AirtableV2PodConfig & AirtableConnection>,
   ): Promise<RunnableAirtableV2PodConfig | undefined> {
     let apiKey: string | undefined = opts?.apiKey;
     let connectionId: string | undefined = opts?.connectionId;
@@ -64,7 +64,7 @@ export class AirtableExportPodCommand extends BaseExportPodCommand<
     // Get an Airtable API Key
     if (!apiKey) {
       const mngr = new ExternalConnectionManager(
-        PodUtils.getPodDir({ wsRoot })
+        PodUtils.getPodDir({ wsRoot }),
       );
 
       // If the apiKey doesn't exist, see if we can first extract it from the connectedServiceId:
@@ -75,7 +75,7 @@ export class AirtableExportPodCommand extends BaseExportPodCommand<
 
         if (!config) {
           window.showErrorMessage(
-            `Couldn't find service config with the passed in connection ID ${opts.connectionId}.`
+            `Couldn't find service config with the passed in connection ID ${opts.connectionId}.`,
           );
           return;
         }
@@ -85,7 +85,7 @@ export class AirtableExportPodCommand extends BaseExportPodCommand<
         // (which will stop execution of current pod command)
         const connection =
           await PodUIControls.promptForExternalServiceConnectionOrNew<AirtableConnection>(
-            ExternalService.Airtable
+            ExternalService.Airtable,
           );
 
         if (!connection) {
@@ -153,7 +153,7 @@ export class AirtableExportPodCommand extends BaseExportPodCommand<
       await VSCodeUtils.openFileInEditor(vscode.Uri.file(configPath));
       //TODO: Modify message:
       window.showInformationMessage(
-        "Looks like this is your first time running this pod. Please fill out the configuration and then run this command again."
+        "Looks like this is your first time running this pod. Please fill out the configuration and then run this command again.",
       );
       return;
     } else {
@@ -193,13 +193,13 @@ export class AirtableExportPodCommand extends BaseExportPodCommand<
     let errorMsg = "";
     if (ResponseUtil.hasError(exportReturnValue)) {
       errorMsg = `Finished Airtable Export. ${createdCount} records created; ${updatedCount} records updated. Error encountered: ${ErrorFactory.safeStringify(
-        exportReturnValue.error
+        exportReturnValue.error,
       )}`;
 
       this.L.error(errorMsg);
     } else {
       window.showInformationMessage(
-        `Finished Airtable Export. ${createdCount} records created; ${updatedCount} records updated.`
+        `Finished Airtable Export. ${createdCount} records created; ${updatedCount} records updated.`,
       );
     }
     return errorMsg;

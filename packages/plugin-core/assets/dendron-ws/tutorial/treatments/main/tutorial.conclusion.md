@@ -17,38 +17,6 @@ From here, you can start adding your notes to this workspace or, if you'd like t
 
 > Coming from Obsidian? Click [here](command:dendron.importObsidianPod) to import your Obsidian notes (or any markdown notes) into Dendron to see how they look.
 
-## Join the Dendron Community
-
-Dendron wouldn't be what it is today without our wonderful set of members and supporters.
-
-## Community Calendar
-
-We have a bunch of community events that we host both weekly and monthly. You can stay up to date on whats happening by taking a look at our community calendar!
-
-- View and register for upcoming [Dendron Community Events on Luma](https://link.dendron.so/luma)
-
-## Dendron Newsletter
-
-- [Subscribe to the Dendron Newsletter](https://link.dendron.so/newsletter)
-
-Dendron sends out a weekly newsletter highlighting:
-
-- Latest release features
-- Latest [Dendron blog](https://blog.dendron.so) posts
-- Insights from the [Dendron Discord](https://link.dendron.so/discord) community
-- RFC updates and [GitHub discussions](https://link.dendron.so/6WvK)
-- and more!
-
-## Join other Dendrologists
-
-There are a variety of ways to connect with Dendron devs, contributors, and other members of the Dendron community:
-
-- Join the [Dendron on Discord](https://link.dendron.so/discord)
-- Follow [Dendron on Twitter (`@dendronhq`)](https://link.dendron.so/twitter)
-- Checkout [Dendron on GitHub](https://link.dendron.so/github)
-- Read the [Dendron Blog](https://blog.dendron.so/)
-- Subscribe to the [Dendron Newsletter](https://link.dendron.so/newsletter)
-
 ##
 
 Check out our [Case Studies](https://wiki.dendron.so/notes/34ee4bcf-60e9-4031-a4c0-26113b5acb80) and [Workflows](https://wiki.dendron.so/notes/9313b845-d9bf-42c9-aad1-0da34794ce26) to see more ways Dendron is being used to organize knowledge.
@@ -58,8 +26,6 @@ Check out our [Case Studies](https://wiki.dendron.so/notes/34ee4bcf-60e9-4031-a4
 Dendron isn't just for taking notes. It can be used to share your thoughts and documentation with others. One of those ways is with **publishing**. The [Dendron Documentation](https://wiki.dendron.so) and [Dendron Blog](https://blog.dendron.so) are both published this way.
 
 If you want to learn more about [publishing your notes online](https://wiki.dendron.so/notes/e5st4LFLtIwwbQmC6JBaF), you can take a look at how to publish with example guides for [Netlify](https://wiki.dendron.so/notes/yetuum6o9wZi6eVJQBbQb) or [GitHub Pages](https://wiki.dendron.so/notes/yg3EL1x9fEe4NMqxUC3jP).
-
-![A Preview of Next.js Publishing](https://org-dendron-public-assets.s3.amazonaws.com/images/dendron-nextjs-published.gif)
 
 ## Explore the full potential of Dendron
 

@@ -39,8 +39,6 @@ Sample Image Link: `![Dendron Logo](assets/images/logo_small.png)`
 
 Result:
 
-![Dendron Logo](https://org-dendron-public-assets.s3.amazonaws.com/images/tutorial-logo_small.png)
-
 > 💡 **TIP:** This relies on the **Dendron Paste Image** extension which is installed by default alongside Dendron. For Linux users, you'll need to have [`xclip`](https://opensource.com/article/19/7/xclip) (or [`wl-paste`](https://github.com/bugaevc/wl-clipboard) if using Wayland) installed.
 
 ## Equations

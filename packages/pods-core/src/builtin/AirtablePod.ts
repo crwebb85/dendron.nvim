@@ -1,4 +1,4 @@
-import Airtable, { FieldSet, Records } from "@dendronhq/airtable";
+import Airtable, { FieldSet, Records } from "airtable";
 import {
   asyncLoopOneAtATime,
   DendronCompositeError,
@@ -71,10 +71,7 @@ export type SrcFieldMappingResp = {
 
 export type SrcFieldMapping = SrcFieldMappingV2 | string;
 export type SrcFieldMappingV2 =
-  | SimpleSrcField
-  | MultiSelectField
-  | SingleSelectField
-  | LinkedRecordField;
+  SimpleSrcField | MultiSelectField | SingleSelectField | LinkedRecordField;
 
 export enum SpecialSrcFieldToKey {
   TAGS = "tags",
@@ -135,7 +132,7 @@ export class AirtableUtils {
   }
   static getAirtableIdFromNote(
     note: NotePropsMeta,
-    podId?: string
+    podId?: string,
   ): string | undefined {
     const airtableId = _.get(note.custom, "airtableId");
     if (airtableId) {
@@ -154,7 +151,7 @@ export class AirtableUtils {
    */
   static async chunkAndCall(
     allRecords: AirtableFieldsMap[],
-    func: (record: any[]) => Promise<Records<FieldSet>>
+    func: (record: any[]) => Promise<Records<FieldSet>>,
   ) {
     const chunks = _.chunk(allRecords, 10);
 
@@ -192,7 +189,7 @@ export class AirtableUtils {
           }
           throw _error;
         }
-      })
+      }),
     );
     return _.flatten(out);
   }
@@ -290,7 +287,7 @@ export class AirtableUtils {
               .map((n) => {
                 const id = AirtableUtils.getAirtableIdFromNote(
                   n,
-                  fieldMapping.podId
+                  fieldMapping.podId,
                 );
                 return {
                   note: n,
@@ -307,7 +304,7 @@ export class AirtableUtils {
               });
 
             return _recordIds;
-          })
+          }),
         );
         if (notesWithNoIds.length > 0) {
           return {
@@ -397,7 +394,7 @@ export class AirtableUtils {
               };
             }
           }
-        }
+        },
       );
       const airtableId = AirtableUtils.getAirtableIdFromNote(note, podId);
       if (airtableId) {
@@ -476,7 +473,7 @@ export class AirtableUtils {
         };
         const out = await engine.writeNote(updatedNote);
         return out;
-      })
+      }),
     );
     logger.info({
       msg: `${out.filter((n) => !_.isUndefined(n)).length} notes updated`,
@@ -631,7 +628,7 @@ export class AirtableExportPod extends ExportPod<
       "pods",
       ID,
       "airtable-pod.lastupdate",
-      "checkpoint.txt"
+      "checkpoint.txt",
     );
     fs.ensureDirSync(path.dirname(checkpoint));
     return checkpoint;
@@ -667,10 +664,10 @@ export class AirtableExportPod extends ExportPod<
     if (!noCheckpointing) {
       if (fs.existsSync(checkpoint)) {
         const lastUpdatedTimestamp: number = Number(
-          fs.readFileSync(checkpoint, { encoding: "utf8" })
+          fs.readFileSync(checkpoint, { encoding: "utf8" }),
         );
         filteredNotes = filteredNotes.filter(
-          (note) => note.created > lastUpdatedTimestamp
+          (note) => note.created > lastUpdatedTimestamp,
         );
       }
     }

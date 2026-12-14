@@ -62,18 +62,6 @@ function addDeps(
   });
 }
 
-const addScripts = ({
-  pkgJson,
-  scripts,
-}: {
-  pkgJson: PkgJson;
-  scripts: { key: string; val: string }[];
-}) => {
-  scripts.map(({ key, val }) => {
-    pkgJson.scripts![key] = val;
-  });
-};
-
 const addHuskyConfig = ({
   pkgJson,
   root,

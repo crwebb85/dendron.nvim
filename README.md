@@ -2,8 +2,6 @@
 
 This is a fork of the original Dendron. The original [dendron is currently in maintenace only, active development has ceased.](https://github.com/dendronhq/dendron/discussions/3890)
 
-![Dendron Logo](https://foundation-prod-assetspublic53c57cce-8cpvgjldwysl.s3-us-west-2.amazonaws.com/assets/logo-256.png)
-
 Dendron is an **open-source, local-first, markdown-based, note-taking tool**. It's a personal knowledge management solution (PKM) built specifically for developers and integrates natively with IDEs like [VS Code](https://code.visualstudio.com/) and [VSCodium](https://vscodium.com/).
 
 ## Motivation
@@ -63,28 +61,16 @@ Dendron has hundreds of features. The following is a list of highlights.
 - use git blame to see individual edits
 - edit in anything that works on text files (eg. Vim)
 
-<a href="https://www.loom.com/share/67b90027de974702a78753158822e96b">
-    <img style="" src="https://org-dendron-public-assets.s3.amazonaws.com/images/67b90027de974702a78753158822e96b.gif">
-</a>
-
 ### Markdown and More
 
 - create diagrams using mermaid
 - write math using katex
 - embed notes (and parts of notes) in multiple places using note references
 
-<a href="https://www.loom.com/share/f7e710a3c3454e75a2938d2cbed359d9">
-    <img style="" src="https://org-dendron-public-assets.s3.amazonaws.com/images/f7e710a3c3454e75a2938d2cbed359d9.gif">
-</a>
-
 ### Lookup
 
 - one unified way to find and create notes
 - quickly traverse and create new hierarchies
-
-<a href="https://www.loom.com/share/29ec0fe0964648feae08387a7bb8c45f">
-    <img style="" src="https://org-dendron-public-assets.s3.amazonaws.com/images/29ec0fe0964648feae08387a7bb8c45f.gif">
-</a>
 
 ### Schema
 
@@ -92,19 +78,11 @@ Dendron has hundreds of features. The following is a list of highlights.
 - get autocomplete hints when creating new notes
 - automatically apply common templates to notes on creation
 
-<a href="https://www.loom.com/share/faee68959647441e86b9c4c183384ce5">
-    <img style="" src="https://org-dendron-public-assets.s3.amazonaws.com/images/faee68959647441e86b9c4c183384ce5.gif">
-</a>
-
 ### Navigation
 
 - explore relationships using backlinks
 - navigate to notes, headers and arbitrary blocks
 - visualize your knowledge base using the graph view
-
-<a href="https://www.loom.com/share/2d365d965c104af2a1501d789aa2d2b1">
-    <img style="" src="https://org-dendron-public-assets.s3.amazonaws.com/images/2d365d965c104af2a1501d789aa2d2b1.gif">
-</a>
 
 ### Refactor
 
@@ -112,29 +90,17 @@ Dendron has hundreds of features. The following is a list of highlights.
 - rename a single note or refactor using arbitrary regex
 - rename and move individual sections within notes
 
-<a href="https://www.loom.com/share/b1a84decc53f4639b5bc60c885c56543">
-    <img style="" src="https://org-dendron-public-assets.s3.amazonaws.com/images/b1a84decc53f4639b5bc60c885c56543.gif">
-</a>
-
 ### Vaults
 
 - mix and match knowledge using vaults, a git backed folder for your notes
 - use vaults to separate concerns, like personal notes and work notes
 - publish vaults on git to collaborate and share knowledge with others
 
-<a href="https://www.loom.com/share/c51e457ac2b0415ca91a8929411add64">
-    <img style="" src="https://org-dendron-public-assets.s3.amazonaws.com/images/c51e457ac2b0415ca91a8929411add64.gif">
-</a>
-
 ### Publish
 
 - export your knowledge base as a static (nextjs) site
 - lookup locally and share globally with generated links
 - manage what you publish using fine grained permissions on a per vault, per hierarchy and per note basis
-
-<a href="https://www.loom.com/share/727537e0fd49481cac2accc2b3362fa3">
-    <img style="" src="https://org-dendron-public-assets.s3.amazonaws.com/images/727537e0fd49481cac2accc2b3362fa3.gif">
-</a>
 
 ## Use Cases
 

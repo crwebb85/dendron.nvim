@@ -160,11 +160,7 @@ export class BuildUtils {
     ]);
   }
 
-  static async compilePlugin({
-    quiet,
-  }: {
-    quiet?: boolean;
-  }) {
+  static async compilePlugin({ quiet }: { quiet?: boolean }) {
     await $$(`npm run build:prod`, {
       cwd: this.getPluginRootPath(),
       quiet,
@@ -478,14 +474,5 @@ export class BuildUtils {
         },
       }),
     ]);
-  }
-
-  static async publishInsider() {
-    const pkgPath = this.getPluginRootPath();
-    const { name, version } = await this.getPkgMeta({ pkgPath });
-    const pkg = `${name}-${version}.vsix`;
-    const bucket = "org-dendron-public-assets";
-    await $(`aws s3 cp $package s3://${bucket}/publish/$${pkg}`);
-    console.log(`https://${bucket}.s3.amazonaws.com/publish/${pkg}`);
   }
 }

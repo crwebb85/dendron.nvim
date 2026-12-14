@@ -32,8 +32,6 @@ You can create a hierarchy at any level:
 > 🌱 Type the following into lookup and hit enter: `recipes.italian.desserts.tiramisu`
 > You'll notice in the tree view that there is now a `+` sign next to `italian` and `desserts`. The plus sign indicates that this note is a stub. A stub is a placeholder for a note that hasn't actually been created. Dendron uses stubs to avoid cluttering your file system with empty notes when creating hierarchies.
 
-![Tree View](https://org-dendron-public-assets.s3.amazonaws.com/images/tutorial-tree-view.png)
-
 Following this recipes example, you can try creating other notes that might be relevant. Some examples:
 
 - `recipes.italian.appetizers`

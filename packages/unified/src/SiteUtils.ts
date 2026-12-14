@@ -23,8 +23,6 @@ import {
 
 import _ from "lodash";
 
-// const LOGGER_NAME = "SiteUtils";
-
 export class SiteUtils {
   static canPublish(opts: {
     note: NoteProps;
@@ -130,7 +128,6 @@ export class SiteUtils {
       body: [
         "[Dendron](https://dendron.so/) (the tool used to generate this site) lets authors selective publish content. You will see this page whenever you click on a link to an unpublished page",
         "",
-        "![](https://foundation-prod-assetspublic53c57cce-8cpvgjldwysl.s3-us-west-2.amazonaws.com/assets/images/not-sprouted.png)",
       ].join("\n"),
     });
   }
@@ -139,240 +136,6 @@ export class SiteUtils {
     const note403 = this.create403StaticNote({ vaults: opts.vaults });
     return [note403];
   }
-
-  // static async filterByConfig(opts: {
-  //   engine: DEngineClient;
-  //   config: IntermediateDendronConfig;
-  //   noExpandSingleDomain?: boolean;
-  // }): Promise<{ notes: NotePropsByIdDict; domains: NoteProps[] }> {
-  //   const logger = createLogger(LOGGER_NAME);
-  //   const { engine, config } = opts;
-
-  //   const cleanPublishingConfig = configIsV4(config)
-  //     ? DConfig.cleanSiteConfig(
-  //         ConfigUtils.getSite(config) as DendronSiteConfig
-  //       )
-  //     : DConfig.cleanPublishingConfig(ConfigUtils.getPublishing(config));
-
-  //   DConfig.setCleanPublishingConfig({
-  //     config,
-  //     cleanConfig: cleanPublishingConfig,
-  //   });
-
-  //   const { siteHierarchies } = cleanPublishingConfig;
-  //   logger.info({ ctx: "filterByConfig", config });
-  //   let domains: NoteProps[] = [];
-  //   const hiearchiesToPublish: NotePropsByIdDict[] = [];
-
-  //   // async pass to process all notes
-  //   const domainsAndhiearchiesToPublish = await Promise.all(
-  //     siteHierarchies.map(async (domain, idx) => {
-  //       const out = await SiteUtils.filterByHierarchy({
-  //         domain,
-  //         config,
-  //         engine,
-  //         navOrder: idx,
-  //       });
-  //       if (_.isUndefined(out)) {
-  //         return undefined;
-  //       }
-  //       return out;
-  //     })
-  //   );
-
-  //   // synchronous pass to add notes in order
-  //   _.forEach(domainsAndhiearchiesToPublish, (ent) => {
-  //     if (_.isUndefined(ent)) {
-  //       return;
-  //     }
-  //     const { domain, notes } = ent;
-  //     domains.push(domain);
-  //     hiearchiesToPublish.push(notes);
-  //   });
-  //   // if single hierarchy, domain includes all immediate children
-  //   if (
-  //     !opts.noExpandSingleDomain &&
-  //     siteHierarchies.length === 1 &&
-  //     domains.length === 1
-  //   ) {
-  //     const rootDomain = domains[0];
-  //     // special case, check if any of these children were supposed to be hidden
-  //     domains = domains
-  //       .concat(rootDomain.children.map((id) => notes[id]))
-  //       .filter((note) => this.canPublish({ note, config, engine }));
-  //   }
-  //   logger.info({
-  //     ctx: "filterByConfig",
-  //     domains: domains.map((ent) => ent.fname),
-  //   });
-
-  //   return {
-  //     notes: _.reduce(
-  //       hiearchiesToPublish,
-  //       (ent, acc) => {
-  //         return _.merge(acc, ent);
-  //       },
-  //       {}
-  //     ),
-  //     domains,
-  //   };
-  // }
-
-  // /**
-  //  * Filter notes to be published using hierarchy
-  //  */
-  // static async filterByHierarchy(opts: {
-  //   domain: string;
-  //   config: IntermediateDendronConfig;
-  //   engine: DEngineClient;
-  //   navOrder: number;
-  // }): Promise<{ notes: NotePropsByIdDict; domain: NoteProps } | undefined> {
-  //   const { domain, engine, navOrder, config } = opts;
-  //   // const logger = createLogger(LOGGER_NAME);
-  //   // logger.info({ ctx: "filterByHierarchy:enter", domain, config });
-  //   const hConfig = this.getConfigForHierarchy({
-  //     config,
-  //     noteOrName: domain,
-  //   });
-  //   const notesForHierarchy = _.clone(engine.notes);
-
-  //   // get the domain note
-  //   const notes = await engine.findNotes({ fname: domain });
-  //   // logger.info({
-  //   //   ctx: "filterByHierarchy:candidates",
-  //   //   domain,
-  //   //   hConfig,
-  //   //   notes: notes.map((ent) => ent.id),
-  //   // });
-
-  //   let domainNote: NoteProps | undefined;
-  //   const publishingConfig = ConfigUtils.getPublishingConfig(config);
-  //   const duplicateNoteBehavior = publishingConfig.duplicateNoteBehavior;
-  //   // duplicate notes found with same name, need to intelligently resolve
-  //   if (notes.length > 1) {
-  //     domainNote = SiteUtils.handleDup({
-  //       allowStubs: false,
-  //       dupBehavior: duplicateNoteBehavior,
-  //       engine,
-  //       config,
-  //       fname: domain,
-  //       noteCandidates: notes,
-  //       noteDict: notesForHierarchy,
-  //     });
-  //     // no note found
-  //   } else if (notes.length < 1) {
-  //     // logger.error({
-  //     //   ctx: "filterByHierarchy",
-  //     //   msg: "note not found",
-  //     //   domain,
-  //     // });
-  //     // TODO: add warning
-  //     return;
-  //   } else {
-  //     // get the note
-  //     domainNote = { ...notes[0] };
-  //   }
-
-  //   // if no note found or can't publish, then stop here
-  //   if (
-  //     _.isUndefined(domainNote) ||
-  //     !this.canPublish({ note: domainNote, config, engine })
-  //   ) {
-  //     return;
-  //   }
-
-  //   // correct metadata since `custom` is an optional prop
-  //   if (!domainNote.custom) {
-  //     domainNote.custom = {};
-  //   }
-  //   // set domain note settings
-  //   // navOrder is the same order that is in dendron.yml
-  //   domainNote.custom.nav_order = navOrder;
-  //   domainNote.parent = null;
-
-  //   // if note is hoempage, set permalink to indicate this
-  //   if (domainNote.fname === publishingConfig.siteIndex) {
-  //     domainNote.custom.permalink = "/";
-  //   }
-
-  //   // logger.info({
-  //   //   ctx: "filterByHierarchy",
-  //   //   domainNote: NoteUtils.toNoteLoc(domainNote),
-  //   // });
-
-  //   // gather all the children of this hierarchy
-  //   const out: NotePropsByIdDict = {};
-  //   const processQ = [domainNote];
-
-  //   while (!_.isEmpty(processQ)) {
-  //     // we cast because the `_.isEmpty` check guarantees that this is not undefined
-  //     let note = processQ.pop() as NoteProps;
-
-  //     // logger.debug({
-  //     //   ctx: "filterByHierarchy",
-  //     //   maybeNote: NoteUtils.toNoteLoc(note),
-  //     // });
-
-  //     // add custom metadata to note
-  //     note = SiteUtils.cleanNote({ note, hConfig });
-  //     const siteFM = note.custom || ({} as DendronSiteFM);
-
-  //     // TODO: legacy behavior around stubs, will need to remove
-  //     if (publishingConfig.writeStubs && note.stub) {
-  //       delete note.stub;
-  //       // eslint-disable-next-line no-await-in-loop
-  //       await engine.writeNote(note);
-  //     } else {
-  //       // eslint-disable-next-line no-await-in-loop
-  //       await engine.writeNote(note, { metaOnly: true });
-  //     }
-
-  //     // if `skipLevels` is enabled, the children of the current note are descendants
-  //     // further down
-  //     let children = HierarchyUtils.getChildren({
-  //       skipLevels: siteFM.skipLevels || 0,
-  //       note,
-  //       notes: notesForHierarchy,
-  //     });
-  //     if (siteFM.skipLevels && siteFM.skipLevels > 0) {
-  //       note.children = children.map((ent) => ent.id);
-  //       children.forEach((ent) => {
-  //         ent.parent = note.id;
-  //       });
-  //     }
-
-  //     // remove any children that shouldn't be published
-  //     children = _.filter(children, (note: NoteProps) =>
-  //       SiteUtils.canPublish({
-  //         note,
-  //         config,
-  //         engine,
-  //       })
-  //     );
-  //     // logger.debug({
-  //     //   ctx: "filterByHierarchy:post-filter-children",
-  //     //   note: NoteUtils.toNoteLoc(note),
-  //     //   children: children.map((ent) => ent.id),
-  //     // });
-  //     // TODO: handle dups
-
-  //     // add children to Q to be processed
-  //     children.forEach((child: NoteProps) => {
-  //       // update parent to be current note
-  //       // dup merging at the top could cause children from multiple vaults
-  //       // to be present
-  //       child.parent = note.id;
-  //       processQ.push(child);
-  //     });
-
-  //     // updated children
-  //     out[note.id] = {
-  //       ...note,
-  //       children: children.map((ent) => ent.id),
-  //     };
-  //   }
-  //   return { notes: out, domain: domainNote };
-  // }
 
   /**
    * Apply custom frontmatter and formatting to note
@@ -390,7 +153,6 @@ export class SiteUtils {
     });
     return {
       ...note,
-      // body: stripLocalOnlyTags(note.body),
     };
   }
 
@@ -407,11 +169,11 @@ export class SiteUtils {
       _.get(hierarchyConfig, "root", {
         publishByDefault: true,
         customFrontmatter: [],
-      })
+      }),
     );
     const hConfig: HierarchyConfig = _.defaults(
       _.get(hierarchyConfig, domain),
-      rConfig
+      rConfig,
     );
     return hConfig;
   }
@@ -553,7 +315,7 @@ export class SiteUtils {
     } else {
       const vault = dupBehavior.payload.vault;
       const maybeDomainNotes = noteCandidates.filter((n) =>
-        VaultUtils.isEqual(n.vault, vault, wsRoot)
+        VaultUtils.isEqual(n.vault, vault, wsRoot),
       );
       if (maybeDomainNotes.length < 1) {
         throw new DendronError({

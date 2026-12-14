@@ -14,7 +14,7 @@ nav_order: 2
 Dendron supports links between your notes, which can help you organically connect your thoughts and build up a powerful and **personal** knowledge graph.
 
 > 🌱 To create a link, just start typing [[and Dendron will show you a list of notes in your workspace that you can link to. Try it in the editor pane now.
-Example: [[tutorial]]
+> Example: [[tutorial]]
 
 To navigate to the note in the link, you can just click on the link in the preview pane. In the editor pane, you can move the cursor into the link and hit `Ctrl + Enter`.
 
@@ -24,14 +24,10 @@ You can switch back to the previous note with the tab switching shortcut (`Ctrl 
 
 Take a look at the backlinks panel on the bottom left section of your sidebar. The backlinks panel shows you all notes that have linked to the current note. This is useful for helping to establish context.
 
-![Backlinks](https://org-dendron-public-assets.s3.amazonaws.com/images/tutorial-backlinks.png)
-
 ### Explore Your Knowledge Graph
 
 > 🌱 To get a visual representation of your notes, use the `Dendron: Show Note Graph` command.
 > You can explore the hierarchical organization of your notes and how your notes are linked together. We're continually working to improve this feature so keep on the lookout for new capabilities in the graph view in the future!
-
-![Graph View](https://org-dendron-public-assets.s3.amazonaws.com/images/tutorial-graph-view.png)
 
 ### Next Steps
 

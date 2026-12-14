@@ -25,8 +25,6 @@ Dendron isn't just for taking notes. It can be used to share your thoughts and d
 
 If you want to learn more about [publishing your notes online](https://wiki.dendron.so/notes/e5st4LFLtIwwbQmC6JBaF), you can take a look at how to publish with example guides for [Netlify](https://wiki.dendron.so/notes/yetuum6o9wZi6eVJQBbQb) or [GitHub Pages](https://wiki.dendron.so/notes/yg3EL1x9fEe4NMqxUC3jP).
 
-![A Preview of Next.js Publishing](https://org-dendron-public-assets.s3.amazonaws.com/images/dendron-nextjs-published.gif)
-
 ## Explore the full potential of Dendron
 
 There is much more that Dendron offers. When you're ready, learn more about our additional features.

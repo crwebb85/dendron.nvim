@@ -47,13 +47,9 @@ This is the **[graph view](https://wiki.dendron.so/notes/587e6d62-3c5b-49b0-aedc
 
 Shows a graph of your current note and immediate neighbors. This is the default view when you run [Show Note Graph](https://wiki.dendron.so/notes/587e6d62-3c5b-49b0-aedc-02f62f0448e6).
 
-![Local Note Graph Dark](https://org-dendron-public-assets.s3.amazonaws.com/images/graph-view-local-dark.png)
-
 #### Full Note Graph
 
 Show graph of all your notes. You can activate this by using the [Show Note Graph Command](https://wiki.dendron.so/notes/587e6d62-3c5b-49b0-aedc-02f62f0448e6) command and toggling the [Show Note Graph](https://wiki.dendron.so/notes/587e6d62-3c5b-49b0-aedc-02f62f0448e6) option.
-
-![Full Note Graph Dark](https://org-dendron-public-assets.s3.amazonaws.com/images/graph-view-full-dark.png)
 
 ## Refactoring in Dendron
 
@@ -96,8 +92,6 @@ The [Refactor Hierarchy](https://wiki.dendron.so/notes/srajljj10V2dl19nCSFiC) co
   - At the second prompt, enter `recipes.indian` (renaming the targeted hierarchy)
 
 A refactor preview should be provided, before making the change, to confirm the changes you are about to make.
-
-![Refactor Hierarchy Preview prompt](https://org-dendron-public-assets.s3.amazonaws.com/images/refactor-hierarchy-preview-prompt.png)
 
 This will change all of the targeted notes:
 
