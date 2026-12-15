@@ -8,11 +8,6 @@
     "url": "ssh://git@github.com/crwebb85/dendron.nvim.git",
     "directory": "packages/dendron-viz"
   },
-  "author": {
-    "name": "Dendron INC",
-    "email": "eng@dendron.so",
-    "url": "https://www.dendron.so"
-  },
   "keywords": [
     "common"
   ],
@@ -43,9 +38,6 @@
   },
   "devDependencies": {
     "@types/micromatch": "^4.0.2"
-  },
-  "engines": {
-    "node": ">=14.0.0"
   },
   "publishConfig": {
     "access": "public"

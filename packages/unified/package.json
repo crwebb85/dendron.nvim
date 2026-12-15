@@ -8,11 +8,6 @@
     "url": "ssh://git@github.com/crwebb85/dendron.nvim.git",
     "directory": "packages/unified"
   },
-  "author": {
-    "name": "Dendron INC",
-    "email": "eng@dendron.so",
-    "url": "https://www.dendron.so"
-  },
   "keywords": [
     "common"
   ],
@@ -65,9 +60,6 @@
   "devDependencies": {
     "@types/mdast": "^3.0.10",
     "@types/unist": "^2.0.6"
-  },
-  "engines": {
-    "node": ">=14.0.0"
   },
   "publishConfig": {
     "access": "public"

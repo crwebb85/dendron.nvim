@@ -8,11 +8,6 @@
     "url": "ssh://git@github.com/crwebb85/dendron.nvim.git",
     "directory": "packages/common-all"
   },
-  "author": {
-    "name": "Kevin Lin",
-    "email": "kevin@thence.io",
-    "url": "https://kevinslin.com"
-  },
   "keywords": [
     "common"
   ],
@@ -68,9 +63,6 @@
     "@types/semver": "^7.3.4",
     "@types/title": "^3.4.1",
     "@types/unist": "^2.0.3"
-  },
-  "engines": {
-    "node": ">=12.0.0"
   },
   "publishConfig": {
     "access": "public"

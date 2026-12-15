@@ -12,12 +12,6 @@
     "dendron-cli": "./lib/bin/dendron-cli.js",
     "dendron": "./lib/bin/dendron-cli.js"
   },
-  "author": {
-    "name": "Kevin Lin",
-    "email": "kevin@thence.io",
-    "url": "https://kevinslin.com",
-    "organization": true
-  },
   "keywords": [
     ""
   ],
@@ -64,8 +58,5 @@
     "@types/rsync": "^0.4.30",
     "@types/semver": "^7.3.8",
     "@types/yargs": "^15.0.5"
-  },
-  "engines": {
-    "node": ">=10.0.0"
   }
 }
