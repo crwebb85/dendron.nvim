@@ -5,9 +5,6 @@
   "description": "Dendron is a hierarchical note taking tool that grows as you do.",
   "publisher": "dendron",
   "version": "0.124.0",
-  "sponsor": {
-    "url": "https://accounts.dendron.so/account/subscribe"
-  },
   "engines": {
     "vscode": "^1.77.0"
   },
