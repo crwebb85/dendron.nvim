@@ -2,29 +2,29 @@
   "name": "@dendronhq/engine-server",
   "version": "0.124.0",
   "description": "dendron-engine",
-  "license": "Apache 2.0",
+  "keywords": [
+    ""
+  ],
   "repository": {
     "type": "git",
     "url": "ssh://git@github.com/crwebb85/dendron.nvim.git",
     "directory": "packages/engine-server"
   },
-  "keywords": [
-    ""
-  ],
+  "license": "Apache 2.0",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
   "files": [
     "lib"
   ],
-  "main": "lib/index.js",
-  "types": "lib/index.d.ts",
   "scripts": {
-    "clean": "rimraf lib && rimraf coverage && rimraf src/drivers/generated-prisma-client",
-    "lint": "echo stub",
-    "buildPrismaClient": "npx prisma generate && node copyPrismaClient.js",
-    "prepublishOnly": "npm run build",
     "prebuild": "npm run clean && npm run lint && echo Using TypeScript && tsc --version",
     "build": "npm run compile && npm run buildPrismaClient",
     "buildCI": "npm run compile && npm run buildPrismaClient",
+    "buildPrismaClient": "npx prisma generate && node copyPrismaClient.js",
+    "clean": "rimraf lib && rimraf coverage && rimraf src/drivers/generated-prisma-client",
     "compile": "tsc -p tsconfig.build.json ",
+    "lint": "echo stub",
+    "prepublishOnly": "npm run build",
     "watch": "npm run compile -- --watch"
   },
   "dependencies": {

@@ -2,27 +2,27 @@
   "name": "@dendronhq/unified",
   "version": "0.124.0",
   "description": "Unified parser utilities for Dendron",
-  "license": "Apache 2.0",
+  "keywords": [
+    "common"
+  ],
   "repository": {
     "type": "git",
     "url": "ssh://git@github.com/crwebb85/dendron.nvim.git",
     "directory": "packages/unified"
   },
-  "keywords": [
-    "common"
-  ],
+  "license": "Apache 2.0",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
   "files": [
     "lib"
   ],
-  "main": "lib/index.js",
-  "types": "lib/index.d.ts",
   "scripts": {
-    "clean": "rimraf lib && rimraf coverage",
-    "prepublishOnly": "npm run build",
     "prebuild": "npm run clean",
     "build": "npm run compile",
     "buildCI": "npm run compile",
+    "clean": "rimraf lib && rimraf coverage",
     "compile": "tsc -p tsconfig.build.json",
+    "prepublishOnly": "npm run build",
     "watch": "npm run compile -- --watch"
   },
   "dependencies": {

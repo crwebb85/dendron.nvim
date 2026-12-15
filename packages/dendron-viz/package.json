@@ -2,28 +2,28 @@
   "name": "@dendronhq/dendron-viz",
   "version": "0.124.0",
   "description": "dendron-viz",
-  "license": "Apache 2.0",
+  "keywords": [
+    "common"
+  ],
   "repository": {
     "type": "git",
     "url": "ssh://git@github.com/crwebb85/dendron.nvim.git",
     "directory": "packages/dendron-viz"
   },
-  "keywords": [
-    "common"
-  ],
+  "license": "Apache 2.0",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
   "files": [
     "lib"
   ],
-  "main": "lib/index.js",
-  "types": "lib/index.d.ts",
   "scripts": {
-    "clean": "rimraf lib && rimraf coverage",
-    "prepublishOnly": "npm run build",
     "prebuild": "npm run clean",
     "build": "npm run copyNonTSFiles && npm run compile",
     "buildCI": "npm run copyNonTSFiles && npm run compile",
-    "copyNonTSFiles": "node ./ensureDir && node copy",
+    "clean": "rimraf lib && rimraf coverage",
     "compile": "tsc -p tsconfig.build.json",
+    "copyNonTSFiles": "node ./ensureDir && node copy",
+    "prepublishOnly": "npm run build",
     "watch": "npm run copyNonTSFiles && npm run compile -- --watch"
   },
   "dependencies": {

@@ -1,26 +1,33 @@
 {
   "name": "@dendronhq/nextjs-template",
   "version": "0.124.0",
-  "license": "Apache-2.0",
   "private": true,
   "repository": {
     "type": "git",
     "url": "ssh://git@github.com/crwebb85/dendron.nvim.git",
     "directory": "packages/nextjs-template"
   },
+  "license": "Apache-2.0",
   "scripts": {
-    "dev": "next dev",
     "build": "next build",
-    "buildCI": "echo nop",
-    "start": "next start",
-    "lint": "echo stub",
-    "export": "npm run build && next export",
-    "build:sitemap:ts": "tsc -p tsconfig.sitemap.json && mv dist/scripts/sitemap.js . ",
     "build:sitemap": "next-sitemap --config sitemap.js",
+    "build:sitemap:ts": "tsc -p tsconfig.sitemap.json && mv dist/scripts/sitemap.js . ",
+    "buildCI": "echo nop",
     "clean": "npm run rimraf -- public data out",
+    "dev": "next dev",
+    "export": "npm run build && next export",
+    "lint": "echo stub",
     "rimraf": "npx rimraf",
+    "start": "next start",
     "test": "NODE_ENV=test playwright test",
     "test:skipbuild": "SKIP_BUILD=1 npm run test"
+  },
+  "resolutions": {
+    "@types/react": "17.0.38"
+  },
+  "overrides": {
+    "@types/react": "17.0.38",
+    "trim": "0.0.3"
   },
   "dependencies": {
     "@dendronhq/common-all": "^0.124.0",
@@ -50,12 +57,5 @@
     "@types/luxon": "^2.3.1",
     "@types/react": "17.0.38",
     "har-validator": "^5.1.5"
-  },
-  "resolutions": {
-    "@types/react": "17.0.38"
-  },
-  "overrides": {
-    "trim": "0.0.3",
-    "@types/react": "17.0.38"
   }
 }

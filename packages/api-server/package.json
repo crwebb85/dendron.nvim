@@ -2,43 +2,42 @@
   "name": "@dendronhq/api-server",
   "version": "0.124.0",
   "description": "",
-  "license": "Apache 2.0",
+  "keywords": [],
   "repository": {
     "type": "git",
     "url": "ssh://git@github.com/crwebb85/dendron.nvim.git",
     "directory": "packages/api-server"
   },
-  "keywords": [],
+  "license": "Apache 2.0",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
   "files": [
     "lib"
   ],
-  "main": "lib/index.js",
-  "types": "lib/index.d.ts",
   "scripts": {
-    "clean": "rimraf lib && rimraf coverage",
-    "lint": "echo stub",
-    "prepublishOnly": "npm run build",
     "prebuild": "npm run clean  && npm run lint && echo Using TypeScript && tsc --version",
     "build": "npm run compile",
     "buildCI": "npm run compile",
+    "clean": "rimraf lib && rimraf coverage",
     "compile": "tsc -p tsconfig.build.json ",
     "coverage": "echo no-op",
-    "watch": "npm run compile -- --watch",
-    "start:local": "cross-env PORT=3005 LOG_LEVEL=info nodemon --watch 'src/**/*.ts' lib/start.js",
+    "lint": "echo stub",
     "local:dev:custom": "env LOCAL=true PORT=3005 LOG_LEVEL=info nodemon --watch 'server/**/*.ts' dist/server/index.js | pino-pretty | tee /tmp/out.txt",
+    "prepublishOnly": "npm run build",
     "start:integ:debug": "cross-env PORT=3005 node --inspect ./src/start.ts",
-    "start:integ:watch": "cross-env PORT=3005 LOG_DST=../../logs/api-server.log LOG_LEVEL=debug npx nodemon --watch 'src/**/*.ts' --ignore 'src/**/*.spec.ts'"
+    "start:integ:watch": "cross-env PORT=3005 LOG_DST=../../logs/api-server.log LOG_LEVEL=debug npx nodemon --watch 'src/**/*.ts' --ignore 'src/**/*.spec.ts'",
+    "start:local": "cross-env PORT=3005 LOG_LEVEL=info nodemon --watch 'src/**/*.ts' lib/start.js",
+    "watch": "npm run compile -- --watch"
   },
-  "devDependencies": {
-    "@types/cors": "^2.8.10",
-    "@types/express": "^4.17.8",
-    "@types/fs-extra": "^9.0.1",
-    "@types/lodash": "^4.14.161",
-    "@types/morgan": "^1.9.1",
-    "@types/node": "13.11.0"
-  },
-  "publishConfig": {
-    "access": "public"
+  "nodemonConfig": {
+    "exec": "node ./src/start.ts",
+    "ext": "ts, html",
+    "ignore": [
+      "src/public"
+    ],
+    "watch": [
+      "src"
+    ]
   },
   "dependencies": {
     "@dendronhq/common-all": "^0.124.0",
@@ -54,14 +53,15 @@
     "morgan": "^1.10.0",
     "querystring": "^0.2.1"
   },
-  "nodemonConfig": {
-    "watch": [
-      "src"
-    ],
-    "ext": "ts, html",
-    "ignore": [
-      "src/public"
-    ],
-    "exec": "node ./src/start.ts"
+  "devDependencies": {
+    "@types/cors": "^2.8.10",
+    "@types/express": "^4.17.8",
+    "@types/fs-extra": "^9.0.1",
+    "@types/lodash": "^4.14.161",
+    "@types/morgan": "^1.9.1",
+    "@types/node": "13.11.0"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

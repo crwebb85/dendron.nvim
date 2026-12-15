@@ -2,32 +2,32 @@
   "name": "@dendronhq/dendron-cli",
   "version": "0.124.0",
   "description": "dendron-cli",
-  "license": "Apache 2.0",
+  "keywords": [
+    ""
+  ],
   "repository": {
     "type": "git",
     "url": "ssh://git@github.com/crwebb85/dendron.nvim.git",
     "directory": "packages/dendron-cli"
   },
+  "license": "Apache 2.0",
+  "main": "lib/src/index",
+  "types": "lib/src/index",
   "bin": {
-    "dendron-cli": "./lib/bin/dendron-cli.js",
-    "dendron": "./lib/bin/dendron-cli.js"
+    "dendron": "./lib/bin/dendron-cli.js",
+    "dendron-cli": "./lib/bin/dendron-cli.js"
   },
-  "keywords": [
-    ""
-  ],
   "files": [
     "lib"
   ],
-  "main": "lib/src/index",
-  "types": "lib/src/index",
   "scripts": {
-    "clean": "rimraf lib && rimraf coverage",
-    "lint": "echo stub",
-    "prepublishOnly": "npm run build",
     "prebuild": "npm run clean && npm run lint && echo Using TypeScript && tsc --version",
     "build": "npm run compile",
     "buildCI": "npm run compile",
+    "clean": "rimraf lib && rimraf coverage",
     "compile": "tsc -p tsconfig.build.json ",
+    "lint": "echo stub",
+    "prepublishOnly": "npm run build",
     "test": "echo 'nop'",
     "test:unit:all": "cross-env LOG_LEVEL=error npm run test",
     "watch": "npm run compile -- --watch"

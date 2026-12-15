@@ -2,41 +2,30 @@
   "name": "@dendronhq/pods-core",
   "version": "0.124.0",
   "description": "pods-core",
-  "license": "Apache 2.0",
+  "keywords": [
+    "common"
+  ],
   "repository": {
     "type": "git",
     "url": "ssh://git@github.com/crwebb85/dendron.nvim.git",
     "directory": "packages/pods-core"
   },
-  "keywords": [
-    "common"
-  ],
+  "license": "Apache 2.0",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
   "files": [
     "lib"
   ],
-  "main": "lib/index.js",
-  "types": "lib/index.d.ts",
   "scripts": {
-    "clean": "rimraf lib && rimraf coverage",
-    "lint": "echo stub",
-    "prepublishOnly": "npm run build",
     "prebuild": "npm run clean && npm run lint && echo Using TypeScript && tsc --version",
     "build": "npm run compile",
     "buildCI": "npm run compile",
+    "clean": "rimraf lib && rimraf coverage",
     "compile": "tsc -p tsconfig.build.json ",
-    "watch": "npm run compile -- --watch",
-    "test:unit:debug": "NODE_ENV=test node --inspect-brk node_modules/.bin/jest --runInBand"
-  },
-  "devDependencies": {
-    "@types/async": "^3.2.15",
-    "@types/fs-extra": "^9.0.1",
-    "@types/klaw": "^3.0.1",
-    "@types/lodash": "^4.14.161",
-    "@types/node": "13.11.0",
-    "@types/through2": "^2.0.36"
-  },
-  "publishConfig": {
-    "access": "public"
+    "lint": "echo stub",
+    "prepublishOnly": "npm run build",
+    "test:unit:debug": "NODE_ENV=test node --inspect-brk node_modules/.bin/jest --runInBand",
+    "watch": "npm run compile -- --watch"
   },
   "dependencies": {
     "@dendronhq/common-all": "^0.124.0",
@@ -61,5 +50,16 @@
     "lodash": "^4.17.20",
     "through2": "^4.0.2",
     "vscode-uri": "^2.1.2"
+  },
+  "devDependencies": {
+    "@types/async": "^3.2.15",
+    "@types/fs-extra": "^9.0.1",
+    "@types/klaw": "^3.0.1",
+    "@types/lodash": "^4.14.161",
+    "@types/node": "13.11.0",
+    "@types/through2": "^2.0.36"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

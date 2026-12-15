@@ -2,18 +2,18 @@
   "name": "generator-dendron",
   "version": "0.1.0",
   "description": "",
+  "keywords": [
+    "yeoman-generator"
+  ],
   "files": [
     "generators",
     "templates"
   ],
-  "keywords": [
-    "yeoman-generator"
-  ],
+  "scripts": {},
   "dependencies": {
     "fs-extra": "^9.1.0",
     "yeoman-generator": "^3.1.1"
   },
-  "scripts": {},
   "devDependencies": {
     "@types/fs-extra": "^9.0.1",
     "@types/yeoman-generator": "^4.11.3"

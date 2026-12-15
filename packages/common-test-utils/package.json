@@ -1,38 +1,30 @@
 {
   "name": "@dendronhq/common-test-utils",
-  "private": true,
   "version": "0.124.0",
+  "private": true,
   "description": "",
-  "license": "Apache 2.0",
+  "keywords": [],
   "repository": {
     "type": "git",
     "url": "ssh://git@github.com/crwebb85/dendron.nvim.git",
     "directory": "packages/common-test-utils"
   },
-  "keywords": [],
+  "license": "Apache 2.0",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
   "files": [
     "lib"
   ],
-  "main": "lib/index.js",
-  "types": "lib/index.d.ts",
   "scripts": {
-    "clean": "rimraf lib && rimraf coverage",
-    "lint": "echo stub",
-    "prepublishOnly": "npm run build",
     "prebuild": "npm run clean && npm run lint && echo Using TypeScript && tsc --version",
     "build": "npm run compile",
     "buildCI": "npm run compile",
+    "clean": "rimraf lib && rimraf coverage",
     "compile": "tsc -p tsconfig.json ",
     "coverage": "echo 0 ",
+    "lint": "echo stub",
+    "prepublishOnly": "npm run build",
     "watch": "npm run compile -- --watch"
-  },
-  "devDependencies": {
-    "@types/fs-extra": "^9.0.1",
-    "@types/lodash": "^4.14.161",
-    "@types/node": "13.11.0"
-  },
-  "publishConfig": {
-    "access": "public"
   },
   "dependencies": {
     "@dendronhq/common-all": "^0.124.0",
@@ -42,5 +34,13 @@
     "fs-extra": "^9.0.1",
     "lodash": "^4.17.20",
     "sinon": "^9.2.1"
+  },
+  "devDependencies": {
+    "@types/fs-extra": "^9.0.1",
+    "@types/lodash": "^4.14.161",
+    "@types/node": "13.11.0"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

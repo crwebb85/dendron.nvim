@@ -2,28 +2,28 @@
   "name": "@dendronhq/common-all",
   "version": "0.124.0",
   "description": "common-all",
-  "license": "Apache 2.0",
+  "keywords": [
+    "common"
+  ],
   "repository": {
     "type": "git",
     "url": "ssh://git@github.com/crwebb85/dendron.nvim.git",
     "directory": "packages/common-all"
   },
-  "keywords": [
-    "common"
-  ],
+  "license": "Apache 2.0",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
   "files": [
     "lib"
   ],
-  "main": "lib/index.js",
-  "types": "lib/index.d.ts",
   "scripts": {
-    "clean": "rimraf lib && rimraf coverage",
-    "lint": "echo stub",
-    "prepublishOnly": "npm run build",
     "prebuild": "npm run clean && npm run lint && echo Using TypeScript && tsc --version",
     "build": "npm run compile",
     "buildCI": "npm run compile",
+    "clean": "rimraf lib && rimraf coverage",
     "compile": "tsc -p tsconfig.build.json ",
+    "lint": "echo stub",
+    "prepublishOnly": "npm run build",
     "watch": "npm run compile -- --watch"
   },
   "dependencies": {

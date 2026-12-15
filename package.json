@@ -1,10 +1,7 @@
 {
   "name": "root",
-  "private": true,
   "version": "0.124.0",
-  "engines": {
-    "node": ">=24"
-  },
+  "private": true,
   "workspaces": [
     "packages/common-all",
     "packages/common-assets",
@@ -24,6 +21,68 @@
     "bootstrap/scripts",
     "test-workspace"
   ],
+  "scripts": {
+    "bootstrap:bootstrap": "npm ci --include=dev --legacy-peer-deps && npm run gen:meta",
+    "bootstrap:build": "node bootstrap/scripts/buildAll.js",
+    "bootstrap:build:api-server": "npm run build --workspace @dendronhq/api-server",
+    "bootstrap:build:common-all": "npm run build --workspace @dendronhq/common-all",
+    "bootstrap:build:common-frontend": "npm run build --workspace @dendronhq/common-frontend",
+    "bootstrap:build:common-server": "npm run build --workspace @dendronhq/common-server",
+    "bootstrap:build:common-test-utils": "npm run build --workspace @dendronhq/common-test-utils",
+    "bootstrap:build:dendron-cli": "npm run build --workspace @dendronhq/dendron-cli",
+    "bootstrap:build:engine-server": "npm run build --workspace @dendronhq/engine-server",
+    "bootstrap:build:engine-test-utils": "npm run build --workspace @dendronhq/engine-test-utils",
+    "bootstrap:build:fast": "npm run bootstrap:build:common-all && npm run bootstrap:build:common-server && npm run bootstrap:build:common-test-utils && npm run bootstrap:build:engine-server && npm run bootstrap:build:api-server && npm run bootstrap:build:engine-test-utils && npm run bootstrap:build:dendron-cli && npm run bootstrap:build:plugin-core",
+    "bootstrap:build:nextjs-template": "npm run build --workspace @dendronhq/nextjs-template",
+    "bootstrap:build:plugin-core": "npm run build --workspace @dendronhq/plugin-core",
+    "bootstrap:build:pods-core": "npm run build --workspace @dendronhq/pods-core",
+    "bootstrap:buildCI": "node bootstrap/scripts/buildAllForTest.js",
+    "bootstrap:init": "npm run bootstrap:bootstrap && npm run bootstrap:build",
+    "ci:init": "npm run bootstrap:bootstrap && npm run bootstrap:build",
+    "ci:test:cli": "npm run test:cli",
+    "ci:test:plugin": "npm test --workspace @dendronhq/plugin-core",
+    "ci:test:plugin-perf": "npm run perf-test --workspace @dendronhq/plugin-core",
+    "ci:test:plugin-web": "npm run compile-web --workspace @dendronhq/plugin-core && npm run test-in-browser --workspace @dendronhq/plugin-core",
+    "ci:test:template": "npm test --workspace @dendronhq/nextjs-template --",
+    "ci:test:template:docker": "docker run -it --rm --ipc=host -v \"$(pwd):/test\" -u \"$(id -u ${USER}):$(id -g ${USER})\" mcr.microsoft.com/playwright:v1.26.0-focal /bin/bash -c 'cd /test; npx playwright install; npm run ci:test:template -- $([ \"$0\" = \"/bin/bash\" ] || ([ \"$#\" = 0 ] && echo \"$0\" || echo \"$0 $@\"))'",
+    "cleanup": "./bootstrap/scripts/cleanup.sh",
+    "dendron": "node packages/dendron-cli/lib/bin/dendron-cli.js",
+    "gen:data": "npm run dendron -- dev generate_json_schema_from_config",
+    "gen:meta": "node ./bootstrap/scripts/genMeta.js",
+    "lint": "eslint",
+    "release": "standard-version",
+    "setup": "npm run bootstrap:bootstrap && npm run bootstrap:build && npm run setup:cli",
+    "setup:cli": "./bootstrap/scripts/chmod-cli.js",
+    "stash:pop": "git stash && git stash pop stash@{1} && git read-tree stash && git stash drop",
+    "stash:unstaged": "git stash save -k 'pre-linting-stash'",
+    "template:build": "npm run build --workspace @dendronhq/nextjs-template",
+    "template:export": "npm run export --workspace @dendronhq/nextjs-template",
+    "template:start": "npm run start --workspace @dendronhq/nextjs-template",
+    "test": "cross-env LOG_LEVEL=error jest",
+    "test:cli": "cross-env LOG_LEVEL=error npx jest --selectProjects non-plugin-tests --forceExit",
+    "test:cli:update-snapshots": "npm run test:cli -- -u",
+    "typecheck": "tsc --noEmit --pretty false",
+    "watch": "npm run watch --workspace=$pkg"
+  },
+  "husky": {
+    "hooks": {
+      "pre-commit": "npm run stash:unstaged && lint-staged && npm run stash:pop"
+    }
+  },
+  "lint-staged": {
+    "*.{ts,tsx}": [
+      "eslint"
+    ]
+  },
+  "dependencies": {
+    "@babel/helper-string-parser": "^7.22.5",
+    "@babel/preset-typescript": "7.16.7",
+    "@babel/types": "7.17.10",
+    "chalk": "^4.1.1",
+    "execa": "^10.2.1",
+    "github-slugger": "^1.3.0",
+    "jest-serializer-path": "^0.1.15"
+  },
   "devDependencies": {
     "@playwright/test": "^1.26.0",
     "@pmmmwh/react-refresh-webpack-plugin": "^0.6.3",
@@ -72,66 +131,7 @@
     "webpack-merge": "^5.8.0",
     "webpack-sources": "3.2.3"
   },
-  "scripts": {
-    "setup": "npm run bootstrap:bootstrap && npm run bootstrap:build && npm run setup:cli",
-    "setup:cli": "./bootstrap/scripts/chmod-cli.js",
-    "gen:data": "npm run dendron -- dev generate_json_schema_from_config",
-    "dendron": "node packages/dendron-cli/lib/bin/dendron-cli.js",
-    "cleanup": "./bootstrap/scripts/cleanup.sh",
-    "release": "standard-version",
-    "lint": "eslint",
-    "typecheck": "tsc --noEmit --pretty false",
-    "bootstrap:bootstrap": "npm ci --include=dev --legacy-peer-deps && npm run gen:meta",
-    "bootstrap:build": "node bootstrap/scripts/buildAll.js",
-    "bootstrap:buildCI": "node bootstrap/scripts/buildAllForTest.js",
-    "bootstrap:build:fast": "npm run bootstrap:build:common-all && npm run bootstrap:build:common-server && npm run bootstrap:build:common-test-utils && npm run bootstrap:build:engine-server && npm run bootstrap:build:api-server && npm run bootstrap:build:engine-test-utils && npm run bootstrap:build:dendron-cli && npm run bootstrap:build:plugin-core",
-    "bootstrap:build:nextjs-template": "npm run build --workspace @dendronhq/nextjs-template",
-    "bootstrap:build:common-all": "npm run build --workspace @dendronhq/common-all",
-    "bootstrap:build:common-frontend": "npm run build --workspace @dendronhq/common-frontend",
-    "bootstrap:build:plugin-core": "npm run build --workspace @dendronhq/plugin-core",
-    "bootstrap:build:common-server": "npm run build --workspace @dendronhq/common-server",
-    "bootstrap:build:common-test-utils": "npm run build --workspace @dendronhq/common-test-utils",
-    "bootstrap:build:engine-server": "npm run build --workspace @dendronhq/engine-server",
-    "bootstrap:build:engine-test-utils": "npm run build --workspace @dendronhq/engine-test-utils",
-    "bootstrap:build:api-server": "npm run build --workspace @dendronhq/api-server",
-    "bootstrap:build:pods-core": "npm run build --workspace @dendronhq/pods-core",
-    "bootstrap:build:dendron-cli": "npm run build --workspace @dendronhq/dendron-cli",
-    "bootstrap:init": "npm run bootstrap:bootstrap && npm run bootstrap:build",
-    "ci:init": "npm run bootstrap:bootstrap && npm run bootstrap:build",
-    "ci:test:cli": "npm run test:cli",
-    "ci:test:plugin": "npm test --workspace @dendronhq/plugin-core",
-    "ci:test:plugin-web": "npm run compile-web --workspace @dendronhq/plugin-core && npm run test-in-browser --workspace @dendronhq/plugin-core",
-    "ci:test:plugin-perf": "npm run perf-test --workspace @dendronhq/plugin-core",
-    "ci:test:template": "npm test --workspace @dendronhq/nextjs-template --",
-    "ci:test:template:docker": "docker run -it --rm --ipc=host -v \"$(pwd):/test\" -u \"$(id -u ${USER}):$(id -g ${USER})\" mcr.microsoft.com/playwright:v1.26.0-focal /bin/bash -c 'cd /test; npx playwright install; npm run ci:test:template -- $([ \"$0\" = \"/bin/bash\" ] || ([ \"$#\" = 0 ] && echo \"$0\" || echo \"$0 $@\"))'",
-    "template:build": "npm run build --workspace @dendronhq/nextjs-template",
-    "template:export": "npm run export --workspace @dendronhq/nextjs-template",
-    "template:start": "npm run start --workspace @dendronhq/nextjs-template",
-    "watch": "npm run watch --workspace=$pkg",
-    "gen:meta": "node ./bootstrap/scripts/genMeta.js",
-    "stash:unstaged": "git stash save -k 'pre-linting-stash'",
-    "stash:pop": "git stash && git stash pop stash@{1} && git read-tree stash && git stash drop",
-    "test": "cross-env LOG_LEVEL=error jest",
-    "test:cli": "cross-env LOG_LEVEL=error npx jest --selectProjects non-plugin-tests --forceExit",
-    "test:cli:update-snapshots": "npm run test:cli -- -u"
-  },
-  "husky": {
-    "hooks": {
-      "pre-commit": "npm run stash:unstaged && lint-staged && npm run stash:pop"
-    }
-  },
-  "lint-staged": {
-    "*.{ts,tsx}": [
-      "eslint"
-    ]
-  },
-  "dependencies": {
-    "@babel/helper-string-parser": "^7.22.5",
-    "@babel/preset-typescript": "7.16.7",
-    "@babel/types": "7.17.10",
-    "chalk": "^4.1.1",
-    "execa": "^10.2.1",
-    "github-slugger": "^1.3.0",
-    "jest-serializer-path": "^0.1.15"
+  "engines": {
+    "node": ">=24"
   }
 }

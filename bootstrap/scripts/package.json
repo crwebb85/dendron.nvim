@@ -1,27 +1,27 @@
 {
   "name": "@dendronhq/bootstrap",
-  "description": "",
   "private": true,
-  "license": "Apache 2.0",
+  "description": "",
+  "keywords": [],
   "repository": {
     "type": "git",
     "url": "ssh://git@github.com/crwebb85/dendron.nvim.git",
     "directory": "bootstrap/scripts"
   },
-  "keywords": [],
+  "license": "Apache 2.0",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
   "files": [
     "lib"
   ],
-  "main": "lib/index.js",
-  "types": "lib/index.d.ts",
   "scripts": {
     "compile": "tsc -p tsconfig.build.json ",
     "watch": "npm run compile -- --watch"
   },
-  "publishConfig": {
-    "access": "public"
-  },
   "jest": {
     "preset": "ts-jest"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

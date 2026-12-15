@@ -1,25 +1,25 @@
 {
   "name": "@dendronhq/<%= name %>",
   "description": "",
-  "license": "Apache 2.0",
+  "keywords": [],
   "repository": {
     "type": "git",
     "url": "ssh://git@github.com/crwebb85/dendron.nvim.git",
     "directory": "packages/<%= name %>"
   },
-  "keywords": [],
+  "license": "Apache 2.0",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
   "files": [
     "lib"
   ],
-  "main": "lib/index.js",
-  "types": "lib/index.d.ts",
   "scripts": {},
+  "jest": {
+    "preset": "ts-jest"
+  },
   "dependencies": {},
   "devDependencies": {},
   "publishConfig": {
     "access": "public"
-  },
-  "jest": {
-    "preset": "ts-jest"
   }
 }

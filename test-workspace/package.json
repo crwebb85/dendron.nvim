@@ -1,8 +1,8 @@
 {
   "name": "dendron-demo-vault",
   "version": "1.0.0",
-  "main": "index.js",
   "license": "MIT",
+  "main": "index.js",
   "dependencies": {
     "@dendronhq/dendron-cli": "^0.124.0"
   }

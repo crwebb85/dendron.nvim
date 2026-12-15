@@ -1,19 +1,12 @@
 {
   "name": "@dendronhq/plugin-core",
-  "private": true,
   "displayName": "dendron",
-  "description": "Dendron is a hierarchical note taking tool that grows as you do.",
-  "publisher": "dendron",
   "version": "0.124.0",
-  "engines": {
-    "vscode": "^1.77.0"
-  },
+  "private": true,
+  "description": "Dendron is a hierarchical note taking tool that grows as you do.",
   "categories": [
     "Other"
   ],
-  "installConfig": {
-    "hoistingLimits": "none"
-  },
   "keywords": [
     "second brain",
     "markdown",
@@ -21,107 +14,53 @@
     "notes",
     "schema"
   ],
-  "activationEvents": [
-    "*"
-  ],
+  "repository": {
+    "type": "git",
+    "url": "ssh://git@github.com/crwebb85/dendron.nvim.git",
+    "directory": "packages/plugin-core"
+  },
+  "publisher": "dendron",
   "main": "./out/src/extension.js",
   "browser": "./dist/web/extension.js",
-  "extensionPack": [
-    "dendron.dendron-paste-image"
-  ],
+  "binary": {
+    "module_name": "node_sqlite3",
+    "module_path": "./lib/binding/napi-v{napi_build_version}-{platform}-{libc}-{arch}",
+    "remote_path": "v5.1.2",
+    "package_name": "napi-v{napi_build_version}-{platform}-{libc}-{arch}.tar.gz",
+    "host": "https://github.com/TryGhost/node-sqlite3/releases/download/",
+    "napi_versions": [
+      6
+    ]
+  },
+  "scripts": {
+    "build": "npm run compile",
+    "build:dev": "npm run webpack",
+    "build:prod": "npm run webpack:prod && npm run package-web",
+    "buildCI": "npm run rimraf -- out && npm run compile",
+    "clean": "npm run rimraf -- out dist node_modules && npm run clean:assets",
+    "clean:assets": "npm run rimraf -- assets/{static}",
+    "compile": "tsc -p tsconfig.build.json ",
+    "compile-web": "webpack --config webpack.webext.js",
+    "deploy:ovsx": "ovsx publish",
+    "deploy:ovsx:vsix": "ovsx publish ",
+    "deploy:vscode": "vsce publish",
+    "deploy:vscode:vsix": "vsce --version && vsce publish --packagePath",
+    "download-sqlite-binary": "node-pre-gyp install",
+    "open-in-browser": "vscode-test-web --extensionDevelopmentPath=. ~/dendron-20/",
+    "package-web": "webpack --mode production --devtool hidden-source-map --config webpack.webext.js",
+    "perf-test": "node ./out/src/test/runPerfTest.js",
+    "rimraf": "npx rimraf",
+    "test": "node ./out/src/test/runTestInteg.js",
+    "test-in-browser": "mkdir -p testOutput && vscode-test-web --extensionDevelopmentPath=. --extensionTestsPath=dist/web/test/suite/index.js --headless testOutput",
+    "test-web": "node ./out/src/web/test/runWebIntegTest.js",
+    "vscode:prepublish": "npm run package-web",
+    "watch": "npm run compile -- --watch",
+    "watch-web": "webpack --watch --config webpack.webext.js",
+    "webpack": "cross-env webpack --config webpack.dev.js",
+    "webpack:dev:watch": "npm run webpack -- --watch",
+    "webpack:prod": "webpack --config webpack.prod.js"
+  },
   "contributes": {
-    "languages": [
-      {
-        "id": "markdown",
-        "extensions": [
-          ".md"
-        ],
-        "aliases": [
-          "markdown"
-        ],
-        "configuration": "./language-configuration.json"
-      }
-    ],
-    "viewsWelcome": [
-      {
-        "view": "dendron.backlinks",
-        "contents": "There are no backlinks to this note."
-      },
-      {
-        "view": "dendron.recent-workspaces",
-        "contents": "No recent workspaces detected. If this is your first time using Dendron, [try out our tutorial workspace](command:dendron.launchTutorialWorkspace?%7B%22invocationPoint%22%3A%22RecentWorkspacesPanel%22%7D)."
-      },
-      {
-        "view": "dendron.treeView",
-        "contents": "First open a Dendron note to see the tree view."
-      }
-    ],
-    "viewsContainers": {
-      "activitybar": [
-        {
-          "id": "dendron-view",
-          "title": "Dendron",
-          "icon": "media/icons/dendron-activity-bar-icon.svg"
-        }
-      ]
-    },
-    "views": {
-      "explorer": [
-        {
-          "id": "dendron.sample",
-          "name": "Sample View",
-          "type": "webview",
-          "when": "dendron:devMode"
-        }
-      ],
-      "dendron-view": [
-        {
-          "id": "dendron.tip-of-the-day",
-          "name": "Tip of the Day",
-          "when": "dendron:pluginActive && shellExecutionSupported",
-          "type": "webview"
-        },
-        {
-          "id": "dendron.backlinks",
-          "name": "Backlinks",
-          "when": "dendron:pluginActive && shellExecutionSupported"
-        },
-        {
-          "id": "dendron.treeView",
-          "name": "Tree View",
-          "when": "dendron:pluginActive",
-          "icon": "media/icons/dendron-vscode.svg"
-        },
-        {
-          "id": "dendron.lookup-view",
-          "name": "Lookup View",
-          "type": "webview",
-          "when": "dendron:pluginActive && dendron:noteLookupActive && dendron:shouldShowLookupView"
-        },
-        {
-          "id": "dendron.calendar-view",
-          "name": "Calendar View",
-          "type": "webview",
-          "when": "dendron:pluginActive && shellExecutionSupported"
-        },
-        {
-          "id": "dendron.recent-workspaces",
-          "name": "Recent Dendron Workspaces",
-          "when": "!dendron:pluginActive && shellExecutionSupported"
-        },
-        {
-          "id": "dendron.help-and-feedback",
-          "name": "Help and Feedback",
-          "when": "shellExecutionSupported"
-        },
-        {
-          "id": "dendron.graph-panel",
-          "name": "Graph Panel",
-          "type": "webview",
-          "when": "dendron:pluginActive && shellExecutionSupported"
-        }
-      ]
-    },
     "categories": [
       "Other"
     ],
@@ -623,6 +562,280 @@
         "command": "dendron.dev.validateEngine",
         "title": "Dendron:Dev: Validate Engine"
       }
+    ],
+    "configuration": {
+      "title": "dendron",
+      "properties": {
+        "dendron.dailyJournalDomain": {
+          "type": "string",
+          "default": "daily",
+          "description": "DEPRECATED. Use journal settings in dendron.yml"
+        },
+        "dendron.defaultJournalName": {
+          "type": "string",
+          "default": "journal",
+          "description": "DEPRECATED. Use journal settings in dendron.yml"
+        },
+        "dendron.defaultJournalDateFormat": {
+          "type": "string",
+          "default": "y.MM.dd",
+          "description": "DEPRECATED. Use journal settings in dendron.yml"
+        },
+        "dendron.defaultJournalAddBehavior": {
+          "default": "childOfDomain",
+          "type": "string",
+          "description": "DEPRECATED. Use journal settings in dendron.yml",
+          "enum": [
+            "childOfDomain",
+            "childOfDomainNamespace",
+            "childOfCurrent",
+            "asOwnDomain"
+          ]
+        },
+        "dendron.defaultScratchName": {
+          "type": "string",
+          "default": "scratch",
+          "description": "DEPRECATED. Use scratch settings in dendron.yml"
+        },
+        "dendron.defaultScratchDateFormat": {
+          "type": "string",
+          "default": "y.MM.dd.HHmmss",
+          "description": "DEPRECATED. Use scratch settings in dendron.yml"
+        },
+        "dendron.defaultScratchAddBehavior": {
+          "default": "asOwnDomain",
+          "type": "string",
+          "description": "DEPRECATED. Use scratch settings in dendron.yml",
+          "enum": [
+            "childOfDomain",
+            "childOfDomainNamespace",
+            "childOfCurrent",
+            "asOwnDomain"
+          ]
+        },
+        "dendron.copyNoteUrlRoot": {
+          "type": "string",
+          "description": "override root url when getting note url"
+        },
+        "dendron.linkSelectAutoTitleBehavior": {
+          "type": "string",
+          "description": "Control title behavior when using selection2link with lookup",
+          "enum": [
+            "none",
+            "slug"
+          ],
+          "default": "slug"
+        },
+        "dendron.defaultLookupCreateBehavior": {
+          "default": "selectionExtract",
+          "type": "string",
+          "description": "when creating a new note with selected text, define behavior for selected text",
+          "enum": [
+            "selection2link",
+            "selectionExtract"
+          ]
+        },
+        "dendron.defaultTimestampDecorationFormat": {
+          "default": "DATETIME_MED",
+          "type": "string",
+          "description": "Decide how human readable timestamp decoration is displayed",
+          "enum": [
+            "DATETIME_FULL",
+            "DATETIME_FULL_WITH_SECONDS",
+            "DATETIME_HUGE",
+            "DATETIME_HUGE_WITH_SECONDS",
+            "DATETIME_MED",
+            "DATETIME_MED_WITH_SECONDS",
+            "DATETIME_SHORT",
+            "DATETIME_SHORT_WITH_SECONDS",
+            "DATE_FULL",
+            "DATE_HUGE",
+            "DATE_MED",
+            "DATE_MED_WITH_WEEKDAY",
+            "DATE_SHORT",
+            "TIME_24_SIMPLE",
+            "TIME_24_WITH_LONG_OFFSET",
+            "TIME_24_WITH_SECONDS",
+            "TIME_24_WITH_SHORT_OFFSET",
+            "TIME_SIMPLE",
+            "TIME_WITH_LONG_OFFSET",
+            "TIME_WITH_SECONDS",
+            "TIME_WITH_SHORT_OFFSET"
+          ]
+        },
+        "dendron.rootDir": {
+          "type": "string",
+          "default": "",
+          "description": "location of dendron workspace"
+        },
+        "dendron.dendronDir": {
+          "type": "string",
+          "default": "",
+          "description": "DEPRECATED. Use journal settings in dendron.yml"
+        },
+        "dendron.logLevel": {
+          "type": "string",
+          "default": "info",
+          "description": "control verbosity of dendron logs",
+          "enum": [
+            "debug",
+            "info",
+            "error"
+          ]
+        },
+        "dendron.trace.server": {
+          "enum": [
+            "off",
+            "messages",
+            "verbose"
+          ],
+          "type": "string",
+          "default": "messages",
+          "description": "LSP log level"
+        },
+        "dendron.serverPort": {
+          "type": "number",
+          "description": "port for server. If not set, will be randomly generated at startup."
+        },
+        "dendron.enableSelfContainedVaultWorkspace": {
+          "type": "boolean",
+          "default": true,
+          "description": "When enabled, newly created workspaces will be created as self contained vaults."
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "dendron.goto",
+        "when": "editorFocus"
+      },
+      {
+        "command": "dendron.gotoNote",
+        "key": "ctrl+enter",
+        "when": "editorFocus"
+      },
+      {
+        "command": "dendron.createSchemaFromHierarchy",
+        "when": "editorFocus && dendron:pluginActive"
+      },
+      {
+        "command": "dendron.createDailyJournalNote",
+        "key": "ctrl+shift+i",
+        "mac": "cmd+shift+i",
+        "when": "dendron:pluginActive && shellExecutionSupported"
+      },
+      {
+        "command": "dendron.copyNoteLink",
+        "key": "ctrl+shift+c",
+        "mac": "cmd+shift+c",
+        "when": "editorFocus && dendron:pluginActive"
+      },
+      {
+        "command": "dendron.copyNoteRef",
+        "key": "ctrl+shift+r",
+        "mac": "cmd+shift+r",
+        "when": "editorFocus && dendron:pluginActive"
+      },
+      {
+        "command": "dendron.copyAs",
+        "key": "ctrl+k ctrl+c",
+        "mac": "cmd+k cmd+c",
+        "when": "dendron:pluginActive"
+      },
+      {
+        "command": "dendron.delete",
+        "key": "ctrl+shift+d",
+        "mac": "cmd+shift+d",
+        "when": "dendron:pluginActive && shellExecutionSupported"
+      },
+      {
+        "command": "dendron.lookupNote",
+        "mac": "cmd+L",
+        "key": "ctrl+l",
+        "when": "dendron:pluginActive"
+      },
+      {
+        "command": "dendron.lookupNoteAutoComplete",
+        "key": "Tab",
+        "when": "dendron:pluginActive && dendron:noteLookupActive && !editorFocus && !view"
+      },
+      {
+        "command": "dendron.createJournalNote",
+        "key": "ctrl+shift+j",
+        "mac": "cmd+shift+j",
+        "args": {
+          "noteType": "journal"
+        },
+        "when": "dendron:pluginActive && shellExecutionSupported"
+      },
+      {
+        "command": "dendron.createScratchNote",
+        "key": "ctrl+k s",
+        "mac": "cmd+k s",
+        "when": "dendron:pluginActive && shellExecutionSupported"
+      },
+      {
+        "command": "dendron.lookupSchema",
+        "mac": "cmd+shift+L",
+        "key": "ctrl+shift+l",
+        "when": "dendron:pluginActive && shellExecutionSupported"
+      },
+      {
+        "command": "dendron.goUpHierarchy",
+        "mac": "cmd+shift+up",
+        "key": "ctrl+shift+up",
+        "when": "editorFocus && dendron:pluginActive"
+      },
+      {
+        "command": "dendron.goNextHierarchy",
+        "key": "ctrl+shift+]",
+        "when": "editorFocus && dendron:pluginActive"
+      },
+      {
+        "command": "dendron.goPrevHierarchy",
+        "key": "ctrl+shift+[",
+        "when": "editorFocus && dendron:pluginActive"
+      },
+      {
+        "command": "dendron.goDownHierarchy",
+        "mac": "cmd+shift+down",
+        "key": "ctrl+shift+down",
+        "when": "editorFocus && dendron:pluginActive"
+      },
+      {
+        "command": "dendron.copyNoteURL",
+        "mac": "cmd+shift+u",
+        "windows": "ctrl+shift+u",
+        "when": "editorFocus && dendron:pluginActive"
+      },
+      {
+        "command": "dendron.showLegacyPreview",
+        "windows": "windows+ctrl+p",
+        "mac": "cmd+ctrl+p",
+        "when": "dendron:pluginActive && dendron:hasLegacyPreview"
+      },
+      {
+        "command": "dendron.togglePreview",
+        "key": "ctrl+k v",
+        "mac": "cmd+ctrl+p",
+        "when": "dendron:pluginActive"
+      }
+    ],
+    "languages": [
+      {
+        "id": "markdown",
+        "extensions": [
+          ".md"
+        ],
+        "aliases": [
+          "markdown"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "markdown.previewStyles": [
+      "./media/fontello/css/fontello.css",
+      "./media/markdown.css"
     ],
     "menus": {
       "commandPalette": [
@@ -1182,267 +1395,85 @@
         }
       ]
     },
-    "configuration": {
-      "title": "dendron",
-      "properties": {
-        "dendron.dailyJournalDomain": {
-          "type": "string",
-          "default": "daily",
-          "description": "DEPRECATED. Use journal settings in dendron.yml"
-        },
-        "dendron.defaultJournalName": {
-          "type": "string",
-          "default": "journal",
-          "description": "DEPRECATED. Use journal settings in dendron.yml"
-        },
-        "dendron.defaultJournalDateFormat": {
-          "type": "string",
-          "default": "y.MM.dd",
-          "description": "DEPRECATED. Use journal settings in dendron.yml"
-        },
-        "dendron.defaultJournalAddBehavior": {
-          "default": "childOfDomain",
-          "type": "string",
-          "description": "DEPRECATED. Use journal settings in dendron.yml",
-          "enum": [
-            "childOfDomain",
-            "childOfDomainNamespace",
-            "childOfCurrent",
-            "asOwnDomain"
-          ]
-        },
-        "dendron.defaultScratchName": {
-          "type": "string",
-          "default": "scratch",
-          "description": "DEPRECATED. Use scratch settings in dendron.yml"
-        },
-        "dendron.defaultScratchDateFormat": {
-          "type": "string",
-          "default": "y.MM.dd.HHmmss",
-          "description": "DEPRECATED. Use scratch settings in dendron.yml"
-        },
-        "dendron.defaultScratchAddBehavior": {
-          "default": "asOwnDomain",
-          "type": "string",
-          "description": "DEPRECATED. Use scratch settings in dendron.yml",
-          "enum": [
-            "childOfDomain",
-            "childOfDomainNamespace",
-            "childOfCurrent",
-            "asOwnDomain"
-          ]
-        },
-        "dendron.copyNoteUrlRoot": {
-          "type": "string",
-          "description": "override root url when getting note url"
-        },
-        "dendron.linkSelectAutoTitleBehavior": {
-          "type": "string",
-          "description": "Control title behavior when using selection2link with lookup",
-          "enum": [
-            "none",
-            "slug"
-          ],
-          "default": "slug"
-        },
-        "dendron.defaultLookupCreateBehavior": {
-          "default": "selectionExtract",
-          "type": "string",
-          "description": "when creating a new note with selected text, define behavior for selected text",
-          "enum": [
-            "selection2link",
-            "selectionExtract"
-          ]
-        },
-        "dendron.defaultTimestampDecorationFormat": {
-          "default": "DATETIME_MED",
-          "type": "string",
-          "description": "Decide how human readable timestamp decoration is displayed",
-          "enum": [
-            "DATETIME_FULL",
-            "DATETIME_FULL_WITH_SECONDS",
-            "DATETIME_HUGE",
-            "DATETIME_HUGE_WITH_SECONDS",
-            "DATETIME_MED",
-            "DATETIME_MED_WITH_SECONDS",
-            "DATETIME_SHORT",
-            "DATETIME_SHORT_WITH_SECONDS",
-            "DATE_FULL",
-            "DATE_HUGE",
-            "DATE_MED",
-            "DATE_MED_WITH_WEEKDAY",
-            "DATE_SHORT",
-            "TIME_24_SIMPLE",
-            "TIME_24_WITH_LONG_OFFSET",
-            "TIME_24_WITH_SECONDS",
-            "TIME_24_WITH_SHORT_OFFSET",
-            "TIME_SIMPLE",
-            "TIME_WITH_LONG_OFFSET",
-            "TIME_WITH_SECONDS",
-            "TIME_WITH_SHORT_OFFSET"
-          ]
-        },
-        "dendron.rootDir": {
-          "type": "string",
-          "default": "",
-          "description": "location of dendron workspace"
-        },
-        "dendron.dendronDir": {
-          "type": "string",
-          "default": "",
-          "description": "DEPRECATED. Use journal settings in dendron.yml"
-        },
-        "dendron.logLevel": {
-          "type": "string",
-          "default": "info",
-          "description": "control verbosity of dendron logs",
-          "enum": [
-            "debug",
-            "info",
-            "error"
-          ]
-        },
-        "dendron.trace.server": {
-          "enum": [
-            "off",
-            "messages",
-            "verbose"
-          ],
-          "type": "string",
-          "default": "messages",
-          "description": "LSP log level"
-        },
-        "dendron.serverPort": {
-          "type": "number",
-          "description": "port for server. If not set, will be randomly generated at startup."
-        },
-        "dendron.enableSelfContainedVaultWorkspace": {
-          "type": "boolean",
-          "default": true,
-          "description": "When enabled, newly created workspaces will be created as self contained vaults."
+    "views": {
+      "explorer": [
+        {
+          "id": "dendron.sample",
+          "name": "Sample View",
+          "type": "webview",
+          "when": "dendron:devMode"
         }
-      }
-    },
-    "keybindings": [
-      {
-        "command": "dendron.goto",
-        "when": "editorFocus"
-      },
-      {
-        "command": "dendron.gotoNote",
-        "key": "ctrl+enter",
-        "when": "editorFocus"
-      },
-      {
-        "command": "dendron.createSchemaFromHierarchy",
-        "when": "editorFocus && dendron:pluginActive"
-      },
-      {
-        "command": "dendron.createDailyJournalNote",
-        "key": "ctrl+shift+i",
-        "mac": "cmd+shift+i",
-        "when": "dendron:pluginActive && shellExecutionSupported"
-      },
-      {
-        "command": "dendron.copyNoteLink",
-        "key": "ctrl+shift+c",
-        "mac": "cmd+shift+c",
-        "when": "editorFocus && dendron:pluginActive"
-      },
-      {
-        "command": "dendron.copyNoteRef",
-        "key": "ctrl+shift+r",
-        "mac": "cmd+shift+r",
-        "when": "editorFocus && dendron:pluginActive"
-      },
-      {
-        "command": "dendron.copyAs",
-        "key": "ctrl+k ctrl+c",
-        "mac": "cmd+k cmd+c",
-        "when": "dendron:pluginActive"
-      },
-      {
-        "command": "dendron.delete",
-        "key": "ctrl+shift+d",
-        "mac": "cmd+shift+d",
-        "when": "dendron:pluginActive && shellExecutionSupported"
-      },
-      {
-        "command": "dendron.lookupNote",
-        "mac": "cmd+L",
-        "key": "ctrl+l",
-        "when": "dendron:pluginActive"
-      },
-      {
-        "command": "dendron.lookupNoteAutoComplete",
-        "key": "Tab",
-        "when": "dendron:pluginActive && dendron:noteLookupActive && !editorFocus && !view"
-      },
-      {
-        "command": "dendron.createJournalNote",
-        "key": "ctrl+shift+j",
-        "mac": "cmd+shift+j",
-        "args": {
-          "noteType": "journal"
+      ],
+      "dendron-view": [
+        {
+          "id": "dendron.tip-of-the-day",
+          "name": "Tip of the Day",
+          "when": "dendron:pluginActive && shellExecutionSupported",
+          "type": "webview"
         },
-        "when": "dendron:pluginActive && shellExecutionSupported"
+        {
+          "id": "dendron.backlinks",
+          "name": "Backlinks",
+          "when": "dendron:pluginActive && shellExecutionSupported"
+        },
+        {
+          "id": "dendron.treeView",
+          "name": "Tree View",
+          "when": "dendron:pluginActive",
+          "icon": "media/icons/dendron-vscode.svg"
+        },
+        {
+          "id": "dendron.lookup-view",
+          "name": "Lookup View",
+          "type": "webview",
+          "when": "dendron:pluginActive && dendron:noteLookupActive && dendron:shouldShowLookupView"
+        },
+        {
+          "id": "dendron.calendar-view",
+          "name": "Calendar View",
+          "type": "webview",
+          "when": "dendron:pluginActive && shellExecutionSupported"
+        },
+        {
+          "id": "dendron.recent-workspaces",
+          "name": "Recent Dendron Workspaces",
+          "when": "!dendron:pluginActive && shellExecutionSupported"
+        },
+        {
+          "id": "dendron.help-and-feedback",
+          "name": "Help and Feedback",
+          "when": "shellExecutionSupported"
+        },
+        {
+          "id": "dendron.graph-panel",
+          "name": "Graph Panel",
+          "type": "webview",
+          "when": "dendron:pluginActive && shellExecutionSupported"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "dendron-view",
+          "title": "Dendron",
+          "icon": "media/icons/dendron-activity-bar-icon.svg"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "dendron.backlinks",
+        "contents": "There are no backlinks to this note."
       },
       {
-        "command": "dendron.createScratchNote",
-        "key": "ctrl+k s",
-        "mac": "cmd+k s",
-        "when": "dendron:pluginActive && shellExecutionSupported"
+        "view": "dendron.recent-workspaces",
+        "contents": "No recent workspaces detected. If this is your first time using Dendron, [try out our tutorial workspace](command:dendron.launchTutorialWorkspace?%7B%22invocationPoint%22%3A%22RecentWorkspacesPanel%22%7D)."
       },
       {
-        "command": "dendron.lookupSchema",
-        "mac": "cmd+shift+L",
-        "key": "ctrl+shift+l",
-        "when": "dendron:pluginActive && shellExecutionSupported"
-      },
-      {
-        "command": "dendron.goUpHierarchy",
-        "mac": "cmd+shift+up",
-        "key": "ctrl+shift+up",
-        "when": "editorFocus && dendron:pluginActive"
-      },
-      {
-        "command": "dendron.goNextHierarchy",
-        "key": "ctrl+shift+]",
-        "when": "editorFocus && dendron:pluginActive"
-      },
-      {
-        "command": "dendron.goPrevHierarchy",
-        "key": "ctrl+shift+[",
-        "when": "editorFocus && dendron:pluginActive"
-      },
-      {
-        "command": "dendron.goDownHierarchy",
-        "mac": "cmd+shift+down",
-        "key": "ctrl+shift+down",
-        "when": "editorFocus && dendron:pluginActive"
-      },
-      {
-        "command": "dendron.copyNoteURL",
-        "mac": "cmd+shift+u",
-        "windows": "ctrl+shift+u",
-        "when": "editorFocus && dendron:pluginActive"
-      },
-      {
-        "command": "dendron.showLegacyPreview",
-        "windows": "windows+ctrl+p",
-        "mac": "cmd+ctrl+p",
-        "when": "dendron:pluginActive && dendron:hasLegacyPreview"
-      },
-      {
-        "command": "dendron.togglePreview",
-        "key": "ctrl+k v",
-        "mac": "cmd+ctrl+p",
-        "when": "dendron:pluginActive"
+        "view": "dendron.treeView",
+        "contents": "First open a Dendron note to see the tree view."
       }
-    ],
-    "markdown.previewStyles": [
-      "./media/fontello/css/fontello.css",
-      "./media/markdown.css"
     ],
     "yamlValidation": [
       {
@@ -1451,44 +1482,37 @@
       }
     ]
   },
-  "icon": "media/logo.png",
-  "binary": {
-    "module_name": "node_sqlite3",
-    "module_path": "./lib/binding/napi-v{napi_build_version}-{platform}-{libc}-{arch}",
-    "host": "https://github.com/TryGhost/node-sqlite3/releases/download/",
-    "remote_path": "v5.1.2",
-    "package_name": "napi-v{napi_build_version}-{platform}-{libc}-{arch}.tar.gz",
-    "napi_versions": [
-      6
-    ]
-  },
-  "scripts": {
-    "webpack": "cross-env webpack --config webpack.dev.js",
-    "webpack:dev:watch": "npm run webpack -- --watch",
-    "webpack:prod": "webpack --config webpack.prod.js",
-    "watch": "npm run compile -- --watch",
-    "buildCI": "npm run rimraf -- out && npm run compile",
-    "build": "npm run compile",
-    "build:dev": "npm run webpack",
-    "build:prod": "npm run webpack:prod && npm run package-web",
-    "compile": "tsc -p tsconfig.build.json ",
-    "test": "node ./out/src/test/runTestInteg.js",
-    "test-web": "node ./out/src/web/test/runWebIntegTest.js",
-    "deploy:vscode": "vsce publish",
-    "deploy:vscode:vsix": "vsce --version && vsce publish --packagePath",
-    "deploy:ovsx": "ovsx publish",
-    "deploy:ovsx:vsix": "ovsx publish ",
-    "clean": "npm run rimraf -- out dist node_modules && npm run clean:assets",
-    "clean:assets": "npm run rimraf -- assets/{static}",
-    "rimraf": "npx rimraf",
-    "vscode:prepublish": "npm run package-web",
-    "compile-web": "webpack --config webpack.webext.js",
-    "watch-web": "webpack --watch --config webpack.webext.js",
-    "package-web": "webpack --mode production --devtool hidden-source-map --config webpack.webext.js",
-    "open-in-browser": "vscode-test-web --extensionDevelopmentPath=. ~/dendron-20/",
-    "test-in-browser": "mkdir -p testOutput && vscode-test-web --extensionDevelopmentPath=. --extensionTestsPath=dist/web/test/suite/index.js --headless testOutput",
-    "download-sqlite-binary": "node-pre-gyp install",
-    "perf-test": "node ./out/src/test/runPerfTest.js"
+  "activationEvents": [
+    "*"
+  ],
+  "dependencies": {
+    "@dendronhq/api-server": "^0.124.0",
+    "@dendronhq/common-all": "^0.124.0",
+    "@dendronhq/common-server": "^0.124.0",
+    "@dendronhq/engine-server": "^0.124.0",
+    "@dendronhq/pods-core": "^0.124.0",
+    "browserify": "^17.0.1",
+    "cross-path-sort": "^1.0.0",
+    "fs-extra": "^9.1.0",
+    "is-url": "^1.2.4",
+    "lodash": "^4.18.1",
+    "luxon": "^1.28.1",
+    "markdown-it": "^15.0.3",
+    "open": "^11.0.4",
+    "open-graph-scraper": "^6.14.0",
+    "path-browserify": "^1.0.1",
+    "process": "^0.11.10",
+    "query-string": "^10.0.1",
+    "semver": "^6.3.2",
+    "stream-browserify": "^3.0.0",
+    "stream-http": "^3.2.0",
+    "string-similarity": "^4.0.4",
+    "textextensions": "^5.16.0",
+    "title": "^4.0.1",
+    "unist-util-visit": "^2.0.3",
+    "util": "^0.12.5",
+    "vscode-languageclient": "^12.0.0",
+    "vscode-uri": "^3.2.0"
   },
   "devDependencies": {
     "@dendronhq/common-test-utils": "^0.124.0",
@@ -1522,45 +1546,21 @@
     "tsyringe": "^4.7.0",
     "vscode-test": "^1.3.0"
   },
-  "dependencies": {
-    "@dendronhq/api-server": "^0.124.0",
-    "@dendronhq/common-all": "^0.124.0",
-    "@dendronhq/common-server": "^0.124.0",
-    "@dendronhq/engine-server": "^0.124.0",
-    "@dendronhq/pods-core": "^0.124.0",
-    "browserify": "^17.0.1",
-    "cross-path-sort": "^1.0.0",
-    "fs-extra": "^9.1.0",
-    "is-url": "^1.2.4",
-    "lodash": "^4.18.1",
-    "luxon": "^1.28.1",
-    "markdown-it": "^15.0.3",
-    "open": "^11.0.4",
-    "open-graph-scraper": "^6.14.0",
-    "path-browserify": "^1.0.1",
-    "process": "^0.11.10",
-    "query-string": "^10.0.1",
-    "semver": "^6.3.2",
-    "stream-browserify": "^3.0.0",
-    "stream-http": "^3.2.0",
-    "string-similarity": "^4.0.4",
-    "textextensions": "^5.16.0",
-    "title": "^4.0.1",
-    "unist-util-visit": "^2.0.3",
-    "util": "^0.12.5",
-    "vscode-languageclient": "^12.0.0",
-    "vscode-uri": "^3.2.0"
+  "extensionPack": [
+    "dendron.dendron-paste-image"
+  ],
+  "engines": {
+    "vscode": "^1.77.0"
   },
-  "repository": {
-    "type": "git",
-    "url": "ssh://git@github.com/crwebb85/dendron.nvim.git",
-    "directory": "packages/plugin-core"
-  },
+  "icon": "media/logo.png",
   "capabilities": {
     "untrustedWorkspaces": {
       "supported": "limited",
       "description": "All features are enabled except for hooks.",
       "restrictedConfigurations": []
     }
+  },
+  "installConfig": {
+    "hoistingLimits": "none"
   }
 }
