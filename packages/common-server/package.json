@@ -33,11 +33,9 @@
     "ajv-errors": "^3.0.0",
     "anymatch": "^3.1.2",
     "comment-json": "^5.0.0",
-    "fs-extra": "^9.0.1",
     "gray-matter": "^4.0.2",
     "handlebars": "^4.7.7",
     "js-yaml": "^4.1.0",
-    "lodash": "^4.17.15",
     "pino": "^6.3.2",
     "pino-pretty": "^4.3.0",
     "simple-git": "^4.3.0",
@@ -50,10 +48,7 @@
   "devDependencies": {
     "@types/comment-json": "^1.1.1",
     "@types/express": "^4.17.11",
-    "@types/fs-extra": "^9.0.1",
     "@types/js-yaml": "^4.0.5",
-    "@types/lodash": "^4.14.154",
-    "@types/node": "13.11.0",
     "@types/pino": "^6.3.0",
     "@types/spark-md5": "^3.0.2",
     "@types/tmp": "^0.2.0"

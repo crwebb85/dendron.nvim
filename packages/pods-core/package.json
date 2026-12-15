@@ -42,21 +42,16 @@
     "csv-writer": "^1.6.0",
     "emailjs": "^3.4.0",
     "form-data": "^4.0.0",
-    "fs-extra": "^9.0.1",
     "googleapis": "^88.2.0",
     "image-downloader": "^4.0.3",
     "klaw": "^3.0.0",
     "limiter": "^2.1.0",
-    "lodash": "^4.17.20",
     "through2": "^4.0.2",
     "vscode-uri": "^2.1.2"
   },
   "devDependencies": {
     "@types/async": "^3.2.15",
-    "@types/fs-extra": "^9.0.1",
     "@types/klaw": "^3.0.1",
-    "@types/lodash": "^4.14.161",
-    "@types/node": "13.11.0",
     "@types/through2": "^2.0.36"
   },
   "publishConfig": {

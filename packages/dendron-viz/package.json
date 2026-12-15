@@ -30,7 +30,6 @@
     "@dendronhq/common-all": "^0.124.0",
     "@dendronhq/engine-server": "^0.124.0",
     "d3": "^7.6.1",
-    "lodash": "^4.17.21",
     "micromatch": "^4.0.4",
     "react": "^17.0.2",
     "react-dom": "^17.0.2",
