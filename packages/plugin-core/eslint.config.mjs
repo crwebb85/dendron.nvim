@@ -17,7 +17,7 @@ const compat = new FlatCompat({
 
 export default defineConfig([
   {
-    extends: compat.extends("../../.eslintrc.config.js"),
+    extends: compat.extends("../../.eslint.config.cjs"),
 
     plugins: {
       "@typescript-eslint": typescriptEslint,
@@ -41,4 +41,3 @@ export default defineConfig([
     },
   },
 ]);
-

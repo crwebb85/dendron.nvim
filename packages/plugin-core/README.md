@@ -109,10 +109,6 @@ Dendron has hundreds of features. The following is a list of highlights.
 
 Interested in trying out Dendron? Jump right in with the [Getting Started Guide](https://wiki.dendron.so/notes/678c77d9-ef2c-4537-97b5-64556d6337f1/)!
 
-## Join Us
-
-Dendron wouldn't be what it is today without our wonderful set of members and supporters.
-
 ## License
 
 Dendron is distributed under the Apache License, Version 2.0.
