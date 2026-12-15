@@ -1473,7 +1473,7 @@
     "buildCI": "npm run rimraf -- out && npm run compile",
     "build": "npm run compile",
     "build:dev": "npm run webpack",
-    "build:prod": "npm run webpack:prod && ./scripts/varSub.sh && npm run package-web",
+    "build:prod": "npm run webpack:prod && npm run package-web",
     "compile": "tsc -p tsconfig.build.json ",
     "test": "node ./out/src/test/runTestInteg.js",
     "test-web": "node ./out/src/web/test/runWebIntegTest.js",
