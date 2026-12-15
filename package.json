@@ -21,7 +21,8 @@
     "packages/common-frontend",
     "packages/dendron-plugin-views",
     "packages/unified",
-    "bootstrap/scripts"
+    "bootstrap/scripts",
+    "test-workspace"
   ],
   "devDependencies": {
     "@playwright/test": "^1.26.0",
