@@ -13,11 +13,10 @@
     "build:sitemap": "next-sitemap --config sitemap.js",
     "build:sitemap:ts": "tsc -p tsconfig.sitemap.json && mv dist/scripts/sitemap.js . ",
     "buildCI": "echo nop",
-    "clean": "npm run rimraf -- public data out",
+    "clean": "rimraf -- public data out",
     "dev": "next dev",
     "export": "npm run build && next export",
     "lint": "echo stub",
-    "rimraf": "npx rimraf",
     "start": "next start",
     "test": "NODE_ENV=test playwright test",
     "test:skipbuild": "SKIP_BUILD=1 npm run test"
