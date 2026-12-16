@@ -6,7 +6,6 @@ import {
   NoteProps,
   NoteUtils,
   stringifyError,
-  TimeUtils,
 } from "@dendronhq/common-all";
 import { DConfig, readYAML } from "@dendronhq/common-server";
 import {
@@ -23,7 +22,6 @@ import { setupEngine } from "..";
 import {
   BuildUtils,
   ExtensionType,
-  NpmUtils,
   PublishEndpoint,
   SemverVersion,
 } from "../utils/build";
@@ -35,14 +33,8 @@ type CommandCLIOpts = {
 
 export enum DevCommands {
   GENERATE_JSON_SCHEMA_FROM_CONFIG = "generate_json_schema_from_config",
-  BUILD = "build",
   CREATE_TEST_VAULT = "create_test_vault",
-  BUMP_VERSION = "bump_version",
-  PUBLISH = "publish",
   SYNC_TUTORIAL = "sync_tutorial",
-  PREP_PLUGIN = "prep_plugin",
-  PACKAGE_PLUGIN = "package_plugin",
-  INSTALL_PLUGIN = "install_plugin",
   SHOW_MIGRATIONS = "show_migrations",
   RUN_MIGRATION = "run_migration",
 }
@@ -107,15 +99,6 @@ export class DevCLICommand extends CLICommand<CommandOpts, CommandOutput> {
     });
     this.wsRootOptional = true;
     this.skipValidation = true;
-  }
-
-  private setEndpoint(publishEndpoint: PublishEndpoint) {
-    this.print(`setting endpoint to ${publishEndpoint}...`);
-    if (publishEndpoint === PublishEndpoint.LOCAL) {
-      BuildUtils.prepPublishLocal();
-    } else {
-      BuildUtils.prepPublishRemote();
-    }
   }
 
   buildArgs(args: yargs.Argv) {
@@ -259,17 +242,6 @@ export class DevCLICommand extends CLICommand<CommandOpts, CommandOutput> {
           await this.generateJSONSchemaFromConfig();
           return { error: null };
         }
-        case DevCommands.BUILD: {
-          if (!this.validateBuildArgs(opts)) {
-            return {
-              error: new DendronError({
-                message: "missing options for build command",
-              }),
-            };
-          }
-          await this.build(opts);
-          return { error: null };
-        }
         case DevCommands.CREATE_TEST_VAULT: {
           if (!this.validateCreateTestVaultArgs(opts)) {
             return {
@@ -290,67 +262,8 @@ export class DevCLICommand extends CLICommand<CommandOpts, CommandOutput> {
           }
           return { error: null };
         }
-        case DevCommands.BUMP_VERSION: {
-          if (!this.validateBumpVersionArgs(opts)) {
-            return {
-              error: new DendronError({
-                message: "missing options for build command",
-              }),
-            };
-          }
-          await this.bumpVersion(opts);
-          return { error: null };
-        }
         case DevCommands.SYNC_TUTORIAL: {
           this.syncTutorial();
-          return { error: null };
-        }
-        case DevCommands.PUBLISH: {
-          if (!opts.publishEndpoint) {
-            return {
-              error: new DendronError({
-                message: "missing options for cmd",
-              }),
-            };
-          }
-          try {
-            this.setEndpoint(opts.publishEndpoint);
-            await NpmUtils.publishVersion(opts.publishEndpoint);
-          } finally {
-            if (opts.publishEndpoint === PublishEndpoint.LOCAL) {
-              BuildUtils.setRegRemote();
-            }
-          }
-          return { error: null };
-        }
-        case DevCommands.PREP_PLUGIN: {
-          if (!this.validatePrepPluginArgs(opts)) {
-            return {
-              error: new DendronError({
-                message: "missing options for prep_plugin command",
-              }),
-            };
-          }
-
-          await BuildUtils.prepPluginPkg(opts.extensionType);
-          return { error: null };
-        }
-        case DevCommands.PACKAGE_PLUGIN: {
-          if (!opts.fast) {
-            this.print("install deps...");
-            BuildUtils.installPluginDependencies();
-          }
-
-          this.print("compiling plugin...");
-          await BuildUtils.compilePlugin(opts);
-
-          this.print("package deps...");
-          await BuildUtils.packagePluginDependencies(opts);
-          return { error: null };
-        }
-        case DevCommands.INSTALL_PLUGIN: {
-          const currentVersion = BuildUtils.getCurrentVersion();
-          await BuildUtils.installPluginLocally(currentVersion);
           return { error: null };
         }
         case DevCommands.SHOW_MIGRATIONS: {
@@ -380,81 +293,6 @@ export class DevCLICommand extends CLICommand<CommandOpts, CommandOutput> {
       }
       return { error: err };
     }
-  }
-
-  async bumpVersion(opts: BumpVersionOpts) {
-    this.print("bump version...");
-    NpmUtils.bumpVersion(opts.upgradeType);
-  }
-
-  async build(opts: BuildCmdOpts) {
-    const ctx = "build";
-    // get package version
-    const currentVersion = BuildUtils.getCurrentVersion();
-    const nextVersion = BuildUtils.genNextVersion({
-      currentVersion,
-      upgradeType: opts.upgradeType,
-    });
-    const shouldPublishLocal = opts.publishEndpoint === PublishEndpoint.LOCAL;
-    this.L.info({ ctx, currentVersion, nextVersion });
-
-    this.print(`prep publish ${opts.publishEndpoint}...`);
-    if (shouldPublishLocal) {
-      this.print("setting endpoint to local");
-      await BuildUtils.prepPublishLocal();
-    } else {
-      this.print("setting endpoint to remote");
-      await BuildUtils.prepPublishRemote();
-    }
-
-    if (!opts.fast) {
-      this.print("run type-check...");
-      BuildUtils.runTypeCheck();
-    } else {
-      this.print("skipping type-check...");
-    }
-
-    this.bumpVersion(opts);
-
-    this.print("publish version...");
-    await NpmUtils.publishVersion(opts.publishEndpoint);
-
-    this.print("prep repo...");
-    await BuildUtils.prepPluginPkg(opts.extensionType);
-
-    if (!shouldPublishLocal) {
-      this.print(
-        "sleeping 2 mins for remote npm registry to have packages ready",
-      );
-      await TimeUtils.sleep(2 * 60 * 1000);
-    } else {
-      const localSleepSeconds = 15;
-      this.print(
-        `sleeping ${localSleepSeconds}s for local npm registry to have packages ready`,
-      );
-      await TimeUtils.sleep(localSleepSeconds * 1000);
-    }
-
-    this.print("install deps...");
-    BuildUtils.installPluginDependencies();
-
-    this.print("compiling plugin...");
-    await BuildUtils.compilePlugin(opts);
-
-    this.print("package deps...");
-    await BuildUtils.packagePluginDependencies(opts);
-
-    this.print("setRegRemote...");
-    BuildUtils.setRegRemote();
-
-    if (!opts.fast) {
-      this.print("restore package.json...");
-      BuildUtils.restorePluginPkgJson();
-    } else {
-      this.print("skip restore package.json...");
-    }
-
-    this.L.info("done");
   }
 
   syncTutorial() {

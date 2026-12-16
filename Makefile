@@ -27,11 +27,18 @@ publish-local:
 	npm publish --workspaces --ignore-scripts --registry http://localhost:4873/
 
 build-plugin:
-	dendron dev prep_plugin && rm package.json
-	env FAST=1 LOG_LEVEL=info dendron dev package_plugin
+	npm install --no-package-lock
+	npm run build:prod
+	vsce package
 
 docs-build:
 	npx typedoc --plugin typedoc-plugin-markdown --out docs/generated-api-docs --entryPointStrategy packages "packages/{common-all,common-server}"
 
 setup-nextjs-test:
 	cd test-workspace && npx dendron exportPod --podId dendron.nextjs --config "dest=../packages/nextjs-template/"
+
+# Placeholder: this used to be a dendron cli dev command I removed. 
+# Not planning to get this to work but don't want to lose this information yet
+# install-plugin-locally:
+# 	cd pluginroot && code-insiders --install-extension "dendron-${version}.vsix" --force
+# 	cd pluginroot && codium --install-extension "dendron-${version}.vsix" --force
