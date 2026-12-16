@@ -6,7 +6,7 @@ import {
   stringifyError,
 } from "@dendronhq/common-all";
 import { createLogger } from "@dendronhq/common-server";
-import execa, { ExecaChildProcess } from "execa";
+import { type ResultPromise, execaNode } from "execa";
 import _ from "lodash";
 import path from "path";
 import { launchv2 } from ".";
@@ -22,7 +22,7 @@ export async function putWS({ ws, engine }: { ws: string; engine: DEngine }) {
 
 export async function getWSEngine({ ws }: { ws: string }) {
   const engine = await MemoryStore.instance().get<DEngine>(
-    `ws:${getWSKey(ws)}`
+    `ws:${getWSKey(ws)}`,
   );
   if (!engine) {
     throw `No Engine: ${ws}`;
@@ -61,18 +61,24 @@ export class ServerUtils {
     subprocess,
     cb,
   }: {
-    subprocess: ExecaChildProcess;
+    subprocess: ResultPromise;
     cb: (exitType: SubProcessExitType, args?: any) => any;
   }) {
-    subprocess.on("exit", () => cb(SubProcessExitType.EXIT));
-    subprocess.on("SIGINT", () => cb(SubProcessExitType.SIGINT));
+    subprocess.nodeChildProcess.on("exit", () => cb(SubProcessExitType.EXIT));
+    subprocess.nodeChildProcess.on("SIGINT", () =>
+      cb(SubProcessExitType.SIGINT),
+    );
     // catches "kill pid" (for example: nodemon restart)
-    subprocess.on("SIGUSR1", () => cb(SubProcessExitType.SIGURS1));
-    subprocess.on("SIGUSR2", () => cb(SubProcessExitType.SIGURS2));
+    subprocess.nodeChildProcess.on("SIGUSR1", () =>
+      cb(SubProcessExitType.SIGURS1),
+    );
+    subprocess.nodeChildProcess.on("SIGUSR2", () =>
+      cb(SubProcessExitType.SIGURS2),
+    );
 
     //catches uncaught exceptions
-    subprocess.on("uncaughtException", () =>
-      cb(SubProcessExitType.UNCAUGHT_EXCEPTION)
+    subprocess.nodeChildProcess.on("uncaughtException", () =>
+      cb(SubProcessExitType.UNCAUGHT_EXCEPTION),
     );
   }
 
@@ -80,11 +86,13 @@ export class ServerUtils {
    * Attach to a server process to kill it when the current process exits
    * @param subprocess
    */
-  static cleanServerProcess(subprocess: ExecaChildProcess) {
+  static cleanServerProcess(subprocess: ResultPromise) {
     const handleExit = () => {
       console.log("handle exit");
       try {
-        process.kill(subprocess.pid);
+        if (subprocess.pid != null) {
+          process.kill(subprocess.pid);
+        }
       } catch (err: any) {
         // this means process was already killed
         if (err.code !== "ESRCH") {
@@ -174,14 +182,14 @@ export class ServerUtils {
     port,
     googleOauthClientId,
     googleOauthClientSecret,
-  }: ServerArgs): Promise<{ port: number; subprocess: ExecaChildProcess }> {
+  }: ServerArgs): Promise<{ port: number; subprocess: ResultPromise }> {
     const logger = createLogger(
       "execServer",
-      path.join(logPath, "dendron.log")
+      path.join(logPath, "dendron.log"),
     );
     return new Promise((resolve, reject) => {
       logger.info({ state: "enter" });
-      const subprocess = execa.node(scriptPath, {
+      const subprocess = execaNode(scriptPath, {
         env: {
           LOG_PATH: logPath,
           ENGINE_SERVER_PORT: port,
@@ -193,25 +201,25 @@ export class ServerUtils {
         } as SERVER_ENV,
       });
       logger.info({ state: "post:exec.node" });
-      subprocess.on("close", (code) => {
+      subprocess.nodeChildProcess.on("close", (code) => {
         logger.error({ state: "close" });
         reject(new DendronError({ message: "close", payload: { code } }));
       });
-      subprocess.on("disconnect", () => {
+      subprocess.nodeChildProcess.on("disconnect", () => {
         logger.error({ state: "disconnect" });
         reject(new DendronError({ message: "disconnect" }));
       });
-      subprocess.on("exit", (code) => {
+      subprocess.nodeChildProcess.on("exit", (code) => {
         logger.error({ state: "exit" });
         reject(new DendronError({ message: "exit", payload: { code } }));
       });
-      subprocess.on("error", (err) => {
+      subprocess.nodeChildProcess.on("error", (err) => {
         logger.error({ state: "error", payload: err });
         reject(
-          new DendronError({ message: "error", payload: stringifyError(err) })
+          new DendronError({ message: "error", payload: stringifyError(err) }),
         );
       });
-      subprocess.on("message", (message) => {
+      subprocess.nodeChildProcess.on("message", (message) => {
         logger.info({ state: "message", message });
         const port = parseInt(message as string, 10);
         if (port <= 0) {

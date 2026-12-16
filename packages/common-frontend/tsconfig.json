@@ -9,7 +9,7 @@
     "esModuleInterop": true,
     "strict": true,
     "declaration": true,
-    "jsx": "preserve",
+    "jsx": "react-jsx",
     // --- checks
     "noUnusedLocals": true,
     "noUnusedParameters": true,
