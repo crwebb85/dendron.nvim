@@ -30,13 +30,13 @@ const treeMenuNodeSchema: z.ZodType<TreeMenuNode> = z.lazy(() =>
     vaultName: z.string(),
     children: z.array(treeMenuNodeSchema),
     contextValue: z.string().optional(),
-  })
+  }),
 );
 
 export const treeMenuSchema = z.object({
   roots: z.array(treeMenuNodeSchema),
-  child2parent: z.record(z.string().nullable()),
-  notesLabelById: z.record(z.string()).optional(), // cheap acces to note labels when computing breadcrumps (TODO improve `TreeMenu` datastructure so that this field is not necessary)
+  child2parent: z.record(z.string(), z.string().nullable()),
+  notesLabelById: z.record(z.string(), z.string()).optional(), // cheap acces to note labels when computing breadcrumps (TODO improve `TreeMenu` datastructure so that this field is not necessary)
 });
 
 export type TreeMenu = z.infer<typeof treeMenuSchema>;
@@ -54,7 +54,7 @@ export type TreeNode = {
 export class TreeUtils {
   static generateTreeData(
     noteDict: NotePropsByIdDict,
-    sidebar: Sidebar
+    sidebar: Sidebar,
   ): TreeMenu {
     function itemToNoteId(item: SidebarItem) {
       const { type } = item;
@@ -76,7 +76,7 @@ export class TreeUtils {
         child2parent: Record<string, string | null>;
         parent: string | null;
         notesLabelById: Record<string, string>;
-      }
+      },
     ): TreeMenuNode | undefined {
       const { child2parent, parent, notesLabelById } = opts;
 
@@ -118,10 +118,10 @@ export class TreeUtils {
               child2parent,
               parent: note.id,
               notesLabelById,
-            })
+            }),
           )
           .filter((maybeTreeMenuNode): maybeTreeMenuNode is TreeMenuNode =>
-            Boolean(maybeTreeMenuNode)
+            Boolean(maybeTreeMenuNode),
           );
       }
 
@@ -137,10 +137,10 @@ export class TreeUtils {
           child2parent,
           parent: null,
           notesLabelById,
-        })
+        }),
       )
       .filter((maybeTreeMenuNode): maybeTreeMenuNode is TreeMenuNode =>
-        Boolean(maybeTreeMenuNode)
+        Boolean(maybeTreeMenuNode),
       );
 
     return {
@@ -176,7 +176,7 @@ export class TreeUtils {
    */
   static createTreeFromEngine(
     allNotes: NotePropsByIdDict,
-    rootNoteId: string
+    rootNoteId: string,
   ): TreeNode {
     const note = allNotes[rootNoteId];
 
@@ -205,14 +205,14 @@ export class TreeUtils {
         name.split(".").reduce(
           (object, fname) => {
             let item = (object.children = object.children || []).find(
-              (q: { fname: string }) => q.fname === fname
+              (q: { fname: string }) => q.fname === fname,
             );
             if (!item) {
               object.children.push((item = { fname, children: [] }));
             }
             return item;
           },
-          { children: result }
+          { children: result },
         );
       }
     });
@@ -225,7 +225,7 @@ export class TreeUtils {
    */
   static validateTreeNodes(
     expectedTree: TreeNode,
-    actualTree: TreeNode
+    actualTree: TreeNode,
   ): RespV3<void> {
     if (expectedTree.fname !== actualTree.fname) {
       return {
@@ -240,7 +240,7 @@ export class TreeUtils {
 
     if (expectedTree.children.length !== actualTree.children.length) {
       const expectedChildren = expectedTree.children.map(
-        (child) => child.fname
+        (child) => child.fname,
       );
       const actualChildren = actualTree.children.map((child) => child.fname);
       return {
