@@ -457,7 +457,7 @@ export class StartupUtils {
   static async showWhitelistingLocalhostDocsIfNecessary() {
     const pingArgs =
       os.platform() === "win32" ? "ping -n 1 127.0.0.1" : "ping -c 1 127.0.0.1";
-    const { failed } = await execa.command(pingArgs);
+    const { failed } = await execa(pingArgs);
     if (failed) {
       vscode.window
         .showWarningMessage(

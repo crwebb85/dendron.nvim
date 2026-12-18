@@ -50,8 +50,6 @@ const TEMPLATE_REMOTE = "origin";
 const TEMPLATE_REMOTE_URL = "https://github.com/dendronhq/nextjs-template.git";
 const TEMPLATE_BRANCH = "main";
 
-const $$ = execa.command;
-
 type NextjsExportPodCustomOpts = {
   overrides?: Partial<DendronPublishingConfig>;
 };
@@ -122,7 +120,7 @@ export class NextjsExportPodUtils {
   static async buildSiteMap(opts: { nextPath: string }) {
     const { nextPath } = opts;
     const cmdDev = "npm run build:sitemap";
-    const out = $$(cmdDev, { cwd: nextPath });
+    const out = execa(cmdDev, { cwd: nextPath });
     out.stdout?.pipe(process.stdout);
     return out.pid;
   }
@@ -150,7 +148,7 @@ export class NextjsExportPodUtils {
 
   static async installDependencies(opts: { nextPath: string }) {
     const { nextPath } = opts;
-    await $$("npm install", { cwd: nextPath });
+    await execa("npm install", { cwd: nextPath });
   }
 
   static async cloneTemplate(opts: { nextPath: string }) {
@@ -216,9 +214,9 @@ export class NextjsExportPodUtils {
     const cmd = quiet ? "npm run --silent export" : "npm run export";
     let out;
     if (quiet) {
-      out = await $$(cmd, { cwd: nextPath });
+      out = await execa(cmd, { cwd: nextPath });
     } else {
-      out = $$(cmd, { cwd: nextPath });
+      out = execa(cmd, { cwd: nextPath });
       out.stdout?.pipe(process.stdout);
     }
     return out;
@@ -231,7 +229,7 @@ export class NextjsExportPodUtils {
   }) {
     const { nextPath, quiet, windowsHide } = opts;
     const cmdDev = quiet ? "npm run --silent dev" : "npm run dev";
-    const out = $$(cmdDev, { cwd: nextPath, windowsHide });
+    const out = execa(cmdDev, { cwd: nextPath, windowsHide });
     out.stdout?.pipe(process.stdout);
     return out.pid;
   }

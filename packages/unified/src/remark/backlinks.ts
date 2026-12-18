@@ -1,7 +1,6 @@
 import { ConfigUtils, NoteDictsUtils, VaultUtils } from "@dendronhq/common-all";
 import _ from "lodash";
 import type { Content, Root } from "mdast";
-import { list, listItem, paragraph } from "mdast-builder";
 import Unified, { type Plugin } from "unified";
 import type { Node } from "unist";
 import u from "unist-builder";
@@ -94,8 +93,9 @@ const plugin: Plugin = function (this: Unified.Processor) {
       });
       root.children.push(u("strong", [{ type: "text", value: "Backlinks" }]));
       root.children.push(
-        list(
-          "unordered",
+        u(
+          "list",
+          { ordered: false, spread: false },
           backlinksToPublish.map((mdLink) => {
             let alias;
 
@@ -119,17 +119,22 @@ const plugin: Plugin = function (this: Unified.Processor) {
             } else {
               alias = `Unable to find backlinked note ${mdLink.from.fname!}.`;
             }
-            return listItem(
-              paragraph({
-                type: DendronASTTypes.WIKI_LINK,
-                value: mdLink.from.fname,
-                data: {
-                  alias,
-                  vaultName: mdLink.from.vaultName!,
-                },
-                children: [],
-              } as WikiLinkNoteV4),
-            );
+
+            return u("listItem", { spread: false }, [
+              u("paragraph", [
+                u(
+                  DendronASTTypes.WIKI_LINK,
+                  {
+                    value: mdLink.from.fname,
+                    data: {
+                      alias,
+                      vaultName: mdLink.from.vaultName!,
+                    },
+                  },
+                  [],
+                ) as WikiLinkNoteV4,
+              ]),
+            ]);
           }),
         ) as Content,
       );

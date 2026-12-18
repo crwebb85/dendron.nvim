@@ -30,9 +30,6 @@
     "@dendronhq/remark-mermaid": "^0.4.0",
     "hast-util-parse-selector": "^2.2.4",
     "hast-util-select": "^4.0.0",
-    "mdast": "^3.0.0",
-    "mdast-builder": "^1.1.1",
-    "mdast-util-compact": "^2.0.1",
     "mdast-util-inject": "^1.1.0",
     "rehype-autolink-headings": "^5.0.1",
     "rehype-katex": "5",
@@ -53,12 +50,12 @@
     "remark-wiki-link": "^0.0.4",
     "unified": "^9.2.2",
     "unified-engine": "^8.0.0",
+    "unist-builder": "^2.0.3",
     "unist-util-select": "^3.0.1",
     "unist-util-visit": "^2.0.3",
     "vscode-uri": "3.0.3"
   },
   "devDependencies": {
-    "@types/mdast": "^3.0.10",
     "@types/unist": "^2.0.6"
   },
   "publishConfig": {

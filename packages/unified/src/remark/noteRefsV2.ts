@@ -20,8 +20,8 @@ import {
 } from "@dendronhq/common-all";
 import _ from "lodash";
 import type { Heading } from "mdast";
-import { html, paragraph, root } from "mdast-builder";
 import type { Eat } from "remark-parse";
+import u from "unist-builder";
 import Unified, { type Plugin, type Processor } from "unified";
 import type { Data, Node, Parent } from "unist";
 import { MdastUtils } from "..";
@@ -269,7 +269,7 @@ export function convertNoteRefToHAST(
         })
       ) {
         // TODO: in the future, add 403 pages
-        return paragraph();
+        return u("paragraph", []);
       }
 
       const body = note.body;
@@ -357,7 +357,7 @@ export function convertNoteRefToHAST(
 
         return prettyHAST;
       } else {
-        return paragraph(noteRefMDAST);
+        return u("paragraph", [noteRefMDAST]);
       }
     } catch (err) {
       const msg = `Error rendering note reference for ${note?.fname}`;
@@ -782,7 +782,8 @@ function convertNoteRefToMDAST(
 
   // slice of interested range
   try {
-    const out = root(
+    const out = u(
+      "root",
       bodyAST.children.slice(
         (start ? start.index : 0) + anchorStartOffset,
         end ? end.index + 1 : undefined,
@@ -995,11 +996,12 @@ const genRefAsIFrame = ({
   });
 
   const assetsPrefix = ConfigUtils.getPublishing(config).assetsPrefix ?? "";
-  return paragraph(
-    html(
+  return u("paragraph", [
+    u(
+      "html",
       `<iframe class="noteref-iframe" src="${assetsPrefix}/refs/${refId}" title="Reference to the note called ${title}">Your browser does not support iframes.</iframe>`,
     ),
-  );
+  ]);
 };
 
 /**
@@ -1046,7 +1048,7 @@ ${linkLine}
 <div class="portal-parent-fader-top"></div>
 <div class="portal-parent-fader-bottom"></div>`;
   const bottom = `\n</div></div>`;
-  return paragraph([html(top)].concat([content]).concat([html(bottom)]));
+  return u("paragraph", [u("html", top), content, u("html", bottom)]);
 }
 
 export { plugin as noteRefsV2 };

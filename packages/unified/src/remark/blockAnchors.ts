@@ -4,7 +4,7 @@ import type { Eat } from "remark-parse";
 import Unified, { type Plugin } from "unified";
 import { type BlockAnchor, DendronASTDest } from "../types";
 import type { Element } from "hast";
-import { html } from "mdast-builder";
+import u from "unist-builder";
 import { MDUtilsV5 } from "..";
 
 // Letters, digits, dashes, and underscores.
@@ -103,7 +103,7 @@ export function blockAnchor2htmlRaw(node: BlockAnchor, _opts?: PluginOpts) {
 }
 
 export function blockAnchor2html(node: BlockAnchor, opts?: PluginOpts) {
-  return html(blockAnchor2htmlRaw(node, opts));
+  return u("html", blockAnchor2htmlRaw(node, opts));
 }
 
 export { plugin as blockAnchors };

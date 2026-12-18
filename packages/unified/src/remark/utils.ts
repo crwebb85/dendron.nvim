@@ -61,7 +61,6 @@ import type {
   Text,
   YAML,
 } from "mdast";
-import * as mdastBuilder from "mdast-builder";
 import type { Processor } from "unified";
 import type { Node, Parent } from "unist";
 import { selectAll } from "unist-util-select";
@@ -88,7 +87,6 @@ import { getFrontmatterTags, parseFrontmatter } from "../yaml";
 import { toString } from "mdast-util-to-string";
 
 export { select, selectAll } from "unist-util-select";
-export { mdastBuilder };
 export { visit };
 export { LINK_CONTENTS, LINK_NAME, ALIAS_NAME };
 

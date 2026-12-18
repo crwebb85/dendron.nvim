@@ -11,7 +11,6 @@ import type {
   FootnoteReference,
   Root,
 } from "mdast";
-import { heading, html, list, listItem, paragraph, text } from "mdast-builder";
 import Unified, { type Plugin } from "unified";
 import type { Node } from "unist";
 import u from "unist-builder";
@@ -33,7 +32,8 @@ const FOOTNOTE_REF_ID_PREFIX = `${FOOTNOTE_REF_CLASS}-`;
 const FOOTNOTE_RETURN_SYMBOL = "˄";
 
 function footnote2html(reference: FootnoteReference) {
-  return html(
+  return u(
+    "html",
     `<a id="${FOOTNOTE_REF_ID_PREFIX}${reference.identifier}"` +
       `class="${FOOTNOTE_REF_CLASS}"` +
       `href="#${FOOTNOTE_DEF_ID_PREFIX}${reference.identifier}">` +
@@ -46,7 +46,8 @@ function footnoteDef2html(definition: FootnoteDefinition) {
   // Add a back arrow to the end of the definition that takes user to the
   // footnote reference. We have to inject the back arrow into the text inside
   // the definition, otherwise it renders in a different line than the definition.
-  const backArrow = html(
+  const backArrow = u(
+    "html",
     `<a class="${FOOTNOTE_DEF_CLASS}" href="#${FOOTNOTE_REF_ID_PREFIX}${definition.identifier}">${FOOTNOTE_RETURN_SYMBOL}</a>`,
   );
   const lastChild = _.last(definition.children);
@@ -56,9 +57,10 @@ function footnoteDef2html(definition: FootnoteDefinition) {
     // Fallback, not sure if this can actually happen because definition always seems to have a paragraph as a child
     definition.children.push(backArrow as any);
   }
-  return paragraph([
+  return u("paragraph", [
     // Put the ID target first, so even if the footnote is multiple lines long, it jumps to the start
-    html(
+    u(
+      "html",
       `<span id="${FOOTNOTE_DEF_ID_PREFIX}${definition.identifier}" style="width: 0; height: 0;"></span>`,
     ),
     ...definition.children,
@@ -128,12 +130,18 @@ const plugin: Plugin = function (this: Unified.Processor, _opts?: PluginOpts) {
       );
       if (usedFootnotes.size > 0) {
         addBreak();
-        root.children.push(heading(2, text("Footnotes")) as Content);
+        root.children.push(
+          u("heading", { depth: 2 }, [u("text", "Footnotes")]) as Content,
+        );
         const footnoteItems: Node[] = [];
         for (const definition of usedFootnotes) {
-          footnoteItems.push(listItem(footnoteDef2html(definition)));
+          footnoteItems.push(
+            u("listItem", { spread: false }, [footnoteDef2html(definition)]),
+          );
         }
-        root.children.push(list("ordered", footnoteItems) as Content);
+        root.children.push(
+          u("list", { ordered: true, spread: false }, footnoteItems) as Content,
+        );
       }
     }
 
@@ -171,19 +179,23 @@ const plugin: Plugin = function (this: Unified.Processor, _opts?: PluginOpts) {
         note.tags.length > 0
       ) {
         addBreak();
-        root.children.push(heading(2, text("Tags")) as Content);
+        root.children.push(
+          u("heading", { depth: 2 }, [u("text", "Tags")]) as Content,
+        );
         const tags = _.isString(note.tags) ? [note.tags] : note.tags;
         const tagLinks = _.sortBy(
           _.map(tags, (tag) =>
-            listItem(
-              paragraph(
+            u("listItem", { spread: false }, [
+              u("paragraph", [
                 frontmatterTag2WikiLinkNoteV4(tag, enableHashesForFMTags),
-              ),
-            ),
+              ]),
+            ]),
           ),
           ["custom.nav_order", "title"],
         );
-        root.children.push(list("ordered", tagLinks) as Content);
+        root.children.push(
+          u("list", { ordered: true, spread: false }, tagLinks) as Content,
+        );
       }
     }
 
@@ -219,20 +231,25 @@ const plugin: Plugin = function (this: Unified.Processor, _opts?: PluginOpts) {
           u("strong", [{ type: "text", value: hierarchyDisplayTitle }]),
         );
         root.children.push(
-          list(
-            "ordered",
+          u(
+            "list",
+            { ordered: true, spread: false },
             _.sortBy(children, ["custom.nav_order", "title"]).map((note) => {
-              return listItem(
-                paragraph({
-                  type: DendronASTTypes.WIKI_LINK,
-                  value: note.fname,
-                  data: {
-                    alias: note.title,
-                    vaultName: VaultUtils.getName(note.vault),
-                  },
-                  children: [],
-                } as WikiLinkNoteV4),
-              );
+              return u("listItem", { spread: false }, [
+                u("paragraph", [
+                  u(
+                    DendronASTTypes.WIKI_LINK,
+                    {
+                      value: note.fname,
+                      data: {
+                        alias: note.title,
+                        vaultName: VaultUtils.getName(note.vault),
+                      },
+                    },
+                    [],
+                  ) as WikiLinkNoteV4,
+                ]),
+              ]);
             }),
           ) as Content,
         );

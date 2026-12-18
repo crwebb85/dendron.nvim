@@ -6,7 +6,6 @@ export {
   LinkUtils,
   AnchorUtils,
   RemarkUtils,
-  mdastBuilder,
   select,
   selectAll,
   LINK_NAME,

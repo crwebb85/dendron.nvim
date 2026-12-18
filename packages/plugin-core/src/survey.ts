@@ -114,10 +114,9 @@ export class ContextSurvey extends DendronQuickPickSurvey {
   };
 
   async onAnswer(result: vscode.QuickPickItem) {
-    let maybeOtherResult: string | undefined;
     const answer = ContextSurvey.CHOICES[result.label];
     if (answer === "other") {
-      maybeOtherResult = await vscode.window.showInputBox({
+      await vscode.window.showInputBox({
         ignoreFocusOut: true,
         placeHolder: "Type anything that applies.",
         prompt:
@@ -140,9 +139,8 @@ export class ContextSurvey extends DendronQuickPickSurvey {
 
 export class BackgroundSurvey extends DendronQuickPickSurvey {
   async onAnswer(result: vscode.QuickPickItem) {
-    let maybeOtherResult: string | undefined;
     if (result.label === "Other") {
-      maybeOtherResult = await vscode.window.showInputBox({
+      await vscode.window.showInputBox({
         ignoreFocusOut: true,
         placeHolder: "Type anything that applies.",
         prompt:
@@ -171,9 +169,8 @@ export class BackgroundSurvey extends DendronQuickPickSurvey {
 
 export class UseCaseSurvey extends DendronQuickPickSurvey {
   async onAnswer(results: vscode.QuickPickItem[]) {
-    let maybeOtherResult: string | undefined;
     if (results.some((result) => result.label === "Other")) {
-      maybeOtherResult = await vscode.window.showInputBox({
+      await vscode.window.showInputBox({
         ignoreFocusOut: true,
         placeHolder: "Type anything that applies.",
         prompt:
@@ -201,9 +198,8 @@ export class UseCaseSurvey extends DendronQuickPickSurvey {
 
 export class PriorToolsSurvey extends DendronQuickPickSurvey {
   async onAnswer(results: vscode.QuickPickItem[]) {
-    let maybeOtherResult: string | undefined;
     if (results.some((result) => result.label === "Other")) {
-      maybeOtherResult = await vscode.window.showInputBox({
+      await vscode.window.showInputBox({
         ignoreFocusOut: true,
         placeHolder: "Type anything that applies.",
         prompt:
@@ -282,20 +278,15 @@ export class NewsletterSubscriptionSurvey extends DendronQuickInputSurvey {
 export class LapsedUserReasonSurvey extends DendronQuickPickSurvey {
   async onAnswer(result: vscode.QuickPickItem) {
     const label = result.label;
-    let extra: string | undefined;
-    let reason: string | undefined;
     switch (label) {
       case "I haven't had time to start, but still want to.": {
-        reason = "time";
         break;
       }
       case "I am not sure how to get started.": {
-        reason = "stuck";
         break;
       }
       case "I've encountered a bug which stopped me from using Dendron.": {
-        reason = "bug";
-        extra = await vscode.window.showInputBox({
+        await vscode.window.showInputBox({
           ignoreFocusOut: true,
           placeHolder: "Type here",
           prompt: "Could you describe, in simple words, what happened?",
@@ -304,8 +295,7 @@ export class LapsedUserReasonSurvey extends DendronQuickPickSurvey {
         break;
       }
       case "I found a different tool that suits me better.": {
-        reason = "tool";
-        extra = await vscode.window.showInputBox({
+        await vscode.window.showInputBox({
           ignoreFocusOut: true,
           placeHolder: "Type here",
           prompt: "What feature was missing in Dendron for your use case?",
@@ -315,8 +305,7 @@ export class LapsedUserReasonSurvey extends DendronQuickPickSurvey {
       }
       case "Other": {
         // "Other"
-        reason = "other";
-        extra = await vscode.window.showInputBox({
+        await vscode.window.showInputBox({
           ignoreFocusOut: true,
           placeHolder: "Type here",
           prompt: "Please freely type your reasons here.",

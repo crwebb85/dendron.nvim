@@ -10,7 +10,6 @@ import {
 // @ts-ignore
 import _ from "lodash";
 import type { Heading } from "mdast";
-import { blockquote, paragraph, root, text } from "mdast-builder";
 import path from "path";
 // @ts-ignore
 // @ts-ignore
@@ -18,6 +17,7 @@ import path from "path";
 import { Node, Parent } from "unist";
 import { RemarkUtils } from "./remark";
 import { type DendronASTNode, DendronASTTypes } from "./types";
+import u from "unist-builder";
 
 import { toString } from "mdast-util-to-string";
 
@@ -65,11 +65,11 @@ function normalizev2(text: string, slugger: ReturnType<typeof getSlugger>) {
 /** Contains functions that help dealing with MarkDown Abstract Syntax Trees. */
 export class MdastUtils {
   static genMDMsg(msg: string): Parent {
-    return root(paragraph(text(msg)));
+    return u("root", [u("paragraph", [u("text", msg)])]);
   }
 
   static genMDErrorMsg(msg: string): Parent {
-    return root(blockquote(text(msg)));
+    return u("root", [u("blockquote", [u("text", msg)])]);
   }
 
   static findHeader({

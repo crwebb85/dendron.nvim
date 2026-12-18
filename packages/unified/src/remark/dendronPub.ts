@@ -17,7 +17,6 @@ import {
 } from "@dendronhq/common-all";
 import _ from "lodash";
 import type { Image, Link, Root } from "mdast";
-import { paragraph, text } from "mdast-builder";
 import Unified, { type Processor, type Transformer } from "unified";
 import type { Node, Parent } from "unist";
 import u from "unist-builder";
@@ -245,7 +244,7 @@ function plugin(this: Unified.Processor, opts?: PluginOpts): Transformer {
           node = hashTag2WikiLinkNoteV4(hashtag);
         } else {
           // If they are inside a link, rendering them as wikilinks will break the link rendering. Convert them to regular text.
-          node = text(hashtag.value);
+          node = u("text", hashtag.value);
         }
         parent.children[parentIndex] = node;
       }
@@ -258,7 +257,7 @@ function plugin(this: Unified.Processor, opts?: PluginOpts): Transformer {
         if (!ancestors.some((node) => RemarkUtils.isLink(node))) {
           node = userTag2WikiLinkNoteV4(userTag);
         } else {
-          node = text(userTag.value);
+          node = u("text", userTag.value);
         }
         parent.children[parentIndex] = node;
       }
@@ -534,7 +533,7 @@ function plugin(this: Unified.Processor, opts?: PluginOpts): Transformer {
           // For some elements (for example code blocks) we can't install the block anchor on them.
           // In that case we at least put a link before the element so that the link will at least work.
           const targetIndex = _.indexOf(grandParent.children, target);
-          const targetWrapper = paragraph([
+          const targetWrapper = u("paragraph", [
             anchorHTML,
             grandParent.children[targetIndex],
           ]);

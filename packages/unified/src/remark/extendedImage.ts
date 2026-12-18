@@ -2,9 +2,9 @@ import _ from "lodash";
 import { DendronError } from "@dendronhq/common-all";
 import type { Eat } from "remark-parse";
 import Unified, { type Plugin } from "unified";
+import u from "unist-builder";
 import { DendronASTDest, DendronASTTypes, type ExtendedImage } from "../types";
 import type { Element } from "hast";
-import { html } from "mdast-builder";
 import YAML from "js-yaml";
 import { MDUtilsV5 } from "../utilsv5";
 
@@ -135,7 +135,7 @@ export function extendedImage2htmlRaw(node: ExtendedImage, _opts?: PluginOpts) {
 }
 
 export function extendedImage2html(node: ExtendedImage, opts?: PluginOpts) {
-  return html(extendedImage2htmlRaw(node, opts));
+  return u("html", extendedImage2htmlRaw(node, opts));
 }
 
 export { plugin as extendedImage };
