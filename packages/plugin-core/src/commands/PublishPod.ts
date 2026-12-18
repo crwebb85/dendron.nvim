@@ -2,7 +2,7 @@ import { DNodeUtils, VaultUtils } from "@dendronhq/common-all";
 import {
   getAllPublishPods,
   podClassEntryToPodItemV4,
-  PodItemV4,
+  type PodItemV4,
   PodUtils,
   PublishPod,
 } from "@dendronhq/pods-core";
@@ -14,14 +14,14 @@ import { showMessage } from "../utils";
 import { VSCodeUtils } from "../vsCodeUtils";
 import { showPodQuickPickItemsV4 } from "../utils/pods";
 import { BaseCommand } from "./base";
-import { IDendronExtension } from "../dendronExtensionInterface";
+import type { IDendronExtension } from "../dendronExtensionInterface";
 
 type CommandOpts = CommandInput & { noteByName: string; config: any };
 
 type CommandInput = { podChoice: PodItemV4 };
 
 type CommandOutput = string;
-export { CommandOpts as PublishPodCommandOpts };
+export type { CommandOpts as PublishPodCommandOpts };
 
 export class PublishPodCommand extends BaseCommand<
   CommandOpts,

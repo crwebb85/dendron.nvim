@@ -5,7 +5,7 @@ import sinon from "sinon";
 import * as vscode from "vscode";
 import { GotoCommand } from "../../commands/Goto";
 import { TargetKind } from "../../commands/GoToNoteInterface";
-import { IDendronExtension } from "../../dendronExtensionInterface";
+import type { IDendronExtension } from "../../dendronExtensionInterface";
 import { ExtensionProvider } from "../../ExtensionProvider";
 import { GOTO_NOTE_PRESETS } from "../presets/GotoNotePreset";
 import { expect } from "../testUtilsv2";
@@ -34,7 +34,7 @@ suite("GotoNote", function () {
           await executeGotoCmd(ext);
           await runMochaHarness(GOTO_NOTE_PRESETS.LINK_IN_CODE_BLOCK.results);
         });
-      }
+      },
     );
 
     describeMultiWS(
@@ -50,10 +50,10 @@ suite("GotoNote", function () {
           });
           await executeGotoCmd(ext);
           await runMochaHarness(
-            GOTO_NOTE_PRESETS.LINK_TO_NOTE_IN_SAME_VAULT.results
+            GOTO_NOTE_PRESETS.LINK_TO_NOTE_IN_SAME_VAULT.results,
           );
         });
-      }
+      },
     );
 
     describeMultiWS(
@@ -70,12 +70,12 @@ suite("GotoNote", function () {
           const cmd = new GotoCommand(ext);
           const openLinkMethod = sinon.stub(
             cmd,
-            "openLink" as keyof GotoCommand
+            "openLink" as keyof GotoCommand,
           );
           await cmd.execute();
           expect(openLinkMethod.calledOnce).toBeTruthy();
         });
-      }
+      },
     );
   });
 
@@ -100,7 +100,7 @@ suite("GotoNote", function () {
           });
           avoidPopUp.restore();
         });
-      }
+      },
     );
 
     describeMultiWS(
@@ -117,7 +117,7 @@ suite("GotoNote", function () {
           };
           expect(error?.message).toEqual("no valid path or URL selected");
         });
-      }
+      },
     );
   });
 
@@ -133,6 +133,6 @@ suite("GotoNote", function () {
         };
         expect(error?.message).toEqual("no valid path or URL selected");
       });
-    }
+    },
   );
 });

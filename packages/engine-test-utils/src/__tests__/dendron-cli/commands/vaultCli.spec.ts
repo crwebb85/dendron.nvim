@@ -1,6 +1,6 @@
 import {
   VaultCLICommand,
-  VaultCLICommandOpts,
+  type VaultCLICommandOpts,
   VaultCommands,
 } from "@dendronhq/dendron-cli";
 import { createEngineFromServer, runEngineTestV5 } from "../../../engine";
@@ -28,14 +28,14 @@ describe("VaultCLICommand", () => {
             wsRoot,
             vaults: [vault].concat(vaults),
           },
-          expect
+          expect,
         );
         return;
       },
       {
         createEngine: createEngineFromServer,
         expect,
-      }
+      },
     );
   });
 });

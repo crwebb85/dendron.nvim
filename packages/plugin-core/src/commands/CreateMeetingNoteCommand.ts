@@ -2,7 +2,7 @@ import {
   genUUID,
   NoteUtils,
   SchemaCreationUtils,
-  SchemaToken,
+  type SchemaToken,
   SchemaUtils,
 } from "@dendronhq/common-all";
 import { vault2Path } from "@dendronhq/common-server";
@@ -11,12 +11,12 @@ import path from "path";
 import * as vscode from "vscode";
 import { PickerUtilsV2 } from "../components/lookup/utils";
 import { DENDRON_COMMANDS } from "../constants";
-import { IDendronExtension } from "../dendronExtensionInterface";
+import type { IDendronExtension } from "../dendronExtensionInterface";
 import { ExtensionProvider } from "../ExtensionProvider";
 import { MeetingNote } from "../traits/MeetingNote";
 import { VSCodeUtils } from "../vsCodeUtils";
 import {
-  CommandOpts,
+  type CommandOpts,
   CreateNoteWithTraitCommand,
 } from "./CreateNoteWithTraitCommand";
 

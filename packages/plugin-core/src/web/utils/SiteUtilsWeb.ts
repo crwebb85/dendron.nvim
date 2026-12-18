@@ -1,8 +1,8 @@
 import {
   DendronError,
   DNodeUtils,
-  DVault,
-  NoteProps,
+  type DVault,
+  type NoteProps,
 } from "@dendronhq/common-all";
 import _ from "lodash";
 import { inject, injectable } from "tsyringe";
@@ -13,7 +13,7 @@ export class SiteUtilsWeb {
     @inject("siteUrl") private siteUrl?: string,
     @inject("siteIndex") private siteIndex?: string,
     @inject("assetsPrefix") private assetsPrefix?: string,
-    @inject("enablePrettyLinks") private enablePrettyLinks?: boolean
+    @inject("enablePrettyLinks") private enablePrettyLinks?: boolean,
   ) {}
 
   getSiteUrlRootForVault({ vault }: { vault: DVault }): {

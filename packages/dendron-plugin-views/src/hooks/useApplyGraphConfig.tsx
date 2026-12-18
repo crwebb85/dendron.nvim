@@ -1,7 +1,7 @@
 import cytoscape from "cytoscape";
 import { useEffect, useState } from "react";
 import { getEulerConfig, GraphUtils } from "../components/graph";
-import { GraphConfig, GraphElements } from "../utils/graph";
+import type { GraphConfig, GraphElements } from "../utils/graph";
 import _ from "lodash";
 import { createLogger } from "@dendronhq/common-frontend";
 
@@ -31,7 +31,7 @@ const useApplyGraphConfig = ({
     }
     try {
       Object.entries(config)
-        .filter(([k, v]) => k.includes("connections"))
+        .filter(([k]) => k.includes("connections"))
         .forEach(([k, v]) => {
           const keyArray = k.split(".");
           const edgeType = keyArray[keyArray.length - 1];
@@ -65,7 +65,7 @@ const useApplyGraphConfig = ({
     if (!graph || graph.$("*").length === 0) return;
 
     Object.entries(config)
-      .filter(([k, v]) => k.includes("vault"))
+      .filter(([k]) => k.includes("vault"))
       .forEach(([k, v]) => {
         const keyArray = k.split(".");
         const vaultName = keyArray[keyArray.length - 1];
@@ -100,8 +100,7 @@ const useApplyGraphConfig = ({
       const regexItem =
         config[
           `filter.regex-${type}` as
-            | "filter.regex-allowlist"
-            | "filter.regex-blocklist"
+            "filter.regex-allowlist" | "filter.regex-blocklist"
         ];
 
       // Accept comma-separated or space-separated lists
@@ -117,7 +116,7 @@ const useApplyGraphConfig = ({
         return acc;
       }, "");
 
-      const excludedInput = regexItemInputs.reduce((acc, input, i) => {
+      const excludedInput = regexItemInputs.reduce((acc, input) => {
         const trimmedInput = input.trim();
         if (trimmedInput === "") return acc;
 

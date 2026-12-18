@@ -1,16 +1,15 @@
 import { DendronError, error2PlainObject } from "@dendronhq/common-all";
 import { DendronNote } from "@dendronhq/common-frontend";
 import _ from "lodash";
-import {
+import type {
   GetStaticPaths,
   GetStaticProps,
   GetStaticPropsContext,
   InferGetStaticPropsType,
 } from "next";
-import React from "react";
 import DendronCustomHead from "../../components/DendronCustomHead";
 import { getNoteRefs, getRefBody } from "../../utils/build";
-import { DendronCommonProps } from "../../utils/types";
+import { type DendronCommonProps } from "../../utils/types";
 
 type NotePageProps = InferGetStaticPropsType<typeof getStaticProps> &
   DendronCommonProps & {

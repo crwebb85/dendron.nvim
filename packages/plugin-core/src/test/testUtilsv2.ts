@@ -1,20 +1,20 @@
 import {
   DNodeUtils,
-  DVault,
+  type DVault,
   ErrorUtils,
-  NoteProps,
+  type NoteProps,
   VaultUtils,
-  WorkspaceOpts,
+  type WorkspaceOpts,
 } from "@dendronhq/common-all";
 import { file2Note } from "@dendronhq/common-server";
-import { SetupHookFunction } from "@dendronhq/common-test-utils";
+import type { SetupHookFunction } from "@dendronhq/common-test-utils";
 import { MetadataService } from "@dendronhq/engine-server";
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
 import sinon from "sinon";
 import {
-  ExtensionContext,
+  type ExtensionContext,
   Location,
   Position,
   Selection,
@@ -22,7 +22,7 @@ import {
   window,
   workspace,
 } from "vscode";
-import { SetupWorkspaceOpts } from "../commands/SetupWorkspace";
+import type { SetupWorkspaceOpts } from "../commands/SetupWorkspace";
 import { CONFIG } from "../constants";
 import { DendronExtension } from "../workspace";
 import { createMockConfig } from "./testUtils";

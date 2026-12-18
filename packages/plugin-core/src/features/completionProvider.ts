@@ -1,16 +1,16 @@
 import {
   ALIAS_NAME,
   assertUnreachable,
-  DEngineClient,
-  DNoteAnchor,
+  type DEngineClient,
+  type DNoteAnchor,
   ERROR_SEVERITY,
   genUUIDInsecure,
   isNotUndefined,
   LINK_NAME,
   LINK_NAME_NO_SPACES,
   NoteLookupUtils,
-  NoteProps,
-  NotePropsMeta,
+  type NoteProps,
+  type NotePropsMeta,
   TAGS_HIERARCHY,
   USERS_HIERARCHY,
   VaultUtils,
@@ -30,16 +30,16 @@ import {
 } from "@dendronhq/unified";
 import _ from "lodash";
 import {
-  CancellationToken,
+  type CancellationToken,
   CompletionItem,
   CompletionItemKind,
   CompletionList,
-  ExtensionContext,
+  type ExtensionContext,
   languages,
   MarkdownString,
   Position,
   Range,
-  TextDocument,
+  type TextDocument,
   TextEdit,
 } from "vscode";
 import { ExtensionProvider } from "../ExtensionProvider";
@@ -226,7 +226,7 @@ export const provideCompletionItems = async (
   let end: number;
   if (found.groups.hashTag || found.groups.userTag) {
     // This is a hashtag or user tag
-    start = found.index + 1 /* for the # or @ symbol */;
+    start = found.index + 1; /* for the # or @ symbol */
     end =
       start +
       (found.groups.tagContents?.length ||

@@ -1,4 +1,4 @@
-import { baseTheme, Theme } from "./theme-classic";
+import { baseTheme, type Theme } from "./theme-classic";
 
 const blockBasicTheme = {
   links: {

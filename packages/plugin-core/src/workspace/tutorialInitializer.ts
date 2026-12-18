@@ -1,6 +1,6 @@
 import {
   DendronError,
-  DWorkspaceV2,
+  type DWorkspaceV2,
   ErrorUtils,
   getStage,
   MAIN_TUTORIAL_TYPE_NAME,
@@ -25,7 +25,7 @@ import { SurveyUtils } from "../survey";
 import { VSCodeUtils } from "../vsCodeUtils";
 import { DendronExtension } from "../workspace";
 import { BlankInitializer } from "./blankInitializer";
-import {
+import type {
   OnWorkspaceCreationOpts,
   WorkspaceInitializer,
 } from "./workspaceInitializer";

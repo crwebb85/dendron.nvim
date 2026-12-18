@@ -2,7 +2,7 @@ import {
   asyncLoop,
   DendronError,
   ERROR_SEVERITY,
-  NoteProps,
+  type NoteProps,
 } from "@dendronhq/common-all";
 import { markdownToBlocks } from "@instantish/martian";
 import type {
@@ -11,9 +11,13 @@ import type {
 } from "@notionhq/client/build/src/api-types";
 import { Client } from "@notionhq/client";
 import _ from "lodash";
-import { ExportPod, ExportPodPlantOpts, ExportPodConfig } from "../basev3";
-import { JSONSchemaType } from "ajv";
-import { NotionUtilMethods, PodUtils } from "../utils";
+import {
+  ExportPod,
+  type ExportPodPlantOpts,
+  type ExportPodConfig,
+} from "../basev3";
+import type { JSONSchemaType } from "ajv";
+import { type NotionUtilMethods, PodUtils } from "../utils";
 import { RateLimiter } from "limiter";
 
 const ID = "dendron.notion";
@@ -54,7 +58,7 @@ export class NotionExportPod extends ExportPod<NotionExportConfig> {
    */
   createPagesInNotion = (
     blockPagesArray: any,
-    notion: Client
+    notion: Client,
   ): Promise<any[]> => {
     return asyncLoop(blockPagesArray, async (block: any) => {
       await limiter.removeTokens(1);
@@ -149,7 +153,7 @@ export class NotionExportPod extends ExportPod<NotionExportConfig> {
           token,
           showMessage: withProgressOpts.showMessage,
         });
-      }
+      },
     );
     if (_.isUndefined(pagesMap)) {
       return { notes: [] };

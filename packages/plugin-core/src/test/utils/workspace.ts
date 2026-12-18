@@ -1,6 +1,6 @@
 import {
-  DendronConfig,
-  DVault,
+  type DendronConfig,
+  type DVault,
   InsertNoteLinkAliasModeEnum,
   NoteAddBehaviorEnum,
   SearchMode,

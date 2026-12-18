@@ -1,11 +1,11 @@
 import {
-  DVault,
-  NotePropsMeta,
-  SchemaModuleProps,
+  type DVault,
+  type NotePropsMeta,
+  type SchemaModuleProps,
   VaultUtils,
 } from "@dendronhq/common-all";
 import { vault2Path } from "@dendronhq/common-server";
-import { HistoryEvent, HistoryService } from "@dendronhq/engine-server";
+import { type HistoryEvent, HistoryService } from "@dendronhq/engine-server";
 import path from "path";
 import * as vscode from "vscode";
 import { DENDRON_COMMANDS } from "./constants";
@@ -39,7 +39,7 @@ export class WSUtils {
               if (_event.action === "initialized") {
                 resolve(undefined);
               }
-            }
+            },
           );
           HistoryService.instance().subscribe(
             "extension",
@@ -48,11 +48,11 @@ export class WSUtils {
                 Logger.error({ ctx, msg: "issue initializing Dendron" });
                 resolve(undefined);
               }
-            }
+            },
           );
         });
         return p;
-      }
+      },
     );
   }
 
@@ -66,11 +66,12 @@ export class WSUtils {
     try {
       const out = await vscode.commands.executeCommand(
         DENDRON_COMMANDS.RELOAD_INDEX.key,
-        true
+        true,
       );
       return out;
     } catch (err) {
       Logger.error({ error: err as any });
+      return null;
     }
   }
 
@@ -130,13 +131,13 @@ export class WSUtils {
   **/
   private static async openFileInEditorUsingFullFname(
     vault: DVault,
-    fnameWithExtension: string
+    fnameWithExtension: string,
   ) {
     const { wsRoot } = ExtensionProvider.getDWorkspace();
     const vpath = vault2Path({ vault, wsRoot });
     const notePath = path.join(vpath, fnameWithExtension);
     const editor = await VSCodeUtils.openFileInEditor(
-      vscode.Uri.file(notePath)
+      vscode.Uri.file(notePath),
     );
     return editor as vscode.TextEditor;
   }
@@ -152,7 +153,7 @@ export class WSUtils {
     const vpath = vault2Path({ vault, wsRoot });
     const notePath = path.join(vpath, `${fname}.md`);
     const editor = await VSCodeUtils.openFileInEditor(
-      vscode.Uri.file(notePath)
+      vscode.Uri.file(notePath),
     );
     return editor as vscode.TextEditor;
   }

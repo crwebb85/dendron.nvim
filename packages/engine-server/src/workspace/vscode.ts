@@ -1,8 +1,8 @@
 import {
   CONSTANTS,
-  DVault,
-  WorkspaceExtensionSetting,
-  WorkspaceSettings,
+  type DVault,
+  type WorkspaceExtensionSetting,
+  type WorkspaceSettings,
 } from "@dendronhq/common-all";
 import {
   assignJSONWithComment,
@@ -239,7 +239,7 @@ export class Snippets {
           changed[k] = v;
         }
       });
-      await Snippets.write(dirPath, out, changed);
+      Snippets.write(dirPath, out, changed);
       return changed;
     }
   }

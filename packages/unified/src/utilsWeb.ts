@@ -35,8 +35,13 @@ import { hashtags } from "./remark/hashtag";
 import { userTags } from "./remark/userTags";
 import { wikiLinks } from "./remark/wikiLinks";
 import { DendronASTDest } from "./types";
-import { MDUtilsV5, ProcDataFullOptsV5, ProcMode, ProcOptsV5 } from "./utilsv5";
-import { Processor } from "unified";
+import {
+  MDUtilsV5,
+  type ProcDataFullOptsV5,
+  ProcMode,
+  type ProcOptsV5,
+} from "./utilsv5";
+import type { Processor } from "unified";
 
 /**
  * Special version of MDUtilsV5 to get preview working in the web extension.
@@ -46,11 +51,11 @@ import { Processor } from "unified";
 export class MDUtilsV5Web {
   public static procRehypeWeb(
     data: Omit<ProcDataFullOptsV5, "dest">,
-    opts?: { flavor?: ProcFlavor }
+    opts?: { flavor?: ProcFlavor },
   ): Processor<remark.PartialRemarkOptions> {
     const proc = this._procRehype(
       { mode: ProcMode.FULL, parseOnly: false, flavor: opts?.flavor },
-      data
+      data,
     );
     return proc.use(rehypeStringify);
   }
@@ -60,7 +65,7 @@ export class MDUtilsV5Web {
    */
   private static _procRemarkWeb(
     opts: ProcOptsV5,
-    data: Partial<ProcDataFullOptsV5>
+    data: Partial<ProcDataFullOptsV5>,
   ) {
     const errors: DendronError[] = [];
     opts = _.defaults(opts, { flavor: ProcFlavor.REGULAR });
@@ -187,7 +192,7 @@ export class MDUtilsV5Web {
 
   private static _procRehype(
     opts: ProcOptsV5,
-    data?: Partial<ProcDataFullOptsV5>
+    data?: Partial<ProcDataFullOptsV5>,
     // data?: Partial<ProcDataFullWebV5>
   ) {
     const pRemarkParse = this.procRemarkParse(opts, {
@@ -237,7 +242,7 @@ export class MDUtilsV5Web {
    */
   private static procRemarkParse(
     opts: ProcOptsV5,
-    data: Partial<ProcDataFullOptsV5>
+    data: Partial<ProcDataFullOptsV5>,
   ) {
     return this._procRemarkWeb({ ...opts, parseOnly: true }, data);
   }

@@ -1,11 +1,11 @@
 import {
   error2PlainObject,
-  RespV2,
-  RespV3,
-  RespWithOptError,
+  type RespV2,
+  type RespV3,
+  type RespWithOptError,
   StatusCodes,
 } from "@dendronhq/common-all";
-import { Response } from "express";
+import type { Response } from "express";
 
 export class ExpressUtils {
   /**
@@ -31,7 +31,7 @@ export class ExpressUtils {
    */
   static setResponse(
     expressResponse: Response,
-    dendronResponse: RespV3<any> | RespWithOptError<any>
+    dendronResponse: RespV3<any> | RespWithOptError<any>,
   ): void {
     if (dendronResponse.error) {
       // TODO: Don't set a status code of 500 by default.  The default for

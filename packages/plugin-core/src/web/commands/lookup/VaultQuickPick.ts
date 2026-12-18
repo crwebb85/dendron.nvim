@@ -1,7 +1,11 @@
-import { DVault, type ReducedDEngine, VaultUtils } from "@dendronhq/common-all";
+import {
+  type DVault,
+  type ReducedDEngine,
+  VaultUtils,
+} from "@dendronhq/common-all";
 import _ from "lodash";
 import { VaultSelectionMode } from "../../../components/lookup/types";
-import { VaultPickerItem } from "../../../components/lookup/utils";
+import type { VaultPickerItem } from "../../../components/lookup/utils";
 import * as vscode from "vscode";
 
 export class VaultQuickPick {
@@ -122,7 +126,7 @@ export class VaultQuickPick {
     // One of the vaults with a matching hierarchy is also the current note context:
     else if (
       vaultsWithMatchingHierarchy.find(
-        (value) => value.vault.fsPath === vault.fsPath
+        (value) => value.vault.fsPath === vault.fsPath,
       ) !== undefined
     ) {
       // Prompt with matching hierarchies & current context, THEN other matching contexts; THEN any other vaults
@@ -139,7 +143,7 @@ export class VaultQuickPick {
       vaultsWithMatchingHierarchy.forEach((ent) => {
         if (
           !vaultSuggestions.find(
-            (suggestion) => suggestion.vault.fsPath === ent.vault.fsPath
+            (suggestion) => suggestion.vault.fsPath === ent.vault.fsPath,
           )
         ) {
           vaultSuggestions.push({
@@ -186,7 +190,7 @@ export class VaultQuickPick {
   }
 
   private async promptVault(
-    pickerItems: VaultPickerItem[]
+    pickerItems: VaultPickerItem[],
   ): Promise<DVault | undefined> {
     const items = pickerItems.map((ent) => ({
       ...ent,

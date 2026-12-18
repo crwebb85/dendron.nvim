@@ -1,4 +1,4 @@
-import { ReactNode } from "react";
+import type { ReactNode } from "react";
 import { Alert } from "antd";
 import { useToggle } from "../hooks/useToggle";
 import { DENDRON_STYLE_CONSTANTS } from "../styles/constants";

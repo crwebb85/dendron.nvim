@@ -1,7 +1,7 @@
 import {
   LookupNoteTypeEnum,
   LookupSelectionTypeEnum,
-  NoteProps,
+  type NoteProps,
 } from "@dendronhq/common-all";
 import { ENGINE_HOOKS, TestEngineUtils } from "@dendronhq/engine-test-utils";
 import { describe } from "mocha";
@@ -32,16 +32,16 @@ import { NoteTestUtilsV4 } from "@dendronhq/common-test-utils";
 describe(`GIVEN a LookupControllerV3`, () => {
   const viewModel = {
     selectionState: new TwoWayBinding<LookupSelectionTypeEnum>(
-      LookupSelectionTypeEnum.none
+      LookupSelectionTypeEnum.none,
     ),
     vaultSelectionMode: new TwoWayBinding<VaultSelectionMode>(
-      VaultSelectionMode.auto
+      VaultSelectionMode.auto,
     ),
     isMultiSelectEnabled: new TwoWayBinding<boolean>(false),
     isCopyNoteLinkEnabled: new TwoWayBinding<boolean>(false),
     isApplyDirectChildFilter: new TwoWayBinding<boolean>(false),
     nameModifierMode: new TwoWayBinding<LookupNoteTypeEnum>(
-      LookupNoteTypeEnum.none
+      LookupNoteTypeEnum.none,
     ),
     isSplitHorizontally: new TwoWayBinding<boolean>(false),
   };
@@ -84,13 +84,11 @@ describe(`GIVEN a LookupControllerV3`, () => {
           const engine = ExtensionProvider.getEngine();
 
           await WSUtilsV2.instance().openNote(
-            (
-              await engine.getNoteMeta("foo")
-            ).data!
+            (await engine.getNoteMeta("foo")).data!,
           );
 
           const provider = new NoteLookupProviderFactory(
-            ExtensionProvider.getExtension()
+            ExtensionProvider.getExtension(),
           ).create("test", {
             allowNewNote: true,
           });
@@ -119,13 +117,11 @@ describe(`GIVEN a LookupControllerV3`, () => {
           const engine = ExtensionProvider.getEngine();
 
           await WSUtilsV2.instance().openNote(
-            (
-              await engine.getNoteMeta("foo")
-            ).data!
+            (await engine.getNoteMeta("foo")).data!,
           );
 
           const provider = new NoteLookupProviderFactory(
-            ExtensionProvider.getExtension()
+            ExtensionProvider.getExtension(),
           ).create("test", {
             allowNewNote: true,
           });
@@ -154,13 +150,11 @@ describe(`GIVEN a LookupControllerV3`, () => {
           const engine = ExtensionProvider.getEngine();
 
           await WSUtilsV2.instance().openNote(
-            (
-              await engine.getNoteMeta("foo")
-            ).data!
+            (await engine.getNoteMeta("foo")).data!,
           );
 
           const provider = new NoteLookupProviderFactory(
-            ExtensionProvider.getExtension()
+            ExtensionProvider.getExtension(),
           ).create("test", {
             allowNewNote: true,
           });
@@ -183,7 +177,7 @@ describe(`GIVEN a LookupControllerV3`, () => {
           expect(qp.value).toEqual("foo");
         });
       });
-    }
+    },
   );
 
   describeMultiWS(
@@ -224,16 +218,14 @@ describe(`GIVEN a LookupControllerV3`, () => {
           const engine = ExtensionProvider.getEngine();
 
           const fooNoteEditor = await WSUtilsV2.instance().openNote(
-            (
-              await engine.getNoteMeta("foo")
-            ).data!
+            (await engine.getNoteMeta("foo")).data!,
           );
 
           // selects "foo body"
           fooNoteEditor.selection = new vscode.Selection(7, 0, 7, 12);
 
           const provider = new NoteLookupProviderFactory(
-            ExtensionProvider.getExtension()
+            ExtensionProvider.getExtension(),
           ).create("test", {
             allowNewNote: true,
           });
@@ -258,7 +250,7 @@ describe(`GIVEN a LookupControllerV3`, () => {
           expect(qp.value).toEqual("foo.foo-body");
         });
       });
-    }
+    },
   );
 
   suite("selection2Items", () => {
@@ -356,7 +348,7 @@ describe(`GIVEN a LookupControllerV3`, () => {
             editor.selection = new vscode.Selection(7, 0, 10, 0);
 
             const provider = new NoteLookupProviderFactory(
-              ExtensionProvider.getExtension()
+              ExtensionProvider.getExtension(),
             ).create("test", {
               allowNewNote: true,
             });
@@ -379,7 +371,7 @@ describe(`GIVEN a LookupControllerV3`, () => {
             ];
             const actualItemLabels =
               controller.quickPick.itemsFromSelection!.map(
-                (item) => item.label
+                (item) => item.label,
               );
 
             expect(expectedItemLabels).toEqual(actualItemLabels);
@@ -387,12 +379,12 @@ describe(`GIVEN a LookupControllerV3`, () => {
 
           test(`THEN if selected wikilink's vault is ambiguous, list all notes with same fname across all vaults.`, async () => {
             const editor = await WSUtilsV2.instance().openNote(
-              activeWithAmbiguousLink
+              activeWithAmbiguousLink,
             );
             editor.selection = new vscode.Selection(7, 0, 8, 0);
 
             const provider = new NoteLookupProviderFactory(
-              ExtensionProvider.getExtension()
+              ExtensionProvider.getExtension(),
             ).create("test", {
               allowNewNote: true,
             });
@@ -411,7 +403,7 @@ describe(`GIVEN a LookupControllerV3`, () => {
             const expectedItemLabels = ["pican", "pican"];
             const actualItemLabels =
               controller.quickPick.itemsFromSelection!.map(
-                (item) => item.label
+                (item) => item.label,
               );
 
             expect(expectedItemLabels).toEqual(actualItemLabels);
@@ -419,12 +411,12 @@ describe(`GIVEN a LookupControllerV3`, () => {
 
           test(`THEN if selection contains links that point to same note, correctly dedupes them`, async () => {
             const editor = await WSUtilsV2.instance().openNote(
-              activeWithNonUniqueLinks
+              activeWithNonUniqueLinks,
             );
             editor.selection = new vscode.Selection(7, 0, 10, 0);
 
             const provider = new NoteLookupProviderFactory(
-              ExtensionProvider.getExtension()
+              ExtensionProvider.getExtension(),
             ).create("test", {
               allowNewNote: true,
             });
@@ -443,13 +435,13 @@ describe(`GIVEN a LookupControllerV3`, () => {
             const expectedItemLabels = ["dendron.ginger"];
             const actualItemLabels =
               controller.quickPick.itemsFromSelection!.map(
-                (item) => item.label
+                (item) => item.label,
               );
 
             expect(expectedItemLabels).toEqual(actualItemLabels);
           });
         });
-      }
+      },
     );
   });
 });

@@ -5,7 +5,8 @@ import {
 } from "@dendronhq/engine-server";
 import { TestEngineUtils } from "@dendronhq/engine-test-utils";
 import { after, afterEach, beforeEach, describe } from "mocha";
-import sinon, { SinonSpy, SinonStub } from "sinon";
+import sinon from "sinon";
+import type { SinonSpy, SinonStub } from "sinon";
 import * as vscode from "vscode";
 import { GLOBAL_STATE } from "../../constants";
 import { ExtensionProvider } from "../../ExtensionProvider";
@@ -52,12 +53,12 @@ suite("SurveyUtils", function () {
             const tutorialInitializer = new TutorialInitializer();
             const ws = ExtensionProvider.getDWorkspace();
             expect(
-              MetadataService.instance().getMeta().initialSurveyStatus
+              MetadataService.instance().getMeta().initialSurveyStatus,
             ).toEqual(undefined);
             expect(
               await StateService.instance().getGlobalState(
-                GLOBAL_STATE.INITIAL_SURVEY_SUBMITTED
-              )
+                GLOBAL_STATE.INITIAL_SURVEY_SUBMITTED,
+              ),
             ).toEqual(undefined);
             await tutorialInitializer.onWorkspaceOpen({ ws });
             expect(surveySpy.calledOnce).toBeTruthy();
@@ -69,12 +70,12 @@ suite("SurveyUtils", function () {
             const tutorialInitializer = new TutorialInitializer();
             const ws = ExtensionProvider.getDWorkspace();
             MetadataService.instance().setInitialSurveyStatus(
-              InitialSurveyStatusEnum.cancelled
+              InitialSurveyStatusEnum.cancelled,
             );
             expect(
               await StateService.instance().getGlobalState(
-                GLOBAL_STATE.INITIAL_SURVEY_SUBMITTED
-              )
+                GLOBAL_STATE.INITIAL_SURVEY_SUBMITTED,
+              ),
             ).toEqual(undefined);
             await tutorialInitializer.onWorkspaceOpen({ ws });
             expect(surveySpy.calledOnce).toBeTruthy();
@@ -86,18 +87,18 @@ suite("SurveyUtils", function () {
             const tutorialInitializer = new TutorialInitializer();
             const ws = ExtensionProvider.getDWorkspace();
             MetadataService.instance().setInitialSurveyStatus(
-              InitialSurveyStatusEnum.submitted
+              InitialSurveyStatusEnum.submitted,
             );
             expect(
               await StateService.instance().getGlobalState(
-                GLOBAL_STATE.INITIAL_SURVEY_SUBMITTED
-              )
+                GLOBAL_STATE.INITIAL_SURVEY_SUBMITTED,
+              ),
             ).toEqual(undefined);
             await tutorialInitializer.onWorkspaceOpen({ ws });
             expect(surveySpy.calledOnce).toBeFalsy();
           });
         });
-      }
+      },
     );
 
     describeMultiWS(
@@ -131,18 +132,18 @@ suite("SurveyUtils", function () {
             const ws = ExtensionProvider.getDWorkspace();
 
             MetadataService.instance().setInitialSurveyStatus(
-              InitialSurveyStatusEnum.submitted
+              InitialSurveyStatusEnum.submitted,
             );
             expect(
               await StateService.instance().getGlobalState(
-                GLOBAL_STATE.INITIAL_SURVEY_SUBMITTED
-              )
+                GLOBAL_STATE.INITIAL_SURVEY_SUBMITTED,
+              ),
             ).toEqual("submitted");
             await tutorialInitializer.onWorkspaceOpen({ ws });
             expect(surveySpy.calledOnce).toBeFalsy();
           });
         });
-      }
+      },
     );
   });
 
@@ -184,7 +185,7 @@ suite("SurveyUtils", function () {
         describe("AND lapsedUserSurveyStatus is not set", () => {
           test("THEN showLapsedUserSurvey is called", async () => {
             await StartupPrompts.showLapsedUserMessage(
-              VSCodeUtils.getAssetUri(ctx)
+              VSCodeUtils.getAssetUri(ctx),
             );
             await new Promise((resolve: any) => {
               setTimeout(() => {
@@ -198,10 +199,10 @@ suite("SurveyUtils", function () {
         describe("AND lapsedUserSurveyStatus is set to submitted", () => {
           test("THEN showLapsedUserSurvey is not called", async () => {
             MetadataService.instance().setLapsedUserSurveyStatus(
-              LapsedUserSurveyStatusEnum.submitted
+              LapsedUserSurveyStatusEnum.submitted,
             );
             await StartupPrompts.showLapsedUserMessage(
-              VSCodeUtils.getAssetUri(ctx)
+              VSCodeUtils.getAssetUri(ctx),
             );
             await new Promise((resolve: any) => {
               setTimeout(() => {
@@ -211,7 +212,7 @@ suite("SurveyUtils", function () {
             expect(surveySpy.calledOnce).toBeFalsy();
           });
         });
-      }
+      },
     );
 
     describeMultiWS(
@@ -247,17 +248,17 @@ suite("SurveyUtils", function () {
           test("THEN metadata is backfilled AND showLapsedUserSurvye is not called", async () => {
             // metadata is not set yet, we expect this to be backfilled.
             expect(
-              MetadataService.instance().getLapsedUserSurveyStatus()
+              MetadataService.instance().getLapsedUserSurveyStatus(),
             ).toEqual(undefined);
             // global state is already set.
             expect(
               await StateService.instance().getGlobalState(
-                GLOBAL_STATE.LAPSED_USER_SURVEY_SUBMITTED
-              )
+                GLOBAL_STATE.LAPSED_USER_SURVEY_SUBMITTED,
+              ),
             ).toEqual("submitted");
 
             await StartupPrompts.showLapsedUserMessage(
-              VSCodeUtils.getAssetUri(ctx)
+              VSCodeUtils.getAssetUri(ctx),
             );
             await new Promise((resolve: any) => {
               setTimeout(() => {
@@ -269,7 +270,7 @@ suite("SurveyUtils", function () {
 
             // metadata is backfilled.
             expect(
-              MetadataService.instance().getLapsedUserSurveyStatus()
+              MetadataService.instance().getLapsedUserSurveyStatus(),
             ).toEqual(LapsedUserSurveyStatusEnum.submitted);
           });
         });
@@ -277,16 +278,16 @@ suite("SurveyUtils", function () {
         describe("AND lapsedUserSurveyStatus is set to submitted", () => {
           test("THEN showLapsedUserSurvey is not called", async () => {
             expect(
-              MetadataService.instance().getLapsedUserSurveyStatus()
+              MetadataService.instance().getLapsedUserSurveyStatus(),
             ).toEqual(LapsedUserSurveyStatusEnum.submitted);
             expect(
               await StateService.instance().getGlobalState(
-                GLOBAL_STATE.LAPSED_USER_SURVEY_SUBMITTED
-              )
+                GLOBAL_STATE.LAPSED_USER_SURVEY_SUBMITTED,
+              ),
             ).toEqual("submitted");
 
             await StartupPrompts.showLapsedUserMessage(
-              VSCodeUtils.getAssetUri(ctx)
+              VSCodeUtils.getAssetUri(ctx),
             );
             await new Promise((resolve: any) => {
               setTimeout(() => {
@@ -297,7 +298,7 @@ suite("SurveyUtils", function () {
             expect(surveySpy.calledOnce).toBeFalsy();
           });
         });
-      }
+      },
     );
   });
 });

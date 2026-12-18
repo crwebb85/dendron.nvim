@@ -1,4 +1,4 @@
-import { DLogger } from "@dendronhq/common-all";
+import type { DLogger } from "@dendronhq/common-all";
 
 /**
  * Simple DLogger implementation that just logs to console. Works universally on

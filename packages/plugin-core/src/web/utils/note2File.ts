@@ -1,6 +1,6 @@
 import {
-  DVault,
-  NoteProps,
+  type DVault,
+  type NoteProps,
   NoteUtils,
   vault2Path,
 } from "@dendronhq/common-all";
@@ -25,6 +25,6 @@ export async function note2File({
   const vaultPath = vault2Path({ vault, wsRoot });
   await vscode.workspace.fs.writeFile(
     Utils.joinPath(vaultPath, fname + ext),
-    new Uint8Array(Buffer.from(payload, "utf-8"))
+    new Uint8Array(Buffer.from(payload, "utf-8")),
   );
 }

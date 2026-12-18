@@ -1,4 +1,4 @@
-import {
+import type {
   DEngineClient,
   DVault,
   GetNoteBlocksResp,
@@ -8,7 +8,7 @@ import {
 import {
   NoteTestUtilsV4,
   TestPresetEntryV4,
-  TestResult,
+  type TestResult,
 } from "@dendronhq/common-test-utils";
 import _ from "lodash";
 
@@ -42,7 +42,7 @@ const runGetNoteBlocks = async ({
 
 const preSetupHook = async (
   { vaults, wsRoot }: WorkspaceOpts,
-  { noteBody, fname }: { noteBody: string; fname?: string }
+  { noteBody, fname }: { noteBody: string; fname?: string },
 ) => {
   await NoteTestUtilsV4.createNote({
     vault: vaults[0],
@@ -81,7 +81,7 @@ const NOTES = {
             "Sequi ut non delectus tempore.",
           ].join("\n"),
         }),
-    }
+    },
   ),
   LIST: new TestPresetEntryV4(
     async ({ wsRoot, vaults, engine }) => {
@@ -111,7 +111,7 @@ const NOTES = {
             "Sequi ut non delectus tempore.",
           ].join("\n"),
         }),
-    }
+    },
   ),
   NESTED_LIST: new TestPresetEntryV4(
     async ({ wsRoot, vaults, engine }) => {
@@ -144,7 +144,7 @@ const NOTES = {
             "Perferendis officiis ut non.",
           ].join("\n"),
         }),
-    }
+    },
   ),
   TABLE: new TestPresetEntryV4(
     async ({ wsRoot, vaults, engine }) => {
@@ -176,7 +176,7 @@ const NOTES = {
             "Sequi ut non delectus tempore.",
           ].join("\n"),
         }),
-    }
+    },
   ),
   EXISTING_ANCHORS: new TestPresetEntryV4(
     async ({ wsRoot, vaults, engine }) => {
@@ -221,7 +221,7 @@ const NOTES = {
             "| Ullam    | optio     | ^table",
           ].join("\n"),
         }),
-    }
+    },
   ),
   HEADERS_ONLY: new TestPresetEntryV4(
     async ({ wsRoot, vaults, engine }) => {
@@ -261,7 +261,7 @@ const NOTES = {
             "| Ullam    | optio     | ^table",
           ].join("\n"),
         }),
-    }
+    },
   ),
   BLOCK_ANCHORS_ONLY: new TestPresetEntryV4(
     async ({ wsRoot, vaults, engine }) => {
@@ -306,7 +306,7 @@ const NOTES = {
             "| Ullam    | optio     | ^table",
           ].join("\n"),
         }),
-    }
+    },
   ),
   HEADER: new TestPresetEntryV4(
     async ({ wsRoot, vaults, engine }) => {
@@ -345,7 +345,7 @@ const NOTES = {
             "Sequi ut non delectus tempore.",
           ].join("\n"),
         }),
-    }
+    },
   ),
 };
 export const ENGINE_GET_NOTE_BLOCKS_PRESETS = {

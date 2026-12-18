@@ -1,12 +1,16 @@
-import { assertUnreachable, DVault, VaultUtils } from "@dendronhq/common-all";
-import { DLogger } from "@dendronhq/common-server";
-import { HistoryEvent } from "@dendronhq/engine-server";
+import {
+  assertUnreachable,
+  type DVault,
+  VaultUtils,
+} from "@dendronhq/common-all";
+import type { DLogger } from "@dendronhq/common-server";
+import type { HistoryEvent } from "@dendronhq/engine-server";
 import {
   CopyAsFormat,
-  ExportPodConfigurationV2,
+  type ExportPodConfigurationV2,
   ExternalConnectionManager,
   ExternalService,
-  ExternalTarget,
+  type ExternalTarget,
   getAllCopyAsFormat,
   PodExportScope,
   PodUtils,
@@ -15,7 +19,7 @@ import {
 } from "@dendronhq/pods-core";
 import path from "path";
 import * as vscode from "vscode";
-import { QuickPick, QuickPickItem } from "vscode";
+import type { QuickPick, QuickPickItem } from "vscode";
 import { DendronContext } from "../../constants";
 import { ExtensionProvider } from "../../ExtensionProvider";
 import { KeybindingUtils } from "../../KeybindingUtils";
@@ -24,8 +28,8 @@ import { launchGoogleOAuthFlow } from "../../utils/pods";
 import { AutoCompletableRegistrar } from "../../utils/registers/AutoCompletableRegistrar";
 import { VSCodeUtils } from "../../vsCodeUtils";
 import { MultiSelectBtn, Selection2ItemsBtn } from "../lookup/buttons";
-import { LookupControllerV3CreateOpts } from "../lookup/LookupControllerV3Interface";
-import { NoteLookupProviderSuccessResp } from "../lookup/LookupProviderV3Interface";
+import type { LookupControllerV3CreateOpts } from "../lookup/LookupControllerV3Interface";
+import type { NoteLookupProviderSuccessResp } from "../lookup/LookupProviderV3Interface";
 import { NoteLookupProviderUtils } from "../lookup/NoteLookupProviderUtils";
 
 /**

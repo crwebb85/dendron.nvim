@@ -2,30 +2,30 @@ import {
   asyncLoopOneAtATime,
   DendronASTDest,
   DendronError,
-  DLink,
-  DNoteLink,
-  DVault,
+  type DLink,
+  type DNoteLink,
+  type DVault,
   ErrorUtils,
   ERROR_SEVERITY,
   getSlugger,
-  DendronConfig,
+  type DendronConfig,
   isNotUndefined,
-  NoteChangeEntry,
-  NoteProps,
-  NoteQuickInput,
+  type NoteChangeEntry,
+  type NoteProps,
+  type NoteQuickInput,
   NoteUtils,
   VaultUtils,
 } from "@dendronhq/common-all";
 import { DConfig, file2Note, vault2Path } from "@dendronhq/common-server";
-import { Heading, HistoryEvent, Node } from "@dendronhq/engine-server";
+import type { Heading, HistoryEvent, Node } from "@dendronhq/engine-server";
 import {
   MDUtilsV5,
-  Processor,
-  DendronASTNode,
+  type Processor,
+  type DendronASTNode,
   DendronASTTypes,
   MdastUtils,
   RemarkUtils,
-  Anchor,
+  type Anchor,
   AnchorUtils,
   LinkUtils,
 } from "@dendronhq/unified";
@@ -33,21 +33,25 @@ import _ from "lodash";
 import path from "path";
 import visit from "unist-util-visit";
 import { Disposable, Location } from "vscode";
-import {
+import type {
   ILookupControllerV3,
   LookupControllerV3CreateOpts,
 } from "../components/lookup/LookupControllerV3Interface";
-import { NoteLookupProviderSuccessResp } from "../components/lookup/LookupProviderV3Interface";
+import type { NoteLookupProviderSuccessResp } from "../components/lookup/LookupProviderV3Interface";
 import { NoteLookupProviderUtils } from "../components/lookup/NoteLookupProviderUtils";
 import { NotePickerUtils } from "../components/lookup/NotePickerUtils";
-import { DendronQuickPickerV2 } from "../components/lookup/types";
+import type { DendronQuickPickerV2 } from "../components/lookup/types";
 import { PickerUtilsV2 } from "../components/lookup/utils";
 import { DendronContext, DENDRON_COMMANDS } from "../constants";
 import { ExtensionProvider } from "../ExtensionProvider";
 import { delayedUpdateDecorations } from "../features/windowDecorations";
-import { IEngineAPIService } from "../services/EngineAPIServiceInterface";
+import type { IEngineAPIService } from "../services/EngineAPIServiceInterface";
 import { AutoCompleter } from "../utils/autoCompleter";
-import { findReferences, FoundRefT, hasAnchorsToUpdate } from "../utils/md";
+import {
+  findReferences,
+  type FoundRefT,
+  hasAnchorsToUpdate,
+} from "../utils/md";
 import { AutoCompletableRegistrar } from "../utils/registers/AutoCompletableRegistrar";
 import { VSCodeUtils } from "../vsCodeUtils";
 import { BasicCommand } from "./base";

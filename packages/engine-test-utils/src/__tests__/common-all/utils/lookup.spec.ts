@@ -1,4 +1,7 @@
-import { TransformedQueryString, NoteLookupUtils } from "@dendronhq/common-all";
+import {
+  type TransformedQueryString,
+  NoteLookupUtils,
+} from "@dendronhq/common-all";
 
 describe("NoteLookupUtils.transformQueryString tests:", () => {
   describe(`WHEN given simple string with slashes`, () => {

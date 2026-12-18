@@ -1,8 +1,8 @@
 import {
   assert,
   genHash,
-  NoteChangeEntry,
-  NoteChangeUpdateEntry,
+  type NoteChangeEntry,
+  type NoteChangeUpdateEntry,
   extractNoteChangeEntriesByType,
   VaultUtils,
   NoteUtils,
@@ -43,7 +43,7 @@ async function openAndEdit(fname: string) {
 function setupTextDocumentService() {
   const textDocumentService = new TextDocumentService(
     ExtensionProvider.getExtension(),
-    vscode.workspace.onDidSaveTextDocument
+    vscode.workspace.onDidSaveTextDocument,
   );
   const { onDidSave } =
     textDocumentService.__DO_NOT_USE_IN_PROD_exposePropsForTesting();
@@ -82,7 +82,7 @@ suite("TextDocumentService", function testSuite() {
         test("THEN processTextDocumentChangeEvent should return note with updated text", (done) => {
           textDocumentService = new TextDocumentService(
             ExtensionProvider.getExtension(),
-            vscode.workspace.onDidSaveTextDocument
+            vscode.workspace.onDidSaveTextDocument,
           );
           const textToAppend = "new text here";
           const engine = ExtensionProvider.getEngine();
@@ -97,7 +97,7 @@ suite("TextDocumentService", function testSuite() {
               if (event.document.isDirty) {
                 const maybeNote =
                   await textDocumentService?.processTextDocumentChangeEvent(
-                    event
+                    event,
                   );
                 expect(maybeNote?.body).toEqual("First Line\n" + textToAppend);
                 // Make sure updated has not changed
@@ -115,7 +115,7 @@ suite("TextDocumentService", function testSuite() {
               });
             });
         });
-      }
+      },
     );
 
     describeSingleWS(
@@ -140,7 +140,7 @@ suite("TextDocumentService", function testSuite() {
         test("THEN processTextDocumentChangeEvent should return note with updated links", (done) => {
           textDocumentService = new TextDocumentService(
             ExtensionProvider.getExtension(),
-            vscode.workspace.onDidSaveTextDocument
+            vscode.workspace.onDidSaveTextDocument,
           );
           const { vaults } = ExtensionProvider.getDWorkspace();
           const foo = NoteUtils.create({
@@ -153,7 +153,7 @@ suite("TextDocumentService", function testSuite() {
               if (event.document.isDirty) {
                 const maybeNote =
                   await textDocumentService?.processTextDocumentChangeEvent(
-                    event
+                    event,
                   );
                 expect(maybeNote?.links.length).toEqual(1);
                 expect(maybeNote?.links[0].type).toEqual("frontmatterTag");
@@ -170,7 +170,7 @@ suite("TextDocumentService", function testSuite() {
               });
             });
         });
-      }
+      },
     );
 
     describeSingleWS(
@@ -190,7 +190,7 @@ suite("TextDocumentService", function testSuite() {
         test("THEN processTextDocumentChangeEvent should not be called", (done) => {
           textDocumentService = new TextDocumentService(
             ExtensionProvider.getExtension(),
-            vscode.workspace.onDidSaveTextDocument
+            vscode.workspace.onDidSaveTextDocument,
           );
           const { vaults } = ExtensionProvider.getDWorkspace();
           const currentNote = NoteUtils.create({
@@ -213,7 +213,7 @@ suite("TextDocumentService", function testSuite() {
           // Small sleep to ensure callback doesn't fire.
           waitInMilliseconds(10).then(() => done());
         });
-      }
+      },
     );
 
     describeSingleWS(
@@ -233,7 +233,7 @@ suite("TextDocumentService", function testSuite() {
         test("THEN processTextDocumentChangeEvent should return original note", (done) => {
           textDocumentService = new TextDocumentService(
             ExtensionProvider.getExtension(),
-            vscode.workspace.onDidSaveTextDocument
+            vscode.workspace.onDidSaveTextDocument,
           );
 
           const engine = ExtensionProvider.getEngine();
@@ -253,7 +253,7 @@ suite("TextDocumentService", function testSuite() {
 
                 const maybeNote =
                   await textDocumentService?.processTextDocumentChangeEvent(
-                    event
+                    event,
                   );
                 expect(maybeNote).toEqual(currentNote);
                 done();
@@ -268,14 +268,14 @@ suite("TextDocumentService", function testSuite() {
               });
             });
         });
-      }
+      },
     );
 
     describeSingleWS("WHEN the contents don't match any notes", {}, () => {
       test("THEN processTextDocumentChangeEvent should return undefined", (done) => {
         textDocumentService = new TextDocumentService(
           ExtensionProvider.getExtension(),
-          vscode.workspace.onDidSaveTextDocument
+          vscode.workspace.onDidSaveTextDocument,
         );
         const textToAppend = "new text here";
         const { engine, wsRoot, vaults } = ExtensionProvider.getDWorkspace();
@@ -303,7 +303,7 @@ suite("TextDocumentService", function testSuite() {
               expect(noteProp).toBeFalsy();
               const maybeNote =
                 await textDocumentService?.processTextDocumentChangeEvent(
-                  event
+                  event,
                 );
               expect(maybeNote).toBeFalsy();
               done();
@@ -323,15 +323,14 @@ suite("TextDocumentService", function testSuite() {
         test("THEN engine note contents should be updated", async () => {
           const fname = "foo";
           const { onDidSave } = setupTextDocumentService();
-          const { engine, editor, note, textToAppend } = await openAndEdit(
-            fname
-          );
+          const { engine, editor, note, textToAppend } =
+            await openAndEdit(fname);
           const updatedNote = await onDidSave(editor.document);
           expect(updatedNote?.body).toEqual(note.body + textToAppend);
           const noteProp = (await engine.getNote(fname)).data!;
           expect(noteProp.body).toEqual(note.body + textToAppend);
         });
-      }
+      },
     );
 
     describeSingleWS(
@@ -343,7 +342,7 @@ suite("TextDocumentService", function testSuite() {
         test("THEN update engine events should be fired", (done) => {
           textDocumentService = new TextDocumentService(
             ExtensionProvider.getExtension(),
-            vscode.workspace.onDidSaveTextDocument
+            vscode.workspace.onDidSaveTextDocument,
           );
           const engine = ExtensionProvider.getEngine();
           const { vaults } = ExtensionProvider.getDWorkspace();
@@ -357,17 +356,17 @@ suite("TextDocumentService", function testSuite() {
             (noteChangeEntries: NoteChangeEntry[]) => {
               const createEntries = extractNoteChangeEntriesByType(
                 noteChangeEntries,
-                "create"
+                "create",
               );
 
               const deleteEntries = extractNoteChangeEntriesByType(
                 noteChangeEntries,
-                "delete"
+                "delete",
               );
 
               const updateEntries = extractNoteChangeEntriesByType(
                 noteChangeEntries,
-                "update"
+                "update",
               ) as NoteChangeUpdateEntry[];
 
               testAssertsInsideCallback(async () => {
@@ -381,11 +380,11 @@ suite("TextDocumentService", function testSuite() {
                 const testNoteProps = (await engine.getNote("foo")).data!;
                 expect(updateEntry.note.body).toEqual(testNoteProps.body);
                 expect(
-                  updateEntry.note.body.includes(textToAppend)
+                  updateEntry.note.body.includes(textToAppend),
                 ).toBeTruthy();
                 disposable.dispose();
               }, done);
-            }
+            },
           );
 
           ExtensionProvider.getWSUtils()
@@ -398,7 +397,7 @@ suite("TextDocumentService", function testSuite() {
               editor.document.save();
             });
         });
-      }
+      },
     );
 
     describeSingleWS(
@@ -450,7 +449,7 @@ suite("TextDocumentService", function testSuite() {
             },
           });
         });
-      }
+      },
     );
     describeSingleWS(
       "WHEN the original note contains only backlink",
@@ -482,7 +481,7 @@ suite("TextDocumentService", function testSuite() {
             },
           });
         });
-      }
+      },
     );
 
     describeSingleWS(
@@ -522,7 +521,7 @@ suite("TextDocumentService", function testSuite() {
             },
           ]);
         });
-      }
+      },
     );
 
     describeMultiWS(
@@ -534,13 +533,12 @@ suite("TextDocumentService", function testSuite() {
         test("THEN onDidSave should return original note and engine note contents should be untouched", async () => {
           textDocumentService = new TextDocumentService(
             ExtensionProvider.getExtension(),
-            vscode.workspace.onDidSaveTextDocument
+            vscode.workspace.onDidSaveTextDocument,
           );
           const engine = ExtensionProvider.getEngine();
           const testNoteProps = (await engine.getNote("foo")).data!;
-          const editor = await ExtensionProvider.getWSUtils().openNote(
-            testNoteProps
-          );
+          const editor =
+            await ExtensionProvider.getWSUtils().openNote(testNoteProps);
 
           const { onDidSave } =
             textDocumentService.__DO_NOT_USE_IN_PROD_exposePropsForTesting();
@@ -551,7 +549,7 @@ suite("TextDocumentService", function testSuite() {
           const foo = (await engine.getNote("foo")).data!;
           expect(foo.body).toEqual(testNoteProps.body);
         });
-      }
+      },
     );
 
     describeSingleWS(
@@ -563,7 +561,7 @@ suite("TextDocumentService", function testSuite() {
         test("THEN onDidSave should return undefined and engine note contents should be untouched", async () => {
           textDocumentService = new TextDocumentService(
             ExtensionProvider.getExtension(),
-            vscode.workspace.onDidSaveTextDocument
+            vscode.workspace.onDidSaveTextDocument,
           );
           const { engine, wsRoot, vaults } = ExtensionProvider.getDWorkspace();
           const testNoteProps = await NoteTestUtilsV4.createNote({
@@ -572,9 +570,8 @@ suite("TextDocumentService", function testSuite() {
             vault: vaults[0],
             wsRoot,
           });
-          const editor = await ExtensionProvider.getWSUtils().openNote(
-            testNoteProps
-          );
+          const editor =
+            await ExtensionProvider.getWSUtils().openNote(testNoteProps);
 
           const noteProp = (await engine.getNote("blahblah123")).data;
           expect(noteProp).toBeFalsy();
@@ -584,7 +581,7 @@ suite("TextDocumentService", function testSuite() {
 
           expect(updatedNote).toBeFalsy();
         });
-      }
+      },
     );
   });
 
@@ -607,7 +604,7 @@ suite("TextDocumentService", function testSuite() {
         const alphaNote = (await engine.getNoteMeta("alpha")).data!;
         const editor = await ExtensionProvider.getWSUtils().openNote(alphaNote);
         const hasFrontmatter = TextDocumentService.containsFrontmatter(
-          editor.document
+          editor.document,
         );
         expect(hasFrontmatter).toBeTruthy();
       });
@@ -621,16 +618,16 @@ suite("TextDocumentService", function testSuite() {
           editBuilder.delete(
             new vscode.Range(
               new vscode.Position(0, 0),
-              new vscode.Position(1, 0)
-            )
+              new vscode.Position(1, 0),
+            ),
           );
         });
         await editor.document.save();
         const hasFrontmatter = TextDocumentService.containsFrontmatter(
-          editor.document
+          editor.document,
         );
         expect(hasFrontmatter).toBeFalsy();
       });
-    }
+    },
   );
 });

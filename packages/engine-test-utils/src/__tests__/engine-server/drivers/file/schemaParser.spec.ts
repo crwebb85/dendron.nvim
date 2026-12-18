@@ -4,14 +4,14 @@ import { DendronEngineClient, SchemaParser } from "@dendronhq/engine-server";
 import { getAllFiles, vault2Path } from "@dendronhq/common-server";
 import {
   DendronError,
-  SchemaModuleProps,
-  SchemaProps,
+  type SchemaModuleProps,
+  type SchemaProps,
   URI,
-  WorkspaceOpts,
+  type WorkspaceOpts,
 } from "@dendronhq/common-all";
 
 async function parseSchemas(
-  preSetupHook: (opts: WorkspaceOpts & { extra?: any }) => Promise<any>
+  preSetupHook: (opts: WorkspaceOpts & { extra?: any }) => Promise<any>,
 ): Promise<{
   schemas: SchemaModuleProps[];
   errors: DendronError[] | null;
@@ -39,7 +39,7 @@ async function parseSchemas(
 
       payload = await parser.parse(schemaFiles.data!, vault);
     },
-    { expect, preSetupHook }
+    { expect, preSetupHook },
   );
 
   // @ts-ignore
@@ -69,7 +69,7 @@ describe(`schemaParser tests:`, () => {
       beforeAll(() => {
         // Bar schemas are at 0 index in the basic setup case.
         const barSchemaGroup = payload.schemas.filter(
-          (sch) => sch.fname === "bar"
+          (sch) => sch.fname === "bar",
         )[0];
 
         barSchema = barSchemaGroup.schemas["bar"];
@@ -133,7 +133,7 @@ describe(`schemaParser tests:`, () => {
     it(`THEN 'foo' schema is also present`, () => {
       // Foo schemas are at index [1] in the basic case.
       const fooSchemaGroup = payload.schemas.filter(
-        (sch) => sch.fname === "foo"
+        (sch) => sch.fname === "foo",
       )[0];
       expect(fooSchemaGroup.schemas["foo"]).toBeTruthy();
     });
@@ -147,7 +147,7 @@ describe(`schemaParser tests:`, () => {
 
     beforeAll(async () => {
       payload = await parseSchemas(
-        ENGINE_HOOKS.setupSchemaWithDiamondAndParentNamespace
+        ENGINE_HOOKS.setupSchemaWithDiamondAndParentNamespace,
       );
     });
 
@@ -164,7 +164,7 @@ describe(`schemaParser tests:`, () => {
       beforeAll(() => {
         // Bar schemas are at 0 index in the basic setup case.
         schemaGroup = payload.schemas.filter(
-          (sch) => sch.fname === "withDiamond"
+          (sch) => sch.fname === "withDiamond",
         )[0];
 
         grandParent = schemaGroup.schemas["withDiamond"];
@@ -226,7 +226,7 @@ describe(`schemaParser tests:`, () => {
 
     beforeAll(async () => {
       payload = await parseSchemas(
-        ENGINE_HOOKS.setupSchemaWithDiamondGrandchildren
+        ENGINE_HOOKS.setupSchemaWithDiamondGrandchildren,
       );
     });
 
@@ -243,7 +243,7 @@ describe(`schemaParser tests:`, () => {
       beforeAll(() => {
         // Bar schemas are at 0 index in the basic setup case.
         barSchemaGroup = payload.schemas.filter(
-          (sch) => sch.fname === "bar"
+          (sch) => sch.fname === "bar",
         )[0];
 
         barSchema = barSchemaGroup.schemas["bar"];
@@ -286,7 +286,7 @@ describe(`schemaParser tests:`, () => {
     it(`THEN 'foo' schema is also present`, () => {
       // Foo schemas are at index [1] in the basic case.
       const fooSchemaGroup = payload.schemas.filter(
-        (sch) => sch.fname === "foo"
+        (sch) => sch.fname === "foo",
       )[0];
       expect(fooSchemaGroup.schemas["foo"]).toBeTruthy();
     });
@@ -301,11 +301,11 @@ describe(`schemaParser tests:`, () => {
 
     beforeAll(async () => {
       payload = await parseSchemas(
-        ENGINE_HOOKS.setupSchemaWithIncludeOfDiamond
+        ENGINE_HOOKS.setupSchemaWithIncludeOfDiamond,
       );
 
       includesExpansion = payload.schemas.filter(
-        (sch) => sch.fname === "includesDiamond"
+        (sch) => sch.fname === "includesDiamond",
       )[0];
     });
 
@@ -316,21 +316,21 @@ describe(`schemaParser tests:`, () => {
     describe(`AND parses schema that includes diamond schema`, () => {
       it(`THEN reference a schema from diamond include`, () => {
         expect(
-          includesExpansion.schemas["includesDiamond"].children[0]
+          includesExpansion.schemas["includesDiamond"].children[0],
         ).toEqual("a-ch1");
         expect(
-          includesExpansion.schemas["includesDiamond"].children[1]
+          includesExpansion.schemas["includesDiamond"].children[1],
         ).toEqual("a-ch2");
       });
 
       it(`THEN diamond include is appropriately cloned`, () => {
         expect(includesExpansion.schemas["a-ch1"].children[0]).toEqual(
-          "withDiamond.gch"
+          "withDiamond.gch",
         );
         expect(
           includesExpansion.schemas["a-ch2"].children[0].startsWith(
-            "withDiamond.gch_"
-          )
+            "withDiamond.gch_",
+          ),
         ).toBeTruthy();
 
         const assertContainsExpectedSchema = (id: string) => {
@@ -340,10 +340,10 @@ describe(`schemaParser tests:`, () => {
           expect(schema.data!.template!.type).toEqual("note");
         };
         assertContainsExpectedSchema(
-          includesExpansion.schemas["a-ch1"].children[0]
+          includesExpansion.schemas["a-ch1"].children[0],
         );
         assertContainsExpectedSchema(
-          includesExpansion.schemas["a-ch2"].children[0]
+          includesExpansion.schemas["a-ch2"].children[0],
         );
       });
     });
@@ -357,7 +357,7 @@ describe(`schemaParser tests:`, () => {
 
     beforeAll(async () => {
       payload = await parseSchemas(
-        ENGINE_HOOKS.setupSchemaPresetWithNamespaceTemplate
+        ENGINE_HOOKS.setupSchemaPresetWithNamespaceTemplate,
       );
     });
 
@@ -419,7 +419,7 @@ describe(`schemaParser tests:`, () => {
       describe(`AND parsed month schema`, () => {
         it(`THEN month schema has pattern`, () => {
           expect(journalSchemaGroup.schemas["month"].data.pattern).toEqual(
-            "[0-9][0-9]"
+            "[0-9][0-9]",
           );
         });
       });
@@ -481,7 +481,7 @@ describe(`schemaParser tests:`, () => {
 
       it("THEN child of plain schema has a valid template", () => {
         expect(
-          inlined.schemas[plainSchema.children[0]].data?.template?.id
+          inlined.schemas[plainSchema.children[0]].data?.template?.id,
         ).toEqual("templates.example");
       });
 
@@ -594,13 +594,13 @@ describe(`schemaParser tests:`, () => {
 
         it(`THEN has expected pattern`, () => {
           expect(withUntypedTemplate.data.pattern).toEqual(
-            "has_untyped_template"
+            "has_untyped_template",
           );
         });
 
         it(`THEN sets the id of the template`, () => {
           expect(withUntypedTemplate.data.template?.id).toEqual(
-            "templates.untyped"
+            "templates.untyped",
           );
         });
 
@@ -621,7 +621,7 @@ describe(`schemaParser tests:`, () => {
     beforeAll(async () => {
       payload = await parseSchemas(ENGINE_HOOKS.setupSchemaWithExpansion);
       includesExpansion = payload.schemas.filter(
-        (sch) => sch.fname === "includesExpansion"
+        (sch) => sch.fname === "includesExpansion",
       )[0];
     });
 
@@ -632,7 +632,7 @@ describe(`schemaParser tests:`, () => {
     describe(`AND parses schema that includes a schema that has expansion`, () => {
       it(`THEN reference a schema element that has expansion from the other schema successfully`, () => {
         expect(includesExpansion.schemas["includer"].children[0]).toEqual(
-          "withExpansion.proj"
+          "withExpansion.proj",
         );
       });
 

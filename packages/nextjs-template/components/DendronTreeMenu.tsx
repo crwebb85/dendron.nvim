@@ -5,18 +5,22 @@ import {
   RightOutlined,
   UpOutlined,
 } from "@ant-design/icons";
-import { isNotUndefined, TreeMenuNode, TreeUtils } from "@dendronhq/common-all";
+import {
+  isNotUndefined,
+  type TreeMenuNode,
+  TreeUtils,
+} from "@dendronhq/common-all";
 import { createLogger } from "@dendronhq/common-frontend";
 import { Typography } from "antd";
 import _ from "lodash";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { DataNode } from "rc-tree/lib/interface";
+import type { DataNode } from "rc-tree/lib/interface";
 import { useCallback, useEffect, useState } from "react";
 import { useCombinedSelector } from "../features";
 import { DENDRON_STYLE_CONSTANTS } from "../styles/constants";
 import { useDendronRouter } from "../utils/hooks";
-import { NoteData } from "../utils/types";
+import type { NoteData } from "../utils/types";
 
 const Menu = dynamic(() => import("./AntdMenuWrapper"), {
   ssr: false,
@@ -34,9 +38,9 @@ export default function DendronTreeMenu(
   props: Partial<NoteData> & {
     collapsed: boolean;
     setCollapsed: (collapsed: boolean) => void;
-  }
+  },
 ) {
-  const ide = useCombinedSelector((state) => state.ide);
+  const ide = useCombinedSelector((state: { ide: any }) => state.ide);
   const tree = ide.tree;
   const logger = createLogger("DendronTreeMenu");
   const dendronRouter = useDendronRouter();
@@ -96,14 +100,14 @@ export default function DendronTreeMenu(
     // open up
     if (expanded) {
       setActiveNoteIds(
-        TreeUtils.getAllParents({ child2parent: tree.child2parent, noteId })
+        TreeUtils.getAllParents({ child2parent: tree.child2parent, noteId }),
       );
     } else {
       setActiveNoteIds(
         TreeUtils.getAllParents({
           child2parent: tree.child2parent,
           noteId,
-        }).concat([noteId])
+        }).concat([noteId]),
       );
     }
   };
@@ -157,7 +161,7 @@ function MenuView({
         </i>
       );
     },
-    [collapsed]
+    [collapsed],
   );
 
   const createMenu = (menu: DataNode) => {
@@ -236,7 +240,7 @@ function MenuItemTitle(
   props: Partial<NoteData> & {
     menu: DataNode;
     onSubMenuSelect: (noteId: string) => void;
-  }
+  },
 ) {
   const { getNoteUrl } = useDendronRouter();
 

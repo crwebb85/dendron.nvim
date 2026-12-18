@@ -2,8 +2,7 @@
   "extends": "../../tsconfig.build.json",
   "compilerOptions": {
     "outDir": "./lib",
-    "rootDirs": ["src", "bin"],
-    "skipLibCheck": true,
+    "rootDirs": ["src", "bin"]
   },
   "include": ["src/**/*", "bin/*"],
   "exclude": ["node_modules", "**/*-spec.ts"]

@@ -41,9 +41,5 @@
   },
   "publishConfig": {
     "access": "public"
-  },
-  "nohoist": [
-    "**/common-all",
-    "**/common-all/**"
-  ]
+  }
 }

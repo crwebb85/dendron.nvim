@@ -4,14 +4,14 @@ import {
   LookupSelectionTypeEnum,
 } from "@dendronhq/common-all";
 import _ from "lodash";
-import { Disposable, QuickInputButton } from "vscode";
+import { Disposable, type QuickInputButton } from "vscode";
 import {
-  ButtonType,
+  type ButtonType,
   DendronBtn,
-  IDendronQuickInputButton,
+  type IDendronQuickInputButton,
 } from "../lookup/ButtonTypes";
-import { ILookupViewModel } from "../lookup/LookupViewModel";
-import { DendronQuickPickerV2, VaultSelectionMode } from "../lookup/types";
+import type { ILookupViewModel } from "../lookup/LookupViewModel";
+import { type DendronQuickPickerV2, VaultSelectionMode } from "../lookup/types";
 
 /**
  * A 'view' that represents the UI state of the Lookup Quick Pick. This

@@ -1,4 +1,5 @@
 import ogs from "open-graph-scraper";
+import type { OpenGraphScraperOptions } from "open-graph-scraper/types";
 import * as vscode from "vscode";
 
 export class DisposableStore {
@@ -23,6 +24,6 @@ export const showMessage = {
 
 // This layer of indirection is only here enable stubbing a top level function that's the default export of a module // https://github.com/sinonjs/sinon/issues/562#issuecomment-399090111
 // Otherwise, we can't mock it for testing.
-export const getOpenGraphMetadata = (opts: ogs.Options) => {
+export const getOpenGraphMetadata = (opts: OpenGraphScraperOptions) => {
   return ogs(opts);
 };

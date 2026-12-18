@@ -2,8 +2,8 @@ import { createLogger, engineSliceUtils } from "@dendronhq/common-frontend";
 import cytoscape from "cytoscape";
 import { useEffect, useState } from "react";
 import { GraphUtils } from "../components/graph";
-import { GraphConfig } from "../utils/graph";
-import { DendronProps } from "../types";
+import type { GraphConfig } from "../utils/graph";
+import type { DendronProps } from "../types";
 
 type Props = DendronProps & {
   graph: cytoscape.Core | undefined;

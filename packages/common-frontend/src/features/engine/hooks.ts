@@ -1,9 +1,18 @@
 import _ from "lodash";
 import { useEffect } from "react";
-import { TypedUseSelectorHook, useDispatch, useSelector } from "react-redux";
+import {
+  type TypedUseSelectorHook,
+  useDispatch,
+  useSelector,
+} from "react-redux";
 import { engineSliceUtils } from ".";
-import { EngineState, InitNoteOpts, initNotes, syncConfig } from "./slice";
-import { AppDispatch, RootState } from "./store";
+import {
+  type EngineState,
+  type InitNoteOpts,
+  initNotes,
+  syncConfig,
+} from "./slice";
+import { type AppDispatch, type RootState } from "./store";
 
 export const useEngineAppDispatch = () => useDispatch<AppDispatch>();
 export const useEngineAppSelector: TypedUseSelectorHook<RootState> =

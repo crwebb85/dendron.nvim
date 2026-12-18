@@ -2,7 +2,7 @@ import { sort as sortPaths } from "cross-path-sort";
 import _ from "lodash";
 import path from "path";
 import { URI } from "vscode-uri";
-import { RefT, WorkspaceCache } from "../types";
+import type { RefT, WorkspaceCache } from "../types";
 
 export { sortPaths };
 

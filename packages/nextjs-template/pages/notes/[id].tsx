@@ -1,12 +1,11 @@
 import { DendronError, error2PlainObject } from "@dendronhq/common-all";
 import _ from "lodash";
-import { GetStaticPaths, GetStaticProps } from "next";
+import type { GetStaticPaths, GetStaticProps } from "next";
 import { prepChildrenForCollection } from "../../components/DendronCollection";
-import DendronNotePage, {
-  DendronNotePageProps,
-} from "../../components/DendronNotePage";
+import DendronNotePage from "../../components/DendronNotePage";
+import type { DendronNotePageProps } from "../../components/DendronNotePage";
 import {
-  DendronNotePageParams,
+  type DendronNotePageParams,
   getConfig,
   getCustomHead,
   getNoteBody,

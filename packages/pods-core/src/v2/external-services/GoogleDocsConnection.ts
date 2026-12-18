@@ -1,5 +1,8 @@
-import { JSONSchemaType } from "ajv";
-import { ExternalService, ExternalTarget } from "./ExternalConnectionManager";
+import type { JSONSchemaType } from "ajv";
+import {
+  ExternalService,
+  type ExternalTarget,
+} from "./ExternalConnectionManager";
 
 /**
  * Represents a unique service connection to Airtable.
@@ -9,7 +12,7 @@ export class GoogleDocsConnection implements ExternalTarget {
     connectionId: string,
     accessToken: string,
     refreshToken: string,
-    expirationTime: number
+    expirationTime: number,
   ) {
     this._accessToken = accessToken;
     this._connectionId = connectionId;

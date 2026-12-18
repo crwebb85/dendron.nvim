@@ -2,9 +2,9 @@ import {
   DendronEditorViewKey,
   DMessageEnum,
   getWebEditorViewEntry,
-  GraphViewMessage,
+  type GraphViewMessage,
   GraphViewMessageEnum,
-  OnDidChangeActiveTextEditorMsg,
+  type OnDidChangeActiveTextEditorMsg,
   VaultUtils,
 } from "@dendronhq/common-all";
 import _ from "lodash";

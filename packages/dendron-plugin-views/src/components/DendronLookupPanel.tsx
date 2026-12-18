@@ -1,5 +1,5 @@
-import { DendronProps } from "../types";
-import { Tooltip, Form, Select, Switch, FormInstance } from "antd";
+import type { DendronProps } from "../types";
+import { Tooltip, Form, Select, Switch, type FormInstance } from "antd";
 import {
   DMessageSource,
   LookupEffectTypeEnum,
@@ -7,7 +7,7 @@ import {
   LookupNoteTypeEnum,
   LookupSelectionTypeEnum,
   LookupSplitTypeEnum,
-  LookupViewMessage,
+  type LookupViewMessage,
   LookupViewMessageEnum,
   DENDRON_COLORS,
   MODIFIER_DESCRIPTIONS,
@@ -49,13 +49,13 @@ function LookupViewForm({
   form: FormInstance;
 }) {
   const pressed = ide.lookupModifiers
-    ? ide.lookupModifiers.filter((mod) => {
+    ? ide.lookupModifiers.filter((mod: { pressed: any }) => {
         return mod.pressed;
       })
     : [];
 
   // update selection type form
-  const selectionTypeState = pressed.filter((mod) => {
+  const selectionTypeState = pressed.filter((mod: { type: string }) => {
     if (Object.keys(LookupSelectionTypeEnum).includes(mod.type)) {
       form.setFieldsValue({ selection: mod.type });
       return true;
@@ -68,7 +68,7 @@ function LookupViewForm({
   }
 
   // update note type form
-  const noteTypeState = pressed.filter((mod) => {
+  const noteTypeState = pressed.filter((mod: { type: string }) => {
     if (Object.keys(LookupNoteTypeEnum).includes(mod.type)) {
       form.setFieldsValue({ note: mod.type });
       return true;
@@ -83,16 +83,16 @@ function LookupViewForm({
   // update effect type form
   form.setFieldsValue({
     effect: pressed
-      .filter((mod) => {
+      .filter((mod: { type: string }) => {
         return Object.keys(LookupEffectTypeEnum).includes(mod.type);
       })
-      .map((mod) => mod.type),
+      .map((mod: { type: any }) => mod.type),
   });
 
   // update horizontal split switch
   form.setFieldsValue({
     horizontalSplit:
-      pressed.filter((mod) => {
+      pressed.filter((mod: { type: string }) => {
         return Object.keys(LookupSplitTypeEnum).includes(mod.type);
       }).length === 1,
   });
@@ -100,7 +100,7 @@ function LookupViewForm({
   // update direct child only switch
   form.setFieldsValue({
     directChildOnly:
-      pressed.filter((mod) => {
+      pressed.filter((mod: { type: string }) => {
         return Object.keys(LookupFilterTypeEnum).includes(mod.type);
       }).length === 1,
   });
@@ -169,7 +169,7 @@ function SelectionTypeFormItem() {
 
 function EffectTypeFormItem() {
   const effectModifierChoices = Object.keys(LookupEffectTypeEnum).map((key) =>
-    OptionWithTooltip(key)
+    OptionWithTooltip(key),
   );
   const onEffectChange = (option: string) => {
     postVSCodeMessage({

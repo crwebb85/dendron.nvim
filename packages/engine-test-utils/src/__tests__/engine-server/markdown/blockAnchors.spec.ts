@@ -1,20 +1,20 @@
 import { ConfigUtils } from "@dendronhq/common-all";
 import { DConfig } from "@dendronhq/common-server";
 import { AssertUtils, TestPresetEntryV4 } from "@dendronhq/common-test-utils";
-import { Parent, Text } from "@dendronhq/engine-server";
+import type { Parent, Text } from "@dendronhq/engine-server";
 import {
-  BlockAnchor,
+  type BlockAnchor,
   DendronASTDest,
   DendronASTTypes,
   MDUtilsV5,
-  UnistNode,
+  type UnistNode,
 } from "@dendronhq/unified";
 import _ from "lodash";
 import { TestConfigUtils } from "../../..";
 import { runEngineTestV5 } from "../../../engine";
 import { ENGINE_HOOKS } from "../../../presets";
 import { TestUnifiedUtils } from "../../../utils";
-import { createProcForTest, createProcTests, ProcTests } from "./utils";
+import { createProcForTest, createProcTests, type ProcTests } from "./utils";
 
 const { getDescendantNode } = TestUnifiedUtils;
 
@@ -26,7 +26,7 @@ function runAllTests(opts: { name: string; testCases: ProcTests[] }) {
   const { name, testCases } = opts;
   describe(name, () => {
     test.each(
-      testCases.map((ent) => [`${ent.dest}: ${ent.name}`, ent.testCase])
+      testCases.map((ent) => [`${ent.dest}: ${ent.name}`, ent.testCase]),
       // @ts-ignore
     )("%p", async (_key, testCase: TestPresetEntryV4) => {
       await runEngineTestV5(testCase.testFunc, {
@@ -38,13 +38,13 @@ function runAllTests(opts: { name: string; testCases: ProcTests[] }) {
               const defaultConfig = ConfigUtils.genDefaultConfig();
               ConfigUtils.setVaults(
                 defaultConfig,
-                ConfigUtils.getVaults(config)
+                ConfigUtils.getVaults(config),
               );
               return defaultConfig;
             },
             {
               wsRoot: opts.wsRoot,
-            }
+            },
           );
         },
       });
@@ -76,10 +76,10 @@ describe("blockAnchors", () => {
 
     test("parses a block anchor in the middle of a paragraph", async () => {
       const resp = proc().parse(
-        ["Lorem ipsum ^block-id", "dolor amet."].join("\n")
+        ["Lorem ipsum ^block-id", "dolor amet."].join("\n"),
       );
       expect(getDescendantNode(expect, resp, 0, 1).type).toEqual(
-        DendronASTTypes.BLOCK_ANCHOR
+        DendronASTTypes.BLOCK_ANCHOR,
       );
     });
 
@@ -87,7 +87,7 @@ describe("blockAnchors", () => {
       const resp = proc().parse("^block-id Lorem ipsum");
       expect(getDescendantNode(expect, resp, 0, 0).type).toEqual("text");
       expect(
-        getDescendantNode<Parent>(expect, resp, 0).children.length
+        getDescendantNode<Parent>(expect, resp, 0).children.length,
       ).toEqual(1); // text only, nothing else
     });
 
@@ -112,7 +112,7 @@ describe("blockAnchors", () => {
     test("doesn't parse footnote as block anchor", async () => {
       const resp = proc().parse("Lorem ipsum [^footnote]");
       expect(getDescendantNode(expect, resp, 0, 1).type).toEqual(
-        "footnoteReference"
+        "footnoteReference",
       );
     });
   });
@@ -204,7 +204,7 @@ describe("blockAnchors", () => {
           config: DConfig.readConfigSync(wsRoot),
         });
         const resp = await proc2.process(
-          ["```", "const x = 1;", "```", "", anchor].join("\n")
+          ["```", "const x = 1;", "```", "", anchor].join("\n"),
         );
         return { resp };
       },
@@ -244,7 +244,7 @@ describe("blockAnchors", () => {
             "| c   | d   |",
             "",
             `${anchor}`,
-          ].join("\n")
+          ].join("\n"),
         );
         const n = await proc2.run(p);
         const resp = proc2.stringify(n);

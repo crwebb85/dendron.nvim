@@ -1,11 +1,11 @@
 import {
   APIUtils,
   DendronAPI,
-  DVault,
-  GetNoteMetaResp,
-  GetNoteResp,
-  NotePropsMeta,
-  RenderNoteResp,
+  type DVault,
+  type GetNoteMetaResp,
+  type GetNoteResp,
+  type NotePropsMeta,
+  type RenderNoteResp,
 } from "@dendronhq/common-all";
 import { createServer, runEngineTestV5 } from "../../engine";
 import { ENGINE_HOOKS } from "../../presets";
@@ -41,7 +41,7 @@ describe("api/note/render tests", () => {
             id: `i-dont-exist-id`,
           });
         },
-        { expect, preSetupHook: ENGINE_HOOKS.setupBasic }
+        { expect, preSetupHook: ENGINE_HOOKS.setupBasic },
       );
     });
 
@@ -95,7 +95,7 @@ describe("api/note/render tests", () => {
           };
         },
 
-        { expect, preSetupHook: ENGINE_HOOKS.setupBasic }
+        { expect, preSetupHook: ENGINE_HOOKS.setupBasic },
       );
     });
 
@@ -118,7 +118,7 @@ describe("api/note/render tests", () => {
 
       it(`THEN updated body content is present in rendered note.`, async () => {
         expect(
-          (await renderFoo()).data!.includes("updated-body-val")
+          (await renderFoo()).data!.includes("updated-body-val"),
         ).toBeTruthy();
       });
     });
@@ -151,7 +151,7 @@ describe("api/note/render tests", () => {
 
           api = await getApiWithInitializedWS(wsRoot, vaults);
         },
-        { expect, preSetupHook: ENGINE_HOOKS.setupNoteRefRecursive }
+        { expect, preSetupHook: ENGINE_HOOKS.setupNoteRefRecursive },
       );
     });
 
@@ -226,7 +226,7 @@ describe("api/note/get tests", () => {
             id: "foo",
           });
         },
-        { expect, preSetupHook: ENGINE_HOOKS.setupBasic }
+        { expect, preSetupHook: ENGINE_HOOKS.setupBasic },
       );
     });
 
@@ -253,7 +253,7 @@ describe("api/note/get tests", () => {
             id: "foobasdf",
           });
         },
-        { expect, preSetupHook: ENGINE_HOOKS.setupBasic }
+        { expect, preSetupHook: ENGINE_HOOKS.setupBasic },
       );
     });
 
@@ -281,7 +281,7 @@ describe("api/note/getMeta tests", () => {
             id: "foo",
           });
         },
-        { expect, preSetupHook: ENGINE_HOOKS.setupBasic }
+        { expect, preSetupHook: ENGINE_HOOKS.setupBasic },
       );
     });
 
@@ -307,7 +307,7 @@ describe("api/note/getMeta tests", () => {
             id: "foobasdf",
           });
         },
-        { expect, preSetupHook: ENGINE_HOOKS.setupBasic }
+        { expect, preSetupHook: ENGINE_HOOKS.setupBasic },
       );
     });
 

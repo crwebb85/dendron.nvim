@@ -1,7 +1,11 @@
 import { Message, SMTPClient } from "emailjs";
 import _ from "lodash";
-import { PublishPodConfig, PublishPodPlantOpts, PublishPod } from "../basev3";
-import { JSONSchemaType } from "ajv";
+import {
+  type PublishPodConfig,
+  type PublishPodPlantOpts,
+  PublishPod,
+} from "../basev3";
+import type { JSONSchemaType } from "ajv";
 import { PodUtils } from "../utils";
 
 const ID = "dendron.email";
@@ -60,7 +64,7 @@ export class EmailPublishPod extends PublishPod<EmailPublishConfig> {
 
     const { user, password, host, from, to, subject } = _.defaults(
       _.get(note.custom, "email", {}),
-      config
+      config,
     );
     const text = note.body;
     console.log("bond");

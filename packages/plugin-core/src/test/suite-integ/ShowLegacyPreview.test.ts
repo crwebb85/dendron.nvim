@@ -6,9 +6,10 @@ import { MarkdownUtils } from "../../utils/md";
 import { WSUtils } from "../../WSUtils";
 import { expect } from "../testUtilsv2";
 import { runLegacyMultiWorkspaceTest, setupBeforeAfter } from "../testUtilsV3";
+import type { ExtensionContext } from "vscode";
 
 suite("ShowLegacyPreview", function () {
-  const ctx: vscode.ExtensionContext = setupBeforeAfter(this);
+  const ctx: ExtensionContext = setupBeforeAfter(this);
 
   test("ok: show legacy preview when installed ", (done) => {
     runLegacyMultiWorkspaceTest({

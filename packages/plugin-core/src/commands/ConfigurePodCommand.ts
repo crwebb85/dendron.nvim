@@ -3,8 +3,8 @@ import {
   getAllImportPods,
   getAllPublishPods,
   podClassEntryToPodItemV4,
-  PodClassEntryV4,
-  PodItemV4,
+  type PodClassEntryV4,
+  type PodItemV4,
   PodUtils,
 } from "@dendronhq/pods-core";
 import { Uri } from "vscode";
@@ -12,7 +12,7 @@ import { DENDRON_COMMANDS } from "../constants";
 import { VSCodeUtils } from "../vsCodeUtils";
 import { showPodQuickPickItemsV4 } from "../utils/pods";
 import { BasicCommand } from "./base";
-import { IDendronExtension } from "../dendronExtensionInterface";
+import type { IDendronExtension } from "../dendronExtensionInterface";
 
 type CommandOutput = void;
 

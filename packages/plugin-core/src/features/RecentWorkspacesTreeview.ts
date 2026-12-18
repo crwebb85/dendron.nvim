@@ -2,15 +2,15 @@ import { DendronTreeViewKey } from "@dendronhq/common-all";
 import { MetadataService } from "@dendronhq/engine-server";
 import * as vscode from "vscode";
 import {
-  ProviderResult,
-  TreeDataProvider,
+  type ProviderResult,
+  type TreeDataProvider,
   TreeItem,
   TreeItemCollapsibleState,
   Uri,
 } from "vscode";
 import {
   InstrumentedWrapperCommand,
-  InstrumentedWrapperCommandArgs,
+  type InstrumentedWrapperCommandArgs,
 } from "../commands/InstrumentedWrapperCommand";
 
 type DendronWorkspaceMenuItem = {

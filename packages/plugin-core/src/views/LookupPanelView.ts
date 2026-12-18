@@ -1,16 +1,16 @@
 import {
   DendronTreeViewKey,
-  DMessage,
-  LookupModifierStatePayload,
+  type DMessage,
+  type LookupModifierStatePayload,
   LookupNoteTypeEnum,
   LookupSelectionTypeEnum,
-  LookupViewMessage,
+  type LookupViewMessage,
   LookupViewMessageEnum,
 } from "@dendronhq/common-all";
 import _ from "lodash";
 import * as vscode from "vscode";
 import { Disposable } from "vscode";
-import { ILookupViewModel } from "../components/lookup/LookupViewModel";
+import type { ILookupViewModel } from "../components/lookup/LookupViewModel";
 import { VaultSelectionMode } from "../components/lookup/types";
 import { DendronContext } from "../constants";
 import { ExtensionProvider } from "../ExtensionProvider";
@@ -37,8 +37,8 @@ export class LookupPanelView implements vscode.WebviewViewProvider, Disposable {
     this._disposables.push(
       vscode.window.registerWebviewViewProvider(
         DendronTreeViewKey.LOOKUP_VIEW,
-        this
-      )
+        this,
+      ),
     );
 
     VSCodeUtils.setContext(DendronContext.SHOULD_SHOW_LOOKUP_VIEW, true);
@@ -52,19 +52,19 @@ export class LookupPanelView implements vscode.WebviewViewProvider, Disposable {
   private bindToViewModel() {
     // Only these options are currently visible in the Lookup View Side Panel
     this._disposables.push(
-      this._viewModel.selectionState.bind(this.refresh, this)
+      this._viewModel.selectionState.bind(this.refresh, this),
     );
     this._disposables.push(
-      this._viewModel.isApplyDirectChildFilter.bind(this.refresh, this)
+      this._viewModel.isApplyDirectChildFilter.bind(this.refresh, this),
     );
     this._disposables.push(
-      this._viewModel.isMultiSelectEnabled.bind(this.refresh, this)
+      this._viewModel.isMultiSelectEnabled.bind(this.refresh, this),
     );
     this._disposables.push(
-      this._viewModel.isCopyNoteLinkEnabled.bind(this.refresh, this)
+      this._viewModel.isCopyNoteLinkEnabled.bind(this.refresh, this),
     );
     this._disposables.push(
-      this._viewModel.isSplitHorizontally.bind(this.refresh, this)
+      this._viewModel.isSplitHorizontally.bind(this.refresh, this),
     );
   }
 
@@ -75,13 +75,13 @@ export class LookupPanelView implements vscode.WebviewViewProvider, Disposable {
   public async resolveWebviewView(
     webviewView: vscode.WebviewView,
     _context: vscode.WebviewViewResolveContext<unknown>,
-    _token: vscode.CancellationToken
+    _token: vscode.CancellationToken,
   ) {
     this._view = webviewView;
 
     webviewView.webview.onDidReceiveMessage(
       this.onDidReceiveMessageHandler,
-      this
+      this,
     );
 
     WebViewUtils.prepareTreeView({
@@ -116,12 +116,12 @@ export class LookupPanelView implements vscode.WebviewViewProvider, Disposable {
             // in this case, type is an array of the selected effects
             this._viewModel.isMultiSelectEnabled.value = _.includes(
               type,
-              "multiSelect"
+              "multiSelect",
             );
 
             this._viewModel.isCopyNoteLinkEnabled.value = _.includes(
               type,
-              "copyNoteLink"
+              "copyNoteLink",
             );
 
             break;
@@ -206,7 +206,7 @@ export class LookupPanelView implements vscode.WebviewViewProvider, Disposable {
               }
               default:
                 throw new Error(
-                  `Message Handler for Type ${type} Not Implemented`
+                  `Message Handler for Type ${type} Not Implemented`,
                 );
             }
           }

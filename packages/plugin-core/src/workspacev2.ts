@@ -1,18 +1,18 @@
-import { DVault, Time } from "@dendronhq/common-all";
+import { type DVault, Time } from "@dendronhq/common-all";
 import { createFileWatcher } from "@dendronhq/common-server";
 import {
   DendronEngineClient,
-  DEngineClient,
+  type DEngineClient,
   EngineUtils,
   openPortFile,
 } from "@dendronhq/engine-server";
-import fs, { FSWatcher } from "fs-extra";
+import fs, { type FSWatcher } from "fs-extra";
 import _ from "lodash";
 import path from "path";
 import vscode, { window } from "vscode";
 
 export type DWorkspaceInitOpts = {
-  onReady: ({}: { ws: DWorkspace }) => Promise<void>; 
+  onReady: ({}: { ws: DWorkspace }) => Promise<void>;
   numRetries?: number;
 };
 

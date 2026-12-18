@@ -7,8 +7,8 @@ import {
 import vscode from "vscode";
 import { PickerUtilsV2 } from "../../components/lookup/utils";
 import { DENDRON_COMMANDS } from "../../constants";
-import { PodQuickPickItemV4 } from "../../utils/pods";
-import { CommandOpts, ImportPodCommand } from "../ImportPod";
+import type { PodQuickPickItemV4 } from "../../utils/pods";
+import { type CommandOpts, ImportPodCommand } from "../ImportPod";
 
 /**
  * Convenience command that uses the same flow as {@link ImportPodCommand} for

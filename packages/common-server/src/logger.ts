@@ -1,6 +1,6 @@
 // import pino from "pino";
 
-import { Disposable, env } from "@dendronhq/common-all";
+import { type Disposable, env } from "@dendronhq/common-all";
 import _ from "lodash";
 import pino from "pino";
 

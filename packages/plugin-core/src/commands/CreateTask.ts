@@ -7,7 +7,7 @@ import { DENDRON_COMMANDS } from "../constants";
 import { Logger } from "../logger";
 import { BasicCommand } from "./base";
 import {
-  CommandOutput as NoteLookupOutput,
+  type CommandOutput as NoteLookupOutput,
   NoteLookupCommand,
 } from "./NoteLookupCommand";
 import { ExtensionProvider } from "../ExtensionProvider";
@@ -19,7 +19,7 @@ type CommandOutput = {
   addBehavior: NoteAddBehaviorEnum;
 };
 
-export { CommandOpts as CreateTaskOpts };
+export type { CommandOpts as CreateTaskOpts };
 
 export class CreateTaskCommand extends BasicCommand<
   CommandOpts,

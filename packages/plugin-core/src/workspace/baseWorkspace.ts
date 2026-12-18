@@ -1,9 +1,9 @@
 import {
-  DendronConfig,
+  type DendronConfig,
   DendronError,
-  DEngineClient,
-  DVault,
-  DWorkspaceV2,
+  type DEngineClient,
+  type DVault,
+  type DWorkspaceV2,
   WorkspaceType,
   ConfigUtils,
 } from "@dendronhq/common-all";
@@ -35,7 +35,7 @@ export abstract class DendronBaseWorkspace implements DWorkspaceV2 {
   // TODO: optimize to not read every time
   get config(): DendronConfig {
     const { data, error } = DConfig.readConfigAndApplyLocalOverrideSync(
-      this.wsRoot
+      this.wsRoot,
     );
     if (error) {
       Logger.error({ error });

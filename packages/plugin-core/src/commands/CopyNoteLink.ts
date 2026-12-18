@@ -4,8 +4,8 @@ import {
   genUUIDInsecure,
   isBlockAnchor,
   isLineAnchor,
-  NoteChangeEntry,
-  NotePropsMeta,
+  type NoteChangeEntry,
+  type NotePropsMeta,
   NoteUtils,
   VaultUtils,
 } from "@dendronhq/common-all";
@@ -13,11 +13,11 @@ import { DConfig, isInsidePath } from "@dendronhq/common-server";
 import { AnchorUtils } from "@dendronhq/unified";
 import _ from "lodash";
 import path from "path";
-import { Disposable, TextEditor, window } from "vscode";
+import { Disposable, type TextEditor, window } from "vscode";
 import { DendronClientUtilsV2 } from "../clientUtils";
 import { PickerUtilsV2 } from "../components/lookup/utils";
 import { DENDRON_COMMANDS } from "../constants";
-import { IDendronExtension } from "../dendronExtensionInterface";
+import type { IDendronExtension } from "../dendronExtensionInterface";
 import { clipboard } from "../utils";
 import { EditorUtils } from "../utils/EditorUtils";
 import { VSCodeUtils } from "../vsCodeUtils";

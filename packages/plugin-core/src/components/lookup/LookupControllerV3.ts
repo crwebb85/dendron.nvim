@@ -3,19 +3,19 @@ import {
   asyncLoop,
   ConfigUtils,
   DendronError,
-  DNodeType,
-  DNoteAnchorPositioned,
+  type DNodeType,
+  type DNoteAnchorPositioned,
   ERROR_STATUS,
   getSlugger,
-  DendronConfig,
+  type DendronConfig,
   LookupNoteTypeEnum,
   LookupSelectionTypeEnum,
-  NoteChangeEntry,
-  NoteProps,
-  NoteQuickInput,
+  type NoteChangeEntry,
+  type NoteProps,
+  type NoteQuickInput,
   NoteUtils,
   TaskNoteUtils,
-  VSRange,
+  type VSRange,
   deleteTextRange,
 } from "@dendronhq/common-all";
 import { HistoryService, WorkspaceUtils } from "@dendronhq/engine-server";
@@ -37,7 +37,7 @@ import { VersionProvider } from "../../versionProvider";
 import { LookupPanelView } from "../../views/LookupPanelView";
 import { VSCodeUtils } from "../../vsCodeUtils";
 import { LookupV3QuickPickView } from "../views/LookupV3QuickPickView";
-import { ButtonType, DendronBtn } from "./ButtonTypes";
+import { type ButtonType, DendronBtn } from "./ButtonTypes";
 import type {
   CreateQuickPickOpts,
   ILookupControllerV3,
@@ -45,13 +45,13 @@ import type {
   PrepareQuickPickOpts,
   ShowQuickPickOpts,
 } from "./LookupControllerV3Interface";
-import { ILookupProviderV3 } from "./LookupProviderV3Interface";
-import { ILookupViewModel } from "./LookupViewModel";
+import type { ILookupProviderV3 } from "./LookupProviderV3Interface";
+import type { ILookupViewModel } from "./LookupViewModel";
 import { NotePickerUtils } from "./NotePickerUtils";
-import { DendronQuickPickerV2, VaultSelectionMode } from "./types";
+import { type DendronQuickPickerV2, VaultSelectionMode } from "./types";
 import { PickerUtilsV2 } from "./utils";
 
-export { LookupControllerV3CreateOpts };
+export type { LookupControllerV3CreateOpts };
 
 /**
  * For initialization lifecycle,

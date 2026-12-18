@@ -1,5 +1,5 @@
 import path from "path";
-import { PlaywrightTestConfig, devices } from "@playwright/test";
+import { type PlaywrightTestConfig, devices } from "@playwright/test";
 
 const testDir = path.join(__dirname, "e2e");
 

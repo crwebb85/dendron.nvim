@@ -32,5 +32,5 @@ const store = configureStore({
 export { store as combinedStore };
 type RootState = ReturnType<typeof store.getState>;
 type AppDispatch = typeof store.dispatch;
-export { RootState as CombinedRootState };
-export { AppDispatch as CombinedDispatch };
+export type { RootState as CombinedRootState };
+export type { AppDispatch as CombinedDispatch };

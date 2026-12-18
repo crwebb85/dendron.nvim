@@ -4,17 +4,17 @@ import {
   DendronError,
   NoteDictsUtils,
   NoteUtils,
-  Position,
+  type Position,
   VaultUtils,
 } from "@dendronhq/common-all";
 import _ from "lodash";
-import { Eat } from "remark-parse";
-import Unified, { Plugin } from "unified";
+import type { Eat } from "remark-parse";
+import Unified, { type Plugin } from "unified";
 import {
   DendronASTDest,
   DendronASTTypes,
-  WikiLinkDataV4,
-  WikiLinkNoteV4,
+  type WikiLinkDataV4,
+  type WikiLinkNoteV4,
 } from "../types";
 import { MDUtilsV5, ProcMode } from "../utilsv5";
 import { addError, getNoteOrError, LinkUtils } from "./utils";
@@ -250,4 +250,4 @@ function attachParser(proc: Unified.Processor) {
 }
 
 export { plugin as wikiLinks };
-export { PluginOpts as WikiLinksOpts };
+export type { PluginOpts as WikiLinksOpts };

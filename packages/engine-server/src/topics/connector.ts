@@ -1,8 +1,8 @@
 import {
-  DendronConfig,
+  type DendronConfig,
   DendronError,
-  DEngineClient,
-  DVault,
+  type DEngineClient,
+  type DVault,
   Time,
   ConfigUtils,
 } from "@dendronhq/common-all";
@@ -10,9 +10,9 @@ import {
   createFileWatcher,
   createLogger,
   DConfig,
-  DLogger,
+  type DLogger,
 } from "@dendronhq/common-server";
-import fs, { FSWatcher } from "fs-extra";
+import fs, { type FSWatcher } from "fs-extra";
 import _ from "lodash";
 import { DendronEngineClient } from "../engineClient";
 import {

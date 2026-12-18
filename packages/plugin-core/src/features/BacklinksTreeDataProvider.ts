@@ -3,8 +3,8 @@ import {
   BacklinkPanelSortOrder,
   DateFormatUtil,
   DendronASTDest,
-  DendronConfig,
-  EngineEventEmitter,
+  type DendronConfig,
+  type EngineEventEmitter,
   NoteUtils,
   ProcFlavor,
 } from "@dendronhq/common-all";
@@ -12,17 +12,17 @@ import { DConfig } from "@dendronhq/common-server";
 import { MetadataService } from "@dendronhq/engine-server";
 import { MDUtilsV5 } from "@dendronhq/unified";
 import fs from "fs";
-import _, { Dictionary } from "lodash";
+import _, { type Dictionary } from "lodash";
 import path from "path";
 import {
-  CancellationToken,
+  type CancellationToken,
   Disposable,
-  Event,
+  type Event,
   EventEmitter,
   MarkdownString,
-  ProviderResult,
+  type ProviderResult,
   ThemeIcon,
-  TreeDataProvider,
+  type TreeDataProvider,
   TreeItem,
   Uri,
   window,
@@ -30,7 +30,7 @@ import {
 import { DendronContext, DENDRON_COMMANDS, ICONS } from "../constants";
 import { ExtensionProvider } from "../ExtensionProvider";
 import { Logger } from "../logger";
-import { findReferencesById, FoundRefT, sortPaths } from "../utils/md";
+import { findReferencesById, type FoundRefT, sortPaths } from "../utils/md";
 import { VSCodeUtils } from "../vsCodeUtils";
 import { WSUtilsV2 } from "../WSUtilsV2";
 import { Backlink, BacklinkTreeItemType } from "./Backlink";

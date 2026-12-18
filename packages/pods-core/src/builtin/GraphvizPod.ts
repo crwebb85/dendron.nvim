@@ -1,9 +1,17 @@
 import fs from "fs-extra";
 import _ from "lodash";
-import { DLink, NoteDictsUtils, NoteProps } from "@dendronhq/common-all";
+import {
+  type DLink,
+  NoteDictsUtils,
+  type NoteProps,
+} from "@dendronhq/common-all";
 import path from "path";
-import { ExportPod, ExportPodPlantOpts, ExportPodConfig } from "../basev3";
-import { JSONSchemaType } from "ajv";
+import {
+  ExportPod,
+  type ExportPodPlantOpts,
+  type ExportPodConfig,
+} from "../basev3";
+import type { JSONSchemaType } from "ajv";
 import { PodUtils } from "../utils";
 
 const ID = "dendron.graphviz";
@@ -57,7 +65,7 @@ export class GraphvizExportPod extends ExportPod<GraphvizExportConfig> {
   parseText = (s: string) => (s ? `note_${s.split("-").join("")}` : "");
 
   processNote(
-    opts: GraphvizExportPodProcessProps
+    opts: GraphvizExportPodProcessProps,
   ): [string[], ParentDictionary] {
     const {
       note,
@@ -81,14 +89,14 @@ export class GraphvizExportPod extends ExportPod<GraphvizExportConfig> {
 
       if (parentID) {
         localConnections.push(
-          `${this.parseText(parentID)} -- ${this.parseText(note.id)}`
+          `${this.parseText(parentID)} -- ${this.parseText(note.id)}`,
         );
       }
     }
 
     // Prepare Parent -> Child connection for this note's children
     note.children.forEach(
-      (child: string) => (parentDictionary[child] = note.id)
+      (child: string) => (parentDictionary[child] = note.id),
     );
 
     const noteDicts = NoteDictsUtils.createNoteDicts(notes);
@@ -110,8 +118,8 @@ export class GraphvizExportPod extends ExportPod<GraphvizExportConfig> {
             ) {
               localConnections.push(
                 `${this.parseText(note.id)} -- ${this.parseText(
-                  destinationNote.id
-                )} [style=dotted]`
+                  destinationNote.id,
+                )} [style=dotted]`,
               );
             }
           }
@@ -148,7 +156,7 @@ export class GraphvizExportPod extends ExportPod<GraphvizExportConfig> {
           showGraphByEdges,
         });
       },
-      [[], {}]
+      [[], {}],
     );
 
     // Create file output

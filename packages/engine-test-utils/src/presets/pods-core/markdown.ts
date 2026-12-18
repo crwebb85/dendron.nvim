@@ -1,4 +1,4 @@
-import { DPod } from "@dendronhq/common-all";
+import type { DPod } from "@dendronhq/common-all";
 import { tmpDir, vault2Path } from "@dendronhq/common-server";
 import {
   TestPresetEntryV4,

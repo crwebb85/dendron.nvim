@@ -1,9 +1,9 @@
 import {
   ConfigUtils,
-  DendronConfig,
+  type DendronConfig,
   InstallStatus,
   Time,
-  WorkspaceSettings,
+  type WorkspaceSettings,
 } from "@dendronhq/common-all";
 import { DConfig, readMD } from "@dendronhq/common-server";
 import {
@@ -20,7 +20,7 @@ import _md from "markdown-it";
 import * as vscode from "vscode";
 import { DoctorCommand, PluginDoctorActionsEnum } from "../commands/Doctor";
 import { INCOMPATIBLE_EXTENSIONS } from "../constants";
-import { IDendronExtension } from "../dendronExtensionInterface";
+import type { IDendronExtension } from "../dendronExtensionInterface";
 import { ExtensionProvider } from "../ExtensionProvider";
 import { Logger } from "../logger";
 import { SurveyUtils } from "../survey";

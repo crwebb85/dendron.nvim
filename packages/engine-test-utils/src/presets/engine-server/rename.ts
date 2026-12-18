@@ -1,12 +1,12 @@
 import {
   CONSTANTS,
-  DEngineClient,
-  DVault,
-  IDendronError,
-  NoteChangeEntry,
+  type DEngineClient,
+  type DVault,
+  type IDendronError,
+  type NoteChangeEntry,
   NoteUtils,
   VaultUtils,
-  WorkspaceOpts,
+  type WorkspaceOpts,
 } from "@dendronhq/common-all";
 import { vault2Path } from "@dendronhq/common-server";
 import {
@@ -15,7 +15,7 @@ import {
   NoteTestUtilsV4,
   NOTE_PRESETS_V4,
   TestPresetEntryV4,
-  TestResult,
+  type TestResult,
 } from "@dendronhq/common-test-utils";
 import {
   DendronEngineClient,
@@ -83,7 +83,7 @@ const runRename = async ({
 
 const preSetupHook = async (
   { vaults, wsRoot }: WorkspaceOpts,
-  { fooBody, barBody }: { fooBody?: string; barBody: string }
+  { fooBody, barBody }: { fooBody?: string; barBody: string },
 ) => {
   const vault = vaults[0];
   await NOTE_PRESETS_V4.NOTE_SIMPLE.create({
@@ -131,7 +131,7 @@ const NOTES = {
           body: "[[foo]]",
         });
       },
-    }
+    },
   ),
   NO_UPDATE_NUMBER_IN_FM: new TestPresetEntryV4(
     async ({ wsRoot, vaults, engine }) => {
@@ -166,7 +166,7 @@ const NOTES = {
           props: { title: "09" }, // testing for cases where frontmatter is read as number instead of string, which malforms the title
         });
       },
-    }
+    },
   ),
   NO_UPDATE_DOUBLE_QUOTE_IN_FM: new TestPresetEntryV4(
     async ({ wsRoot, vaults, engine }) => {
@@ -201,7 +201,7 @@ const NOTES = {
           props: { title: '"wow"' }, // testing for cases where double quotes are unnecessarily changed to single quotes
         });
       },
-    }
+    },
   ),
   WITH_INLINE_CODE: new TestPresetEntryV4(
     async ({ wsRoot, vaults, engine }) => {
@@ -222,7 +222,7 @@ const NOTES = {
     },
     {
       preSetupHook: (opts) => preSetupHook(opts, { barBody: "`[[foo]]`" }),
-    }
+    },
   ),
   WITH_ALIAS: new TestPresetEntryV4(
     async ({ wsRoot, vaults, engine }) => {
@@ -242,7 +242,7 @@ const NOTES = {
     },
     {
       preSetupHook: (opts) => preSetupHook(opts, { barBody: `[[secret|foo]]` }),
-    }
+    },
   ),
   UPDATES_DEFAULT_ALIAS: new TestPresetEntryV4(
     async ({ wsRoot, vaults, engine }) => {
@@ -262,7 +262,7 @@ const NOTES = {
     },
     {
       preSetupHook: (opts) => preSetupHook(opts, { barBody: `[[Foo|foo]]` }),
-    }
+    },
   ),
   MULTIPLE_LINKS: new TestPresetEntryV4(
     async ({ wsRoot, vaults, engine }) => {
@@ -284,7 +284,7 @@ const NOTES = {
     {
       preSetupHook: (opts) =>
         preSetupHook(opts, { barBody: `[[foo]] [[foo]]` }),
-    }
+    },
   ),
   XVAULT_LINK: new TestPresetEntryV4(
     async ({ wsRoot, vaults, engine }) => {
@@ -305,7 +305,7 @@ const NOTES = {
     {
       preSetupHook: (opts) =>
         preSetupHook(opts, { barBody: `[[dendron://vault1/foo#head1]]` }),
-    }
+    },
   ),
   RELATIVE_LINK: new TestPresetEntryV4(
     async ({ wsRoot, vaults, engine }) => {
@@ -325,7 +325,7 @@ const NOTES = {
     },
     {
       preSetupHook: (opts) => preSetupHook(opts, { barBody: `[[foo#head1]]` }),
-    }
+    },
   ),
   NOTE_REF: new TestPresetEntryV4(
     async ({ wsRoot, vaults, engine }) => {
@@ -345,7 +345,7 @@ const NOTES = {
     },
     {
       preSetupHook: (opts) => preSetupHook(opts, { barBody: `![[foo]]` }),
-    }
+    },
   ),
   NOTE_REF_WITH_HEADER: new TestPresetEntryV4(
     async ({ wsRoot, vaults, engine }) => {
@@ -366,7 +366,7 @@ const NOTES = {
     {
       preSetupHook: (opts) =>
         preSetupHook(opts, { barBody: `![[foo#header]]` }),
-    }
+    },
   ),
   NOTE_REF_WITH_ANCHOR: new TestPresetEntryV4(
     async ({ wsRoot, vaults, engine }) => {
@@ -387,7 +387,7 @@ const NOTES = {
     {
       preSetupHook: (opts) =>
         preSetupHook(opts, { barBody: `![[foo#^anchor-0-id-0]]` }),
-    }
+    },
   ),
   NOTE_REF_WITH_RANGE: new TestPresetEntryV4(
     async ({ wsRoot, vaults, engine }) => {
@@ -408,7 +408,7 @@ const NOTES = {
     {
       preSetupHook: (opts) =>
         preSetupHook(opts, { barBody: `![[foo#start:#end]]` }),
-    }
+    },
   ),
   NOTE_REF_WITH_RANGE_WILDCARD_OFFSET: new TestPresetEntryV4(
     async ({ wsRoot, vaults, engine }) => {
@@ -429,7 +429,7 @@ const NOTES = {
     {
       preSetupHook: (opts) =>
         preSetupHook(opts, { barBody: `![[foo#start,1:#*]]` }),
-    }
+    },
   ),
   NOTE_REF_WITH_RANGE_BLOCK_ANCHOR: new TestPresetEntryV4(
     async ({ wsRoot, vaults, engine }) => {
@@ -450,7 +450,7 @@ const NOTES = {
     {
       preSetupHook: (opts) =>
         preSetupHook(opts, { barBody: `![[foo#^start:#^end]]` }),
-    }
+    },
   ),
   // TODO: doesn't work in extension test wright now
   // no way to stub diff vault
@@ -520,7 +520,7 @@ const NOTES = {
       await engine.init();
       const cachePath = path.join(
         vault2Path({ wsRoot, vault }),
-        CONSTANTS.DENDRON_CACHE_FILE
+        CONSTANTS.DENDRON_CACHE_FILE,
       );
       const notesCache = new NotesFileSystemCache({
         cachePath,
@@ -566,27 +566,27 @@ const NOTES = {
           wsRoot,
         });
       },
-    }
+    },
   ),
   DOMAIN_NO_CHILDREN: new TestPresetEntryV4(
     async ({ wsRoot, vaults, engine }) => {
       const vault = vaults[0];
       const beta = NOTE_PRESETS_V4.NOTE_WITH_LINK.fname;
       const alphaBefore = await engine.getNoteMeta(
-        NOTE_PRESETS_V4.NOTE_WITH_TARGET.fname
+        NOTE_PRESETS_V4.NOTE_WITH_TARGET.fname,
       );
       const alphaBackLinksBefore = alphaBefore.data!.links.filter(
-        (link) => link.type === "backlink"
+        (link) => link.type === "backlink",
       );
       const changed = await engine.renameNote({
         oldLoc: { fname: beta, vaultName: VaultUtils.getName(vault) },
         newLoc: { fname: "gamma", vaultName: VaultUtils.getName(vault) },
       });
       const alphaAfter = await engine.getNoteMeta(
-        NOTE_PRESETS_V4.NOTE_WITH_TARGET.fname
+        NOTE_PRESETS_V4.NOTE_WITH_TARGET.fname,
       );
       const alphaBackLinksAfter = alphaAfter.data!.links.filter(
-        (link) => link.type === "backlink"
+        (link) => link.type === "backlink",
       );
 
       const checkVault = await FileTestUtils.assertInVault({
@@ -638,7 +638,7 @@ const NOTES = {
           wsRoot,
         });
       },
-    }
+    },
   ),
   SINGLE_NOTE_DEEP_IN_DOMAIN: new TestPresetEntryV4(
     async ({ wsRoot, vaults, engine }) => {
@@ -692,7 +692,7 @@ const NOTES = {
           body: "baz body",
         });
       },
-    }
+    },
   ),
   SCRATCH_NOTE: new TestPresetEntryV4(
     async ({ wsRoot, vaults, engine }) => {
@@ -741,7 +741,7 @@ const NOTES = {
           wsRoot,
         });
       },
-    }
+    },
   ),
   DOMAIN_DIFF_TITLE: new TestPresetEntryV4(
     async ({ wsRoot, vaults, engine }) => {
@@ -787,7 +787,7 @@ const NOTES = {
           wsRoot,
         });
       },
-    }
+    },
   ),
   LINK_AT_ROOT: new TestPresetEntryV4(
     async ({ wsRoot, vaults, engine }) => {
@@ -839,7 +839,7 @@ const NOTES = {
         const root = path.join(vpath, "root.md");
         fs.appendFileSync(root, "[[alpha]]");
       },
-    }
+    },
   ),
   TARGET_IN_VAULT1_AND_LINK_IN_VAULT2: new TestPresetEntryV4(
     async ({ wsRoot, vaults, engine }) => {
@@ -903,7 +903,7 @@ const NOTES = {
           wsRoot,
         });
       },
-    }
+    },
   ),
   NOTE_REF_XVAULT: new TestPresetEntryV4(
     async ({ wsRoot, vaults, engine }) => {
@@ -965,7 +965,7 @@ const NOTES = {
           body: "Facilis repellat aliquam quas.",
         });
       },
-    }
+    },
   ),
   NOTE_REF_XVAULT_VAULT_CHANGE: new TestPresetEntryV4(
     async ({ wsRoot, vaults, engine }) => {
@@ -1029,7 +1029,7 @@ const NOTES = {
           body: "Facilis repellat aliquam quas.",
         });
       },
-    }
+    },
   ),
   TARGET_IN_VAULT2_AND_LINK_IN_VAULT2: new TestPresetEntryV4(
     async ({ wsRoot, vaults, engine }) => {
@@ -1094,7 +1094,7 @@ const NOTES = {
           wsRoot,
         });
       },
-    }
+    },
   ),
   TARGET_IN_VAULT2_AND_LINK_IN_VAULT1: new TestPresetEntryV4(
     async ({ wsRoot, vaults, engine }) => {
@@ -1158,7 +1158,7 @@ const NOTES = {
           wsRoot,
         });
       },
-    }
+    },
   ),
   NOTE_WITHOUT_ID: new TestPresetEntryV4(
     async ({ vaults, engine }) => {
@@ -1199,10 +1199,10 @@ const NOTES = {
         // Create an empty file without a frontmatter.
         await fs.writeFile(
           path.join(wsRoot, vaults[0].fsPath, "tag.foo.md"),
-          ""
+          "",
         );
       },
-    }
+    },
   ),
   HASHTAG: new TestPresetEntryV4(
     async ({ wsRoot, vaults, engine }) => {
@@ -1247,7 +1247,7 @@ const NOTES = {
           body: "Lorem ipsum #foo dolor amet",
         });
       },
-    }
+    },
   ),
   USERTAG: new TestPresetEntryV4(
     async ({ wsRoot, vaults, engine }) => {
@@ -1292,7 +1292,7 @@ const NOTES = {
           body: "Lorem ipsum @foo dolor amet",
         });
       },
-    }
+    },
   ),
   FRONTMATTER_TAG_SINGLE: new TestPresetEntryV4(
     async ({ wsRoot, vaults, engine }) => {
@@ -1342,7 +1342,7 @@ const NOTES = {
           },
         });
       },
-    }
+    },
   ),
   FRONTMATTER_TAG_MULTI: new TestPresetEntryV4(
     async ({ wsRoot, vaults, engine }) => {
@@ -1392,7 +1392,7 @@ const NOTES = {
           },
         });
       },
-    }
+    },
   ),
   FRONTMATTER_TAG_SINGLE_REMOVE: new TestPresetEntryV4(
     async ({ wsRoot, vaults, engine }) => {
@@ -1446,7 +1446,7 @@ const NOTES = {
           },
         });
       },
-    }
+    },
   ),
   FRONTMATTER_TAG_MULTI_REMOVE: new TestPresetEntryV4(
     async ({ wsRoot, vaults, engine }) => {
@@ -1495,7 +1495,7 @@ const NOTES = {
           },
         });
       },
-    }
+    },
   ),
   // TODO: need a way of adding findlinks to this test
   /**
@@ -1676,7 +1676,7 @@ const NOTES = {
           wsRoot,
         });
       },
-    }
+    },
   ),
 };
 export const ENGINE_RENAME_PRESETS = {

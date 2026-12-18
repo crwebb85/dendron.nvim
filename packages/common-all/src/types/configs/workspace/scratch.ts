@@ -1,4 +1,4 @@
-import { JournalConfig } from "./journal";
+import type { JournalConfig } from "./journal";
 import { NoteAddBehaviorEnum } from "./types";
 
 /**

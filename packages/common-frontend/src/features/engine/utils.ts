@@ -1,5 +1,5 @@
 import _ from "lodash";
-import { EngineState } from "./slice";
+import type { EngineState } from "./slice";
 
 export const hasInitialized = (engine: EngineState) => {
   return (

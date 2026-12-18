@@ -1,11 +1,11 @@
 import _ from "lodash";
 import { BacklinkUtils } from "../BacklinkUtils";
 import { ERROR_SEVERITY, ERROR_STATUS } from "../constants";
-import { DLogger } from "../DLogger";
+import type { DLogger } from "../DLogger";
 import { DNodeUtils, NoteUtils } from "../dnode";
 import { DendronCompositeError, DendronError } from "../error";
-import { INoteStore, IQueryStore } from "../store";
-import {
+import type { INoteStore, IQueryStore } from "../store";
+import type {
   BulkGetNoteMetaResp,
   BulkGetNoteResp,
   BulkWriteNotesOpts,
@@ -29,8 +29,8 @@ import {
   RespV3,
   WriteNoteResp,
 } from "../types";
-import { DVault } from "../types/DVault";
-import { FindNoteOpts } from "../types/FindNoteOpts";
+import type { DVault } from "../types/DVault";
+import type { FindNoteOpts } from "../types/FindNoteOpts";
 import { isNotUndefined } from "../utils";
 import { VaultUtils } from "../vault";
 

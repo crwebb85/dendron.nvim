@@ -1,16 +1,16 @@
-import { DUtils, DVault, Time } from "@dendronhq/common-all";
+import { DUtils, type DVault, Time } from "@dendronhq/common-all";
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
 import {
   ExportPod,
-  ExportPodPlantOpts,
-  ExportPodConfig,
+  type ExportPodPlantOpts,
+  type ExportPodConfig,
   ImportPod,
-  ImportPodConfig,
-  ImportPodPlantOpts,
+  type ImportPodConfig,
+  type ImportPodPlantOpts,
 } from "../basev3";
-import { JSONSchemaType } from "ajv";
+import type { JSONSchemaType } from "ajv";
 import { PodUtils } from "../utils";
 
 const ID = "dendron.snapshot";

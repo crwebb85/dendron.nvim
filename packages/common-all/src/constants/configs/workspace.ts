@@ -1,16 +1,16 @@
-import {
+import type {
   DendronConfigEntry,
   DendronConfigEntryCollection,
 } from "../../types/configs/base";
 import { NoteAddBehaviorEnum } from "../../types/configs/workspace/types";
-import {
+import type {
   // dayOfWeekNumber,
   JournalConfig,
 } from "../../types/configs/workspace/journal";
-import { TaskConfig } from "../../types/configs/workspace/task";
-import { DendronWorkspaceConfig } from "../../types/configs/workspace/DendronWorkspaceConfig";
-import { DendronGraphConfig } from "../../types/configs/workspace/graph";
-import { ScratchConfig } from "../../types/configs/workspace/scratch";
+import type { TaskConfig } from "../../types/configs/workspace/task";
+import type { DendronWorkspaceConfig } from "../../types/configs/workspace/DendronWorkspaceConfig";
+import type { DendronGraphConfig } from "../../types/configs/workspace/graph";
+import type { ScratchConfig } from "../../types/configs/workspace/scratch";
 import { VAULT_SYNC_MODES } from "./base";
 import { SELECTION_MODES } from "./commands";
 

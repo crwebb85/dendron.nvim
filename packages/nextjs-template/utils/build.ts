@@ -1,10 +1,14 @@
 import fs from "fs-extra";
 import path from "path";
-import { ConfigUtils, DendronConfig, NoteProps } from "@dendronhq/common-all";
+import {
+  ConfigUtils,
+  type DendronConfig,
+  type NoteProps,
+} from "@dendronhq/common-all";
 import _ from "lodash";
-import { NoteData } from "./types";
-import { GetStaticPathsResult } from "next";
-import { ParsedUrlQuery } from "querystring";
+import type { NoteData } from "./types";
+import type { GetStaticPathsResult } from "next";
+import type { ParsedUrlQuery } from "querystring";
 
 export * from "./fetchers";
 
@@ -36,7 +40,7 @@ export function getNotes(): NoteData {
   if (_.isUndefined(_NOTES_CACHE)) {
     const dataDir = getDataDir();
     _NOTES_CACHE = fs.readJSONSync(
-      path.join(dataDir, "notes.json")
+      path.join(dataDir, "notes.json"),
     ) as NoteData;
   }
   return _NOTES_CACHE;
@@ -56,7 +60,7 @@ export function getNoteRefs() {
     const dataDir = getDataDir();
     try {
       _REFS_CACHE = fs.readJSONSync(
-        path.join(dataDir, "refs.json")
+        path.join(dataDir, "refs.json"),
       ) as string[];
     } catch {
       _REFS_CACHE = [];

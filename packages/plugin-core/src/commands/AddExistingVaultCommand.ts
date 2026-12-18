@@ -3,20 +3,15 @@ import {
   ConfigUtils,
   CONSTANTS,
   DendronError,
-  DVault,
-  DWorkspace,
+  type DVault,
+  type DWorkspace,
   FOLDERS,
-  SelfContainedVault,
-  VaultRemoteSource,
+  type SelfContainedVault,
+  type VaultRemoteSource,
   VaultUtils,
-  DendronConfig,
+  type DendronConfig,
 } from "@dendronhq/common-all";
-import {
-  DConfig,
-  GitUtils,
-  pathForVaultRoot,
-  simpleGit,
-} from "@dendronhq/common-server";
+import { DConfig, GitUtils, pathForVaultRoot } from "@dendronhq/common-server";
 import {
   Git,
   WorkspaceService,
@@ -27,19 +22,20 @@ import _ from "lodash";
 import path from "path";
 import {
   commands,
-  OpenDialogOptions,
+  type OpenDialogOptions,
   ProgressLocation,
-  QuickPickItem,
+  type QuickPickItem,
   Uri,
   window,
 } from "vscode";
 import { PickerUtilsV2 } from "../components/lookup/utils";
 import { DENDRON_COMMANDS, DENDRON_REMOTE_VAULTS } from "../constants";
-import { IDendronExtension } from "../dendronExtensionInterface";
+import type { IDendronExtension } from "../dendronExtensionInterface";
 import { Logger } from "../logger";
 import { PluginFileUtils } from "../utils/files";
 import { MessageSeverity, VSCodeUtils } from "../vsCodeUtils";
 import { BasicCommand } from "./base";
+import { simpleGit } from "simple-git";
 
 type CommandOpts = {
   type: VaultRemoteSource;
@@ -51,7 +47,7 @@ type CommandOpts = {
 
 type CommandOutput = { vaults: DVault[] };
 
-export { CommandOpts as VaultAddCommandOpts };
+export type { CommandOpts as VaultAddCommandOpts };
 
 type SourceQuickPickEntry = QuickPickItem & { src: string };
 

@@ -4,16 +4,16 @@ import {
   genUUIDInsecure,
   ERROR_SEVERITY,
   stringifyError,
-  RespV3,
+  type RespV3,
   ErrorFactory,
 } from "@dendronhq/common-all";
 import { readYAML } from "@dendronhq/common-server";
-import Ajv, { JSONSchemaType } from "ajv";
+import Ajv, { type JSONSchemaType } from "ajv";
 import addFormats from "ajv-formats";
 import fs, { ensureDirSync, writeFileSync } from "fs-extra";
 import _ from "lodash";
 import path from "path";
-import { PodClassEntryV4, PodItemV4 } from "./types";
+import type { PodClassEntryV4, PodItemV4 } from "./types";
 import { docs_v1 as docsV1 } from "googleapis";
 import download from "image-downloader";
 import axios from "axios";

@@ -1,6 +1,6 @@
 import {
   DendronError,
-  RespV3,
+  type RespV3,
   DENDRON_EMOJIS,
   ConfigUtils,
 } from "@dendronhq/common-all";

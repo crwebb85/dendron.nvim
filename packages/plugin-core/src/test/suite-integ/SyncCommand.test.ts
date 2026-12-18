@@ -1,6 +1,6 @@
 import {
   DVaultSync,
-  DVault,
+  type DVault,
   ConfigUtils,
   NoteUtils,
   VaultUtils,
@@ -56,7 +56,7 @@ suite("workspace sync command", function () {
           await changeConfig(
             wsRoot,
             "workspace.workspaceVaultSyncMode",
-            DVaultSync.SYNC
+            DVaultSync.SYNC,
           );
           await NoteTestUtilsV4.createNote({
             fname: "my-new-note",
@@ -123,7 +123,7 @@ suite("workspace sync command", function () {
           ConfigUtils.setWorkspaceProp(
             config,
             "workspaceVaultSyncMode",
-            DVaultSync.SKIP
+            DVaultSync.SKIP,
           );
           return config;
         },
@@ -133,7 +133,7 @@ suite("workspace sync command", function () {
           await changeConfig(
             wsRoot,
             "workspace.workspaceVaultSyncMode",
-            DVaultSync.NO_COMMIT
+            DVaultSync.NO_COMMIT,
           );
           // Create a new note so there are some changes
           await NoteTestUtilsV4.createNote({
@@ -165,7 +165,7 @@ suite("workspace sync command", function () {
           await changeConfig(
             wsRoot,
             "workspace.workspaceVaultSyncMode",
-            DVaultSync.NO_PUSH
+            DVaultSync.NO_PUSH,
           );
           // Create a new note so there are some changes
           await NoteTestUtilsV4.createNote({
@@ -198,7 +198,7 @@ suite("workspace sync command", function () {
           await changeConfig(
             wsRoot,
             "workspace.workspaceVaultSyncMode",
-            DVaultSync.SKIP
+            DVaultSync.SKIP,
           );
           // Create a new note so there are some changes
           await NoteTestUtilsV4.createNote({
@@ -231,7 +231,7 @@ suite("workspace sync command", function () {
           await changeConfig(
             wsRoot,
             "workspace.workspaceVaultSyncMode",
-            DVaultSync.SYNC
+            DVaultSync.SYNC,
           );
           // Create a new note so there are some changes
           await NoteTestUtilsV4.createNote({
@@ -451,7 +451,7 @@ suite("workspace sync command", function () {
         expect(WorkspaceUtils.getCountForStatusDone(pushed)).toEqual(0);
         expect(pushed[0].status).toEqual(SyncActionStatus.NO_CHANGES);
       });
-    }
+    },
   );
 
   describeSingleWS(
@@ -513,7 +513,7 @@ suite("workspace sync command", function () {
         expect(WorkspaceUtils.getCountForStatusDone(pushed)).toEqual(0);
         expect(pushed[0].status).toEqual(SyncActionStatus.NO_CHANGES);
       });
-    }
+    },
   );
 
   describeSingleWS(
@@ -572,13 +572,13 @@ suite("workspace sync command", function () {
         });
         // There should be tracked, uncommitted changes
         expect(
-          await GitTestUtils.hasChanges(wsRoot, { untrackedFiles: "no" })
+          await GitTestUtils.hasChanges(wsRoot, { untrackedFiles: "no" }),
         ).toBeTruthy();
         // nothing to push
         expect(WorkspaceUtils.getCountForStatusDone(pushed)).toEqual(0);
         expect(pushed[0].status).toEqual(SyncActionStatus.NO_CHANGES);
       });
-    }
+    },
   );
 
   describeSingleWS(
@@ -643,7 +643,7 @@ suite("workspace sync command", function () {
         // Should still stash and pull, but notice the merge conflict after restoring
         expect(WorkspaceUtils.getCountForStatusDone(pulled)).toEqual(0);
         expect(pulled[0].status).toEqual(
-          SyncActionStatus.MERGE_CONFLICT_AFTER_RESTORE
+          SyncActionStatus.MERGE_CONFLICT_AFTER_RESTORE,
         );
         // the changes, tracked and untracked, should be restored after the pull
         await FileTestUtils.assertInFile({
@@ -664,13 +664,13 @@ suite("workspace sync command", function () {
         });
         // There should be tracked, uncommitted changes
         expect(
-          await GitTestUtils.hasChanges(wsRoot, { untrackedFiles: "no" })
+          await GitTestUtils.hasChanges(wsRoot, { untrackedFiles: "no" }),
         ).toBeTruthy();
         // nothing to push
         expect(WorkspaceUtils.getCountForStatusDone(pushed)).toEqual(0);
         expect(pushed[0].status).toEqual(SyncActionStatus.MERGE_CONFLICT);
       });
-    }
+    },
   );
 
   describeSingleWS(
@@ -763,13 +763,13 @@ suite("workspace sync command", function () {
         });
         // There should be tracked, uncommitted changes
         expect(
-          await GitTestUtils.hasChanges(wsRoot, { untrackedFiles: "no" })
+          await GitTestUtils.hasChanges(wsRoot, { untrackedFiles: "no" }),
         ).toBeTruthy();
         // nothing to push
         expect(WorkspaceUtils.getCountForStatusDone(pushed)).toEqual(0);
         expect(pushed[0].status).toEqual(SyncActionStatus.NO_CHANGES);
       });
-    }
+    },
   );
 
   describeSingleWS(
@@ -868,11 +868,11 @@ suite("workspace sync command", function () {
         });
         // There should be tracked, uncommitted changes
         expect(
-          await GitTestUtils.hasChanges(wsRoot, { untrackedFiles: "no" })
+          await GitTestUtils.hasChanges(wsRoot, { untrackedFiles: "no" }),
         ).toBeTruthy();
         expect(WorkspaceUtils.getCountForStatusDone(pushed)).toEqual(1);
       });
-    }
+    },
   );
 
   describeSingleWS(
@@ -932,7 +932,7 @@ suite("workspace sync command", function () {
         // Should still stash and pull
         expect(WorkspaceUtils.getCountForStatusDone(pulled)).toEqual(0);
         expect(pulled[0].status).toEqual(
-          SyncActionStatus.MERGE_CONFLICT_AFTER_PULL
+          SyncActionStatus.MERGE_CONFLICT_AFTER_PULL,
         );
         // the changes, tracked and untracked, should be restored after the pull
         await FileTestUtils.assertInFile({
@@ -949,13 +949,13 @@ suite("workspace sync command", function () {
         });
         // There should be tracked, uncommitted changes
         expect(
-          await GitTestUtils.hasChanges(wsRoot, { untrackedFiles: "no" })
+          await GitTestUtils.hasChanges(wsRoot, { untrackedFiles: "no" }),
         ).toBeTruthy();
         // can't push because there's a merge conflict that happened during the pull
         expect(WorkspaceUtils.getCountForStatusDone(pushed)).toEqual(0);
         expect(pushed[0].status).toEqual(SyncActionStatus.MERGE_CONFLICT);
       });
-    }
+    },
   );
 
   describeSingleWS(
@@ -1018,7 +1018,7 @@ suite("workspace sync command", function () {
         // Should still stash and pull
         expect(WorkspaceUtils.getCountForStatusDone(pulled)).toEqual(0);
         expect(pulled[0].status).toEqual(
-          SyncActionStatus.MERGE_CONFLICT_LOSES_CHANGES
+          SyncActionStatus.MERGE_CONFLICT_LOSES_CHANGES,
         );
         // the changes, tracked and untracked, should be restored after the pull
         await FileTestUtils.assertInFile({
@@ -1039,13 +1039,13 @@ suite("workspace sync command", function () {
         });
         // There should be tracked, uncommitted changes
         expect(
-          await GitTestUtils.hasChanges(wsRoot, { untrackedFiles: "no" })
+          await GitTestUtils.hasChanges(wsRoot, { untrackedFiles: "no" }),
         ).toBeTruthy();
         // can't push because we couldn't pull the changes
         expect(WorkspaceUtils.getCountForStatusDone(pushed)).toEqual(0);
         expect(pushed[0].status).toEqual(SyncActionStatus.UNPULLED_CHANGES);
       });
-    }
+    },
   );
 
   describeSingleWS(
@@ -1112,7 +1112,7 @@ suite("workspace sync command", function () {
         expect(WorkspaceUtils.getCountForStatusDone(pushed)).toEqual(0);
         expect(pushed[0].status).toEqual(SyncActionStatus.MERGE_CONFLICT);
       });
-    }
+    },
   );
 
   describeSingleWS(
@@ -1176,14 +1176,14 @@ suite("workspace sync command", function () {
         // Should skip everything since there's an ongoing rebase the user needs to resolve
         expect(WorkspaceUtils.getCountForStatusDone(committed)).toEqual(0);
         expect(committed[0].status).toEqual(
-          SyncActionStatus.REBASE_IN_PROGRESS
+          SyncActionStatus.REBASE_IN_PROGRESS,
         );
         expect(WorkspaceUtils.getCountForStatusDone(pulled)).toEqual(0);
         expect(pulled[0].status).toEqual(SyncActionStatus.REBASE_IN_PROGRESS);
         expect(WorkspaceUtils.getCountForStatusDone(pushed)).toEqual(0);
         expect(pushed[0].status).toEqual(SyncActionStatus.REBASE_IN_PROGRESS);
       });
-    }
+    },
   );
 
   describeSingleWS(
@@ -1213,7 +1213,7 @@ suite("workspace sync command", function () {
         expect(WorkspaceUtils.getCountForStatusDone(pushed)).toEqual(0);
         expect(pushed[0].status).toEqual(SyncActionStatus.BAD_REMOTE);
       });
-    }
+    },
   );
 
   describeSingleWS(
@@ -1266,7 +1266,7 @@ suite("workspace sync command", function () {
         expect(WorkspaceUtils.getCountForStatusDone(pushed)).toEqual(1);
         expect(pushed[0].status).toEqual(SyncActionStatus.DONE);
       });
-    }
+    },
   );
 });
 

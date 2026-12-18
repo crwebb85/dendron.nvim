@@ -1,9 +1,9 @@
 import {
   DNodeUtils,
-  DVault,
+  type DVault,
   FOLDERS,
   genUUIDInsecure,
-  NoteProps,
+  type NoteProps,
   NoteUtils,
   VaultUtils,
 } from "@dendronhq/common-all";
@@ -15,33 +15,33 @@ import {
 } from "@dendronhq/common-server";
 import {
   DendronASTDest,
-  DendronASTNode,
+  type DendronASTNode,
   DendronASTTypes,
   getParsingDependencyDicts,
-  Image,
-  Link,
+  type Image,
+  type Link,
   MDUtilsV5,
   RemarkUtils,
   selectAll,
-  WikiLinkNoteV4,
+  type WikiLinkNoteV4,
 } from "@dendronhq/unified";
 import fs from "fs-extra";
-import klaw, { Item } from "klaw";
+import klaw, { type Item } from "klaw";
 import _ from "lodash";
 import path from "path";
 import through2 from "through2";
 import {
   ExportPod,
-  ExportPodPlantOpts,
-  ExportPodConfig,
+  type ExportPodPlantOpts,
+  type ExportPodConfig,
   ImportPod,
-  ImportPodConfig,
-  ImportPodPlantOpts,
+  type ImportPodConfig,
+  type ImportPodPlantOpts,
   PublishPod,
-  PublishPodPlantOpts,
-  PublishPodConfig,
+  type PublishPodPlantOpts,
+  type PublishPodConfig,
 } from "../basev3";
-import { JSONSchemaType } from "ajv";
+import type { JSONSchemaType } from "ajv";
 import { PodUtils } from "../utils";
 
 const ID = "dendron.markdown";

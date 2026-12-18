@@ -1,20 +1,20 @@
 import {
   ConfigUtils,
   DENDRON_VSCODE_CONFIG_KEYS,
-  DEngine,
-  DEngineClient,
-  Disposable,
-  DVault,
+  type DEngine,
+  type DEngineClient,
+  type Disposable,
+  type DVault,
   InstallStatus,
-  DendronConfig,
+  type DendronConfig,
   isNotUndefined,
-  NoteChangeEntry,
+  type NoteChangeEntry,
   NoteUtils,
   SchemaUtils,
-  VaultRemoteSource,
-  WorkspaceFolderRaw,
-  WorkspaceOpts,
-  WorkspaceSettings,
+  type VaultRemoteSource,
+  type WorkspaceFolderRaw,
+  type WorkspaceOpts,
+  type WorkspaceSettings,
   WorkspaceType,
 } from "@dendronhq/common-all";
 import {
@@ -27,11 +27,11 @@ import {
   writeYAML,
 } from "@dendronhq/common-server";
 import {
-  CreateEngineFunction,
-  EngineOpt,
+  type CreateEngineFunction,
+  type EngineOpt,
   EngineTestUtilsV4,
-  PreSetupCmdHookFunction,
-  PreSetupHookFunction,
+  type PreSetupCmdHookFunction,
+  type PreSetupHookFunction,
 } from "@dendronhq/common-test-utils";
 import {
   DendronEngineClient,
@@ -40,9 +40,9 @@ import {
   WorkspaceUtils,
 } from "@dendronhq/engine-server";
 import {
-  ModConfigCb,
+  type ModConfigCb,
   TestConfigUtils,
-  TestSetupWorkspaceOpts,
+  type TestSetupWorkspaceOpts,
 } from "@dendronhq/engine-test-utils";
 import fs from "fs-extra";
 import _ from "lodash";
@@ -51,14 +51,14 @@ import os from "os";
 import { performance } from "perf_hooks";
 import sinon from "sinon";
 import {
-  CancellationToken,
-  ExtensionContext,
+  type CancellationToken,
+  type ExtensionContext,
   Uri,
-  WorkspaceFolder,
+  type WorkspaceFolder,
 } from "vscode";
 import {
   SetupWorkspaceCommand,
-  SetupWorkspaceOpts,
+  type SetupWorkspaceOpts,
 } from "../commands/SetupWorkspace";
 import { VaultAddCommand } from "../commands/VaultAddCommand";
 import { ExtensionProvider } from "../ExtensionProvider";
@@ -73,7 +73,7 @@ import { _activate } from "../_extension";
 import {
   cleanupVSCodeContextSubscriptions,
   setupCodeConfiguration,
-  SetupCodeConfigurationV2,
+  type SetupCodeConfigurationV2,
   stubWorkspace,
   stubWorkspaceFile,
   stubWorkspaceFolders,

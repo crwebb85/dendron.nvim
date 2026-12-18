@@ -1,6 +1,6 @@
 import {
-  MigrateFunction,
-  Migrations,
+  type MigrateFunction,
+  type Migrations,
   MigrationService,
   MigrationUtils,
   WorkspaceService,
@@ -18,7 +18,7 @@ import { describeMultiWS } from "../testUtilsV3";
 suite("MigrationService", function () {
   async function ranMigration(
     currentVersion: string,
-    migrations: Migrations[]
+    migrations: Migrations[],
   ) {
     const { wsRoot, config } = ExtensionProvider.getDWorkspace();
     const wsService = new WorkspaceService({ wsRoot });
@@ -80,7 +80,7 @@ suite("MigrationService", function () {
           expect(result).toBeTruthy();
         });
       });
-    }
+    },
   );
 });
 
@@ -92,7 +92,7 @@ suite("MigrationUtils", () => {
           const obj = { a: { b: null, c: "foo", d: null } };
           const expected = { a: { c: "foo" } };
           expect(MigrationUtils.deepCleanObjBy(obj, _.isNull)).toEqual(
-            expected
+            expected,
           );
         });
       });

@@ -1,17 +1,17 @@
 import { postVSCodeMessage } from "../utils/vscode";
 import _ from "lodash";
 import { useEffect, useState } from "react";
-import { EventHandler } from "cytoscape";
+import type { EventHandler } from "cytoscape";
 import Graph from "./graph";
 import useGraphElements from "../hooks/useGraphElements";
-import { graphConfig, GraphConfig } from "../utils/graph";
+import { graphConfig, type GraphConfig } from "../utils/graph";
 import {
   DMessageSource,
-  GraphViewMessage,
+  type GraphViewMessage,
   GraphViewMessageEnum,
 } from "@dendronhq/common-all";
 import { createLogger, engineHooks } from "@dendronhq/common-frontend";
-import { DendronComponent } from "../types";
+import type { DendronComponent } from "../types";
 
 const DendronSchemaGraphPanel: DendronComponent = (props) => {
   const logger = createLogger("DendronSchemaGraphView");

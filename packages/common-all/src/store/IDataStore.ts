@@ -1,4 +1,4 @@
-import { Disposable, RespV3 } from "../types";
+import type { Disposable, RespV3 } from "../types";
 
 /**
  * Interface responsible for interacting with data store

@@ -1,4 +1,4 @@
-import { Point, Position, VSPosition, VSRange } from "../types";
+import type { Point, Position, VSPosition, VSRange } from "../types";
 
 export type PointOffset = { line?: number; column?: number };
 
@@ -10,7 +10,7 @@ export type PointOffset = { line?: number; column?: number };
  */
 export function point2VSCodePosition(
   point: Point,
-  offset?: PointOffset
+  offset?: PointOffset,
 ): VSPosition {
   return {
     // remark Point's are 0 indexed
@@ -26,7 +26,7 @@ export function point2VSCodePosition(
  */
 export function position2VSCodeRange(
   position: Position,
-  offset?: PointOffset
+  offset?: PointOffset,
 ): VSRange {
   return {
     // remark Point's are 0 indexed
@@ -74,7 +74,7 @@ export function newRange(
   startLine: number,
   startCharacter: number,
   endLine: number,
-  endCharacter: number
+  endCharacter: number,
 ): VSRange {
   return {
     start: {
@@ -94,6 +94,6 @@ export function offsetRange(range: VSRange, offset: PointOffset): VSRange {
     range.start.line + line,
     range.start.character + column,
     range.end.line + line,
-    range.end.character + column
+    range.end.character + column,
   );
 }

@@ -1,8 +1,6 @@
 {
   "extends": "./tsconfig.build.json",
   "compilerOptions": {
-    "strict": true,
-    "noImplicitAny": true,
     "paths": {
       "@dendronhq/api-server": ["./packages/api-server/src"],
       "@dendronhq/common-all": ["./packages/common-all/src"],

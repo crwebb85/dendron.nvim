@@ -1,4 +1,4 @@
-import { Menu, SubMenuProps } from "antd";
+import { Menu, type SubMenuProps } from "antd";
 
 const { SubMenu } = Menu;
 

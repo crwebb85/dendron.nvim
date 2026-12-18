@@ -1,1 +1,1 @@
-export { DendronNote } from "./DendronNote";
+export type { DendronNote } from "./DendronNote";

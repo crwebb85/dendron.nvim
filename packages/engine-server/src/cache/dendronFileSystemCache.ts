@@ -1,11 +1,12 @@
-import { Cache, FileSystemCache } from "@dendronhq/common-all";
-import { DLogger } from "@dendronhq/common-server";
+import type { Cache, FileSystemCache } from "@dendronhq/common-all";
+import type { DLogger } from "@dendronhq/common-server";
 import fs from "fs-extra";
 import _ from "lodash";
 
-export abstract class DendronFileSystemCache<T extends FileSystemCache, V>
-  implements Cache<string, V>
-{
+export abstract class DendronFileSystemCache<
+  T extends FileSystemCache,
+  V,
+> implements Cache<string, V> {
   protected _cacheContents: T;
   private _cachePath: string;
   private _noCaching: boolean | undefined;

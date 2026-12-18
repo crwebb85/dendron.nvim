@@ -1,7 +1,7 @@
-import axios, { AxiosInstance } from "axios";
+import axios, { type AxiosInstance } from "axios";
 import _ from "lodash";
 import querystring from "qs";
-import {
+import type {
   BulkGetNoteMetaResp,
   BulkGetNoteResp,
   BulkWriteNotesOpts,
@@ -18,7 +18,7 @@ import {
 } from ".";
 import { ThemeTarget, ThemeType } from "./constants";
 import { DendronCompositeError, DendronError } from "./error";
-import {
+import type {
   BulkWriteNotesResp,
   DeleteNoteResp,
   DeleteSchemaResp,
@@ -38,8 +38,8 @@ import {
   WriteSchemaResp,
   DendronConfig,
 } from "./types";
-import { DVault } from "./types/DVault";
-import { FindNoteOpts } from "./types/FindNoteOpts";
+import type { DVault } from "./types/DVault";
+import type { FindNoteOpts } from "./types/FindNoteOpts";
 
 // === Types
 

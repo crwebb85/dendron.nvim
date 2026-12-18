@@ -1,13 +1,13 @@
-import { NoteProps, NoteUtils } from "@dendronhq/common-all";
+import { type NoteProps, NoteUtils } from "@dendronhq/common-all";
 import * as fs from "fs-extra";
 import _ from "lodash";
 import * as path from "path";
-import { PreviewProxy } from "../components/views/PreviewProxy";
+import { type PreviewProxy } from "../components/views/PreviewProxy";
 import { DENDRON_COMMANDS } from "../constants";
 import { ExtensionProvider } from "../ExtensionProvider";
 import { VSCodeUtils } from "../vsCodeUtils";
 import { InputArgCommand } from "./base";
-import {
+import type {
   TogglePreviewCommandOpts,
   TogglePreviewCommandOutput,
 } from "./ShowPreviewInterface";

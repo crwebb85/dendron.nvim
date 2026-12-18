@@ -2,10 +2,7 @@
   "extends": "../../tsconfig.build.json",
   "compilerOptions": {
     "outDir": "./lib",
-    "rootDir": "src",
-    "lib": ["DOM", "ES2019"],
-    "jsx": "react",
-    "skipLibCheck": true
+    "rootDir": "src"
   },
   "include": ["src/**/*"],
   "exclude": ["node_modules", "**/*-spec.ts"]

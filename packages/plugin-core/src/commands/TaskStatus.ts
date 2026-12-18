@@ -1,15 +1,15 @@
 import {
   ConfigUtils,
   DendronError,
-  NoteProps,
+  type NoteProps,
   TaskNoteUtils,
   VaultUtils,
 } from "@dendronhq/common-all";
 import { DENDRON_COMMANDS } from "../constants";
 import { BasicCommand } from "./base";
 import { VSCodeUtils, MessageSeverity } from "../vsCodeUtils";
-import { IDendronExtension } from "../dendronExtensionInterface";
-import { QuickPickItem } from "vscode";
+import type { IDendronExtension } from "../dendronExtensionInterface";
+import type { QuickPickItem } from "vscode";
 import { EditorUtils } from "../utils/EditorUtils";
 import { delayedUpdateDecorations } from "../features/windowDecorations";
 
@@ -48,7 +48,7 @@ export class TaskStatusCommand extends BasicCommand<
         VSCodeUtils.showMessage(
           MessageSeverity.WARN,
           "Please open a task note, or select a link to a task note before using this command.",
-          {}
+          {},
         );
         return;
       }
@@ -67,7 +67,7 @@ export class TaskStatusCommand extends BasicCommand<
           VSCodeUtils.showMessage(
             MessageSeverity.WARN,
             `Linked note ${selection.value} is not found, make sure the note exists first.`,
-            {}
+            {},
           );
           return;
         } else if (notes.length > 1) {
@@ -84,14 +84,14 @@ export class TaskStatusCommand extends BasicCommand<
               ignoreFocusOut: true,
               matchOnDescription: true,
               title: "Multiple notes match selected link, please pick one",
-            }
+            },
           );
           if (!picked) {
             // Cancelled prompt
             return;
           }
           const pickedNote = notes.find(
-            (note) => note.vault.fsPath === picked.detail
+            (note) => note.vault.fsPath === picked.detail,
           );
           if (!pickedNote) {
             throw new DendronError({
@@ -115,11 +115,11 @@ export class TaskStatusCommand extends BasicCommand<
       // then prompt for the status
       const currentStatus = selectedNote.custom?.status;
       const knownStatuses = Object.entries(
-        ConfigUtils.getTask(this._ext.getDWorkspace().config).statusSymbols
+        ConfigUtils.getTask(this._ext.getDWorkspace().config).statusSymbols,
       ).filter(
         ([key, value]) =>
           // Don't suggest the current status as an option
-          key !== currentStatus && value !== currentStatus
+          key !== currentStatus && value !== currentStatus,
       );
 
       const pickedStatus = await VSCodeUtils.showQuickPick(
@@ -134,7 +134,7 @@ export class TaskStatusCommand extends BasicCommand<
           ignoreFocusOut: true,
           matchOnDescription: true,
           title: `Pick the new status for "${selectedNote.title}"`,
-        }
+        },
       );
       if (!pickedStatus) {
         // Prompt cancelled, do not change task status

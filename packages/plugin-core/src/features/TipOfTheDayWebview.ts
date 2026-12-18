@@ -3,7 +3,7 @@ import _md from "markdown-it";
 import * as vscode from "vscode";
 import {
   DisplayLocation,
-  IFeatureShowcaseMessage,
+  type IFeatureShowcaseMessage,
 } from "../showcase/IFeatureShowcaseMessage";
 
 /**

@@ -1,4 +1,4 @@
-import { NoteProps, VaultUtils } from "@dendronhq/common-all";
+import { type NoteProps, VaultUtils } from "@dendronhq/common-all";
 import {
   JSONExportPod,
   JSONImportPod,
@@ -32,7 +32,7 @@ describe("json publish pod", () => {
         const noteProps = JSON.parse(resp) as NoteProps;
         expect(noteProps.children).toEqual(["foo.ch1"]);
       },
-      { expect, preSetupHook: ENGINE_HOOKS.setupBasic }
+      { expect, preSetupHook: ENGINE_HOOKS.setupBasic },
     );
   });
 });
@@ -43,7 +43,7 @@ _.map(JSON_PRESETS, (presets, name) => {
     test.each(
       _.map(presets, (v, k) => {
         return [k, v];
-      })
+      }),
     )("%p", async (_key, TestCase) => {
       const { testFunc, ...opts } = TestCase;
       // @ts-ignore

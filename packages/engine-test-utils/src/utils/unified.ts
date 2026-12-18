@@ -1,5 +1,5 @@
 import _ from "lodash";
-import { Node as UnistNode } from "unist";
+import type { Node as UnistNode } from "unist";
 import { checkString } from ".";
 
 export class TestUnifiedUtils {
@@ -49,7 +49,7 @@ export class TestUnifiedUtils {
     return TestUnifiedUtils.getDescendantNode<Child>(
       expect,
       children[index],
-      ...indices
+      ...indices,
     );
   }
 }

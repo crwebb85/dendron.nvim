@@ -1,24 +1,24 @@
 import {
   asyncLoop,
-  NoteChangeEntry,
-  NoteProps,
-  RefactoringCommandUsedPayload,
+  type NoteChangeEntry,
+  type NoteProps,
+  type RefactoringCommandUsedPayload,
   StatisticsUtils,
 } from "@dendronhq/common-all";
-import { HistoryEvent } from "@dendronhq/engine-server";
-import {
+import type { HistoryEvent } from "@dendronhq/engine-server";
+import type {
   CreateQuickPickOpts,
   ILookupControllerV3,
   LookupControllerV3CreateOpts,
 } from "../components/lookup/LookupControllerV3Interface";
-import {
+import type {
   ILookupProviderV3,
   NoteLookupProviderSuccessResp,
 } from "../components/lookup/LookupProviderV3Interface";
 import { NoteLookupProviderUtils } from "../components/lookup/NoteLookupProviderUtils";
 import { DendronContext, DENDRON_COMMANDS } from "../constants";
-import { IDendronExtension } from "../dendronExtensionInterface";
-import { BasicCommand, SanityCheckResults } from "./base";
+import type { IDendronExtension } from "../dendronExtensionInterface";
+import { BasicCommand, type SanityCheckResults } from "./base";
 import * as vscode from "vscode";
 import _ from "lodash";
 import { VSCodeUtils } from "../vsCodeUtils";

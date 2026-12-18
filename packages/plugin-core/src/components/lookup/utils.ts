@@ -1,18 +1,18 @@
 import {
   DendronError,
-  DEngineClient,
-  DNodeProps,
-  DNodePropsQuickInputV2,
+  type DEngineClient,
+  type DNodeProps,
+  type DNodePropsQuickInputV2,
   DNodeUtils,
-  DNoteLoc,
-  DVault,
+  type DNoteLoc,
+  type DVault,
   FuseEngine,
-  NoteProps,
-  NoteQuickInput,
+  type NoteProps,
+  type NoteQuickInput,
   OrderedMatcher,
-  RenameNoteOpts,
-  RespV2,
-  TransformedQueryString,
+  type RenameNoteOpts,
+  type RespV2,
+  type TransformedQueryString,
   VaultUtils,
 } from "@dendronhq/common-all";
 import { vault2Path } from "@dendronhq/common-server";
@@ -20,7 +20,13 @@ import { WorkspaceUtils } from "@dendronhq/engine-server";
 import _, { orderBy } from "lodash";
 import path from "path";
 import stringSimilarity from "string-similarity";
-import { QuickPickItem, TextEditor, Uri, ViewColumn, window } from "vscode";
+import {
+  type QuickPickItem,
+  type TextEditor,
+  Uri,
+  ViewColumn,
+  window,
+} from "vscode";
 import { ExtensionProvider } from "../../ExtensionProvider";
 import { Logger } from "../../logger";
 import { VSCodeUtils } from "../../vsCodeUtils";
@@ -33,10 +39,10 @@ import {
   MORE_RESULTS_LABEL,
 } from "./constants";
 import type { CreateQuickPickOpts } from "./LookupControllerV3Interface";
-import { OnAcceptHook } from "./LookupProviderV3Interface";
+import type { OnAcceptHook } from "./LookupProviderV3Interface";
 import { TabUtils } from "./TabUtils";
 import {
-  DendronQuickPickerV2,
+  type DendronQuickPickerV2,
   DendronQuickPickState,
   VaultSelectionMode,
 } from "./types";

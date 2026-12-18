@@ -1,9 +1,9 @@
-import { NoteProps } from "@dendronhq/common-all";
-import execa from "execa";
+import type { NoteProps } from "@dendronhq/common-all";
+import { execa } from "execa";
 import axios from "axios";
 import _ from "lodash";
 
-export { CommentObject, CommentJSONValue } from "comment-json";
+export type { CommentObject, CommentJSONValue } from "comment-json";
 
 export type DHookFunction = (opts: {
   note: NoteProps;

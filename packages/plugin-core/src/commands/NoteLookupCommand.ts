@@ -1,17 +1,17 @@
 import {
   ConfigUtils,
   DendronError,
-  DVault,
+  type DVault,
   ErrorFactory,
   ErrorMessages,
   ERROR_STATUS,
   getJournalTitle,
-  LookupNoteType,
+  type LookupNoteType,
   LookupNoteTypeEnum,
-  LookupSelectionType,
+  type LookupSelectionType,
   LookupSelectionTypeEnum,
-  NoteProps,
-  NoteQuickInput,
+  type NoteProps,
+  type NoteQuickInput,
   NoteUtils,
 } from "@dendronhq/common-all";
 import { TemplateUtils } from "@dendronhq/common-server";
@@ -31,13 +31,13 @@ import {
   TaskBtn,
 } from "../components/lookup/buttons";
 import {
-  LookupFilterType,
-  LookupSplitType,
+  type LookupFilterType,
+  type LookupSplitType,
   LookupSplitTypeEnum,
 } from "../components/lookup/ButtonTypes";
 import { CREATE_NEW_LABEL } from "../components/lookup/constants";
-import { ILookupControllerV3 } from "../components/lookup/LookupControllerV3Interface";
-import {
+import type { ILookupControllerV3 } from "../components/lookup/LookupControllerV3Interface";
+import type {
   ILookupProviderV3,
   NoteLookupProviderChangeStateResp,
   NoteLookupProviderSuccessResp,
@@ -45,20 +45,20 @@ import {
 import { NotePickerUtils } from "../components/lookup/NotePickerUtils";
 import { QuickPickTemplateSelector } from "../components/lookup/QuickPickTemplateSelector";
 import {
-  DendronQuickPickerV2,
+  type DendronQuickPickerV2,
   DendronQuickPickState,
   VaultSelectionMode,
 } from "../components/lookup/types";
 import {
   node2Uri,
-  OldNewLocation,
+  type OldNewLocation,
   PickerUtilsV2,
 } from "../components/lookup/utils";
 import { VaultSelectionModeConfigUtils } from "../components/lookup/vaultSelectionModeConfigUtils";
 import { DendronContext, DENDRON_COMMANDS } from "../constants";
 import { ExtensionProvider } from "../ExtensionProvider";
 import { Logger } from "../logger";
-import { IEngineAPIService } from "../services/EngineAPIServiceInterface";
+import type { IEngineAPIService } from "../services/EngineAPIServiceInterface";
 import { JournalNote } from "../traits/journal";
 import { AutoCompleter } from "../utils/autoCompleter";
 import { AutoCompletableRegistrar } from "../utils/registers/AutoCompletableRegistrar";
@@ -114,7 +114,7 @@ type OnDidAcceptReturn = {
   resp?: any;
 };
 
-export { CommandOpts as LookupCommandOptsV3 };
+export type { CommandOpts as LookupCommandOptsV3 };
 
 /**
  * Note look up command instance that is used by the UI.

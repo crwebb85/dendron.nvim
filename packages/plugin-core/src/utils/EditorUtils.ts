@@ -1,36 +1,36 @@
 import {
   DECORATION_TYPES,
   DendronError,
-  DEngineClient,
-  DNoteAnchorBasic,
-  DVault,
+  type DEngineClient,
+  type DNoteAnchorBasic,
+  type DVault,
   genUUIDInsecure,
-  NoteProps,
+  type NoteProps,
 } from "@dendronhq/common-all";
 import { DConfig } from "@dendronhq/common-server";
-import { Heading } from "@dendronhq/engine-server";
+import type { Heading } from "@dendronhq/engine-server";
 import {
   AnchorUtils,
-  BlockAnchor,
+  type BlockAnchor,
   DendronASTDest,
   DendronASTTypes,
-  HashTag,
+  type HashTag,
   linkedNoteType,
   MdastUtils,
   MDUtilsV5,
   ProcMode,
   select,
-  UserTag,
-  WikiLinkNoteV4,
+  type UserTag,
+  type WikiLinkNoteV4,
 } from "@dendronhq/unified";
 import visit from "unist-util-visit";
 import _ from "lodash";
 import vscode, {
   Position,
   Selection,
-  TextDocument,
-  TextEditor,
-  TextEditorEdit,
+  type TextDocument,
+  type TextEditor,
+  type TextEditorEdit,
   ViewColumn,
 } from "vscode";
 import { TargetKind } from "../commands/GoToNoteInterface";
@@ -80,7 +80,7 @@ export class EditorUtils {
     if (headerLine.startsWith("#")) {
       const proc = MDUtilsV5.procRemarkParseNoData(
         {},
-        { dest: DendronASTDest.MD_DENDRON }
+        { dest: DendronASTDest.MD_DENDRON },
       );
       const parsed = proc.parse(headerLine);
       const header = select(DendronASTTypes.HEADING, parsed) as Heading | null;
@@ -110,12 +110,12 @@ export class EditorUtils {
     const line = editor.document.lineAt(position.line);
     const proc = MDUtilsV5.procRemarkParseNoData(
       {},
-      { dest: DendronASTDest.MD_DENDRON }
+      { dest: DendronASTDest.MD_DENDRON },
     );
     const parsed = proc.parse(_.trim(line.text));
     const blockAnchor = select(
       DendronASTTypes.BLOCK_ANCHOR,
-      parsed
+      parsed,
     ) as BlockAnchor | null;
 
     if (_.isNull(blockAnchor) || !blockAnchor.id) return undefined;
@@ -246,7 +246,7 @@ export class EditorUtils {
         vault: note.vault,
         fname: note.fname,
         config: DConfig.readConfigSync(engine.wsRoot),
-      }
+      },
     );
     const parsedLine = proc.parse(line);
     let link: WikiLinkNoteV4 | UserTag | HashTag | undefined;
@@ -267,7 +267,7 @@ export class EditorUtils {
         type = (await linkedNoteType({ fname, engine, vaults: engine.vaults }))
           .type;
         return false;
-      }
+      },
     );
     return type === DECORATION_TYPES.brokenWikilink;
   }
@@ -318,7 +318,7 @@ export class EditorUtils {
     return new Promise((resolve) => {
       const proc = MDUtilsV5.procRemarkParseNoData(
         {},
-        { dest: DendronASTDest.MD_DENDRON }
+        { dest: DendronASTDest.MD_DENDRON },
       );
       const parsed = proc.parse(document.getText());
       visit(parsed, ["yaml"], (node) => {
@@ -326,7 +326,7 @@ export class EditorUtils {
         const offset = zeroIndex ? undefined : { line: 1 };
         const position = VSCodeUtils.point2VSCodePosition(
           node.position.end,
-          offset
+          offset,
         );
         resolve(position);
       });

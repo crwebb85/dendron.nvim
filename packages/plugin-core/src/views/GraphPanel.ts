@@ -1,21 +1,21 @@
 import {
   ConfigUtils,
   DendronTreeViewKey,
-  DMessage,
+  type DMessage,
   DMessageEnum,
   DMessageSource,
-  GraphViewMessage,
+  type GraphViewMessage,
   GraphViewMessageEnum,
-  NoteProps,
+  type NoteProps,
   NoteUtils,
-  OnDidChangeActiveTextEditorMsg,
+  type OnDidChangeActiveTextEditorMsg,
 } from "@dendronhq/common-all";
 import { MetadataService, WorkspaceUtils } from "@dendronhq/engine-server";
 import _ from "lodash";
 import * as vscode from "vscode";
 import { GotoNoteCommand } from "../commands/GotoNote";
 import { DendronContext } from "../constants";
-import { IDendronExtension } from "../dendronExtensionInterface";
+import type { IDendronExtension } from "../dendronExtensionInterface";
 import { Logger } from "../logger";
 import { GraphStyleService } from "../styles";
 import { VSCodeUtils } from "../vsCodeUtils";

@@ -1,9 +1,9 @@
 import {
   ConfigUtils,
   DendronError,
-  DVault,
+  type DVault,
   ERROR_STATUS,
-  SeedConfig,
+  type SeedConfig,
 } from "@dendronhq/common-all";
 import fs from "fs-extra";
 import _ from "lodash";
@@ -67,7 +67,7 @@ export class SeedUtils {
         error: DendronError.createFromStatus({
           status: ERROR_STATUS.INVALID_STATE,
           message: `workspace must have exactly one vault. found ${JSON.stringify(
-            vaults
+            vaults,
           )}`,
         }),
       };

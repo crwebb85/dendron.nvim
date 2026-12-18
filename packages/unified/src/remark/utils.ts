@@ -5,36 +5,36 @@ import {
   ConfigUtils,
   CONSTANTS,
   DendronError,
-  DEngineClient,
-  DLink,
-  DNodeProps,
-  DNoteAnchor,
-  DNoteAnchorBasic,
-  DNoteAnchorPositioned,
-  DNoteLink,
-  DNoteLoc,
-  DNoteRefData,
-  DNoteRefLink,
-  DNoteRefLinkRaw,
-  DVault,
+  type DEngineClient,
+  type DLink,
+  type DNodeProps,
+  type DNoteAnchor,
+  type DNoteAnchorBasic,
+  type DNoteAnchorPositioned,
+  type DNoteLink,
+  type DNoteLoc,
+  type DNoteRefData,
+  type DNoteRefLink,
+  type DNoteRefLinkRaw,
+  type DVault,
   getSlugger,
-  DendronConfig,
+  type DendronConfig,
   isBlockAnchor,
   isLineAnchor,
   isNotUndefined,
   LINK_CONTENTS,
   LINK_NAME,
-  NoteBlock,
-  NoteChangeEntry,
-  NoteDicts,
+  type NoteBlock,
+  type NoteChangeEntry,
+  type NoteDicts,
   NoteDictsUtils,
-  NoteProps,
-  NotePropsMeta,
+  type NoteProps,
+  type NotePropsMeta,
   NoteUtils,
   parseDendronURI,
-  Point,
-  Position,
-  ReducedDEngine,
+  type Point,
+  type Position,
+  type ReducedDEngine,
   TAGS_HIERARCHY,
   TAGS_HIERARCHY_BASE,
   TagUtils,
@@ -62,30 +62,30 @@ import type {
   YAML,
 } from "mdast";
 import * as mdastBuilder from "mdast-builder";
-import { Processor } from "unified";
-import { Node, Parent } from "unist";
+import type { Processor } from "unified";
+import type { Node, Parent } from "unist";
 import { selectAll } from "unist-util-select";
 import visit from "unist-util-visit";
-import { VFile } from "vfile";
+import type { VFile } from "vfile";
 import { SiteUtils } from "../SiteUtils";
 import {
-  Anchor,
-  BlockAnchor,
+  type Anchor,
+  type BlockAnchor,
   DendronASTDest,
-  DendronASTNode,
-  DendronASTRoot,
+  type DendronASTNode,
+  type DendronASTRoot,
   DendronASTTypes,
-  ExtendedImage,
-  HashTag,
-  NoteRefNoteV4,
-  UserTag,
-  WikiLinkNoteV4,
-  WikiLinkProps,
+  type ExtendedImage,
+  type HashTag,
+  type NoteRefNoteV4,
+  type UserTag,
+  type WikiLinkNoteV4,
+  type WikiLinkProps,
 } from "../types";
 import { MDUtilsV5, ProcFlavor, ProcMode } from "../utilsv5";
 import { getFrontmatterTags, parseFrontmatter } from "../yaml";
 
-const toString = require("mdast-util-to-string");
+import { toString } from "mdast-util-to-string";
 
 export { select, selectAll } from "unist-util-select";
 export { mdastBuilder };
@@ -103,7 +103,7 @@ export function getNoteOrError(
   hint: any,
 ): { error: DendronError | undefined; note: undefined | NoteProps } {
   let error: DendronError | undefined;
-  const note: NoteProps | undefined;
+  let note: NoteProps | undefined = undefined;
   if (_.isUndefined(notes)) {
     error = new DendronError({ message: `no note found. ${hint}` });
     return { error, note };

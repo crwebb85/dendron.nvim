@@ -2,7 +2,7 @@ import {
   CalendarViewMessageType,
   ConfigUtils,
   DMessageSource,
-  NoteProps,
+  type NoteProps,
   Time,
   VaultUtils,
 } from "@dendronhq/common-all";
@@ -10,7 +10,7 @@ import { createLogger, engineHooks } from "@dendronhq/common-frontend";
 import {
   Badge,
   Button,
-  CalendarProps as AntdCalendarProps,
+  type CalendarProps as AntdCalendarProps,
   ConfigProvider,
   Divider,
 } from "antd";
@@ -19,7 +19,7 @@ import classNames from "classnames";
 import _ from "lodash";
 import React, { useCallback, useMemo, useState } from "react";
 import { useWorkspaceProps } from "../hooks";
-import { DendronProps } from "../types";
+import type { DendronProps } from "../types";
 import luxonGenerateConfig from "../utils/luxonGenerateConfig";
 import { postVSCodeMessage } from "../utils/vscode";
 
@@ -145,6 +145,7 @@ export default function DendronCalendarPanel({ ide, engine }: DendronProps) {
 
       return undefined;
     }
+    return undefined;
   }, [noteActive, groupedDailyNotes, journalName, journalDateFormat]);
 
   const getDateKey = useCallback<

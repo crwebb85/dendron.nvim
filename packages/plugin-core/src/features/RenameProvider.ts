@@ -1,11 +1,11 @@
 import {
   assertUnreachable,
   DendronError,
-  NoteChangeEntry,
-  NoteProps,
+  type NoteChangeEntry,
+  type NoteProps,
   VaultUtils,
 } from "@dendronhq/common-all";
-import { DLogger, vault2Path } from "@dendronhq/common-server";
+import { type DLogger, vault2Path } from "@dendronhq/common-server";
 import { Logger } from "../logger";
 import _ from "lodash";
 import vscode from "vscode";
@@ -13,7 +13,7 @@ import { RenameNoteV2aCommand } from "../commands/RenameNoteV2a";
 import { ExtensionProvider } from "../ExtensionProvider";
 import {
   getReferenceAtPosition,
-  getReferenceAtPositionResp,
+  type getReferenceAtPositionResp,
 } from "../utils/md";
 import { VSCodeUtils } from "../vsCodeUtils";
 import { WSUtils } from "../WSUtils";

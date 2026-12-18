@@ -28,12 +28,9 @@ export class NoteLookupCmd {
       return;
     }
 
-    let isNew = false;
-
     await Promise.all(
       result.items.map(async (value) => {
         if (value.label === "Create New") {
-          isNew = true;
           const newNote = NoteUtils.create({
             fname: value.fname,
             vault: value.vault,

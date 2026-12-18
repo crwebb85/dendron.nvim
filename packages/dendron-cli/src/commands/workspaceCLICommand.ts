@@ -1,12 +1,12 @@
-import { DEngineClient, WorkspaceService } from "@dendronhq/engine-server";
+import { type DEngineClient, WorkspaceService } from "@dendronhq/engine-server";
 import _ from "lodash";
 import yargs from "yargs";
-import { CLICommand, CommandCommonProps } from "./base";
+import { CLICommand, type CommandCommonProps } from "./base";
 import {
   setupEngine,
   setupEngineArgs,
-  SetupEngineCLIOpts,
-  SetupEngineResp,
+  type SetupEngineCLIOpts,
+  type SetupEngineResp,
 } from "./utils";
 
 type CommandCLIOpts = {
@@ -33,7 +33,7 @@ export enum WorkspaceCommands {
   INFO = "info",
 }
 
-export { CommandOpts as WorkspaceCLICommandOpts };
+export type { CommandOpts as WorkspaceCLICommandOpts };
 
 export class WorkspaceCLICommand extends CLICommand<
   CommandOpts,

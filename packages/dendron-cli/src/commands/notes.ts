@@ -1,10 +1,10 @@
 import {
   assertUnreachable,
   DendronError,
-  DEngineClient,
+  type DEngineClient,
   ErrorFactory,
   NoteLookupUtils,
-  NoteProps,
+  type NoteProps,
   NoteUtils,
   VaultUtils,
 } from "@dendronhq/common-all";
@@ -12,8 +12,8 @@ import { TemplateUtils } from "@dendronhq/common-server";
 import { MarkdownPublishPod } from "@dendronhq/pods-core";
 import _ from "lodash";
 import yargs from "yargs";
-import { CLICommand, CommandCommonProps } from "./base";
-import { setupEngine, setupEngineArgs, SetupEngineResp } from "./utils";
+import { CLICommand, type CommandCommonProps } from "./base";
+import { setupEngine, setupEngineArgs, type SetupEngineResp } from "./utils";
 
 type CommandCLIOpts = {
   wsRoot: string;
@@ -79,7 +79,7 @@ export enum NoteCommands {
   WRITE = "write",
 }
 
-export { CommandOpts as NoteCLICommandOpts };
+export type { CommandOpts as NoteCLICommandOpts };
 
 function checkQuery(opts: CommandOpts) {
   if (_.isUndefined(opts.query)) {

@@ -1,14 +1,14 @@
 import {
   ConfigUtils,
-  DLink,
-  DLinkType,
-  DNoteAnchorBasic,
-  DVault,
+  type DLink,
+  type DLinkType,
+  type DNoteAnchorBasic,
+  type DVault,
   isBlockAnchor,
   isLineAnchor,
   isNotUndefined,
-  NoteProps,
-  NotePropsMeta,
+  type NoteProps,
+  type NotePropsMeta,
   NoteUtils,
   TAGS_HIERARCHY,
   USERS_HIERARCHY,
@@ -32,7 +32,7 @@ import vscode, {
   Position,
   Range,
   Selection,
-  TextDocument,
+  type TextDocument,
 } from "vscode";
 import { ExtensionProvider } from "../ExtensionProvider";
 import { VSCodeUtils } from "../vsCodeUtils";

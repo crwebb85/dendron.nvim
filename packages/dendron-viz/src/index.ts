@@ -1,2 +1,2 @@
 export * from "./dendron";
-export { InputArgs } from "./types";
+export type { InputArgs } from "./types";

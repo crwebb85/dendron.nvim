@@ -1,5 +1,5 @@
-import { JSONSchemaType } from "ajv";
-import { ExportPodConfigurationV2 } from "./PodV2Types";
+import type { JSONSchemaType } from "ajv";
+import type { ExportPodConfigurationV2 } from "./PodV2Types";
 
 /**
  * Complete Pod Config for JSON Export V2
@@ -24,7 +24,7 @@ export type RunnableJSONV2PodConfig = Omit<
  * @returns
  */
 export function isRunnableJSONV2PodConfig(
-  object: any
+  object: any,
 ): object is RunnableJSONV2PodConfig {
   return (
     object !== undefined && "destination" in object && "exportScope" in object

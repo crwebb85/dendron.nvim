@@ -1,5 +1,5 @@
 import _ from "lodash";
-import { ExtensionContext } from "vscode";
+import type { ExtensionContext } from "vscode";
 import {
   GLOBAL_STATE,
   WORKSPACE_ACTIVATION_CONTEXT,
@@ -78,7 +78,7 @@ export class StateService {
   getActivationContext(): WORKSPACE_ACTIVATION_CONTEXT {
     return (
       this.globalState.get<WORKSPACE_ACTIVATION_CONTEXT>(
-        GLOBAL_STATE.WORKSPACE_ACTIVATION_CONTEXT
+        GLOBAL_STATE.WORKSPACE_ACTIVATION_CONTEXT,
       ) ?? WORKSPACE_ACTIVATION_CONTEXT.NORMAL
     );
   }
@@ -89,7 +89,7 @@ export class StateService {
   setActivationContext(context: WORKSPACE_ACTIVATION_CONTEXT) {
     return this.globalState.update(
       GLOBAL_STATE.WORKSPACE_ACTIVATION_CONTEXT,
-      context
+      context,
     );
   }
 

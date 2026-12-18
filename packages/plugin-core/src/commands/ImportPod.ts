@@ -1,10 +1,10 @@
-import { NoteProps } from "@dendronhq/common-all";
+import type { NoteProps } from "@dendronhq/common-all";
 import {
   getAllImportPods,
   ImportPod,
   podClassEntryToPodItemV4,
-  PodClassEntryV4,
-  PodItemV4,
+  type PodClassEntryV4,
+  type PodItemV4,
   PodUtils,
   PROMPT,
 } from "@dendronhq/pods-core";

@@ -1,17 +1,17 @@
-import {
+import type {
   DEngineClient,
   DVault,
   DWorkspace,
   WorkspaceOpts,
 } from "@dendronhq/common-all";
 import _ from "lodash";
-import {
+import type {
   CreateEngineFunction,
   GenTestResults,
   RunEngineTestFunctionV4,
   SetupTestFunctionV4,
 } from ".";
-import { PostSetupHookFunction, PreSetupHookFunction } from "./types";
+import type { PostSetupHookFunction, PreSetupHookFunction } from "./types";
 
 type EngineOverride = {
   [P in keyof DEngineClient]: (opts: WorkspaceOpts) => DEngineClient[P];

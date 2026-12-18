@@ -1,7 +1,7 @@
 import _ from "lodash";
 import { URI, Utils } from "vscode-uri";
 import { FOLDERS } from "./constants";
-import { DVault } from "./types/DVault";
+import type { DVault } from "./types/DVault";
 import { VaultUtils } from "./vault";
 
 /**
@@ -43,7 +43,7 @@ export class VaultUtilsV2 {
     return _.find(vaults, (vault) => {
       const vaultPath = Utils.joinPath(
         wsRoot,
-        ...VaultUtilsV2.getRelPathFragments(vault)
+        ...VaultUtilsV2.getRelPathFragments(vault),
       ).fsPath;
       return fsPath.fsPath.startsWith(vaultPath);
     });

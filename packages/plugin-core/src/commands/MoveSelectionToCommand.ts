@@ -1,16 +1,16 @@
 import {
-  NoteProps,
-  RefactoringCommandUsedPayload,
+  type NoteProps,
+  type RefactoringCommandUsedPayload,
   StatisticsUtils,
 } from "@dendronhq/common-all";
 import _ from "lodash";
 import { DENDRON_COMMANDS } from "../constants";
-import { IDendronExtension } from "../dendronExtensionInterface";
+import type { IDendronExtension } from "../dendronExtensionInterface";
 import { VSCodeUtils } from "../vsCodeUtils";
 import { BasicCommand } from "./base";
 import * as vscode from "vscode";
 import { EditorUtils } from "../utils/EditorUtils";
-import {
+import type {
   ILookupControllerV3,
   LookupControllerV3CreateOpts,
 } from "../components/lookup/LookupControllerV3Interface";

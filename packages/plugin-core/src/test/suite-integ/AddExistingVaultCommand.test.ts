@@ -3,7 +3,7 @@ import {
   CONSTANTS,
   FOLDERS,
   VaultUtils,
-  DendronConfig,
+  type DendronConfig,
 } from "@dendronhq/common-all";
 import {
   DConfig,
@@ -54,7 +54,7 @@ suite("AddExistingVaultCommand", function () {
           const gitIgnoreInsideVault = path.join(wsRoot, vname, ".gitignore");
           const vpath = path.join(wsRoot, vname);
           const cmd = new AddExistingVaultCommand(
-            ExtensionProvider.getExtension()
+            ExtensionProvider.getExtension(),
           );
           sinon.stub(cmd, "gatherInputs").returns(
             Promise.resolve({
@@ -62,7 +62,7 @@ suite("AddExistingVaultCommand", function () {
               name: "dendron",
               path: vpath,
               pathRemote: remoteDir,
-            })
+            }),
           );
           await cmd.run();
           const configPath = DConfig.configPath(wsRoot);
@@ -90,22 +90,22 @@ suite("AddExistingVaultCommand", function () {
                 vaults[0],
               ],
             },
-            expect
+            expect,
           );
           expect(
             await FileTestUtils.assertInFile({
               fpath: gitIgnore,
               match: ["vaultRemote"],
-            })
+            }),
           ).toBeTruthy();
           expect(
             await FileTestUtils.assertInFile({
               fpath: gitIgnoreInsideVault,
               match: [".dendron.cache.*"],
-            })
+            }),
           ).toBeTruthy();
         });
-      }
+      },
     );
 
     describeSingleWS(
@@ -127,18 +127,18 @@ suite("AddExistingVaultCommand", function () {
           const vaultPath = path.join(wsRoot, vaultName);
           await createVaultWithGit(vaultPath);
           const cmd = new AddExistingVaultCommand(
-            ExtensionProvider.getExtension()
+            ExtensionProvider.getExtension(),
           );
           sinon.stub(cmd, "gatherDestinationFolder").resolves(vaultPath);
           await cmd.run();
           expect(await fs.pathExists(vaultPath)).toBeTruthy();
           expect(
             await fs.pathExists(
-              path.join(vaultPath, CONSTANTS.DENDRON_CONFIG_FILE)
-            )
+              path.join(vaultPath, CONSTANTS.DENDRON_CONFIG_FILE),
+            ),
           ).toBeFalsy();
           expect(
-            await fs.pathExists(path.join(vaultPath, FOLDERS.NOTES))
+            await fs.pathExists(path.join(vaultPath, FOLDERS.NOTES)),
           ).toBeFalsy();
         });
 
@@ -153,7 +153,7 @@ suite("AddExistingVaultCommand", function () {
           expect(vault?.name).toEqual(vaultName);
           expect(vault?.fsPath).toEqual(vaultName);
         });
-      }
+      },
     );
 
     describeSingleWS(
@@ -175,18 +175,18 @@ suite("AddExistingVaultCommand", function () {
           const vaultPath = path.join(wsRoot, vaultName);
           await createSelfContainedVaultWithGit(vaultPath);
           const cmd = new AddExistingVaultCommand(
-            ExtensionProvider.getExtension()
+            ExtensionProvider.getExtension(),
           );
           sinon.stub(cmd, "gatherDestinationFolder").resolves(vaultPath);
           await cmd.run();
           expect(await fs.pathExists(vaultPath)).toBeTruthy();
           expect(
             await fs.pathExists(
-              path.join(vaultPath, CONSTANTS.DENDRON_CONFIG_FILE)
-            )
+              path.join(vaultPath, CONSTANTS.DENDRON_CONFIG_FILE),
+            ),
           ).toBeTruthy();
           expect(
-            await fs.pathExists(path.join(vaultPath, FOLDERS.NOTES))
+            await fs.pathExists(path.join(vaultPath, FOLDERS.NOTES)),
           ).toBeTruthy();
         });
 
@@ -216,7 +216,7 @@ suite("AddExistingVaultCommand", function () {
           expect(note).toBeTruthy();
           expect(note?.vault.name).toEqual(vaultName);
         });
-      }
+      },
     );
   });
 });
@@ -251,24 +251,24 @@ describe("GIVEN Add Existing Vault Command is run with self contained vaults ena
         const sourcePath = path.join(wsRoot, vaultName);
         await createVaultWithGit(sourcePath);
         const cmd = new AddExistingVaultCommand(
-          ExtensionProvider.getExtension()
+          ExtensionProvider.getExtension(),
         );
         const vaultPath = path.join(
           wsRoot,
           FOLDERS.DEPENDENCIES,
           FOLDERS.LOCAL_DEPENDENCY,
-          vaultName
+          vaultName,
         );
         sinon.stub(cmd, "gatherDestinationFolder").resolves(sourcePath);
         await cmd.run();
         expect(await fs.pathExists(vaultPath)).toBeTruthy();
         expect(
           await fs.pathExists(
-            path.join(vaultPath, CONSTANTS.DENDRON_CONFIG_FILE)
-          )
+            path.join(vaultPath, CONSTANTS.DENDRON_CONFIG_FILE),
+          ),
         ).toBeFalsy();
         expect(
-          await fs.pathExists(path.join(vaultPath, FOLDERS.NOTES))
+          await fs.pathExists(path.join(vaultPath, FOLDERS.NOTES)),
         ).toBeFalsy();
       });
 
@@ -286,11 +286,11 @@ describe("GIVEN Add Existing Vault Command is run with self contained vaults ena
           path.posix.join(
             FOLDERS.DEPENDENCIES,
             FOLDERS.LOCAL_DEPENDENCY,
-            vaultName
-          )
+            vaultName,
+          ),
         );
       });
-    }
+    },
   );
 
   describeSingleWS(
@@ -312,7 +312,7 @@ describe("GIVEN Add Existing Vault Command is run with self contained vaults ena
         const sourcePath = path.join(wsRoot, vaultName);
         await createSelfContainedVaultWithGit(sourcePath);
         const cmd = new AddExistingVaultCommand(
-          ExtensionProvider.getExtension()
+          ExtensionProvider.getExtension(),
         );
         sinon.stub(cmd, "gatherDestinationFolder").resolves(sourcePath);
         await cmd.run();
@@ -320,16 +320,16 @@ describe("GIVEN Add Existing Vault Command is run with self contained vaults ena
           wsRoot,
           FOLDERS.DEPENDENCIES,
           FOLDERS.LOCAL_DEPENDENCY,
-          vaultName
+          vaultName,
         );
         expect(await fs.pathExists(vaultPath)).toBeTruthy();
         expect(
           await fs.pathExists(
-            path.join(vaultPath, CONSTANTS.DENDRON_CONFIG_FILE)
-          )
+            path.join(vaultPath, CONSTANTS.DENDRON_CONFIG_FILE),
+          ),
         ).toBeTruthy();
         expect(
-          await fs.pathExists(path.join(vaultPath, FOLDERS.NOTES))
+          await fs.pathExists(path.join(vaultPath, FOLDERS.NOTES)),
         ).toBeTruthy();
       });
 
@@ -347,8 +347,8 @@ describe("GIVEN Add Existing Vault Command is run with self contained vaults ena
           path.posix.join(
             FOLDERS.DEPENDENCIES,
             FOLDERS.LOCAL_DEPENDENCY,
-            vaultName
-          )
+            vaultName,
+          ),
         );
       });
       test("THEN the notes in this vault are accessible", async () => {
@@ -364,7 +364,7 @@ describe("GIVEN Add Existing Vault Command is run with self contained vaults ena
         expect(note).toBeTruthy();
         expect(note?.vault.name).toEqual(vaultName);
       });
-    }
+    },
   );
 
   describeSingleWS(
@@ -383,7 +383,7 @@ describe("GIVEN Add Existing Vault Command is run with self contained vaults ena
 
       test("THEN the vault is added at the dependencies/remote, and is self contained", async () => {
         const cmd = new AddExistingVaultCommand(
-          ExtensionProvider.getExtension()
+          ExtensionProvider.getExtension(),
         );
         const { wsRoot } = ExtensionProvider.getDWorkspace();
         const vaultPath = path.join(wsRoot, FOLDERS.DEPENDENCIES, vaultName);
@@ -394,18 +394,18 @@ describe("GIVEN Add Existing Vault Command is run with self contained vaults ena
             path: vaultPath,
             pathRemote: remoteDir,
             isSelfContained: true,
-          })
+          }),
         );
         await cmd.run();
 
         expect(await fs.pathExists(vaultPath)).toBeTruthy();
         expect(
-          await fs.pathExists(path.join(vaultPath, FOLDERS.NOTES))
+          await fs.pathExists(path.join(vaultPath, FOLDERS.NOTES)),
         ).toBeTruthy();
         expect(
           await readYAMLAsync(
-            path.join(vaultPath, CONSTANTS.DENDRON_CONFIG_FILE)
-          )
+            path.join(vaultPath, CONSTANTS.DENDRON_CONFIG_FILE),
+          ),
         ).toBeTruthy();
       });
 
@@ -420,7 +420,7 @@ describe("GIVEN Add Existing Vault Command is run with self contained vaults ena
         expect(vault?.name).toEqual(vaultName);
         expect(vault?.fsPath).toEqual(
           // vault paths always use UNIX style
-          path.posix.join(FOLDERS.DEPENDENCIES, vaultName)
+          path.posix.join(FOLDERS.DEPENDENCIES, vaultName),
         );
         expect(vault?.remote?.url).toEqual(remoteDir);
       });
@@ -438,7 +438,7 @@ describe("GIVEN Add Existing Vault Command is run with self contained vaults ena
         expect(note).toBeTruthy();
         expect(note?.vault.name).toEqual(vaultName);
       });
-    }
+    },
   );
 
   describeSingleWS(
@@ -457,7 +457,7 @@ describe("GIVEN Add Existing Vault Command is run with self contained vaults ena
 
       test("THEN the vault added, and is a workspace vault", async () => {
         const cmd = new AddExistingVaultCommand(
-          ExtensionProvider.getExtension()
+          ExtensionProvider.getExtension(),
         );
 
         const { wsRoot } = ExtensionProvider.getDWorkspace();
@@ -468,17 +468,17 @@ describe("GIVEN Add Existing Vault Command is run with self contained vaults ena
             name: vaultName,
             path: vaultPath,
             pathRemote: remoteDir,
-          })
+          }),
         );
         await cmd.run();
         expect(await fs.pathExists(vaultPath)).toBeTruthy();
         expect(
           await readYAMLAsync(
-            path.join(vaultPath, CONSTANTS.DENDRON_CONFIG_FILE)
-          )
+            path.join(vaultPath, CONSTANTS.DENDRON_CONFIG_FILE),
+          ),
         ).toBeTruthy();
         expect(
-          await fs.pathExists(path.join(vaultPath, FOLDERS.NOTES))
+          await fs.pathExists(path.join(vaultPath, FOLDERS.NOTES)),
         ).toBeFalsy();
       });
 
@@ -488,14 +488,14 @@ describe("GIVEN Add Existing Vault Command is run with self contained vaults ena
         const config = DConfig.getOrCreate(wsRoot);
         expect(ConfigUtils.getVaults(config).length).toEqual(2);
         const vault = ConfigUtils.getVaults(config).find(
-          (vault) => vault.workspace === vaultName
+          (vault) => vault.workspace === vaultName,
         );
         expect(vault?.selfContained).toBeFalsy();
         expect(vault?.fsPath).toEqual("vault");
         expect(config.workspace.workspaces).toBeTruthy();
         expect(config.workspace.workspaces![vaultName]).toBeTruthy();
         expect(config.workspace.workspaces![vaultName]?.remote.url).toEqual(
-          remoteDir
+          remoteDir,
         );
         expect(vault?.remote?.url).toBeFalsy();
       });
@@ -506,14 +506,14 @@ describe("GIVEN Add Existing Vault Command is run with self contained vaults ena
         const { engine, wsRoot } = ExtensionProvider.getDWorkspace();
         const config = DConfig.getOrCreate(wsRoot);
         const vault = ConfigUtils.getVaults(config).find(
-          (vault) => vault.workspace === vaultName
+          (vault) => vault.workspace === vaultName,
         );
         expect(vault).toBeTruthy();
         const note = (await engine.findNotesMeta({ fname: "root", vault }))[0];
         expect(note).toBeTruthy();
         expect(note?.vault.workspace).toEqual(vaultName);
       });
-    }
+    },
   );
 
   describeSingleWS(
@@ -532,7 +532,7 @@ describe("GIVEN Add Existing Vault Command is run with self contained vaults ena
 
       test("THEN the vault is added to the workspace, and is a regular vault", async () => {
         const cmd = new AddExistingVaultCommand(
-          ExtensionProvider.getExtension()
+          ExtensionProvider.getExtension(),
         );
 
         const { wsRoot } = ExtensionProvider.getDWorkspace();
@@ -544,17 +544,17 @@ describe("GIVEN Add Existing Vault Command is run with self contained vaults ena
             name: vaultName,
             path: vaultPath,
             pathRemote: remoteDir,
-          })
+          }),
         );
         await cmd.run();
         expect(await fs.pathExists(vaultPath)).toBeTruthy();
         expect(
-          await fs.pathExists(path.join(vaultPath, FOLDERS.NOTES))
+          await fs.pathExists(path.join(vaultPath, FOLDERS.NOTES)),
         ).toBeFalsy();
         expect(
           await fs.pathExists(
-            path.join(vaultPath, CONSTANTS.DENDRON_CONFIG_FILE)
-          )
+            path.join(vaultPath, CONSTANTS.DENDRON_CONFIG_FILE),
+          ),
         ).toBeFalsy();
       });
 
@@ -570,7 +570,7 @@ describe("GIVEN Add Existing Vault Command is run with self contained vaults ena
         expect(vault?.selfContained).toBeFalsy();
         expect(vault?.fsPath).toEqual(
           // vault paths always use UNIX style
-          path.posix.join(FOLDERS.DEPENDENCIES, vaultName)
+          path.posix.join(FOLDERS.DEPENDENCIES, vaultName),
         );
         expect(vault?.remote?.url).toEqual(remoteDir);
       });
@@ -588,6 +588,6 @@ describe("GIVEN Add Existing Vault Command is run with self contained vaults ena
         expect(note).toBeTruthy();
         expect(note?.vault.name).toEqual(vaultName);
       });
-    }
+    },
   );
 });

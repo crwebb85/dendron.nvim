@@ -1,13 +1,13 @@
 import {
-  Literal,
-  Mapping,
-  MappingItem,
-  Node as YamlUnistNode,
-  Parent as YamlUnistParent,
+  type Literal,
+  type Mapping,
+  type MappingItem,
+  type Node as YamlUnistNode,
+  type Parent as YamlUnistParent,
   parse as yamlparse,
-  Plain,
-  QuoteDouble,
-  QuoteSingle,
+  type Plain,
+  type QuoteDouble,
+  type QuoteSingle,
 } from "yaml-unist-parser";
 import type { YAML } from "mdast";
 import _ from "lodash";
@@ -44,7 +44,7 @@ export function isYamlString(node: any): node is Literal {
  */
 export function visitYamlUnist(
   node: YamlUnistNode | YamlUnistNode[],
-  visitor: (node: YamlUnistNode) => boolean | undefined | void | null
+  visitor: (node: YamlUnistNode) => boolean | undefined | void | null,
 ) {
   const toVisit: YamlUnistNode[] = _.isArray(node) ? [...node] : [node];
   while (toVisit.length > 0) {
@@ -61,7 +61,7 @@ export function visitYamlUnist(
 /** Get the mapping items (`key: value`) from the frontmatter. */
 export function parseFrontmatter(frontmatter: YAML | string) {
   const parsed = yamlparse(
-    _.isString(frontmatter) ? frontmatter : frontmatter.value
+    _.isString(frontmatter) ? frontmatter : frontmatter.value,
   );
   const mapping = (parsed.children[0]?.children[1]?.children[0] as Mapping)
     ?.children;

@@ -5,7 +5,7 @@ import path from "path";
 import sinon from "sinon";
 import * as vscode from "vscode";
 import {
-  CommandOutput,
+  type CommandOutput,
   SchemaLookupCommand,
 } from "../../commands/SchemaLookupCommand";
 import { VSCodeUtils } from "../../vsCodeUtils";
@@ -56,11 +56,11 @@ suite("SchemaLookupCommand", function () {
           await cmd.run({ noConfirm: true, initialValue: "foo.test" });
           const infoMsg = windowSpy.getCall(0).args[0];
           expect(infoMsg).toEqual(
-            "It looks like you are trying to create a multi-level [schema](https://wiki.dendron.so/notes/c5e5adde-5459-409b-b34d-a0d75cbb1052.html). This is not supported. If you are trying to create a note instead, run the `> Note Lookup` command or click on `Note Lookup`"
+            "It looks like you are trying to create a multi-level [schema](https://wiki.dendron.so/notes/c5e5adde-5459-409b-b34d-a0d75cbb1052.html). This is not supported. If you are trying to create a note instead, run the `> Note Lookup` command or click on `Note Lookup`",
           );
           cmd.cleanUp();
         });
-      }
+      },
     );
 
     describe("updateItems", () => {
@@ -145,8 +145,8 @@ suite("SchemaLookupCommand", function () {
           expect(selectedItemIds).toEqual(
             _.map(
               (await engine.querySchema("*")).data,
-              (schema) => schema.fname
-            )
+              (schema) => schema.fname,
+            ),
           );
           cmd.cleanUp();
           done();

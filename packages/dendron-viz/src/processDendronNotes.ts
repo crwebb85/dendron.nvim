@@ -1,12 +1,12 @@
 import {
-  DEngineClient,
+  type DEngineClient,
   DNodeUtils,
-  DVault,
-  NoteProps,
+  type DVault,
+  type NoteProps,
 } from "@dendronhq/common-all";
 import * as nodePath from "path";
 import { shouldExcludePath } from "./shouldExcludePath";
-import { FileType } from "./types";
+import type { FileType } from "./types";
 
 function isDir(note: NoteProps) {
   return note.children.length !== 0;

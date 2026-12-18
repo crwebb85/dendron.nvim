@@ -1,5 +1,5 @@
-import { DendronConfigEntryCollection } from "../../types/configs/base";
-import { DendronPreviewConfig } from "../../types/configs/preview/preview";
+import type { DendronConfigEntryCollection } from "../../types/configs/base";
+import type { DendronPreviewConfig } from "../../types/configs/preview/preview";
 import {
   ENABLE_FM_TITLE,
   ENABLE_NOTE_TITLE_FOR_LINK,

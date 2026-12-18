@@ -1,4 +1,4 @@
-import { NoteTrait, OnCreateContext } from "@dendronhq/common-all";
+import type { NoteTrait, OnCreateContext } from "@dendronhq/common-all";
 import { beforeEach, afterEach, describe } from "mocha";
 import sinon from "sinon";
 import vscode from "vscode";
@@ -49,7 +49,7 @@ suite("NoteTraitManager tests", () => {
         expect(resp.error).toBeFalsy();
         expect(registerCommand.calledOnce).toBeTruthy();
         expect(registerCommand.args[0][0]).toEqual(
-          "dendron.customCommand.test-trait"
+          "dendron.customCommand.test-trait",
         );
         registerCommand.restore();
       });
@@ -65,8 +65,8 @@ suite("NoteTraitManager tests", () => {
           "foo",
           path.resolve(
             __dirname,
-            "../../../../../../src/test/suite-integ/components/traits/testJSTraits/UserTestTrait.js"
-          )
+            "../../../../../../src/test/suite-integ/components/traits/testJSTraits/UserTestTrait.js",
+          ),
         );
 
         await trait.initialize();
@@ -115,8 +115,8 @@ suite("NoteTraitManager tests", () => {
           "foo",
           path.resolve(
             __dirname,
-            "../../../../../../src/test/suite-integ/components/traits/testJSTraits/InvalidTestTrait.js"
-          )
+            "../../../../../../src/test/suite-integ/components/traits/testJSTraits/InvalidTestTrait.js",
+          ),
         );
 
         await trait.initialize();
@@ -158,8 +158,8 @@ suite("NoteTraitManager tests", () => {
           "foo",
           path.resolve(
             __dirname,
-            "../../../../../../src/test/suite-integ/components/traits/testJSTraits/TestTraitUsingModules.js"
-          )
+            "../../../../../../src/test/suite-integ/components/traits/testJSTraits/TestTraitUsingModules.js",
+          ),
         );
 
         await trait.initialize();
@@ -174,7 +174,7 @@ suite("NoteTraitManager tests", () => {
 
         // setTemplate uses luxon
         expect(
-          trait.OnCreate!.setTemplate!().startsWith("2022-01-01")
+          trait.OnCreate!.setTemplate!().startsWith("2022-01-01"),
         ).toBeTruthy();
       });
     });

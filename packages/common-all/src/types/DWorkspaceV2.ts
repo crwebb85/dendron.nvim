@@ -1,7 +1,7 @@
 import { URI } from "vscode-uri";
-import { DEngineClient } from "./typesv2";
-import { DVault } from "./DVault";
-import { DendronConfig } from "./configs";
+import type { DEngineClient } from "./typesv2";
+import type { DVault } from "./DVault";
+import type { DendronConfig } from "./configs";
 
 export enum WorkspaceType {
   NATIVE = "NATIVE",

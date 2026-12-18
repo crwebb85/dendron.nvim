@@ -1,7 +1,7 @@
-import { JSONSchemaType } from "ajv";
-import { ExternalTarget } from "../external-services/ExternalConnectionManager";
+import type { JSONSchemaType } from "ajv";
+import type { ExternalTarget } from "../external-services/ExternalConnectionManager";
 import { NotionConnection } from "../external-services/NotionConnection";
-import { ExportPodConfigurationV2 } from "./PodV2Types";
+import type { ExportPodConfigurationV2 } from "./PodV2Types";
 
 /**
  * Complete Pod Config for Notion V2
@@ -33,7 +33,7 @@ export type RunnableNotionV2PodConfig = Pick<
  * @returns
  */
 export function isRunnableNotionV2PodConfig(
-  object: any
+  object: any,
 ): object is RunnableNotionV2PodConfig {
   return (
     object !== undefined &&

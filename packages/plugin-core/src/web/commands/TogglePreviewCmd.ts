@@ -1,7 +1,7 @@
 import * as _ from "lodash";
 import { inject, injectable } from "tsyringe";
 import * as vscode from "vscode";
-import { TogglePreviewCommandOpts } from "../../commands/ShowPreviewInterface";
+import type { TogglePreviewCommandOpts } from "../../commands/ShowPreviewInterface";
 import { type PreviewProxy } from "../../components/views/PreviewProxy";
 import { DENDRON_COMMANDS } from "../../constants";
 import { WSUtilsWeb } from "../utils/WSUtils";

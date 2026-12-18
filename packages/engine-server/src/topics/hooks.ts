@@ -1,17 +1,17 @@
 import {
   CONSTANTS,
-  DendronConfig,
+  type DendronConfig,
   DendronError,
-  DHookEntry,
+  type DHookEntry,
   DHookType,
   ERROR_SEVERITY,
-  NoteProps,
+  type NoteProps,
   NoteUtils,
   ConfigUtils,
 } from "@dendronhq/common-all";
 import { createLogger } from "@dendronhq/common-server";
 import axios from "axios";
-import execa from "execa";
+import { execa } from "execa";
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
@@ -35,7 +35,7 @@ export class HookUtils {
     const onCreate: DHookEntry[] = _.get(
       hooks,
       hookType,
-      [] as DHookEntry[]
+      [] as DHookEntry[],
     ).concat([hookEntry]);
     const hooksToAdd = hooks || { onCreate: [] };
     hooksToAdd.onCreate = onCreate;

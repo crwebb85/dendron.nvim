@@ -2,7 +2,7 @@ import { DConfig, LocalConfigScope } from "@dendronhq/common-server";
 import fs from "fs-extra";
 import { Uri } from "vscode";
 import { DENDRON_COMMANDS } from "../constants";
-import { IDendronExtension } from "../dendronExtensionInterface";
+import { type IDendronExtension } from "../dendronExtensionInterface";
 import { MessageSeverity, VSCodeUtils } from "../vsCodeUtils";
 import { BasicCommand } from "./base";
 
@@ -33,7 +33,7 @@ export class ConfigureLocalOverride extends BasicCommand<
       VSCodeUtils.showMessage(
         MessageSeverity.ERROR,
         "Configuration scope needs to be selected to open dendronrc.yml file",
-        {}
+        {},
       );
       return;
     }

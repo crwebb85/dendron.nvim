@@ -1,29 +1,29 @@
 import {
   assertUnreachable,
   DendronError,
-  DNodeProps,
-  DVault,
-  IProgress,
-  IProgressStep,
-  NoteChangeEntry,
-  NoteProps,
+  type DNodeProps,
+  type DVault,
+  type IProgress,
+  type IProgressStep,
+  type NoteChangeEntry,
+  type NoteProps,
   NoteUtils,
   VaultUtils,
 } from "@dendronhq/common-all";
 import {
-  ExportPodFactory,
-  ExportPodV2,
-  JSONSchemaType,
+  type ExportPodFactory,
+  type ExportPodV2,
+  type JSONSchemaType,
   PodExportScope,
   PodUtils,
-  RunnablePodConfigV2,
+  type RunnablePodConfigV2,
 } from "@dendronhq/pods-core";
 import _ from "lodash";
 import path from "path";
 import * as vscode from "vscode";
-import { HierarchySelector } from "../../components/lookup/HierarchySelector";
+import type { HierarchySelector } from "../../components/lookup/HierarchySelector";
 import { PodUIControls } from "../../components/pods/PodControls";
-import { IDendronExtension } from "../../dendronExtensionInterface";
+import type { IDendronExtension } from "../../dendronExtensionInterface";
 import { VSCodeUtils } from "../../vsCodeUtils";
 import { BaseCommand } from "../base";
 

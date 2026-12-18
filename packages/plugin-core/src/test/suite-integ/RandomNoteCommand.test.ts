@@ -1,4 +1,4 @@
-import { ConfigUtils, RandomNoteConfig } from "@dendronhq/common-all";
+import { ConfigUtils, type RandomNoteConfig } from "@dendronhq/common-all";
 import { NoteTestUtilsV4 } from "@dendronhq/common-test-utils";
 import { TestEngineUtils } from "@dendronhq/engine-test-utils";
 import * as vscode from "vscode";
@@ -50,7 +50,7 @@ function basicTest({
           ConfigUtils.setCommandsProp(config, "randomNote", randomCfg);
           return config;
         },
-        { wsRoot }
+        { wsRoot },
       );
 
       await new RandomNoteCommand(ExtensionProvider.getExtension()).run();
@@ -69,7 +69,7 @@ suite(DENDRON_COMMANDS.RANDOM_NOTE.key, function () {
         VSCodeUtils.getActiveTextEditor()
           ?.document.uri.path.split("/")
           .pop()!
-          .startsWith("alpha")
+          .startsWith("alpha"),
       ).toBeTruthy();
     };
 
@@ -89,7 +89,7 @@ suite(DENDRON_COMMANDS.RANDOM_NOTE.key, function () {
         VSCodeUtils.getActiveTextEditor()
           ?.document.uri.path.split("/")
           .pop()!
-          .startsWith("alpha.one")
+          .startsWith("alpha.one"),
       ).toBeTruthy();
     };
 
@@ -109,7 +109,7 @@ suite(DENDRON_COMMANDS.RANDOM_NOTE.key, function () {
         VSCodeUtils.getActiveTextEditor()
           ?.document.uri.path.split("/")
           .pop()!
-          .startsWith("alpha.two")
+          .startsWith("alpha.two"),
       ).toBeTruthy();
     };
 
@@ -130,7 +130,7 @@ suite(DENDRON_COMMANDS.RANDOM_NOTE.key, function () {
         VSCodeUtils.getActiveTextEditor()
           ?.document.uri.path.split("/")
           .pop()!
-          .startsWith("root")
+          .startsWith("root"),
       ).toBeTruthy();
     };
 
@@ -151,7 +151,7 @@ suite(DENDRON_COMMANDS.RANDOM_NOTE.key, function () {
         .pop()!;
 
       expect(
-        fileName.startsWith("beta") || fileName.startsWith("root")
+        fileName.startsWith("beta") || fileName.startsWith("root"),
       ).toBeTruthy();
     };
 
@@ -171,7 +171,7 @@ suite(DENDRON_COMMANDS.RANDOM_NOTE.key, function () {
         VSCodeUtils.getActiveTextEditor()
           ?.document.uri.path.split("/")
           .pop()!
-          .startsWith("alpha.one")
+          .startsWith("alpha.one"),
       ).toBeTruthy();
     };
 

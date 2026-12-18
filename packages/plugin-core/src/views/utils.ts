@@ -12,11 +12,11 @@ import {
   findUpTo,
   getDurationMilliseconds,
   WebViewCommonUtils,
-  WebViewThemeMap,
+  type WebViewThemeMap,
 } from "@dendronhq/common-server";
 import path from "path";
 import * as vscode from "vscode";
-import { IDendronExtension } from "../dendronExtensionInterface";
+import type { IDendronExtension } from "../dendronExtensionInterface";
 import { ExtensionProvider } from "../ExtensionProvider";
 import { Logger } from "../logger";
 import { VSCodeUtils } from "../vsCodeUtils";
@@ -30,7 +30,7 @@ export class WebViewUtils {
    */
   static getViewRootUri() {
     const assetUri = VSCodeUtils.getAssetUri(
-      ExtensionProvider.getExtension().context
+      ExtensionProvider.getExtension().context,
     );
     const pkgRoot = findUpTo({
       base: __dirname,
@@ -45,7 +45,7 @@ export class WebViewUtils {
     }
     return getStage() === "dev"
       ? vscode.Uri.file(
-          path.join(pkgRoot, "..", "dendron-plugin-views", "build")
+          path.join(pkgRoot, "..", "dendron-plugin-views", "build"),
         )
       : assetUri;
   }
@@ -56,13 +56,13 @@ export class WebViewUtils {
       pluginViewsRoot,
       "static",
       "js",
-      `index.bundle.js`
+      `index.bundle.js`,
     );
     const cssSrc = vscode.Uri.joinPath(
       pluginViewsRoot,
       "static",
       "css",
-      `index.styles.css`
+      `index.styles.css`,
     );
     return { jsSrc, cssSrc };
   }
@@ -96,7 +96,7 @@ export class WebViewUtils {
     initialTheme?: string;
   }) {
     const root = VSCodeUtils.getAssetUri(
-      ExtensionProvider.getExtension().context
+      ExtensionProvider.getExtension().context,
     );
     const themes = ["light", "dark"];
     const themeMap: { [key: string]: string } = {};
@@ -111,7 +111,7 @@ export class WebViewUtils {
     themes.map((th) => {
       themeMap[th] = panel.webview
         .asWebviewUri(
-          vscode.Uri.joinPath(root, "static", "css", "themes", `${th}.css`)
+          vscode.Uri.joinPath(root, "static", "css", "themes", `${th}.css`),
         )
         .toString();
     });
@@ -123,7 +123,7 @@ export class WebViewUtils {
       // correctly in remote workspaces
       url: (
         await vscode.env.asExternalUri(
-          vscode.Uri.parse(APIUtils.getLocalEndpoint(port))
+          vscode.Uri.parse(APIUtils.getLocalEndpoint(port)),
         )
       )
         .toString()
@@ -194,7 +194,7 @@ export class WebViewUtils {
     // In addition, if we are serving using a live nextjs server, don't append .html at the end
     const src = `${await ext.getClientAPIRootUrl()}vscode/${view.replace(
       /^dendron\./,
-      ""
+      "",
     )}${config.dev?.nextServerUrl ? "" : ".html"}?${qs}`;
     Logger.info({ ctx: "genHTML", view, src });
     return `<!DOCTYPE html>
@@ -321,7 +321,7 @@ export class WebViewUtils {
    */
   static openWebviewAndMeasureTimeOpen(
     panel: vscode.WebviewPanel,
-    onClose: (duration: number) => void
+    onClose: (duration: number) => void,
   ) {
     let visibleTimeTotal = 0;
     // We don't get an initial view state change event, so we have to start the timer now

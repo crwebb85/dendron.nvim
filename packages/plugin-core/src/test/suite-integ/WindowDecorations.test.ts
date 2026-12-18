@@ -1,4 +1,4 @@
-import { Awaited, NoteUtils } from "@dendronhq/common-all";
+import { type Awaited, NoteUtils } from "@dendronhq/common-all";
 import { AssertUtils, NoteTestUtilsV4 } from "@dendronhq/common-test-utils";
 import { writeFile } from "fs-extra";
 import _ from "lodash";

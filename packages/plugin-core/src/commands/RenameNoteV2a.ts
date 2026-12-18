@@ -1,11 +1,15 @@
-import { DNodeUtils, NoteChangeEntry, VaultUtils } from "@dendronhq/common-all";
+import {
+  DNodeUtils,
+  type NoteChangeEntry,
+  VaultUtils,
+} from "@dendronhq/common-all";
 import { vault2Path } from "@dendronhq/common-server";
-import { HistoryEvent } from "@dendronhq/engine-server";
+import type { HistoryEvent } from "@dendronhq/engine-server";
 import _ from "lodash";
 import path from "path";
-import { Disposable, TextEditor, Uri, window } from "vscode";
+import { Disposable, type TextEditor, Uri, window } from "vscode";
 import {
-  OldNewLocation,
+  type OldNewLocation,
   PickerUtilsV2,
   ProviderAcceptHooks,
 } from "../components/lookup/utils";
@@ -33,7 +37,7 @@ type CommandOutput = {
   changed: NoteChangeEntry[];
 };
 
-export { CommandOutput as RenameNoteOutputV2a };
+export type { CommandOutput as RenameNoteOutputV2a };
 
 /**
  * This is not `Dendron: Rename Note`. For that, See [[../packages/plugin-core/src/commands/RenameNoteCommand.ts]]

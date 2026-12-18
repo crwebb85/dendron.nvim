@@ -3,7 +3,7 @@ import path from "path";
 import * as vscode from "vscode";
 import {
   InstrumentedWrapperCommand,
-  InstrumentedWrapperCommandArgs,
+  type InstrumentedWrapperCommandArgs,
 } from "../../commands/InstrumentedWrapperCommand";
 import { ExtensionProvider } from "../../ExtensionProvider";
 import { VSCodeUtils } from "../../vsCodeUtils";

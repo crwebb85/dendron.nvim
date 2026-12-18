@@ -2,7 +2,7 @@ import { ConfigUtils } from "@dendronhq/common-all";
 import { DENDRON_COMMANDS } from "../constants";
 import { BasicCommand } from "./base";
 import { VSCodeUtils, MessageSeverity } from "../vsCodeUtils";
-import { IDendronExtension } from "../dendronExtensionInterface";
+import type { IDendronExtension } from "../dendronExtensionInterface";
 import { TaskStatusCommand } from "./TaskStatus";
 import { ConfigureCommand } from "./ConfigureCommand";
 
@@ -25,7 +25,7 @@ export class TaskCompleteCommand extends BasicCommand<
 
   async execute(_opts: CommandOpts) {
     const complete: string | undefined = ConfigUtils.getTask(
-      this._ext.getDWorkspace().config
+      this._ext.getDWorkspace().config,
     ).taskCompleteStatus[0];
 
     if (complete === undefined) {
@@ -35,7 +35,7 @@ export class TaskCompleteCommand extends BasicCommand<
         MessageSeverity.ERROR,
         "You have no task statuses marked as complete. Please add something to 'taskCompleteStatus' in your configuration file. See: https://wiki.dendron.so/notes/SEASewZSteDK7ry1AshNG#taskcompletestatus",
         {},
-        { title }
+        { title },
       ).then((pressed) => {
         if (pressed?.title === title) {
           const openConfig = new ConfigureCommand(this._ext);

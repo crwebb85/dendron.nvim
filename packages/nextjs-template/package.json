@@ -21,13 +21,6 @@
     "test": "NODE_ENV=test playwright test",
     "test:skipbuild": "SKIP_BUILD=1 npm run test"
   },
-  "resolutions": {
-    "@types/react": "17.0.38"
-  },
-  "overrides": {
-    "@types/react": "17.0.38",
-    "trim": "0.0.3"
-  },
   "dependencies": {
     "@dendronhq/common-all": "^0.124.0",
     "@dendronhq/common-frontend": "^0.124.0",

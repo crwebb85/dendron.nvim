@@ -1,19 +1,19 @@
 import {
-  CalendarViewMessage,
+  type CalendarViewMessage,
   CalendarViewMessageType,
   DendronTreeViewKey,
-  DMessage,
+  type DMessage,
   DMessageEnum,
-  NoteProps,
+  type NoteProps,
   NoteUtils,
-  OnDidChangeActiveTextEditorMsg,
+  type OnDidChangeActiveTextEditorMsg,
 } from "@dendronhq/common-all";
 import { WorkspaceUtils } from "@dendronhq/engine-server";
 import _ from "lodash";
 import * as vscode from "vscode";
 import { CreateDailyJournalCommand } from "../commands/CreateDailyJournal";
 import { GotoNoteCommand } from "../commands/GotoNote";
-import { IDendronExtension } from "../dendronExtensionInterface";
+import type { IDendronExtension } from "../dendronExtensionInterface";
 import { Logger } from "../logger";
 import { VSCodeUtils } from "../vsCodeUtils";
 import { WebViewUtils } from "./utils";

@@ -1,7 +1,7 @@
-import { NoteProps } from "@dendronhq/common-all";
+import type { NoteProps } from "@dendronhq/common-all";
 import { InMemoryNoteCache } from "@dendronhq/engine-server";
 import {
-  CreateNoteOptsV4,
+  type CreateNoteOptsV4,
   NoteTestUtilsV4,
 } from "@dendronhq/common-test-utils";
 

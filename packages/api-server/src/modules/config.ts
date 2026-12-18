@@ -1,8 +1,8 @@
 import {
   DendronError,
-  DendronConfig,
-  RespV3,
-  WorkspaceRequest,
+  type DendronConfig,
+  type RespV3,
+  type WorkspaceRequest,
 } from "@dendronhq/common-all";
 import { DConfig } from "@dendronhq/common-server";
 import { MemoryStore } from "../store/memoryStore";

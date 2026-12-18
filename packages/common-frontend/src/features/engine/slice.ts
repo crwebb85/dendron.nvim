@@ -1,18 +1,22 @@
 import {
   DendronApiV2,
-  DEngineInitPayload,
-  NoteProps,
-  NotePropsByIdDict,
+  type DEngineInitPayload,
+  type NoteProps,
+  type NotePropsByIdDict,
   stringifyError,
   NoteUtils,
   NoteFnameDictUtils,
   NoteDictsUtils,
-  DendronConfig,
-  SchemaModuleDict,
+  type DendronConfig,
+  type SchemaModuleDict,
 } from "@dendronhq/common-all";
-import { createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
+import {
+  createAsyncThunk,
+  createSlice,
+  type PayloadAction,
+} from "@reduxjs/toolkit";
 import _ from "lodash";
-import { EngineSliceState, LoadingStatus } from "../../types";
+import { type EngineSliceState, LoadingStatus } from "../../types";
 // @ts-ignore
 import internal from "@reduxjs/toolkit/node_modules/immer/dist/internal";
 

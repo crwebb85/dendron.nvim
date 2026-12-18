@@ -1,7 +1,7 @@
 import _ from "lodash";
 import {
   ConfigUtils,
-  DendronConfig,
+  type DendronConfig,
   WorkspaceType,
 } from "@dendronhq/common-all";
 import sinon from "sinon";
@@ -43,7 +43,7 @@ suite("RunMigrationCommand", function () {
         const lookupConfig = ConfigUtils.getLookup(config);
         expect(lookupConfig.note.selectionMode).toEqual("extract");
       });
-    }
+    },
   );
 
   runTestButSkipForWindows()("", () => {
@@ -79,7 +79,7 @@ suite("RunMigrationCommand", function () {
           const lookupConfig = ConfigUtils.getLookup(config);
           expect(lookupConfig.note.selectionMode).toEqual("extract");
         });
-      }
+      },
     );
   });
 });

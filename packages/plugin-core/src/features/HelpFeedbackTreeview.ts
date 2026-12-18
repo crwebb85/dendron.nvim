@@ -1,10 +1,10 @@
 import { assertUnreachable, DendronTreeViewKey } from "@dendronhq/common-all";
 import * as vscode from "vscode";
 import {
-  Event,
-  ProviderResult,
+  type Event,
+  type ProviderResult,
   ThemeIcon,
-  TreeDataProvider,
+  type TreeDataProvider,
   TreeItem,
   TreeItemCollapsibleState,
 } from "vscode";

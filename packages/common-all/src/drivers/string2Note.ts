@@ -3,7 +3,7 @@ import YAML from "js-yaml";
 import _ from "lodash";
 import { DNodeUtils } from "../dnode";
 import { DNodeImplicitPropsEnum } from "../types";
-import { DVault } from "../types/DVault";
+import type { DVault } from "../types/DVault";
 import { genHash } from "../utils";
 
 /**

@@ -1,4 +1,4 @@
-import { ConfigUtils, Position } from "@dendronhq/common-all";
+import { ConfigUtils, type Position } from "@dendronhq/common-all";
 import { vault2Path } from "@dendronhq/common-server";
 import {
   FileTestUtils,
@@ -6,7 +6,7 @@ import {
   NOTE_PRESETS_V4,
   SCHEMA_PRESETS_V4,
   TestPresetEntryV4,
-  TestResult,
+  type TestResult,
 } from "@dendronhq/common-test-utils";
 import fs from "fs-extra";
 import _ from "lodash";
@@ -29,7 +29,7 @@ const SCHEMAS = {
     },
     {
       preSetupHook: setupBasic,
-    }
+    },
   ),
   BAD_SCHEMA: new TestPresetEntryV4(
     async ({ initResp }) => {
@@ -46,9 +46,9 @@ const SCHEMAS = {
       preSetupHook: async ({ vaults, wsRoot }) => {
         const vault = vaults[0];
         await setupBasic({ vaults, wsRoot });
-        await SCHEMA_PRESETS_V4.BAD_SCHEMA.create({ vault, wsRoot });
+        SCHEMA_PRESETS_V4.BAD_SCHEMA.create({ vault, wsRoot });
       },
-    }
+    },
   ),
 };
 
@@ -63,7 +63,7 @@ const NOTES = {
         },
         {
           actual: fs.existsSync(
-            path.join(wsRoot, "workspace", "vault", "wsnote.md")
+            path.join(wsRoot, "workspace", "vault", "wsnote.md"),
           ),
           expected: true,
           msg: "wsnote exists",
@@ -96,7 +96,7 @@ const NOTES = {
           },
         },
       ],
-    }
+    },
   ),
   VAULT_WORKSPACE_W_SAME_VAULT_NAME: new TestPresetEntryV4(
     async ({ wsRoot }) => {
@@ -108,7 +108,7 @@ const NOTES = {
         },
         {
           actual: fs.existsSync(
-            path.join(wsRoot, "workspace", "vault1", "wsnote.md")
+            path.join(wsRoot, "workspace", "vault1", "wsnote.md"),
           ),
           expected: true,
           msg: "wsnote exists",
@@ -141,7 +141,7 @@ const NOTES = {
           },
         },
       ],
-    }
+    },
   ),
   BASIC: new TestPresetEntryV4(
     async ({ engine }) => {
@@ -213,7 +213,7 @@ const NOTES = {
           wsRoot,
         });
       },
-    }
+    },
   ),
   FIND: new TestPresetEntryV4(
     async ({ engine, vaults }) => {
@@ -254,7 +254,7 @@ const NOTES = {
     },
     {
       preSetupHook: ENGINE_HOOKS.setupBasic,
-    }
+    },
   ),
   NOTE_TOO_LONG: new TestPresetEntryV4(
     async ({ engine }) => {
@@ -288,7 +288,7 @@ const NOTES = {
           body: "[[one]]",
         });
       },
-    }
+    },
   ),
   NOTE_TOO_LONG_CONFIG: new TestPresetEntryV4(
     async ({ engine }) => {
@@ -310,7 +310,7 @@ const NOTES = {
             ConfigUtils.setWorkspaceProp(config, "maxNoteLength", 10);
             return config;
           },
-          { wsRoot }
+          { wsRoot },
         );
         const vault1 = vaults[0];
         const vault3 = vaults[2];
@@ -329,7 +329,7 @@ const NOTES = {
           body: "[[one]]",
         });
       },
-    }
+    },
   ),
   MIXED_CASE_PARENT: new TestPresetEntryV4(
     async ({ engine, vaults }) => {
@@ -369,7 +369,7 @@ const NOTES = {
           wsRoot,
         });
       },
-    }
+    },
   ),
   LINKS: new TestPresetEntryV4(
     async ({ engine, vaults }) => {
@@ -444,7 +444,7 @@ const NOTES = {
       preSetupHook: async (opts) => {
         await ENGINE_HOOKS.setupLinks(opts);
       },
-    }
+    },
   ),
   DOMAIN_STUB: new TestPresetEntryV4(
     async ({ wsRoot, vaults, engine }) => {
@@ -485,7 +485,7 @@ const NOTES = {
           vault: vaults[0],
         });
       },
-    }
+    },
   ),
   NOTE_WITH_CUSTOM_ATT: new TestPresetEntryV4(
     async ({ vaults, engine }) => {
@@ -514,7 +514,7 @@ const NOTES = {
           vault: vaults[0],
         });
       },
-    }
+    },
   ),
   BAD_PARSE: new TestPresetEntryV4(
     async ({ initResp }) => {
@@ -523,7 +523,7 @@ const NOTES = {
         {
           actual: _.includes(
             initResp.error?.message,
-            "foo.md could not be parsed"
+            "foo.md could not be parsed",
           ),
           expected: true,
         },
@@ -540,7 +540,7 @@ const NOTES = {
         const vpath = vault2Path({ vault, wsRoot });
         fs.writeFileSync(path.join(vpath, "foo.md"), "---\nbar:\n--\nfoo");
       },
-    }
+    },
   ),
 };
 export const ENGINE_INIT_PRESETS = {

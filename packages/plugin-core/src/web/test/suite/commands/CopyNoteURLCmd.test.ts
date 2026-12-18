@@ -1,4 +1,8 @@
-import { DVault, NoteUtils, ReducedDEngine } from "@dendronhq/common-all";
+import {
+  type DVault,
+  NoteUtils,
+  type ReducedDEngine,
+} from "@dendronhq/common-all";
 import assert from "assert";
 import sinon, { stubInterface } from "ts-sinon";
 import * as vscode from "vscode";

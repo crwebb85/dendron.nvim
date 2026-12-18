@@ -1,12 +1,21 @@
 import { getAllImportPods, PROMPT } from "@dendronhq/pods-core";
 import yargs from "yargs";
-import { CLICommand, CommandCommonProps } from "./base";
-import { enrichPodArgs, handleConflict, PodCLIOpts, setupPodArgs } from "./pod";
-import { setupEngineArgs, SetupEngineCLIOpts, SetupEngineResp } from "./utils";
+import { CLICommand, type CommandCommonProps } from "./base";
+import {
+  enrichPodArgs,
+  handleConflict,
+  type PodCLIOpts,
+  setupPodArgs,
+} from "./pod";
+import {
+  setupEngineArgs,
+  type SetupEngineCLIOpts,
+  type SetupEngineResp,
+} from "./utils";
 import prompts from "prompts";
 import { DendronError } from "@dendronhq/common-all";
 
-export { CommandCLIOpts as ExportPodCLIOpts };
+export type { CommandCLIOpts as ExportPodCLIOpts };
 
 type CommandCLIOpts = {} & SetupEngineCLIOpts & PodCLIOpts;
 

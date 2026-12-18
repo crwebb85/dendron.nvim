@@ -1,8 +1,8 @@
 import {
-  DMessage,
+  type DMessage,
   DMessageEnum,
   DMessageSource,
-  VSCodeMessage,
+  type VSCodeMessage,
 } from "@dendronhq/common-all";
 import React from "react";
 

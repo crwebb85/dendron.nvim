@@ -1,12 +1,12 @@
 import {
-  DeleteNoteResp,
+  type DeleteNoteResp,
   DendronError,
-  DLink,
+  type DLink,
   DNodeUtils,
-  DVault,
+  type DVault,
   ERROR_SEVERITY,
-  NotePropsMeta,
-  Position,
+  type NotePropsMeta,
+  type Position,
   SchemaUtils,
   VaultUtils,
 } from "@dendronhq/common-all";
@@ -15,13 +15,13 @@ import fs from "fs-extra";
 import _ from "lodash";
 import _md from "markdown-it";
 import path from "path";
-import { TextEditor, ViewColumn, window } from "vscode";
+import { type TextEditor, ViewColumn, window } from "vscode";
 import { DendronClientUtilsV2 } from "../clientUtils";
 import { PickerUtilsV2 } from "../components/lookup/utils";
 import { DENDRON_COMMANDS } from "../constants";
 import { ExtensionProvider } from "../ExtensionProvider";
 import { Logger } from "../logger";
-import { IEngineAPIService } from "../services/EngineAPIServiceInterface";
+import type { IEngineAPIService } from "../services/EngineAPIServiceInterface";
 import { VSCodeUtils } from "../vsCodeUtils";
 import { InputArgCommand } from "./base";
 

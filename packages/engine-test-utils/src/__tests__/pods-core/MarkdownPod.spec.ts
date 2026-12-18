@@ -1,4 +1,8 @@
-import { ConfigUtils, VaultUtils, WorkspaceOpts } from "@dendronhq/common-all";
+import {
+  ConfigUtils,
+  VaultUtils,
+  type WorkspaceOpts,
+} from "@dendronhq/common-all";
 import { DConfig, tmpDir, vault2Path } from "@dendronhq/common-server";
 import {
   FileTestUtils,
@@ -44,7 +48,7 @@ const setupBasicMulti = async (opts: WorkspaceOpts) => {
     wsRoot,
     fname: "target",
     body: ["Sint quo sunt maxime.", "Nisi nam dolorem qui ut minima."].join(
-      "\n"
+      "\n",
     ),
   });
   await NoteTestUtilsV4.createNote({
@@ -98,7 +102,7 @@ describe("markdown publish pod", () => {
         expect(resp).toMatchSnapshot();
         await checkString(resp, "foo body", "# Foo");
       },
-      { expect, preSetupHook: ENGINE_HOOKS.setupBasic }
+      { expect, preSetupHook: ENGINE_HOOKS.setupBasic },
     );
   });
 
@@ -121,7 +125,7 @@ describe("markdown publish pod", () => {
         await checkString(resp, "# Header", "body text");
         await checkNotInString(resp, "portal");
       },
-      { expect, preSetupHook: ENGINE_HOOKS.setupRefs }
+      { expect, preSetupHook: ENGINE_HOOKS.setupRefs },
     );
   });
 
@@ -143,7 +147,7 @@ describe("markdown publish pod", () => {
         expect(resp).toEqual("# Parent\n\nHello World");
         await checkNotInString(resp, "Ddu3OTwrJYvI");
       },
-      { expect, preSetupHook: setupRefWithAnchor }
+      { expect, preSetupHook: setupRefWithAnchor },
     );
   });
 
@@ -161,14 +165,14 @@ describe("markdown publish pod", () => {
               createPublishingConfig({
                 siteHierarchies: ["test-wikilink-to-url"],
                 siteRootDir: "docs",
-              })
+              }),
             );
             ConfigUtils.setVaults(defaultConfig, ConfigUtils.getVaults(config));
             return defaultConfig;
           },
           {
             wsRoot,
-          }
+          },
         );
         const resp = await pod.execute({
           engine,
@@ -186,7 +190,7 @@ describe("markdown publish pod", () => {
         expect(resp).toContain("(https://localhost:8080/notes/foo.one)");
         await checkString(resp, "[Link](https://localhost:8080/notes/foo.one)");
       },
-      { expect, preSetupHook: setupBasic }
+      { expect, preSetupHook: setupBasic },
     );
   });
 
@@ -201,7 +205,7 @@ describe("markdown publish pod", () => {
             ConfigUtils.setWorkspaceProp(
               defaultConfig,
               "enableXVaultWikiLink",
-              true
+              true,
             );
             ConfigUtils.setProp(
               defaultConfig,
@@ -209,14 +213,14 @@ describe("markdown publish pod", () => {
               createPublishingConfig({
                 siteHierarchies: ["test-wikilink-to-url"],
                 siteRootDir: "docs",
-              })
+              }),
             );
             ConfigUtils.setVaults(defaultConfig, ConfigUtils.getVaults(config));
             return defaultConfig;
           },
           {
             wsRoot,
-          }
+          },
         );
 
         const resp = await pod.execute({
@@ -235,7 +239,7 @@ describe("markdown publish pod", () => {
         expect(resp).toContain("https://localhost:8080/notes/test1");
         await checkNotInString(resp, "https://localhost:8080/notes/test2");
       },
-      { expect, preSetupHook: setupBasicMulti }
+      { expect, preSetupHook: setupBasicMulti },
     );
   });
 
@@ -288,7 +292,7 @@ describe("markdown publish pod", () => {
         });
         expect(resp).toContain("https://foo.com");
       },
-      { expect, preSetupHook: ENGINE_HOOKS.setupBasic }
+      { expect, preSetupHook: ENGINE_HOOKS.setupBasic },
     );
   });
 });
@@ -364,10 +368,10 @@ describe("markdown import pod", () => {
           await setupImport(importSrc);
           fs.writeFileSync(
             path.join(importSrc, "project", "p2", "n1.md"),
-            "[[project/p1/n1]]"
+            "[[project/p1/n1]]",
           );
         },
-      }
+      },
     );
   });
 
@@ -402,7 +406,7 @@ describe("markdown import pod", () => {
         preSetupHook: async () => {
           await setupImport(importSrc);
         },
-      }
+      },
     );
   });
 
@@ -439,7 +443,7 @@ describe("markdown import pod", () => {
         preSetupHook: async () => {
           await setupImport(importSrc);
         },
-      }
+      },
     );
   });
 
@@ -474,7 +478,7 @@ describe("markdown import pod", () => {
         preSetupHook: async () => {
           await setupImport(importSrc);
         },
-      }
+      },
     );
   });
 
@@ -504,19 +508,19 @@ describe("markdown import pod", () => {
           path.join(vpath, "project.p2.n1.md"),
           {
             encoding: "utf8",
-          }
+          },
         );
         const fileBody2Content = fs.readFileSync(
           path.join(vpath, "project.p4.n1.md"),
           {
             encoding: "utf8",
-          }
+          },
         );
         const fileBody3Content = fs.readFileSync(
           path.join(vpath, "folder.media.something.md"),
           {
             encoding: "utf8",
-          }
+          },
         );
         expect(fileBody.match("test.txt")).toBeTruthy();
         const assetPath = path.posix.join("assets", "test.txt");
@@ -532,18 +536,18 @@ describe("markdown import pod", () => {
           await setupImport(importSrc);
           fs.writeFileSync(
             path.join(importSrc, "project", "p2", "n1.md"),
-            "[test-pdf](/project/p4/test.txt)"
+            "[test-pdf](/project/p4/test.txt)",
           );
           fs.writeFileSync(
             path.join(importSrc, "project", "p4", "n1.md"),
-            "[test-pdf](./test.txt)"
+            "[test-pdf](./test.txt)",
           );
           fs.writeFileSync(
             path.join(importSrc, "Folder", "Media", "something.md"),
-            "![image](image.JPEG)"
+            "![image](image.JPEG)",
           );
         },
-      }
+      },
     );
   });
 
@@ -582,10 +586,10 @@ describe("markdown import pod", () => {
           fs.writeFileSync(path.join(importSrc, "A1", "B2.md"), "[[B1 B2]]");
           fs.writeFileSync(
             path.join(importSrc, "A1", "B1 B2.md"),
-            "Hello World"
+            "Hello World",
           );
         },
-      }
+      },
     );
   });
 
@@ -623,18 +627,18 @@ describe("markdown import pod", () => {
           await setupImport(importSrc);
           fs.writeFileSync(
             path.join(importSrc, "A1", "B1.md"),
-            "hello  [[B2]] world"
+            "hello  [[B2]] world",
           );
           fs.writeFileSync(
             path.join(importSrc, "A1", "B2.md"),
-            "\n\n[[B1 B2]]\n\n"
+            "\n\n[[B1 B2]]\n\n",
           );
           fs.writeFileSync(
             path.join(importSrc, "A1", "B1 B2.md"),
-            "Hello World"
+            "Hello World",
           );
         },
-      }
+      },
     );
   });
 
@@ -676,7 +680,7 @@ describe("markdown import pod", () => {
           const content = `---\nid: testing\ncreated: 10 Jan\nstatus: wip\n---\nHello World`;
           fs.writeFileSync(path.join(importSrc, "frontmatterTest.md"), content);
         },
-      }
+      },
     );
   });
 });
@@ -716,13 +720,13 @@ describe("markdown export pod", () => {
 
         [actualFiles, expectedFiles] = FileTestUtils.cmpFiles(
           path.join(exportDest, "vault1"),
-          ["bar.md", "foo.md", "root.md", "foo"] // foo is a directory
+          ["bar.md", "foo.md", "root.md", "foo"], // foo is a directory
         );
         expect(actualFiles).toEqual(expectedFiles);
 
         [actualFiles, expectedFiles] = FileTestUtils.cmpFiles(
           path.join(exportDest, "vault1", "foo"),
-          ["ch1.md"]
+          ["ch1.md"],
         );
         expect(actualFiles).toEqual(expectedFiles);
 
@@ -731,12 +735,12 @@ describe("markdown export pod", () => {
           path.join(exportDest, "vault1", "foo", "ch1.md"),
           {
             encoding: "utf8",
-          }
+          },
         );
         expect(foo).toMatchSnapshot("foo ch1 contents");
         await checkString(foo, "foo.ch1 body");
       },
-      { expect, preSetupHook: ENGINE_HOOKS.setupBasic }
+      { expect, preSetupHook: ENGINE_HOOKS.setupBasic },
     );
   });
 
@@ -755,13 +759,13 @@ describe("markdown export pod", () => {
 
         let [actualFiles, expectedFiles] = FileTestUtils.cmpFiles(
           path.join(exportDest, "vault1"),
-          ["root.md", "assets"]
+          ["root.md", "assets"],
         );
         expect(actualFiles).toEqual(expectedFiles);
 
         [actualFiles, expectedFiles] = FileTestUtils.cmpFiles(
           path.join(exportDest, "vault1", "assets/images"),
-          ["test.png"]
+          ["test.png"],
         );
         expect(actualFiles).toEqual(expectedFiles);
 
@@ -770,7 +774,7 @@ describe("markdown export pod", () => {
           path.join(exportDest, "vault1", "assets/images", "test.png"),
           {
             encoding: "utf8",
-          }
+          },
         );
         expect(foo).toMatchSnapshot("asset contents");
         await checkString(foo, "hello world");
@@ -781,12 +785,12 @@ describe("markdown export pod", () => {
           const rootDir = path.join(
             wsRoot,
             VaultUtils.getRelPath(vaults[0]),
-            "assets/images"
+            "assets/images",
           );
           await fs.ensureDir(rootDir);
           await fs.writeFile(path.join(rootDir, "test.png"), "hello world");
         },
-      }
+      },
     );
   });
 
@@ -812,13 +816,13 @@ describe("markdown export pod", () => {
             "simple-wikilink",
             "wikilink-top-hierarchy.md",
             "wikilink-top-hierarchy-target.md",
-          ]
+          ],
         );
         expect(actualFiles).toEqual(expectedFiles);
 
         [actualFiles, expectedFiles] = FileTestUtils.cmpFiles(
           path.join(exportDest, "vault1", "simple-wikilink"),
-          ["one.md"]
+          ["one.md"],
         );
         expect(actualFiles).toEqual(expectedFiles);
 
@@ -827,7 +831,7 @@ describe("markdown export pod", () => {
           path.join(exportDest, "vault1", "simple-wikilink.md"),
           {
             encoding: "utf8",
-          }
+          },
         );
         expect(foo).toMatchSnapshot("note link reference");
         await checkString(foo, "[One](/simple-wikilink/one.md)");
@@ -838,12 +842,12 @@ describe("markdown export pod", () => {
           path.join(exportDest, "vault1", "wikilink-top-hierarchy.md"),
           {
             encoding: "utf8",
-          }
+          },
         );
         expect(foo).toMatchSnapshot("top hierarchy note link reference");
         await checkString(
           foo,
-          "[Wikilink Top Hierarchy Target](/wikilink-top-hierarchy-target.md)"
+          "[Wikilink Top Hierarchy Target](/wikilink-top-hierarchy-target.md)",
         );
       },
       {
@@ -866,7 +870,7 @@ describe("markdown export pod", () => {
             vault: vaults[0],
           });
         },
-      }
+      },
     );
   });
 });

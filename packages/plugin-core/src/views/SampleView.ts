@@ -1,4 +1,4 @@
-import { DendronTreeViewKey, DMessage } from "@dendronhq/common-all";
+import { DendronTreeViewKey, type DMessage } from "@dendronhq/common-all";
 import * as vscode from "vscode";
 import { WebViewUtils } from "./utils";
 
@@ -13,7 +13,7 @@ export class SampleView implements vscode.WebviewViewProvider {
   public async resolveWebviewView(
     webviewView: vscode.WebviewView,
     _context: vscode.WebviewViewResolveContext,
-    _token: vscode.CancellationToken
+    _token: vscode.CancellationToken,
   ) {
     this._view = webviewView;
     webviewView.webview.options = {
@@ -21,7 +21,7 @@ export class SampleView implements vscode.WebviewViewProvider {
       localResourceRoots: [],
     };
     webviewView.webview.html = await this._getHtmlForWebview(
-      webviewView.webview
+      webviewView.webview,
     );
   }
 

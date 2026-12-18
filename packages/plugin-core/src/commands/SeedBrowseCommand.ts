@@ -2,7 +2,7 @@ import {
   DendronEditorViewKey,
   DMessageEnum,
   getWebEditorViewEntry,
-  SeedBrowserMessage,
+  type SeedBrowserMessage,
   SeedBrowserMessageType,
 } from "@dendronhq/common-all";
 import { SeedService } from "@dendronhq/engine-server";
@@ -25,7 +25,7 @@ export class WebViewPanelFactory {
     if (!this.panel) {
       const ext = ExtensionProvider.getExtension();
       const { bundleName: name, label } = getWebEditorViewEntry(
-        DendronEditorViewKey.SEED_BROWSER
+        DendronEditorViewKey.SEED_BROWSER,
       );
       this.panel = vscode.window.createWebviewPanel(
         name,
@@ -39,9 +39,9 @@ export class WebViewPanelFactory {
           retainContextWhenHidden: true,
           enableFindWidget: true,
           localResourceRoots: WebViewUtils.getLocalResourceRoots(
-            ext.context
+            ext.context,
           ).concat(vscode.Uri.file(ext.getDWorkspace().wsRoot)),
-        }
+        },
       );
 
       this.panel.webview.onDidReceiveMessage(
@@ -82,7 +82,7 @@ export class WebViewPanelFactory {
             default:
               break;
           }
-        }
+        },
       );
 
       this.panel.onDidDispose(() => {
@@ -112,7 +112,7 @@ export class SeedBrowseCommand extends SeedCommandBase<
 
   async execute() {
     const { bundleName: name } = getWebEditorViewEntry(
-      DendronEditorViewKey.SEED_BROWSER
+      DendronEditorViewKey.SEED_BROWSER,
     );
     const ext = ExtensionProvider.getExtension();
     const port = ext.port!;

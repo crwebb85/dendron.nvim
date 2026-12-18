@@ -3,10 +3,13 @@ import sinon from "sinon";
 import { expect, LocationTestUtils } from "../testUtilsv2";
 import { describeMultiWS, describeSingleWS } from "../testUtilsV3";
 import { before, after, describe } from "mocha";
-import { NoteProps } from "@dendronhq/common-all";
+import type { NoteProps } from "@dendronhq/common-all";
 import { ExtensionProvider } from "../../ExtensionProvider";
 import { VSCodeUtils } from "../../vsCodeUtils";
-import { NoteTestUtilsV4, SinonStubbedFn } from "@dendronhq/common-test-utils";
+import {
+  NoteTestUtilsV4,
+  type SinonStubbedFn,
+} from "@dendronhq/common-test-utils";
 import { TaskStatusCommand } from "../../commands/TaskStatus";
 
 suite("GIVEN TaskStatus", function () {
@@ -14,7 +17,7 @@ suite("GIVEN TaskStatus", function () {
 
   describeSingleWS("WHEN a link to a task note is selected", {}, () => {
     let taskNote: NoteProps;
-    let showQuickPick: SinonStubbedFn<typeof VSCodeUtils["showQuickPick"]>;
+    let showQuickPick: SinonStubbedFn<(typeof VSCodeUtils)["showQuickPick"]>;
     before(async () => {
       const { engine, vaults, wsRoot } = ExtensionProvider.getDWorkspace();
       const extension = ExtensionProvider.getExtension();
@@ -64,7 +67,7 @@ suite("GIVEN TaskStatus", function () {
   });
 
   describeSingleWS("WHEN a broken link is selected", {}, () => {
-    let showQuickPick: SinonStubbedFn<typeof VSCodeUtils["showQuickPick"]>;
+    let showQuickPick: SinonStubbedFn<(typeof VSCodeUtils)["showQuickPick"]>;
     before(async () => {
       const { engine, vaults, wsRoot } = ExtensionProvider.getDWorkspace();
       const extension = ExtensionProvider.getExtension();
@@ -100,7 +103,7 @@ suite("GIVEN TaskStatus", function () {
     () => {
       let taskNote: NoteProps;
       let otherTaskNote: NoteProps;
-      let showQuickPick: SinonStubbedFn<typeof VSCodeUtils["showQuickPick"]>;
+      let showQuickPick: SinonStubbedFn<(typeof VSCodeUtils)["showQuickPick"]>;
       before(async () => {
         const { engine, vaults, wsRoot } = ExtensionProvider.getDWorkspace();
         const extension = ExtensionProvider.getExtension();
@@ -134,9 +137,8 @@ suite("GIVEN TaskStatus", function () {
           wsRoot,
           body: "[[task.test]]",
         });
-        const editor = await ExtensionProvider.getWSUtils().openNote(
-          currentNote
-        );
+        const editor =
+          await ExtensionProvider.getWSUtils().openNote(currentNote);
         editor.selection = LocationTestUtils.getPresetWikiLinkSelection();
 
         showQuickPick = sinon.stub(VSCodeUtils, "showQuickPick");
@@ -164,13 +166,13 @@ suite("GIVEN TaskStatus", function () {
         const otherTask = (await engine.getNote(otherTaskNote.id)).data;
         expect(_.isEmpty(otherTask?.custom?.status)).toBeTruthy();
       });
-    }
+    },
   );
 
   describe("WHEN no link is selected", () => {
     describeMultiWS("AND a task note is open", {}, () => {
       let taskNote: NoteProps;
-      let showQuickPick: SinonStubbedFn<typeof VSCodeUtils["showQuickPick"]>;
+      let showQuickPick: SinonStubbedFn<(typeof VSCodeUtils)["showQuickPick"]>;
       before(async () => {
         const { engine, vaults, wsRoot } = ExtensionProvider.getDWorkspace();
         const extension = ExtensionProvider.getExtension();
@@ -207,7 +209,7 @@ suite("GIVEN TaskStatus", function () {
 
     describeMultiWS("AND the current note is NOT a task", {}, () => {
       let otherNote: NoteProps;
-      let showQuickPick: SinonStubbedFn<typeof VSCodeUtils["showQuickPick"]>;
+      let showQuickPick: SinonStubbedFn<(typeof VSCodeUtils)["showQuickPick"]>;
       before(async () => {
         const { engine, vaults, wsRoot } = ExtensionProvider.getDWorkspace();
         const extension = ExtensionProvider.getExtension();
@@ -239,7 +241,7 @@ suite("GIVEN TaskStatus", function () {
     });
 
     describeMultiWS("AND no note is open", {}, () => {
-      let showQuickPick: SinonStubbedFn<typeof VSCodeUtils["showQuickPick"]>;
+      let showQuickPick: SinonStubbedFn<(typeof VSCodeUtils)["showQuickPick"]>;
       before(async () => {
         const extension = ExtensionProvider.getExtension();
 

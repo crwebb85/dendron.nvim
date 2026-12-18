@@ -1,5 +1,5 @@
 import {
-  ConfigureUIMessage,
+  type ConfigureUIMessage,
   ConfigureUIMessageEnum,
   DendronEditorViewKey,
   getWebEditorViewEntry,

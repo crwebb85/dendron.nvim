@@ -13,7 +13,7 @@ import mermaid from "mermaid";
 import type { SyntheticEvent } from "react";
 import React from "react";
 import { useCurrentTheme, useMermaid, useRenderedNoteBody } from "../hooks";
-import { DendronComponent } from "../types";
+import type { DendronComponent } from "../types";
 import { postVSCodeMessage } from "../utils/vscode";
 
 function isHTMLAnchorElement(element: Element): element is HTMLAnchorElement {
@@ -38,7 +38,7 @@ const useClickHandler = (noteId?: string) => {
       if (isHTMLAnchorElement(target)) {
         if (
           _.some(target.classList, (class_) =>
-            DEFAULT_ACTION_ANCHOR_CLASSES.has(class_)
+            DEFAULT_ACTION_ANCHOR_CLASSES.has(class_),
           )
         ) {
           return;
@@ -57,7 +57,7 @@ const useClickHandler = (noteId?: string) => {
         }
       }
     },
-    [noteId]
+    [noteId],
   );
   React.useEffect(() => {
     window.addEventListener("click", onClickHandler);

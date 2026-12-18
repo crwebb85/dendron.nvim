@@ -1,4 +1,4 @@
-import { ConfigUtils, DVault, Time } from "@dendronhq/common-all";
+import { ConfigUtils, type DVault, Time } from "@dendronhq/common-all";
 import { NoteTestUtilsV4 } from "@dendronhq/common-test-utils";
 import { MetadataService } from "@dendronhq/engine-server";
 import { ENGINE_HOOKS } from "@dendronhq/engine-test-utils";
@@ -33,7 +33,7 @@ suite("Create Daily Journal Suite", function () {
   beforeEach(() => {
     MetadataService.instance().deleteMeta("firstDailyJournalTime");
     MetadataService.instance().setInitialInstall(
-      Time.DateTime.fromISO("2022-06-30").toSeconds()
+      Time.DateTime.fromISO("2022-06-30").toSeconds(),
     );
   });
 
@@ -75,7 +75,7 @@ suite("Create Daily Journal Suite", function () {
         expect(dailySchema.fname === "dendron.daily").toBeTruthy();
         expect(_.size(dailySchema.schemas) === 5).toBeTruthy();
       });
-    }
+    },
   );
 
   describeMultiWS(
@@ -116,7 +116,7 @@ suite("Create Daily Journal Suite", function () {
         const dailySchema = (await engine.getSchema("daily")).data!;
         expect(dailySchema).toBeFalsy();
       });
-    }
+    },
   );
 
   describeMultiWS(
@@ -139,7 +139,7 @@ suite("Create Daily Journal Suite", function () {
         const cmd = new CreateDailyJournalCommand(ext);
         const metadataService = MetadataService.instance();
         metadataService.setInitialInstall(
-          Time.DateTime.fromISO("2022-04-30").toSeconds()
+          Time.DateTime.fromISO("2022-04-30").toSeconds(),
         );
         expect(metadataService.getMeta().firstDailyJournalTime).toBeFalsy();
 
@@ -159,7 +159,7 @@ suite("Create Daily Journal Suite", function () {
         const dailySchema = (await engine.getSchema("daily")).data!;
         expect(dailySchema).toBeFalsy();
       });
-    }
+    },
   );
 
   describeMultiWS(
@@ -204,11 +204,11 @@ suite("Create Daily Journal Suite", function () {
 
         expect(
           (await EditorUtils.getURIForActiveEditor()).fsPath.includes(
-            engine.vaults[1].fsPath
-          )
+            engine.vaults[1].fsPath,
+          ),
         ).toBeTruthy();
       });
-    }
+    },
   );
 
   describeMultiWS(
@@ -253,11 +253,11 @@ suite("Create Daily Journal Suite", function () {
 
         expect(
           (await EditorUtils.getURIForActiveEditor()).fsPath.includes(
-            engine.vaults[0].fsPath
-          )
+            engine.vaults[0].fsPath,
+          ),
         ).toBeTruthy();
       });
-    }
+    },
   );
 
   describeMultiWS(
@@ -302,11 +302,11 @@ suite("Create Daily Journal Suite", function () {
 
         expect(
           (await EditorUtils.getURIForActiveEditor()).fsPath.includes(
-            engine.vaults[2].fsPath
-          )
+            engine.vaults[2].fsPath,
+          ),
         ).toBeTruthy();
       });
-    }
+    },
   );
 
   describeMultiWS(
@@ -348,7 +348,7 @@ suite("Create Daily Journal Suite", function () {
         expect(dailySchema.fname === "dendron.bar").toBeTruthy();
         expect(_.size(dailySchema.schemas) === 5).toBeTruthy();
       });
-    }
+    },
   );
 
   describeMultiWS(
@@ -403,7 +403,7 @@ suite("Create Daily Journal Suite", function () {
         expect(dailySchema.fname === "dendron.daisy").toBeTruthy();
         expect(_.size(dailySchema.schemas) === 5).toBeTruthy();
       });
-    }
+    },
   );
 
   describeMultiWS(
@@ -446,12 +446,12 @@ suite("Create Daily Journal Suite", function () {
         const numSchemasBefore = _.size((await engine.querySchema("*")).data);
         await cmd.run();
         expect(numNotesBefore).toEqual(
-          (await engine.findNotesMeta({ excludeStub: true })).length
+          (await engine.findNotesMeta({ excludeStub: true })).length,
         );
         expect(numSchemasBefore).toEqual(
-          _.size((await engine.querySchema("*")).data)
+          _.size((await engine.querySchema("*")).data),
         );
       });
-    }
+    },
   );
 });

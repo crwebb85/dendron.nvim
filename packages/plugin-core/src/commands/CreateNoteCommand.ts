@@ -2,8 +2,8 @@ import { DENDRON_COMMANDS } from "../constants";
 import { Logger } from "../logger";
 import { InputArgCommand } from "./base";
 import {
-  CommandOutput as NoteLookupOutput,
-  CommandRunOpts as NoteLookupRunOpts,
+  type CommandOutput as NoteLookupOutput,
+  type CommandRunOpts as NoteLookupRunOpts,
   NoteLookupCommand,
 } from "./NoteLookupCommand";
 import _ from "lodash";

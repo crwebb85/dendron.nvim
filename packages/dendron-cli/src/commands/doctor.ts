@@ -1,14 +1,14 @@
-import { NoteProps } from "@dendronhq/common-all";
+import type { NoteProps } from "@dendronhq/common-all";
 import { DoctorService, DoctorActionsEnum } from "@dendronhq/engine-server";
 // @ts-ignore
 import _ from "lodash";
 import yargs from "yargs";
-import { CLICommand, CommandCommonProps } from "./base";
+import { CLICommand, type CommandCommonProps } from "./base";
 import {
   setupEngine,
   setupEngineArgs,
-  SetupEngineCLIOpts,
-  SetupEngineOpts,
+  type SetupEngineCLIOpts,
+  type SetupEngineOpts,
 } from "./utils";
 
 type CommandCLIOpts = {
@@ -38,7 +38,7 @@ type CommandCLIOpts = {
 type CommandOpts = CommandCLIOpts & SetupEngineOpts & CommandCommonProps;
 type CommandOutput = { resp?: any } & CommandCommonProps;
 
-export { CommandOpts as DoctorCLICommandOpts };
+export type { CommandOpts as DoctorCLICommandOpts };
 export class DoctorCLICommand extends CLICommand<CommandOpts, CommandOutput> {
   constructor() {
     super({ name: "doctor", desc: "doctor helps you fix your notes" });

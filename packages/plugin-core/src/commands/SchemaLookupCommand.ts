@@ -1,24 +1,24 @@
 import {
   DendronError,
-  DVault,
+  type DVault,
   ERROR_STATUS,
   ErrorFactory,
-  SchemaModuleProps,
-  SchemaQuickInput,
+  type SchemaModuleProps,
+  type SchemaQuickInput,
   SchemaUtils,
 } from "@dendronhq/common-all";
 import { vault2Path } from "@dendronhq/common-server";
 import { HistoryService } from "@dendronhq/engine-server";
 import _ from "lodash";
 import { Uri } from "vscode";
-import { DendronQuickPickerV2 } from "../components/lookup/types";
-import { OldNewLocation, PickerUtilsV2 } from "../components/lookup/utils";
+import type { DendronQuickPickerV2 } from "../components/lookup/types";
+import { type OldNewLocation, PickerUtilsV2 } from "../components/lookup/utils";
 import { DENDRON_COMMANDS } from "../constants";
 import { Logger } from "../logger";
 import { BaseCommand } from "./base";
 import { ExtensionProvider } from "../ExtensionProvider";
-import { ILookupControllerV3 } from "../components/lookup/LookupControllerV3Interface";
-import {
+import type { ILookupControllerV3 } from "../components/lookup/LookupControllerV3Interface";
+import type {
   ILookupProviderV3,
   SchemaLookupProviderSuccessResp,
 } from "../components/lookup/LookupProviderV3Interface";

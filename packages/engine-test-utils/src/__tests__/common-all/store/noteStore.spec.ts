@@ -1,8 +1,8 @@
 import {
-  DVault,
+  type DVault,
   ERROR_STATUS,
   NoteMetadataStore,
-  NotePropsMeta,
+  type NotePropsMeta,
   NoteStore,
   URI,
 } from "@dendronhq/common-all";
@@ -21,7 +21,7 @@ describe("GIVEN NoteStore", () => {
         const noteStore = new NoteStore(
           new NodeJSFileStore(),
           new NoteMetadataStore(),
-          URI.file(wsRoot)
+          URI.file(wsRoot),
         );
 
         const engineNotes = await engine.findNotesMeta({ excludeStub: false });
@@ -101,7 +101,7 @@ describe("GIVEN NoteStore", () => {
       {
         expect,
         preSetupHook: ENGINE_HOOKS.setupBasic,
-      }
+      },
     );
   });
 
@@ -112,7 +112,7 @@ describe("GIVEN NoteStore", () => {
         const noteStore = new NoteStore(
           new NodeJSFileStore(),
           new NoteMetadataStore(),
-          URI.file(wsRoot)
+          URI.file(wsRoot),
         );
 
         const newNote = await NoteTestUtilsV4.createNote({
@@ -143,7 +143,7 @@ describe("GIVEN NoteStore", () => {
       },
       {
         expect,
-      }
+      },
     );
   });
 
@@ -154,7 +154,7 @@ describe("GIVEN NoteStore", () => {
         const noteStore = new NoteStore(
           new NodeJSFileStore(),
           new NoteMetadataStore(),
-          URI.file(wsRoot)
+          URI.file(wsRoot),
         );
         const newNote = await NoteTestUtilsV4.createNote({
           fname: "foobar",
@@ -201,7 +201,7 @@ describe("GIVEN NoteStore", () => {
       },
       {
         expect,
-      }
+      },
     );
   });
 
@@ -212,7 +212,7 @@ describe("GIVEN NoteStore", () => {
         const noteStore = new NoteStore(
           new NodeJSFileStore(),
           new NoteMetadataStore(),
-          URI.file(wsRoot)
+          URI.file(wsRoot),
         );
         const newNote = await NoteTestUtilsV4.createNote({
           fname: "foobar",
@@ -236,7 +236,7 @@ describe("GIVEN NoteStore", () => {
       },
       {
         expect,
-      }
+      },
     );
   });
 
@@ -247,7 +247,7 @@ describe("GIVEN NoteStore", () => {
         const noteStore = new NoteStore(
           new NodeJSFileStore(),
           new NoteMetadataStore(),
-          URI.file(wsRoot)
+          URI.file(wsRoot),
         );
         const newNote = await NoteTestUtilsV4.createNote({
           fname: "foobar",
@@ -286,7 +286,7 @@ describe("GIVEN NoteStore", () => {
       },
       {
         expect,
-      }
+      },
     );
   });
 
@@ -297,7 +297,7 @@ describe("GIVEN NoteStore", () => {
         const noteStore = new NoteStore(
           new NodeJSFileStore(),
           new NoteMetadataStore(),
-          URI.file(wsRoot)
+          URI.file(wsRoot),
         );
         const newNote = await NoteTestUtilsV4.createNote({
           fname: "foobar",
@@ -333,7 +333,7 @@ describe("GIVEN NoteStore", () => {
       },
       {
         expect,
-      }
+      },
     );
   });
 
@@ -344,7 +344,7 @@ describe("GIVEN NoteStore", () => {
         const noteStore = new NoteStore(
           new NodeJSFileStore(),
           new NoteMetadataStore(),
-          URI.file(wsRoot)
+          URI.file(wsRoot),
         );
         const newNote = await NoteTestUtilsV4.createNote({
           fname: "foobar",
@@ -359,7 +359,7 @@ describe("GIVEN NoteStore", () => {
       },
       {
         expect,
-      }
+      },
     );
   });
 
@@ -370,7 +370,7 @@ describe("GIVEN NoteStore", () => {
         const noteStore = new NoteStore(
           new NodeJSFileStore(),
           new NoteMetadataStore(),
-          URI.file(wsRoot)
+          URI.file(wsRoot),
         );
         const newNote = await NoteTestUtilsV4.createNote({
           fname: "foobar",
@@ -420,7 +420,7 @@ describe("GIVEN NoteStore", () => {
       },
       {
         expect,
-      }
+      },
     );
   });
 
@@ -431,7 +431,7 @@ describe("GIVEN NoteStore", () => {
         const noteStore = new NoteStore(
           new NodeJSFileStore(),
           new NoteMetadataStore(),
-          URI.file(wsRoot)
+          URI.file(wsRoot),
         );
         const newNote = await NoteTestUtilsV4.createNote({
           fname: "foobar123",
@@ -475,7 +475,7 @@ describe("GIVEN NoteStore", () => {
       },
       {
         expect,
-      }
+      },
     );
   });
 
@@ -485,7 +485,7 @@ describe("GIVEN NoteStore", () => {
         const noteStore = new NoteStore(
           new NodeJSFileStore(),
           new NoteMetadataStore(),
-          URI.file(wsRoot)
+          URI.file(wsRoot),
         );
 
         const engineNotes = await engine.findNotesMeta({ excludeStub: false });
@@ -503,7 +503,7 @@ describe("GIVEN NoteStore", () => {
       },
       {
         expect,
-      }
+      },
     );
   });
 
@@ -527,7 +527,7 @@ describe("GIVEN NoteStore", () => {
           const noteStore = new NoteStore(
             new NodeJSFileStore(),
             new NoteMetadataStore(),
-            URI.file(wsRoot)
+            URI.file(wsRoot),
           );
           const engineNotes = await engine.findNotesMeta({
             excludeStub: false,
@@ -551,7 +551,7 @@ describe("GIVEN NoteStore", () => {
             };
             return config;
           },
-        }
+        },
       );
     });
   });

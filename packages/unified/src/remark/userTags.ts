@@ -3,11 +3,11 @@ import {
   DendronError,
   USERS_HIERARCHY,
 } from "@dendronhq/common-all";
-import { Element } from "hast";
-import { Eat } from "remark-parse";
-import Unified, { Plugin } from "unified";
+import type { Element } from "hast";
+import type { Eat } from "remark-parse";
+import Unified, { type Plugin } from "unified";
 import { SiteUtils } from "../SiteUtils";
-import { DendronASTDest, DendronASTTypes, HashTag } from "../types";
+import { DendronASTDest, DendronASTTypes, type HashTag } from "../types";
 import { MDUtilsV5 } from "../utilsv5";
 import { PUNCTUATION_MARKS } from "./hashtag";
 
@@ -32,7 +32,7 @@ export const USERTAG_REGEX = new RegExp(
   `^(?<!\\S)(?<tagSymbol>@)(?<tagContents>` +
     `${GOOD_MIDDLE_CHARACTER}*` +
     `${GOOD_END_CHARACTER}` +
-    `)`
+    `)`,
 );
 /** Same as `USERTAG_REGEX`, except that that it doesn't have to be at the start of the string. */
 export const USERTAG_REGEX_LOOSE = new RegExp(
@@ -40,7 +40,7 @@ export const USERTAG_REGEX_LOOSE = new RegExp(
   `(?<!\\S)(?<userTag>@)(?<userTagContents>` +
     `${GOOD_MIDDLE_CHARACTER}*` +
     `${GOOD_END_CHARACTER}` +
-    `)`
+    `)`,
 );
 
 export class UserTagUtils {
@@ -59,7 +59,7 @@ export class UserTagUtils {
    */
   static matchUserTag = (
     text: string,
-    matchLoose: boolean = true
+    matchLoose: boolean = true,
   ): string | undefined => {
     const match = (matchLoose ? USERTAG_REGEX : USERTAG_REGEX_LOOSE).exec(text);
     return this.extractTagFromMatch(match);
@@ -70,7 +70,7 @@ type PluginOpts = {};
 
 const plugin: Plugin<[PluginOpts?]> = function plugin(
   this: Unified.Processor,
-  opts?: PluginOpts
+  opts?: PluginOpts,
 ) {
   attachParser(this);
   if (this.Compiler != null) {
@@ -97,7 +97,7 @@ function attachParser(proc: Unified.Processor) {
 
   function inlineTokenizer(eat: Eat, value: string) {
     const { enableUserTags } = ConfigUtils.getWorkspace(
-      MDUtilsV5.getProcData(proc).config
+      MDUtilsV5.getProcData(proc).config,
     );
     if (enableUserTags === false) return;
     const match = USERTAG_REGEX.exec(value);
@@ -142,4 +142,4 @@ function attachCompiler(proc: Unified.Processor, _opts?: PluginOpts) {
 }
 
 export { plugin as userTags };
-export { PluginOpts as UserTagOpts };
+export type { PluginOpts as UserTagOpts };

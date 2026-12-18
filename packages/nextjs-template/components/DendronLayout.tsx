@@ -1,12 +1,12 @@
 import * as React from "react";
 import DendronSideBar from "./layout/DendronSidebar";
-import { DendronCommonProps } from "../utils/types";
+import type { DendronCommonProps } from "../utils/types";
 import { DendronContent } from "./layout/DendronContent";
 import { DendronHeader } from "./layout/DendronHeader";
 import { Layout } from "antd";
 
 export default function DendronLayout(
-  props: React.PropsWithChildren<DendronCommonProps>
+  props: React.PropsWithChildren<DendronCommonProps>,
 ) {
   return (
     <Layout

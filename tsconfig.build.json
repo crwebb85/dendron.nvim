@@ -1,21 +1,18 @@
 {
   "compilerOptions": {
-    "module": "commonjs",
-    "target": "ES2019",
-    "lib": [
-      "es2019",
-      "es2020.string"
-    ],
+    "target": "ES2022",
+    "module": "ESNext",
+    "jsx": "react-jsx",
+    "verbatimModuleSyntax": true,
+    "resolveJsonModule": true,
     "sourceMap": true,
+    "lib": ["ES2022", "DOM"],
+    "types": ["node", "jest"],
     "allowSyntheticDefaultImports": true,
     "esModuleInterop": true,
-    "strict": true,
     "declaration": true,
-    "types": [
-      "node",
-      "jest"
-    ],
     // --- checks
+    "strict": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noImplicitAny": true,
@@ -27,11 +24,5 @@
     "skipLibCheck": true
   },
   "compileOnSave": true,
-  "exclude": [
-    "node_modules",
-    "lib",
-    "local",
-    ".vscode-test",
-    "out"
-  ]
+  "exclude": ["node_modules", "lib", "local", ".vscode-test", "out"]
 }

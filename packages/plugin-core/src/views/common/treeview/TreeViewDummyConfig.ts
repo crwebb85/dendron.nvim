@@ -1,5 +1,5 @@
 import { TreeViewItemLabelTypeEnum } from "@dendronhq/common-all";
-import { ITreeViewConfig } from "./ITreeViewConfig";
+import type { ITreeViewConfig } from "./ITreeViewConfig";
 
 /**
  * Dummy Config for Tree View - this version doesn't pull values from

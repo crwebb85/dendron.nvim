@@ -10,11 +10,11 @@ import {
   Anchor,
   Spin,
 } from "antd";
-import { DendronComponent, DendronProps } from "../types";
+import type { DendronComponent, DendronProps } from "../types";
 import { useWorkspaceProps } from "../hooks";
 import { engineHooks } from "@dendronhq/common-frontend";
 import {
-  ConfigureUIMessage,
+  type ConfigureUIMessage,
   ConfigureUIMessageEnum,
   ConfigUtils,
   DMessageSource,

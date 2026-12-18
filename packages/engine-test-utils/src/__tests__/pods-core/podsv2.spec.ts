@@ -5,20 +5,20 @@ import { EngineUtils, openPortFile } from "@dendronhq/engine-server";
 import {
   AirtableExportPodV2,
   ConfigFileUtils,
-  ExportPodConfigurationV2,
+  type ExportPodConfigurationV2,
   ExternalConnectionManager,
   ExternalService,
   GoogleDocsExportPodV2,
   JSONExportPodV2,
-  JSONSchemaType,
+  type JSONSchemaType,
   MarkdownExportPodV2,
   NotionExportPodV2,
   PodExportScope,
   PodV2ConfigManager,
   PodV2Types,
-  RunnableGoogleDocsV2PodConfig,
-  RunnableNotionV2PodConfig,
-  RunnableJSONV2PodConfig,
+  type RunnableGoogleDocsV2PodConfig,
+  type RunnableNotionV2PodConfig,
+  type RunnableJSONV2PodConfig,
 } from "@dendronhq/pods-core";
 import fs from "fs-extra";
 import _ from "lodash";
@@ -283,7 +283,7 @@ describe("GIVEN an ExternalConnectionManager class", () => {
       });
 
       const configs = await connectionManager.getAllConfigsByType(
-        ExternalService.Airtable
+        ExternalService.Airtable,
       );
       expect(configs.length).toEqual(2);
     });
@@ -300,7 +300,7 @@ describe("GIVEN an ExternalConnectionManager class", () => {
       });
 
       const configs = await connectionManager.getAllConfigsByType(
-        ExternalService.Airtable
+        ExternalService.Airtable,
       );
       expect(configs.length).toEqual(1);
     });
@@ -371,10 +371,10 @@ describe("GIVEN a Google Docs Export Pod with a particular config", () => {
             });
             await fs.writeFileSync(
               path.join(wsRoot, ".dendron.port.cli"),
-              "300"
+              "300",
             );
           },
-        }
+        },
       );
     });
   });
@@ -429,10 +429,10 @@ describe("GIVEN a Google Docs Export Pod with a particular config", () => {
             });
             await fs.writeFileSync(
               path.join(wsRoot, ".dendron.port.cli"),
-              "300"
+              "300",
             );
           },
-        }
+        },
       );
     });
   });
@@ -481,7 +481,7 @@ describe("GIVEN a Notion Export Pod with a particular config", () => {
         {
           expect,
           preSetupHook: ENGINE_HOOKS.setupBasic,
-        }
+        },
       );
     });
   });
@@ -514,14 +514,14 @@ describe("GIVEN a JSON Export Pod with a particular config", () => {
           expect(_.isString(data)).toBeTruthy();
           if (_.isString(data)) {
             expect(result.data?.exportedNotes).toEqual(
-              JSON.stringify(props, null, 4)
+              JSON.stringify(props, null, 4),
             );
           }
         },
         {
           expect,
           preSetupHook: ENGINE_HOOKS.setupBasic,
-        }
+        },
       );
     });
   });
@@ -559,7 +559,7 @@ describe("GIVEN a JSON Export Pod with a particular config", () => {
           {
             expect,
             preSetupHook: ENGINE_HOOKS.setupBasic,
-          }
+          },
         );
       });
     });

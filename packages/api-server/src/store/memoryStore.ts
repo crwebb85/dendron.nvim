@@ -1,4 +1,4 @@
-import { DendronError, DEngine } from "@dendronhq/common-all";
+import { DendronError, type DEngine } from "@dendronhq/common-all";
 import _ from "lodash";
 
 const STORE: any = {};
@@ -35,7 +35,7 @@ export class MemoryStore {
 
   async list(prefix: string): Promise<any> {
     const keys = _.filter(_.keys(STORE), (ent: string) =>
-      ent.startsWith(prefix)
+      ent.startsWith(prefix),
     );
     return _.pick(STORE, keys);
   }

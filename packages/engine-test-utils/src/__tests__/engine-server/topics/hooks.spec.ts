@@ -1,10 +1,10 @@
 import {
   ConfigUtils,
   CONSTANTS,
-  DEngineClient,
-  DHookDict,
-  NoteOpts,
-  NoteProps,
+  type DEngineClient,
+  type DHookDict,
+  type NoteOpts,
+  type NoteProps,
   NoteUtils,
 } from "@dendronhq/common-all";
 import { AssertUtils } from "@dendronhq/common-test-utils";
@@ -92,7 +92,7 @@ describe("engine", () => {
         await AssertUtils.assertInString({
           body: ent.body,
           match: ["hooked body hello"],
-        })
+        }),
       ).toBeTruthy();
     },
     {
@@ -113,10 +113,10 @@ describe("engine", () => {
             ConfigUtils.setHooks(config, hooks);
             return config;
           },
-          { wsRoot }
+          { wsRoot },
         );
       },
-    }
+    },
   );
 
   testWithEngine(
@@ -135,7 +135,7 @@ describe("engine", () => {
         await AssertUtils.assertInString({
           body: ent.body,
           match: ["hooked body hello goodbye"],
-        })
+        }),
       ).toBeTruthy();
     },
     {
@@ -162,10 +162,10 @@ describe("engine", () => {
             ConfigUtils.setHooks(config, hooks);
             return config;
           },
-          { wsRoot }
+          { wsRoot },
         );
       },
-    }
+    },
   );
 
   testWithEngine(
@@ -184,7 +184,7 @@ describe("engine", () => {
         await AssertUtils.assertInString({
           body: ent.body,
           match: ["hooked body hello"],
-        })
+        }),
       ).toBeTruthy();
     },
     {
@@ -192,7 +192,7 @@ describe("engine", () => {
       preSetupHook: async ({ wsRoot }) => {
         writeExecaHook(
           path.join(wsRoot, CONSTANTS.DENDRON_HOOKS_BASE),
-          "hello"
+          "hello",
         );
         TestConfigUtils.withConfig(
           (config) => {
@@ -208,10 +208,10 @@ describe("engine", () => {
             ConfigUtils.setHooks(config, hooks);
             return config;
           },
-          { wsRoot }
+          { wsRoot },
         );
       },
-    }
+    },
   );
 
   testWithEngine(
@@ -230,7 +230,7 @@ describe("engine", () => {
         await AssertUtils.assertInString({
           body: ent.body,
           match: ["hooked body application/json"],
-        })
+        }),
       ).toBeTruthy();
     },
     {
@@ -239,7 +239,7 @@ describe("engine", () => {
         const hookPath = path.join(
           wsRoot,
           CONSTANTS.DENDRON_HOOKS_BASE,
-          "content.js"
+          "content.js",
         );
         fs.writeFileSync(hookPath, axiosHookPayload);
         TestConfigUtils.withConfig(
@@ -256,10 +256,10 @@ describe("engine", () => {
             ConfigUtils.setHooks(config, hooks);
             return config;
           },
-          { wsRoot }
+          { wsRoot },
         );
       },
-    }
+    },
   );
 
   test("custom filter rules", async () => {
@@ -293,7 +293,7 @@ describe("engine", () => {
         preSetupHook: async ({ wsRoot }) => {
           writeExecaHook(
             path.join(wsRoot, CONSTANTS.DENDRON_HOOKS_BASE),
-            "hello"
+            "hello",
           );
           TestConfigUtils.withConfig(
             (config) => {
@@ -309,10 +309,10 @@ describe("engine", () => {
               ConfigUtils.setHooks(config, hooks);
               return config;
             },
-            { wsRoot }
+            { wsRoot },
           );
         },
-      }
+      },
     );
   });
 
@@ -332,7 +332,7 @@ describe("engine", () => {
           await AssertUtils.assertInString({
             body: ent.body,
             match: ["hooked body"],
-          })
+          }),
         ).toBeTruthy();
       },
       {
@@ -355,10 +355,10 @@ describe("engine", () => {
               ConfigUtils.setHooks(config, hooks);
               return config;
             },
-            { wsRoot }
+            { wsRoot },
           );
         },
-      }
+      },
     );
   });
 });
@@ -368,7 +368,7 @@ describe("remote engine", () => {
     await runEngineTestV5(
       async ({ initResp }) => {
         expect(
-          initResp.error!.message.startsWith("hook hello has missing script")
+          initResp.error!.message.startsWith("hook hello has missing script"),
         ).toBeTruthy();
       },
       {
@@ -390,10 +390,10 @@ describe("remote engine", () => {
               ConfigUtils.setHooks(config, hooks);
               return config;
             },
-            { wsRoot }
+            { wsRoot },
           );
         },
-      }
+      },
     );
   });
 
@@ -409,7 +409,7 @@ describe("remote engine", () => {
         });
         const resp = await engine.writeNote(note);
         expect(
-          resp.error!.message.startsWith("NoteProps is undefined")
+          resp.error!.message.startsWith("NoteProps is undefined"),
         ).toBeTruthy();
       },
       {
@@ -436,10 +436,10 @@ describe("remote engine", () => {
               ConfigUtils.setHooks(config, hooks);
               return config;
             },
-            { wsRoot }
+            { wsRoot },
           );
         },
-      }
+      },
     );
   });
 });

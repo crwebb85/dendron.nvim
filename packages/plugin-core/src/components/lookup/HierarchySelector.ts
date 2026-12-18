@@ -1,8 +1,8 @@
-import { DendronError, DVault } from "@dendronhq/common-all";
-import { HistoryEvent } from "@dendronhq/engine-server";
+import { DendronError, type DVault } from "@dendronhq/common-all";
+import type { HistoryEvent } from "@dendronhq/engine-server";
 import path from "path";
 import * as vscode from "vscode";
-import { LookupControllerV3CreateOpts } from "./LookupControllerV3Interface";
+import type { LookupControllerV3CreateOpts } from "./LookupControllerV3Interface";
 import { Logger } from "../../logger";
 import { VSCodeUtils } from "../../vsCodeUtils";
 import { ExtensionProvider } from "../../ExtensionProvider";

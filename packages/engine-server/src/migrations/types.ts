@@ -1,7 +1,7 @@
 import {
-  DendronConfig,
+  type DendronConfig,
   DendronError,
-  WorkspaceSettings,
+  type WorkspaceSettings,
 } from "@dendronhq/common-all";
 import { WorkspaceService } from "../workspace";
 

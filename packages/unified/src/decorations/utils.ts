@@ -6,8 +6,8 @@ import type {
   DendronConfig,
   ReducedDEngine,
 } from "@dendronhq/common-all";
-import { Node } from "hast";
-import { DendronASTNode } from "../types";
+import type { Node } from "hast";
+import type { DendronASTNode } from "../types";
 
 export { DECORATION_TYPES } from "@dendronhq/common-all";
 export type { Decoration };
@@ -27,5 +27,5 @@ export type DecoratorIn<N extends Omit<DendronASTNode, "children"> = Node> = {
 
 export type Decorator<
   N extends Omit<DendronASTNode, "children">,
-  D extends Decoration = Decoration
+  D extends Decoration = Decoration,
 > = (opts: DecoratorIn<N>) => DecoratorOut<D> | Promise<DecoratorOut<D>>;

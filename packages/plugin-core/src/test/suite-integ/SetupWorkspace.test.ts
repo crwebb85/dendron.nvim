@@ -19,11 +19,11 @@ import { Duration } from "luxon";
 import * as mocha from "mocha";
 import { afterEach, beforeEach, describe } from "mocha";
 import path from "path";
-import { SinonStub } from "sinon";
-import { ExtensionContext } from "vscode";
+import type { SinonStub } from "sinon";
+import type { ExtensionContext } from "vscode";
 import {
   SetupWorkspaceCommand,
-  SetupWorkspaceOpts,
+  type SetupWorkspaceOpts,
 } from "../../commands/SetupWorkspace";
 import { DEFAULT_LEGACY_VAULT_NAME } from "../../constants";
 import { ExtensionProvider } from "../../ExtensionProvider";

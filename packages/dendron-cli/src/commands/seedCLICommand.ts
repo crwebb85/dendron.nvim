@@ -3,18 +3,18 @@ import {
   DendronError,
   error2PlainObject,
   SeedCommands,
-  SeedConfig,
+  type SeedConfig,
 } from "@dendronhq/common-all";
 import { SeedInitMode, SeedService, SeedUtils } from "@dendronhq/engine-server";
 import _ from "lodash";
 import path from "path";
 import yargs from "yargs";
-import { CLICommand, CommandCommonProps } from "./base";
+import { CLICommand, type CommandCommonProps } from "./base";
 import {
   setupEngine,
   setupEngineArgs,
-  SetupEngineCLIOpts,
-  SetupEngineOpts,
+  type SetupEngineCLIOpts,
+  type SetupEngineOpts,
 } from "./utils";
 
 type CommandCLIOpts = {
@@ -32,7 +32,7 @@ type CommandOpts = CommandCLIOpts & SetupEngineOpts & CommandCommonProps;
 
 type CommandOutput = Partial<{ error?: DendronError; data: any }>;
 
-export { CommandOpts as SeedCLICommandOpts };
+export type { CommandOpts as SeedCLICommandOpts };
 
 export class SeedCLICommand extends CLICommand<CommandOpts, CommandOutput> {
   constructor() {

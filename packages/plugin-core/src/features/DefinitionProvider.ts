@@ -1,7 +1,7 @@
 import {
-  Awaited,
+  type Awaited,
   ConfigUtils,
-  DVault,
+  type DVault,
   NoteUtils,
   VaultUtils,
 } from "@dendronhq/common-all";

@@ -1,11 +1,11 @@
 import {
   DendronError,
-  DLink,
+  type DLink,
   ErrorFactory,
   isNumeric,
   minimatch,
-  NoteProps,
-  RespV3,
+  type NoteProps,
+  type RespV3,
 } from "@dendronhq/common-all";
 import _ from "lodash";
 import { DateTime } from "luxon";
@@ -39,9 +39,9 @@ type ExtractPropWithFilter = {
 } & ExtractPropsCommon;
 
 enum NullOrUndefined {
-  "UNDEFINED",
-  "NULL",
-  "NO_UNDEFINED_OR_NULL",
+  UNDEFINED,
+  NULL,
+  NO_UNDEFINED_OR_NULL,
 }
 
 export class NoteMetadataUtils {
@@ -57,7 +57,7 @@ export class NoteMetadataUtils {
 
   static checkIfAllowNullOrUndefined(
     val: any,
-    { required, strictNullChecks }: NoteMetadataValidationProps
+    { required, strictNullChecks }: NoteMetadataValidationProps,
   ) {
     if (_.isUndefined(val) && !required) {
       return NullOrUndefined.UNDEFINED;
@@ -70,7 +70,7 @@ export class NoteMetadataUtils {
 
   static checkAndReturnUndefinedOrError(
     val: any,
-    props: NoteMetadataValidationProps
+    props: NoteMetadataValidationProps,
   ) {
     if (
       NoteMetadataUtils.checkIfAllowNullOrUndefined(val, props) !==
@@ -88,7 +88,7 @@ export class NoteMetadataUtils {
   static checkIfSkipOnEmpty(
     key: string,
     val: any,
-    props: NoteMetadataValidationProps
+    props: NoteMetadataValidationProps,
   ) {
     const { skipOnEmpty = true } = props;
     if (_.isEmpty(val) && skipOnEmpty) {

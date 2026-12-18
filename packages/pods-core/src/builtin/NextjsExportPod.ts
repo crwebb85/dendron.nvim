@@ -3,31 +3,27 @@ import {
   CONSTANTS,
   createSerializedFuseNoteIndex,
   DendronError,
-  DendronPublishingConfig,
-  DEngineClient,
+  type DendronPublishingConfig,
+  type DEngineClient,
   ERROR_SEVERITY,
   getStage,
-  DendronConfig,
+  type DendronConfig,
   isWebUri,
-  NoteProps,
-  NotePropsByIdDict,
+  type NoteProps,
+  type NotePropsByIdDict,
   NoteUtils,
   PublishUtils,
-  RespV3,
+  type RespV3,
   Theme,
   TreeUtils,
   processSidebar,
   parseSidebarConfig,
   DisabledSidebar,
   DefaultSidebar,
-  NoteDicts,
+  type NoteDicts,
   NoteDictsUtils,
 } from "@dendronhq/common-all";
-import {
-  DConfig,
-  simpleGit,
-  SimpleGitResetMode,
-} from "@dendronhq/common-server";
+import { DConfig, SimpleGitResetMode } from "@dendronhq/common-server";
 import { execa, SiteUtils } from "@dendronhq/engine-server";
 import {
   getParsingDependencyDicts,
@@ -35,13 +31,18 @@ import {
   MDUtilsV5,
   ProcFlavor,
 } from "@dendronhq/unified";
-import { JSONSchemaType } from "ajv";
+import type { JSONSchemaType } from "ajv";
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
 import { URI } from "vscode-uri";
-import { ExportPod, ExportPodConfig, ExportPodPlantOpts } from "../basev3";
+import {
+  ExportPod,
+  type ExportPodConfig,
+  type ExportPodPlantOpts,
+} from "../basev3";
 import { PodUtils } from "../utils";
+import { simpleGit } from "simple-git";
 
 const ID = "dendron.nextjs";
 

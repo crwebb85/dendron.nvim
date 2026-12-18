@@ -1,17 +1,17 @@
 import { DConfig } from "@dendronhq/common-server";
 import { AssertUtils, TestPresetEntryV4 } from "@dendronhq/common-test-utils";
 import {
-  ExtendedImage,
+  type ExtendedImage,
   DendronASTDest,
   DendronASTTypes,
   MDUtilsV5,
-  UnistNode,
+  type UnistNode,
 } from "@dendronhq/unified";
 import _ from "lodash";
 import { runEngineTestV5 } from "../../../engine";
 import { ENGINE_HOOKS } from "../../../presets";
 import { TestUnifiedUtils } from "../../../utils";
-import { createProcForTest, createProcTests, ProcTests } from "./utils";
+import { createProcForTest, createProcTests, type ProcTests } from "./utils";
 
 const { getDescendantNode } = TestUnifiedUtils;
 
@@ -23,7 +23,7 @@ function runAllTests(opts: { name: string; testCases: ProcTests[] }) {
   const { name, testCases } = opts;
   describe(name, () => {
     test.each(
-      testCases.map((ent) => [`${ent.dest}: ${ent.name}`, ent.testCase])
+      testCases.map((ent) => [`${ent.dest}: ${ent.name}`, ent.testCase]),
       // @ts-ignore
     )("%p", async (_key, testCase: TestPresetEntryV4) => {
       await runEngineTestV5(testCase.testFunc, {
@@ -42,10 +42,10 @@ describe("extendedImage", () => {
   describe("parse", () => {
     test("with alt", () => {
       const resp = proc().parse(
-        `![this is the (alt) text](/assets/image.png){width: 50%}`
+        `![this is the (alt) text](/assets/image.png){width: 50%}`,
       );
       expect(getExtendedImage(resp).type).toEqual(
-        DendronASTTypes.EXTENDED_IMAGE
+        DendronASTTypes.EXTENDED_IMAGE,
       );
       expect(getExtendedImage(resp).alt).toEqual("this is the (alt) text");
       expect(getExtendedImage(resp).url).toEqual("/assets/image.png");
@@ -54,10 +54,10 @@ describe("extendedImage", () => {
 
     test("with parenthesis in url", () => {
       const resp = proc().parse(
-        `![this is the (alt) text](/assets/image_(file).png){width: 50%}`
+        `![this is the (alt) text](/assets/image_(file).png){width: 50%}`,
       );
       expect(getExtendedImage(resp).type).toEqual(
-        DendronASTTypes.EXTENDED_IMAGE
+        DendronASTTypes.EXTENDED_IMAGE,
       );
       expect(getExtendedImage(resp).alt).toEqual("this is the (alt) text");
       expect(getExtendedImage(resp).url).toEqual("/assets/image_(file).png");
@@ -66,10 +66,10 @@ describe("extendedImage", () => {
 
     test("with empty props", () => {
       const resp = proc().parse(
-        `![this is the (alt) text](/assets/image.png){}`
+        `![this is the (alt) text](/assets/image.png){}`,
       );
       expect(getExtendedImage(resp).type).toEqual(
-        DendronASTTypes.EXTENDED_IMAGE
+        DendronASTTypes.EXTENDED_IMAGE,
       );
       expect(getExtendedImage(resp).alt).toEqual("this is the (alt) text");
       expect(getExtendedImage(resp).url).toEqual("/assets/image.png");
@@ -78,7 +78,7 @@ describe("extendedImage", () => {
     test("without alt", () => {
       const resp = proc().parse(`![](/assets/image.png){width: 50%}`);
       expect(getExtendedImage(resp).type).toEqual(
-        DendronASTTypes.EXTENDED_IMAGE
+        DendronASTTypes.EXTENDED_IMAGE,
       );
       expect(getExtendedImage(resp).url).toEqual("/assets/image.png");
       expect(getExtendedImage(resp).props?.width).toEqual("50%");
@@ -112,7 +112,7 @@ describe("extendedImage", () => {
           config: DConfig.readConfigSync(wsRoot),
         });
         const resp = await proc2.process(
-          `![alt text](/assets/image.png){width: 50%}`
+          `![alt text](/assets/image.png){width: 50%}`,
         );
         return { resp };
       },
@@ -228,7 +228,7 @@ describe("extendedImage", () => {
           config: DConfig.readConfigSync(wsRoot),
         });
         const resp = await proc2.process(
-          `![alt text](/assets/image.png){width: 50%, max-height: 400px, opacity: 0.8}`
+          `![alt text](/assets/image.png){width: 50%, max-height: 400px, opacity: 0.8}`,
         );
         return { resp };
       },

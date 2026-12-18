@@ -1,23 +1,23 @@
 import {
   CONSTANTS,
   DendronError,
-  DVault,
+  type DVault,
   ERROR_STATUS,
   FOLDERS,
   genHash,
   isNotUndefined,
-  NoteProps,
+  type NoteProps,
   NoteUtils,
-  RespV3,
-  SchemaModuleOpts,
-  SchemaModuleProps,
+  type RespV3,
+  type SchemaModuleOpts,
+  type SchemaModuleProps,
   SchemaUtils,
   string2Note,
   VaultUtils,
 } from "@dendronhq/common-all";
 import anymatch from "anymatch";
-import { assign, CommentJSONValue, parse, stringify } from "comment-json";
-import { FSWatcher } from "fs";
+import { assign, type CommentJSONValue, parse, stringify } from "comment-json";
+import type { FSWatcher } from "fs";
 import fs from "fs-extra";
 import YAML, { JSON_SCHEMA } from "js-yaml";
 import _ from "lodash";
@@ -562,9 +562,12 @@ class FileUtils {
         )
         // we got to the end without a match
         .on("end", () => resolve({ data: false }))
-        .on("data", (chunk: Buffer) => {
+        .on("data", (chunk) => {
           for (let i = 0; i < chunk.length; i++) {
-            const a = String.fromCharCode(chunk[i]);
+            const a =
+              typeof chunk === "string"
+                ? chunk[i]
+                : String.fromCharCode(chunk[i]);
             // not a match, return
             if (a !== prefix[i]) {
               resolve({ data: false });
@@ -612,7 +615,7 @@ export class FileExtensionUtils {
   private static ensureTextExtensions() {
     if (this.textExtensions === undefined) {
       this.textExtensions = new Set(
-        textextensionslist.map((extension) => extension.toLowerCase()),
+        textextensionslist.map((extension: string) => extension.toLowerCase()),
       );
     }
   }
@@ -625,4 +628,5 @@ export class FileExtensionUtils {
   }
 }
 
-export { tmp, DirResult, FileUtils };
+export { tmp, FileUtils };
+export type { DirResult };

@@ -3,11 +3,11 @@ import { SubProcessExitType } from "@dendronhq/api-server";
 import {
   CONSTANTS,
   DendronError,
-  DVault,
-  DWorkspaceV2,
+  type DVault,
+  type DWorkspaceV2,
   ErrorFactory,
   getStage,
-  RespV3,
+  type RespV3,
   TreeViewItemLabelTypeEnum,
   VaultUtils,
   WorkspaceType,
@@ -24,7 +24,7 @@ import path from "path";
 import semver from "semver";
 import * as vscode from "vscode";
 import { DendronContext, DENDRON_COMMANDS } from "../constants";
-import { IDendronExtension } from "../dendronExtensionInterface";
+import type { IDendronExtension } from "../dendronExtensionInterface";
 import { Logger } from "../logger";
 import { EngineAPIService } from "../services/EngineAPIService";
 import { StateService } from "../services/stateService";
@@ -37,7 +37,7 @@ import { WSUtils } from "../WSUtils";
 import { DendronCodeWorkspace } from "./codeWorkspace";
 import { DendronNativeWorkspace } from "./nativeWorkspace";
 import { WorkspaceInitFactory } from "./WorkspaceInitFactory";
-import { WorkspaceInitializer } from "./workspaceInitializer";
+import type { WorkspaceInitializer } from "./workspaceInitializer";
 import { CreateNoteCommand } from "../commands/CreateNoteCommand";
 import { container } from "tsyringe";
 import { NativeTreeView } from "../views/common/treeview/NativeTreeView";

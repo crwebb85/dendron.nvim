@@ -2,8 +2,8 @@ import {
   ConfigUtils,
   containsNonDendronUri,
   DendronError,
-  DVault,
-  NotePropsMeta,
+  type DVault,
+  type NotePropsMeta,
   NoteUtils,
   VaultUtils,
 } from "@dendronhq/common-all";
@@ -19,7 +19,7 @@ import { Logger } from "../logger";
 import {
   containsImageExt,
   getReferenceAtPosition,
-  getReferenceAtPositionResp,
+  type getReferenceAtPositionResp,
   isUncPath,
 } from "../utils/md";
 

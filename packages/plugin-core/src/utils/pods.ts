@@ -1,16 +1,16 @@
 import {
-  Conflict,
-  NoteProps,
+  type Conflict,
+  type NoteProps,
   NoteUtils,
-  PodConflictResolveOpts,
+  type PodConflictResolveOpts,
 } from "@dendronhq/common-all";
-import { PodItemV4 } from "@dendronhq/pods-core";
+import type { PodItemV4 } from "@dendronhq/pods-core";
 import fs from "fs-extra";
 import _ from "lodash";
 import open from "open";
 import path from "path";
 import * as queryString from "query-string";
-import { ProgressLocation, QuickPickItem, Uri, window } from "vscode";
+import { ProgressLocation, type QuickPickItem, Uri, window } from "vscode";
 import { gdocRequiredScopes, GLOBAL_STATE } from "../constants";
 import { ExtensionProvider } from "../ExtensionProvider";
 import { StateService } from "../services/stateService";
@@ -40,7 +40,7 @@ export const launchGoogleOAuthFlow = async (id?: string) => {
     path.join(ExtensionProvider.getDWorkspace().wsRoot, ".dendron.port"),
     {
       encoding: "utf8",
-    }
+    },
   );
 
   const stringifiedParams = queryString.stringify({
@@ -56,7 +56,7 @@ export const launchGoogleOAuthFlow = async (id?: string) => {
   clipboard.writeText(link);
 };
 export const showDocumentQuickPick = async (
-  docs: string[]
+  docs: string[],
 ): Promise<{ label: string } | undefined> => {
   /** Least Recently Used Documents */
   let MRUDocs: string[] | undefined =
@@ -81,7 +81,7 @@ export const showDocumentQuickPick = async (
 
 export const showInputBox = async (
   options: any,
-  title?: string
+  title?: string,
 ): Promise<string | undefined> => {
   const value = await window.showInputBox({
     ...options,
@@ -145,7 +145,7 @@ export const withProgressOpts = {
 
 export const handleConflict = async (
   conflict: Conflict,
-  conflictResolveOpts: PodConflictResolveOpts
+  conflictResolveOpts: PodConflictResolveOpts,
 ) => {
   const choices = conflictResolveOpts.options();
   return window.showQuickPick(choices, {

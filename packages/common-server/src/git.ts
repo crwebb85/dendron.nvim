@@ -1,27 +1,28 @@
 import {
   CONSTANTS,
   DendronError,
-  DVault,
-  DWorkspace,
-  NoteProps,
+  type DVault,
+  type DWorkspace,
+  type NoteProps,
   ConfigUtils,
   GitUtils as CommonGitUtils,
   FOLDERS,
-  DendronConfig,
+  type DendronConfig,
 } from "@dendronhq/common-all";
 import { execa } from "execa";
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
 import simpleGit, {
-  SimpleGit,
+  type SimpleGit,
   ResetMode as SimpleGitResetMode,
 } from "simple-git";
 import { parse } from "url";
 import { readYAMLAsync } from ".";
 import { vault2Path } from "./filesv2";
 
-export { simpleGit, SimpleGit, SimpleGitResetMode };
+export { simpleGit, SimpleGitResetMode };
+export type { SimpleGit };
 
 /**
  *  NOTICE: Lots of the Git code is obtained from https://github.com/KnisterPeter/vscode-github, licened under MIT

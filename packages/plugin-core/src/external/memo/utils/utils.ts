@@ -2,9 +2,9 @@ import { sort as sortPaths } from "cross-path-sort";
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
-import vscode, { TextDocument, workspace } from "vscode";
+import vscode, { type TextDocument, workspace } from "vscode";
 import { getExtension } from "../../../workspace";
-import { RefT, WorkspaceCache } from "../types";
+import type { RefT, WorkspaceCache } from "../types";
 
 export { sortPaths };
 

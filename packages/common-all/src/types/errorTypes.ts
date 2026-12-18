@@ -1,8 +1,12 @@
 import { ERROR_SEVERITY } from "../constants";
-import { DendronError, DendronErrorProps, IDendronError } from "../error";
+import {
+  DendronError,
+  type DendronErrorProps,
+  type IDendronError,
+} from "../error";
 import { VaultUtils } from "../vault";
-import { DVault } from "./DVault";
-import { NoteProps } from "./foundation";
+import type { DVault } from "./DVault";
+import type { NoteProps } from "./foundation";
 
 /** The error codes of errors that can occur during engine init. */
 export enum EngineInitErrorType {
@@ -24,15 +28,15 @@ export class DuplicateNoteError extends DendronError<EngineInitErrorType.DUPLICA
     > & {
       noteA: NoteProps;
       noteB: NoteProps;
-    }
+    },
   ) {
     super({
       ...opts,
       severity: ERROR_SEVERITY.MINOR,
       message: `Notes ${opts.noteA.fname} in ${VaultUtils.getName(
-        opts.noteA.vault
+        opts.noteA.vault,
       )} and ${opts.noteB.fname} in ${VaultUtils.getName(
-        opts.noteB.vault
+        opts.noteB.vault,
       )} have duplicate IDs.`,
       code: EngineInitErrorType.DUPLICATE_NOTE_ID,
     });
@@ -56,7 +60,7 @@ export class DuplicateNoteError extends DendronError<EngineInitErrorType.DUPLICA
   };
 
   static isDuplicateNoteError(
-    error: IDendronError<any>
+    error: IDendronError<any>,
   ): error is DuplicateNoteError {
     return error.code === EngineInitErrorType.DUPLICATE_NOTE_ID;
   }

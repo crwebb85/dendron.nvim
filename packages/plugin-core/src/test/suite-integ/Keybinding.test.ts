@@ -1,7 +1,8 @@
 import { describe, beforeEach, afterEach } from "mocha";
 import { KeybindingUtils } from "../../KeybindingUtils";
 import { describeMultiWS } from "../testUtilsV3";
-import sinon, { SinonStub } from "sinon";
+import sinon from "sinon";
+import type { SinonStub } from "sinon";
 import fs from "fs-extra";
 import { expect } from "../testUtilsv2";
 import { KNOWN_KEYBINDING_CONFLICTS } from "../../constants";
@@ -12,7 +13,7 @@ function mockUserConfigDir() {
   const dir = tmpDir().name;
   const getCodeUserConfigDurStub = sinon.stub(
     VSCodeUtils,
-    "getCodeUserConfigDir"
+    "getCodeUserConfigDir",
   );
   getCodeUserConfigDurStub.callsFake(() => {
     const wrappedMethod = getCodeUserConfigDurStub.wrappedMethod;
@@ -45,7 +46,7 @@ suite("KeybindingUtils", function () {
         installStatusStub = sinon
           .stub(
             KeybindingUtils,
-            "getInstallStatusForKnownConflictingExtensions"
+            "getInstallStatusForKnownConflictingExtensions",
           )
           .returns([{ id: "dummyExt", installed: true }]);
       });
@@ -137,7 +138,7 @@ suite("KeybindingUtils", function () {
         expect(out).toEqual([]);
         fs.removeSync(keybindingConfigPath);
       });
-    }
+    },
   );
 
   describeMultiWS("GIVEN no conflicting extension installed", {}, () => {
@@ -159,7 +160,7 @@ suite("KeybindingUtils", function () {
         disable: true,
       });
       expect(disableBlock).toEqual(
-        `{\n  "key": "ctrl+l",\n  "command": "-dummyExt.cmd",\n}\n`
+        `{\n  "key": "ctrl+l",\n  "command": "-dummyExt.cmd",\n}\n`,
       );
     });
     test("THEN correct JSON for remap block is generated", () => {
@@ -170,7 +171,7 @@ suite("KeybindingUtils", function () {
         },
       });
       expect(disableBlock).toEqual(
-        `{\n  "key": "",\n  "command": "dummyExt.cmd",\n}\n`
+        `{\n  "key": "",\n  "command": "dummyExt.cmd",\n}\n`,
       );
     });
   });

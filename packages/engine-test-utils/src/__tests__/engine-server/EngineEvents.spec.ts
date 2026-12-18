@@ -1,6 +1,6 @@
 import {
-  NoteChangeEntry,
-  NoteChangeUpdateEntry,
+  type NoteChangeEntry,
+  type NoteChangeUpdateEntry,
   extractNoteChangeEntriesByType,
 } from "@dendronhq/common-all";
 import {
@@ -32,17 +32,17 @@ describe("GIVEN a DendronEngineClient running on client-side", () => {
             (noteChangeEntries: NoteChangeEntry[]) => {
               const createEntries = extractNoteChangeEntriesByType(
                 noteChangeEntries,
-                "create"
+                "create",
               );
 
               const deleteEntries = extractNoteChangeEntriesByType(
                 noteChangeEntries,
-                "delete"
+                "delete",
               );
 
               const updateEntries = extractNoteChangeEntriesByType(
                 noteChangeEntries,
-                "update"
+                "update",
               ) as NoteChangeUpdateEntry[];
 
               testAssertsInsideCallback(() => {
@@ -57,12 +57,12 @@ describe("GIVEN a DendronEngineClient running on client-side", () => {
                 expect(updateEntry.prevNote.children.length).toEqual(2);
                 expect(updateEntry.note.children.length).toEqual(3);
                 expect(
-                  updateEntry.note.children.find((name) => name === "alpha")
+                  updateEntry.note.children.find((name) => name === "alpha"),
                 ).toBeTruthy();
 
                 expect(createEntries[0].note.fname).toEqual("alpha");
               }, done);
-            }
+            },
           );
 
           await engineClient.writeNote(newNote);
@@ -71,7 +71,7 @@ describe("GIVEN a DendronEngineClient running on client-side", () => {
           expect,
           preSetupHook: ENGINE_HOOKS.setupBasic,
           createEngine: createEngineFromServer,
-        }
+        },
       );
     });
   });
@@ -92,17 +92,17 @@ describe("GIVEN a DendronEngineClient running on client-side", () => {
             (noteChangeEntries: NoteChangeEntry[]) => {
               const createEntries = extractNoteChangeEntriesByType(
                 noteChangeEntries,
-                "create"
+                "create",
               );
 
               const deleteEntries = extractNoteChangeEntriesByType(
                 noteChangeEntries,
-                "delete"
+                "delete",
               );
 
               const updateEntries = extractNoteChangeEntriesByType(
                 noteChangeEntries,
-                "update"
+                "update",
               ) as NoteChangeUpdateEntry[];
 
               testAssertsInsideCallback(() => {
@@ -127,7 +127,7 @@ describe("GIVEN a DendronEngineClient running on client-side", () => {
                   }
                 });
               }, done);
-            }
+            },
           );
 
           await engineClient.writeNote(newNote);
@@ -136,7 +136,7 @@ describe("GIVEN a DendronEngineClient running on client-side", () => {
           expect,
           preSetupHook: ENGINE_HOOKS.setupBasic,
           createEngine: createEngineFromServer,
-        }
+        },
       );
     });
   });
@@ -154,17 +154,17 @@ describe("GIVEN a DendronEngineClient running on client-side", () => {
             (noteChangeEntries: NoteChangeEntry[]) => {
               const createEntries = extractNoteChangeEntriesByType(
                 noteChangeEntries,
-                "create"
+                "create",
               );
 
               const deleteEntries = extractNoteChangeEntriesByType(
                 noteChangeEntries,
-                "delete"
+                "delete",
               );
 
               const updateEntries = extractNoteChangeEntriesByType(
                 noteChangeEntries,
-                "update"
+                "update",
               ) as NoteChangeUpdateEntry[];
 
               testAssertsInsideCallback(async () => {
@@ -198,7 +198,7 @@ describe("GIVEN a DendronEngineClient running on client-side", () => {
                   }
                 });
               }, done);
-            }
+            },
           );
 
           await engineClient.writeNote(fooUpdated);
@@ -207,7 +207,7 @@ describe("GIVEN a DendronEngineClient running on client-side", () => {
           expect,
           preSetupHook: ENGINE_HOOKS.setupBasic,
           createEngine: createEngineFromServer,
-        }
+        },
       );
     });
   });
@@ -237,17 +237,17 @@ describe("GIVEN a DendronEngineClient running on client-side", () => {
             (noteChangeEntries: NoteChangeEntry[]) => {
               const createEntries = extractNoteChangeEntriesByType(
                 noteChangeEntries,
-                "create"
+                "create",
               );
 
               const deleteEntries = extractNoteChangeEntriesByType(
                 noteChangeEntries,
-                "delete"
+                "delete",
               );
 
               const updateEntries = extractNoteChangeEntriesByType(
                 noteChangeEntries,
-                "update"
+                "update",
               ) as NoteChangeUpdateEntry[];
 
               testAssertsInsideCallback(() => {
@@ -278,7 +278,7 @@ describe("GIVEN a DendronEngineClient running on client-side", () => {
                   });
                 }
               }, done);
-            }
+            },
           );
 
           await engineClient.bulkWriteNotes({
@@ -289,7 +289,7 @@ describe("GIVEN a DendronEngineClient running on client-side", () => {
           expect,
           preSetupHook: ENGINE_HOOKS.setupBasic,
           createEngine: createEngineFromServer,
-        }
+        },
       );
     });
   });
@@ -308,17 +308,17 @@ describe("GIVEN a DendronEngineClient running on client-side", () => {
             (noteChangeEntries: NoteChangeEntry[]) => {
               const createEntries = extractNoteChangeEntriesByType(
                 noteChangeEntries,
-                "create"
+                "create",
               );
 
               const deleteEntries = extractNoteChangeEntriesByType(
                 noteChangeEntries,
-                "delete"
+                "delete",
               );
 
               const updateEntries = extractNoteChangeEntriesByType(
                 noteChangeEntries,
-                "update"
+                "update",
               ) as NoteChangeUpdateEntry[];
 
               testAssertsInsideCallback(() => {
@@ -332,7 +332,7 @@ describe("GIVEN a DendronEngineClient running on client-side", () => {
                 expect(updatedEntry.note.title).toEqual("updated");
                 expect(updatedEntry.prevNote.title).toEqual("Root");
               }, done);
-            }
+            },
           );
 
           await engineClient.writeNote(rootFile!, { metaOnly: true });
@@ -341,7 +341,7 @@ describe("GIVEN a DendronEngineClient running on client-side", () => {
           expect,
           preSetupHook: ENGINE_HOOKS.setupBasic,
           createEngine: createEngineFromServer,
-        }
+        },
       );
     });
   });
@@ -360,19 +360,19 @@ describe("GIVEN a DendronEngineClient running on client-side", () => {
               // foo stub is created
               const createEntries = extractNoteChangeEntriesByType(
                 noteChangeEntries,
-                "create"
+                "create",
               );
 
               // original foo is created
               const deleteEntries = extractNoteChangeEntriesByType(
                 noteChangeEntries,
-                "delete"
+                "delete",
               );
 
               // foo's parent is updated, foo's child is updated
               const updateEntries = extractNoteChangeEntriesByType(
                 noteChangeEntries,
-                "update"
+                "update",
               ) as NoteChangeUpdateEntry[];
 
               testAssertsInsideCallback(() => {
@@ -389,14 +389,14 @@ describe("GIVEN a DendronEngineClient running on client-side", () => {
                 expect(updateEntries[1].status).toEqual("update");
                 expect(updateEntries[1].note.fname).toEqual("foo.ch1");
                 expect(updateEntries[1].note.parent).toEqual(
-                  createEntries[0].note.id
+                  createEntries[0].note.id,
                 );
 
                 expect(deleteEntries[0].note.fname).toEqual("foo");
                 expect(createEntries[0].note.fname).toEqual("foo");
                 expect(createEntries[0].note.stub).toBeTruthy();
               }, done);
-            }
+            },
           );
 
           await engineClient.deleteNote(foo.id);
@@ -405,7 +405,7 @@ describe("GIVEN a DendronEngineClient running on client-side", () => {
           expect,
           preSetupHook: ENGINE_HOOKS.setupBasic,
           createEngine: createEngineFromServer,
-        }
+        },
       );
     });
   });
@@ -423,17 +423,17 @@ describe("GIVEN a DendronEngineClient running on client-side", () => {
             (noteChangeEntries: NoteChangeEntry[]) => {
               const createEntries = extractNoteChangeEntriesByType(
                 noteChangeEntries,
-                "create"
+                "create",
               );
 
               const deleteEntries = extractNoteChangeEntriesByType(
                 noteChangeEntries,
-                "delete"
+                "delete",
               );
 
               const updateEntries = extractNoteChangeEntriesByType(
                 noteChangeEntries,
-                "update"
+                "update",
               ) as NoteChangeUpdateEntry[];
 
               testAssertsInsideCallback(() => {
@@ -449,7 +449,7 @@ describe("GIVEN a DendronEngineClient running on client-side", () => {
                 expect(updateEntry.note.children.length).toEqual(1);
                 expect(updateEntry.prevNote.children.length).toEqual(2);
               }, done);
-            }
+            },
           );
 
           await engineClient.deleteNote(bar.id);
@@ -458,7 +458,7 @@ describe("GIVEN a DendronEngineClient running on client-side", () => {
           expect,
           preSetupHook: ENGINE_HOOKS.setupBasic,
           createEngine: createEngineFromServer,
-        }
+        },
       );
     });
   });
@@ -484,12 +484,12 @@ describe("GIVEN a DendronEngineClient running on client-side", () => {
             (noteChangeEntries: NoteChangeEntry[]) => {
               const createEntries = extractNoteChangeEntriesByType(
                 noteChangeEntries,
-                "create"
+                "create",
               );
 
               const deleteEntries = extractNoteChangeEntriesByType(
                 noteChangeEntries,
-                "delete"
+                "delete",
               );
 
               testAssertsInsideCallback(() => {
@@ -501,7 +501,7 @@ describe("GIVEN a DendronEngineClient running on client-side", () => {
                 expect(createEntries[0].note.fname).toEqual("cab");
                 expect(deleteEntries[0].note.fname).toEqual("bar");
               }, done);
-            }
+            },
           );
 
           await engineClient.renameNote({
@@ -513,7 +513,7 @@ describe("GIVEN a DendronEngineClient running on client-side", () => {
           expect,
           preSetupHook: ENGINE_HOOKS.setupBasic,
           createEngine: createEngineFromServer,
-        }
+        },
       );
     });
   });

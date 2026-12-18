@@ -1,19 +1,19 @@
 import {
-  CleanDendronPublishingConfig,
+  type CleanDendronPublishingConfig,
   ConfigUtils,
   CONSTANTS,
-  DeepPartial,
+  type DeepPartial,
   DendronError,
-  DendronPublishingConfig,
+  type DendronPublishingConfig,
   ErrorFactory,
   ErrorUtils,
   ERROR_STATUS,
   getStage,
   GithubEditViewModeEnum,
-  IDendronError,
-  RespV3,
-  RespWithOptError,
-  DendronConfig,
+  type IDendronError,
+  type RespV3,
+  type RespWithOptError,
+  type DendronConfig,
   YamlUtils,
 } from "@dendronhq/common-all";
 import fs from "fs-extra";
@@ -63,20 +63,20 @@ export class DConfig {
     const configPath = DConfig.configPath(wsRoot);
     const config = readYAML(
       configPath,
-      overwriteDuplcate ?? false
+      overwriteDuplcate ?? false,
     ) as Partial<DendronConfig>;
     return config;
   }
 
   static getOrCreate(
     dendronRoot: string,
-    defaults?: DeepPartial<DendronConfig>
+    defaults?: DeepPartial<DendronConfig>,
   ): DendronConfig {
     const configPath = DConfig.configPath(dendronRoot);
     // Need merge here to recursively merge nested configs
     let config: DendronConfig = _.merge(
       ConfigUtils.genDefaultConfig(),
-      defaults
+      defaults,
     );
     if (!fs.existsSync(configPath)) {
       writeYAML(configPath, config);
@@ -99,7 +99,7 @@ export class DConfig {
    */
 
   static cleanPublishingConfig(
-    config: DendronPublishingConfig
+    config: DendronPublishingConfig,
   ): CleanDendronPublishingConfig {
     const out = _.defaultsDeep(config, {
       copyAssets: true,
@@ -164,7 +164,7 @@ export class DConfig {
     const wsPath = path.join(wsRoot, CONSTANTS.DENDRON_LOCAL_CONFIG_FILE);
     const globalPath = path.join(
       os.homedir(),
-      CONSTANTS.DENDRON_LOCAL_CONFIG_FILE
+      CONSTANTS.DENDRON_LOCAL_CONFIG_FILE,
     );
     let foundPath: string | undefined;
 
@@ -225,7 +225,7 @@ export class DConfig {
    */
   static readConfigAndApplyLocalOverrideSync(
     wsRoot: string,
-    useCache?: boolean
+    useCache?: boolean,
   ): RespWithOptError<DendronConfig> {
     const config = this.readConfigSync(wsRoot, useCache);
     const maybeLocalConfig = this.searchLocalConfigSync(wsRoot);
@@ -250,7 +250,7 @@ export class DConfig {
               return srcValue.concat(objValue);
             }
             return;
-          }
+          },
         );
       }
     }

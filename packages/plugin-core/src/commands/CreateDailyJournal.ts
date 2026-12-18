@@ -1,10 +1,10 @@
 import {
   ConfigUtils,
   genUUID,
-  JournalConfig,
+  type JournalConfig,
   NoteUtils,
   SchemaCreationUtils,
-  SchemaToken,
+  type SchemaToken,
   SchemaUtils,
   Time,
   VaultUtils,
@@ -17,12 +17,12 @@ import path from "path";
 import * as vscode from "vscode";
 import { PickerUtilsV2 } from "../components/lookup/utils";
 import { DENDRON_COMMANDS } from "../constants";
-import { IDendronExtension } from "../dendronExtensionInterface";
+import type { IDendronExtension } from "../dendronExtensionInterface";
 import { ExtensionProvider } from "../ExtensionProvider";
 import { JournalNote } from "../traits/journal";
 import { VSCodeUtils } from "../vsCodeUtils";
 import {
-  CommandOpts,
+  type CommandOpts,
   CreateNoteWithTraitCommand,
 } from "./CreateNoteWithTraitCommand";
 

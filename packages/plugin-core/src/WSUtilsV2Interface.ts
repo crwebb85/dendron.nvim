@@ -1,5 +1,5 @@
-import vscode, { TextEditor, Uri } from "vscode";
-import {
+import vscode, { type TextEditor, Uri } from "vscode";
+import type {
   DNoteAnchorBasic,
   DVault,
   NoteProps,
@@ -10,18 +10,18 @@ import {
 
 export interface IWSUtilsV2 {
   getNoteFromDocument(
-    document: vscode.TextDocument
+    document: vscode.TextDocument,
   ): Promise<undefined | NoteProps>;
 
   getVaultFromDocument(document: vscode.TextDocument): DVault;
 
   tryGetNoteFromDocument(
-    document: vscode.TextDocument
+    document: vscode.TextDocument,
   ): Promise<NoteProps | undefined>;
 
   trySelectRevealNonNoteAnchor(
     editor: TextEditor,
-    anchor: DNoteAnchorBasic
+    anchor: DNoteAnchorBasic,
   ): Promise<void>;
 
   getActiveNote(): Promise<NoteProps | undefined>;
@@ -37,7 +37,7 @@ export interface IWSUtilsV2 {
 
   openFileInEditorUsingFullFname(
     vault: DVault,
-    fnameWithExtension: string
+    fnameWithExtension: string,
   ): Promise<vscode.TextEditor>;
 
   openNote(note: NotePropsMeta): Promise<vscode.TextEditor>;

@@ -1,6 +1,6 @@
 import {
   DendronError,
-  DEngine,
+  type DEngine,
   ERROR_SEVERITY,
   ERROR_STATUS,
   stringifyError,

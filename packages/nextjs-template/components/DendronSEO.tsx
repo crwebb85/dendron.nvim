@@ -1,14 +1,14 @@
 import {
-  DendronPublishingConfig,
-  DendronConfig,
-  NoteProps,
+  type DendronPublishingConfig,
+  type DendronConfig,
+  type NoteProps,
   PublishUtils,
-  SEOProps,
+  type SEOProps,
   Time,
   ConfigUtils,
 } from "@dendronhq/common-all";
 import _ from "lodash";
-import { NextSeo, NextSeoProps } from "next-seo";
+import { NextSeo, type NextSeoProps } from "next-seo";
 import { useDendronRouter } from "../utils/hooks";
 import { getRootUrl } from "../utils/links";
 

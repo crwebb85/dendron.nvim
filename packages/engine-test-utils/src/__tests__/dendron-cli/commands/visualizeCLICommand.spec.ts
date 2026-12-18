@@ -1,6 +1,6 @@
 import {
   VisualizeCLICommand,
-  VisualizeCLICommandOpts,
+  type VisualizeCLICommandOpts,
 } from "@dendronhq/dendron-cli";
 import _ from "lodash";
 import { runEngineTestV5 } from "../../../engine";
@@ -32,14 +32,14 @@ describe("WHEN run 'visualize'", () => {
           vaults.forEach((vault) => {
             expect(
               fs.existsSync(
-                path.join(wsRoot, getDiagramName(vault.name || vault.fsPath))
-              )
+                path.join(wsRoot, getDiagramName(vault.name || vault.fsPath)),
+              ),
             ).toEqual(true);
           });
         },
         {
           expect,
-        }
+        },
       );
     });
   });
@@ -59,14 +59,14 @@ describe("WHEN run 'visualize'", () => {
           vaults.forEach((vault) => {
             expect(
               fs.existsSync(
-                path.join(outDir, getDiagramName(vault.name || vault.fsPath))
-              )
+                path.join(outDir, getDiagramName(vault.name || vault.fsPath)),
+              ),
             ).toEqual(true);
           });
         },
         {
           expect,
-        }
+        },
       );
     });
   });

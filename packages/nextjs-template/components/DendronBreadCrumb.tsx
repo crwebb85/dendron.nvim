@@ -1,16 +1,15 @@
 import { Breadcrumb } from "antd";
 import _ from "lodash";
-import React from "react";
-import { NoteProps, NotePropsByIdDict } from "@dendronhq/common-all";
+import type { NoteProps, NotePropsByIdDict } from "@dendronhq/common-all";
 import { useNoteActive } from "../utils/hooks";
 import { getNoteUrl } from "../utils/links";
 import { useCombinedSelector } from "../features";
-import { DendronCommonProps, verifyNoteData } from "../utils/types";
+import { type DendronCommonProps, verifyNoteData } from "../utils/types";
 import Link from "next/link";
 
 function getBreadcrumb(
   noteDict: NotePropsByIdDict,
-  noteId?: string
+  noteId?: string,
 ): NoteProps[] {
   const note = noteId ? noteDict[noteId] : undefined;
   const noteParent = note?.parent ? noteDict[note.parent] : undefined;
@@ -21,7 +20,7 @@ function getBreadcrumb(
 }
 
 export function DendronBreadCrumb(props: DendronCommonProps) {
-  const ide = useCombinedSelector((state) => state.ide);
+  const ide = useCombinedSelector((state: { ide: any }) => state.ide);
   const tree = ide.tree;
   const { dendronRouter } = props;
   const { noteActive } = useNoteActive(dendronRouter.getActiveNoteId());

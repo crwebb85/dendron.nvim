@@ -1,4 +1,4 @@
-import { DWorkspaceV2, WorkspaceType } from "@dendronhq/common-all";
+import { type DWorkspaceV2, WorkspaceType } from "@dendronhq/common-all";
 import { DendronBaseWorkspace } from "./baseWorkspace";
 
 export class DendronCodeWorkspace

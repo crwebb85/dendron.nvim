@@ -4,7 +4,7 @@
 import { FuseEngine } from "@dendronhq/common-all";
 import * as _ from "lodash";
 import { CREATE_NEW_DETAIL_LIST } from "../components/lookup/constants";
-import { QuickPick, QuickPickItem } from "vscode";
+import type { QuickPick, QuickPickItem } from "vscode";
 
 export class AutoCompleter {
   /**
@@ -19,7 +19,7 @@ export class AutoCompleter {
   static autoCompleteNoteLookup(
     currentValue: string,
     activeItemValue: string,
-    fnames: string[]
+    fnames: string[],
   ) {
     if (fnames.length === 0) {
       return currentValue;
@@ -95,7 +95,7 @@ export class AutoCompleter {
   private static matchPrefixTillNextDot(
     topPick: string,
     value: string,
-    minIdx: number
+    minIdx: number,
   ): string {
     const startSearchIdx = Math.max(value.length, minIdx);
 
@@ -134,7 +134,7 @@ export class AutoCompleter {
   }
 
   static getAutoCompletedValue(
-    _quickPick: QuickPick<QuickPickItem & { fname: string }>
+    _quickPick: QuickPick<QuickPickItem & { fname: string }>,
   ): string {
     // Keep only distinct items since that allows us to move past multiple
     // same names in a row to allow digging deeper into note hierarchy.
@@ -146,7 +146,7 @@ export class AutoCompleter {
       _quickPick.items
         // Remove create new since it does not make sense for name auto completion.
         .filter((item) => !CREATE_NEW_DETAIL_LIST.includes(item.detail || ""))
-        .map((item) => item.fname)
+        .map((item) => item.fname),
     );
 
     // Account for user selecting a file name with arrow keys
@@ -165,7 +165,7 @@ export class AutoCompleter {
     return AutoCompleter.autoCompleteNoteLookup(
       _quickPick.value,
       activeItemValue,
-      fnames
+      fnames,
     );
   }
 }

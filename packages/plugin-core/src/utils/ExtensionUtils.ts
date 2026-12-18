@@ -2,7 +2,7 @@ import { launchv2, ServerUtils } from "@dendronhq/api-server";
 import {
   ConfigUtils,
   CONSTANTS,
-  DendronConfig,
+  type DendronConfig,
   getStage,
   InstallStatus,
   TaskNoteUtils,
@@ -11,16 +11,16 @@ import {
 } from "@dendronhq/common-all";
 import { DConfig, getDurationMilliseconds } from "@dendronhq/common-server";
 import { MetadataService, WorkspaceService } from "@dendronhq/engine-server";
-import {} from "execa";
+import { type ResultPromise } from "execa";
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
 import * as vscode from "vscode";
 import { CONFIG, DendronContext } from "../constants";
-import { IDendronExtension } from "../dendronExtensionInterface";
+import type { IDendronExtension } from "../dendronExtensionInterface";
 import { ExtensionProvider } from "../ExtensionProvider";
 import { Logger } from "../logger";
-import { IBaseCommand } from "../types";
+import type { IBaseCommand } from "../types";
 import { GOOGLE_OAUTH_ID, GOOGLE_OAUTH_SECRET } from "../types/global";
 import { MarkdownUtils } from "../utils/md";
 import { VSCodeUtils } from "../vsCodeUtils";
@@ -30,11 +30,10 @@ import { Duration } from "luxon";
 
 async function startServerProcess(): Promise<{
   port: number;
-  subprocess?: ExecaChildProcess;
+  subprocess?: ResultPromise;
 }> {
   const { nextServerUrl, nextStaticRoot, engineServerPort } =
     ExtensionProvider.getDWorkspace().config.dev || {};
-  // const ctx = "startServer";
   const maybePort =
     ExtensionProvider.getExtension()
       .getWorkspaceConfig()
@@ -84,7 +83,7 @@ function handleServerProcess({
   context,
   onExit,
 }: {
-  subprocess: ExecaChildProcess;
+  subprocess: ResultPromise;
   context: vscode.ExtensionContext;
   onExit: Parameters<(typeof ServerUtils)["onProcessExit"]>[0]["cb"];
 }) {

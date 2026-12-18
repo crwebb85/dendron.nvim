@@ -1,4 +1,4 @@
-import {
+import type {
   DEngineInitPayload,
   NotePropsByFnameDict,
   SchemaModuleDict,
@@ -20,7 +20,7 @@ export type EngineSliceState = {
   Pick<DEngineInitPayload, "notes" | "vaults"> & { schemas: SchemaModuleDict };
 
 export function verifyEngineSliceState(
-  opts: Partial<EngineSliceState>
+  opts: Partial<EngineSliceState>,
 ): opts is Required<EngineSliceState> {
   const engineSliceKeys: (keyof EngineSliceState)[] = ["notes", "config"];
   return _.every(engineSliceKeys, (k) => !_.isUndefined(opts[k]));

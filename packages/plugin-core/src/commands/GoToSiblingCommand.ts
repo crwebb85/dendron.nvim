@@ -1,12 +1,12 @@
 import {
-  DEngineClient,
+  type DEngineClient,
   DNodeUtils,
-  DWorkspaceV2,
+  type DWorkspaceV2,
   isNumeric,
-  NotePropsMeta,
+  type NotePropsMeta,
   NoteUtils,
-  ReducedDEngine,
-  RespV3,
+  type ReducedDEngine,
+  type RespV3,
 } from "@dendronhq/common-all";
 import { DConfig } from "@dendronhq/common-server";
 import _ from "lodash";
@@ -21,7 +21,7 @@ import { BasicCommand } from "./base";
 
 type Direction = "next" | "prev";
 type CommandOpts = { direction: Direction };
-export { CommandOpts as GoToSiblingCommandOpts };
+export type { CommandOpts as GoToSiblingCommandOpts };
 
 type CommandOutput = {
   msg: "ok" | "no_editor" | "no_siblings" | "other_error";
@@ -67,7 +67,7 @@ export class GoToSiblingCommand extends BasicCommand<
       const resp = await this.getSiblingForJournalNote(
         workspace.engine,
         note,
-        opts.direction
+        opts.direction,
       );
       if (resp.error) {
         VSCodeUtils.showMessage(MessageSeverity.WARN, resp.error.message, {});
@@ -89,7 +89,7 @@ export class GoToSiblingCommand extends BasicCommand<
 
   async getActiveNote(
     engine: DEngineClient,
-    fname: string
+    fname: string,
   ): Promise<NotePropsMeta | null> {
     const vault = PickerUtilsV2.getVaultForOpenEditor();
     const hitNotes = await engine.findNotesMeta({ fname, vault });
@@ -98,7 +98,7 @@ export class GoToSiblingCommand extends BasicCommand<
 
   private async canBeHandledAsJournalNote(
     note: NotePropsMeta,
-    wsRoot: string
+    wsRoot: string,
   ): Promise<boolean> {
     const markedAsJournalNote =
       NoteUtils.getNoteTraits(note).includes("journalNote");
@@ -114,7 +114,7 @@ export class GoToSiblingCommand extends BasicCommand<
   private async getSiblingForJournalNote(
     engine: ReducedDEngine,
     currNote: NotePropsMeta,
-    direction: Direction
+    direction: Direction,
   ): Promise<RespV3<{ sibling: NotePropsMeta }>> {
     const journalNotes = await this.getSiblingsForJournalNote(engine, currNote);
     // If the active note is the only journal note in the workspace, there is no sibling
@@ -152,7 +152,7 @@ export class GoToSiblingCommand extends BasicCommand<
 
   private getSiblingsForJournalNote = async (
     engine: ReducedDEngine,
-    currNote: NotePropsMeta
+    currNote: NotePropsMeta,
   ): Promise<NotePropsMeta[]> => {
     if (!currNote.parent) {
       return [];
@@ -181,22 +181,22 @@ export class GoToSiblingCommand extends BasicCommand<
         const yearNote = await engine.getNoteMeta(yearNoteId);
         if (yearNote.data) {
           const children = await engine.bulkGetNotesMeta(
-            yearNote.data.children
+            yearNote.data.children,
           );
           const results = await Promise.all(
             children.data.flatMap(async (monthNote) => {
               const monthChildren = await engine.bulkGetNotesMeta(
-                monthNote.children
+                monthNote.children,
               );
 
               return monthChildren.data;
-            })
+            }),
           );
           return results.flat();
         } else {
           return [];
         }
-      })
+      }),
     );
     // Filter out stub notes
     return siblings.flat().filter((note) => !note.stub);
@@ -206,7 +206,7 @@ export class GoToSiblingCommand extends BasicCommand<
     workspace: DWorkspaceV2,
     note: NotePropsMeta,
     direction: Direction,
-    ctx: string
+    ctx: string,
   ): Promise<RespV3<{ sibling: NotePropsMeta }>> {
     // Get sibling notes
     const siblingNotes = await this.getSiblings(workspace.engine, note);
@@ -243,7 +243,7 @@ export class GoToSiblingCommand extends BasicCommand<
 
   private async getSiblings(
     engine: ReducedDEngine,
-    currNote: NotePropsMeta
+    currNote: NotePropsMeta,
   ): Promise<NotePropsMeta[]> {
     if (currNote.parent === null) {
       const children = await engine.bulkGetNotesMeta(currNote.children);
@@ -273,7 +273,7 @@ export class GoToSiblingCommand extends BasicCommand<
         (o) => {
           return DNodeUtils.getLeafName(o)!.length;
         },
-        "desc"
+        "desc",
       );
       padLength = sortedNumericNodes[0].fname.length;
     }

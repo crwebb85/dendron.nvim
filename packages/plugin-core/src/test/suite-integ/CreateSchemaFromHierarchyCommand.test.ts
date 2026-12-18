@@ -1,7 +1,7 @@
 import {
   CreateSchemaFromHierarchyCommand,
   HierarchyLevel,
-  SchemaCandidate,
+  type SchemaCandidate,
   SchemaCreator,
   UserQueries,
 } from "../../commands/CreateSchemaFromHierarchyCommand";
@@ -10,7 +10,7 @@ import { ENGINE_HOOKS } from "@dendronhq/engine-test-utils";
 import sinon from "sinon";
 import { beforeEach, describe, it } from "mocha";
 import { VSCodeUtils } from "../../vsCodeUtils";
-import { DVault } from "@dendronhq/common-all";
+import type { DVault } from "@dendronhq/common-all";
 import { expect } from "../testUtilsv2";
 import { runLegacyMultiWorkspaceTest, setupBeforeAfter } from "../testUtilsV3";
 import vscode from "vscode";

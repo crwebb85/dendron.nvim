@@ -1,9 +1,9 @@
 import {
   DendronError,
-  DEngineClient,
+  type DEngineClient,
   ErrorFactory,
   NoteDictsUtils,
-  RespV3,
+  type RespV3,
   TreeUtils,
   URI,
   VaultUtils,
@@ -28,7 +28,7 @@ export class StateValidator {
             const engineNotes = await engine.findNotes({ excludeStub: true });
             const engineTreeNode = TreeUtils.createTreeFromEngine(
               NoteDictsUtils.createNotePropsByIdDict(engineNotes),
-              rootNote.id
+              rootNote.id,
             );
 
             const vpath = vault2Path({ vault, wsRoot: engine.wsRoot });
@@ -43,16 +43,16 @@ export class StateValidator {
 
             if (out.data) {
               const allFnames = out.data.map(
-                (filePath) => path.parse(filePath).name
+                (filePath) => path.parse(filePath).name,
               );
 
               const fileTreeNode = TreeUtils.createTreeFromFileNames(
                 allFnames,
-                "root"
+                "root",
               );
               const resp = TreeUtils.validateTreeNodes(
                 fileTreeNode,
-                engineTreeNode
+                engineTreeNode,
               );
               if (resp.error) {
                 return {
@@ -68,7 +68,7 @@ export class StateValidator {
               return {
                 error: new DendronError({
                   message: `No files found from vault "${VaultUtils.getName(
-                    vault
+                    vault,
                   )}"`,
                 }),
               };
@@ -77,7 +77,7 @@ export class StateValidator {
             return {
               error: new DendronError({
                 message: `Root file from vault "${VaultUtils.getName(
-                  vault
+                  vault,
                 )}" is missing.`,
               }),
             };
@@ -88,7 +88,7 @@ export class StateValidator {
             error: dendronError,
           };
         }
-      })
+      }),
     );
   }
 }

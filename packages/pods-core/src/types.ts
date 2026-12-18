@@ -1,4 +1,4 @@
-import {
+import type {
   Conflict,
   DPod,
   NoteProps,
@@ -24,7 +24,7 @@ export type GDocUtilMethods = {
   showInputBox: (arg0: any, arg1?: string) => Promise<string | undefined>;
   openFileInEditor: (arg0: NoteProps) => Promise<void>;
   showDocumentQuickPick: (
-    arg0: string[]
+    arg0: string[],
   ) => Promise<{ label: string } | undefined>;
   getGlobalState: (arg0: any) => Promise<string | undefined> | undefined;
   updateGlobalState: (arg0: any) => Promise<void>;
@@ -47,6 +47,6 @@ export type ShowMessageTypes = {
 export type ConflictHandler = {
   handleConflict: (
     conflict: Conflict,
-    conflictResolveOpts: PodConflictResolveOpts
+    conflictResolveOpts: PodConflictResolveOpts,
   ) => Promise<string | undefined>;
 };

@@ -1,23 +1,23 @@
 import {
-  DVault,
-  NoteProps,
+  type DVault,
+  type NoteProps,
   NoteUtils,
   string2Note,
   VaultUtils,
 } from "@dendronhq/common-all";
-import { DConfig, DLogger } from "@dendronhq/common-server";
+import { DConfig, type DLogger } from "@dendronhq/common-server";
 import { EngineUtils, WorkspaceUtils } from "@dendronhq/engine-server";
 import _ from "lodash";
 import path from "path";
 import {
   Disposable,
-  Event,
-  TextDocument,
-  TextDocumentChangeEvent,
+  type Event,
+  type TextDocument,
+  type TextDocumentChangeEvent,
 } from "vscode";
-import { IDendronExtension } from "../../dendronExtensionInterface";
+import type { IDendronExtension } from "../../dendronExtensionInterface";
 import { Logger } from "../../logger";
-import { ITextDocumentService } from "../ITextDocumentService";
+import type { ITextDocumentService } from "../ITextDocumentService";
 import { EditorUtils } from "../../utils/EditorUtils";
 
 /**

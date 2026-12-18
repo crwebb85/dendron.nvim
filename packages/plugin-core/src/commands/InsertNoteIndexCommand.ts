@@ -1,9 +1,13 @@
-import { ConfigUtils, NotePropsMeta, NoteUtils } from "@dendronhq/common-all";
+import {
+  ConfigUtils,
+  type NotePropsMeta,
+  NoteUtils,
+} from "@dendronhq/common-all";
 import _ from "lodash";
 import { window } from "vscode";
 import { DendronClientUtilsV2 } from "../clientUtils";
 import { DENDRON_COMMANDS } from "../constants";
-import { IDendronExtension } from "../dendronExtensionInterface";
+import type { IDendronExtension } from "../dendronExtensionInterface";
 import { VSCodeUtils } from "../vsCodeUtils";
 import { WSUtils } from "../WSUtils";
 import { BasicCommand } from "./base";
@@ -33,13 +37,13 @@ export class InsertNoteIndexCommand extends BasicCommand<
     notes: NotePropsMeta[],
     opts: {
       marker?: boolean;
-    }
+    },
   ) {
     const listItems = notes.map((note) => {
       const link = NoteUtils.createWikiLink({
         note,
         useVaultPrefix: DendronClientUtilsV2.shouldUseVaultPrefix(
-          this._ext.getEngine()
+          this._ext.getEngine(),
         ),
         alias: { mode: "title" },
       });
@@ -62,7 +66,7 @@ export class InsertNoteIndexCommand extends BasicCommand<
     const maybeEditor = VSCodeUtils.getActiveTextEditor()!;
     if (_.isUndefined(maybeEditor)) {
       window.showErrorMessage(
-        "No active text editor found. Try running this command in a Dendron note."
+        "No active text editor found. Try running this command in a Dendron note.",
       );
       return opts;
     }

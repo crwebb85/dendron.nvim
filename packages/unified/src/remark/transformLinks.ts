@@ -1,9 +1,13 @@
-import { DNoteLoc } from "@dendronhq/common-all";
-import Unified, { Transformer } from "unified";
-import { Node } from "unist";
+import type { DNoteLoc } from "@dendronhq/common-all";
+import Unified, { type Transformer } from "unified";
+import type { Node } from "unist";
 import visit from "unist-util-visit";
-import { VFile } from "vfile";
-import { DendronASTTypes, NoteRefNoteV4, WikiLinkNoteV4 } from "../types";
+import type { VFile } from "vfile";
+import {
+  DendronASTTypes,
+  type NoteRefNoteV4,
+  type WikiLinkNoteV4,
+} from "../types";
 
 type PluginOpts = {
   from: DNoteLoc;
@@ -46,4 +50,4 @@ function plugin(this: Unified.Processor, opts: PluginOpts): Transformer {
 }
 
 export { plugin as transformLinks };
-export { PluginOpts as TransformLinkOpts };
+export type { PluginOpts as TransformLinkOpts };

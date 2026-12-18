@@ -1,9 +1,9 @@
-import { DendronError, DVault, VaultUtils } from "@dendronhq/common-all";
+import { DendronError, type DVault, VaultUtils } from "@dendronhq/common-all";
 import { WorkspaceService } from "@dendronhq/engine-server";
 import _ from "lodash";
 import * as vscode from "vscode";
 import { DENDRON_COMMANDS } from "../constants";
-import { IDendronExtension } from "../dendronExtensionInterface";
+import type { IDendronExtension } from "../dendronExtensionInterface";
 import { ExtensionProvider } from "../ExtensionProvider";
 import { VSCodeUtils } from "../vsCodeUtils";
 import { BasicCommand } from "./base";
@@ -47,7 +47,7 @@ export class MigrateSelfContainedVaultCommand extends BasicCommand<
       const nonSCVaults = this.extension
         .getDWorkspace()
         .vaults.filter(
-          (vault) => !VaultUtils.isSelfContained(vault) && !vault.seed
+          (vault) => !VaultUtils.isSelfContained(vault) && !vault.seed,
         );
       if (nonSCVaults.length === 0) {
         throw new DendronError({
@@ -67,7 +67,7 @@ export class MigrateSelfContainedVaultCommand extends BasicCommand<
           canPickMany: false,
           matchOnDescription: true,
           title: "Select vault to migrate to self contained vault format",
-        }
+        },
       );
       // Dismissed prompt
       if (!vault) return undefined;
@@ -90,7 +90,7 @@ export class MigrateSelfContainedVaultCommand extends BasicCommand<
         canPickMany: false,
         title: "Please back up your notes before you continue",
         ignoreFocusOut: true,
-      }
+      },
     );
     if (cont?.label !== MigrateVaultContinueOption.continue) return undefined;
     return opts;

@@ -1,7 +1,7 @@
 import {
-  DEngineClient,
+  type DEngineClient,
   genUUID,
-  NoteProps,
+  type NoteProps,
   NoteUtils,
 } from "@dendronhq/common-all";
 import _ from "lodash";
@@ -37,7 +37,7 @@ export class BackfillService {
             }
           });
           return n;
-        })
+        }),
     );
     await engine.bulkWriteNotes({ notes, opts: { overrideExisting: true } });
     return {};

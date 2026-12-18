@@ -8,12 +8,12 @@ import {
   cleanName,
   DendronError,
   ERROR_SEVERITY,
-  GetAllFilesOpts,
+  type GetAllFilesOpts,
   globMatch,
   isNotNull,
-  RespV2,
+  type RespV2,
   fromPromise,
-  AnyJson,
+  type AnyJson,
   fromThrowable,
   Result,
 } from "@dendronhq/common-all";
@@ -29,7 +29,7 @@ import {
  */
 export function cleanFileName(
   name: string,
-  opts?: { isDir?: boolean }
+  opts?: { isDir?: boolean },
 ): string {
   const cleanOpts = _.defaults(opts, { isDir: false });
   if (!cleanOpts.isDir) {
@@ -106,7 +106,7 @@ export function deleteFile(fpath: string) {
  * severity if needed.
  */
 export async function getAllFilesWithTypes(
-  opts: GetAllFilesOpts
+  opts: GetAllFilesOpts,
 ): Promise<RespV2<Dirent[]>> {
   const { root } = _.defaults(opts, {
     exclude: [".git", "Icon\r", ".*"],
@@ -154,7 +154,7 @@ export async function getAllFilesWithTypes(
  * severity if needed.
  */
 export async function getAllFiles(
-  opts: GetAllFilesOpts
+  opts: GetAllFilesOpts,
 ): Promise<RespV2<string[]>> {
   const out = await getAllFilesWithTypes(opts);
   const data = out.data?.map((item) => item.name);

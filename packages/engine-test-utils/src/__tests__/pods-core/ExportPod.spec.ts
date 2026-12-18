@@ -1,9 +1,9 @@
-import { DEngineClient, WorkspaceOpts } from "@dendronhq/common-all";
+import type { DEngineClient, WorkspaceOpts } from "@dendronhq/common-all";
 import {
   ExportPod,
-  ExportPodConfig,
-  ExportPodPlantOpts,
-  JSONSchemaType,
+  type ExportPodConfig,
+  type ExportPodPlantOpts,
+  type JSONSchemaType,
   PodUtils,
 } from "@dendronhq/pods-core";
 import _ from "lodash";
@@ -55,7 +55,7 @@ describe("GIVEN export", () => {
           excludeStub: false,
         });
         expect(resp.notes.map((ent) => ent.id).sort()).toEqual(
-          engineNotes.map((ent) => ent.id).sort()
+          engineNotes.map((ent) => ent.id).sort(),
         );
       }, defaultTestOpts);
     });

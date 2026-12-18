@@ -1,4 +1,4 @@
-import { NoteProps } from "@dendronhq/common-all";
+import type { NoteProps } from "@dendronhq/common-all";
 
 /**
  * Proxy for the Preview Panel. This proxy should be used when trying to access
@@ -12,7 +12,7 @@ export interface PreviewProxy {
    * implementation, it will show the currently opened editor)
    */
   show(
-    note?: NoteProps
+    note?: NoteProps,
     // opts?: PreviewProxyOpts
   ): Promise<void>;
 

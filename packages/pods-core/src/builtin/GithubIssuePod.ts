@@ -1,23 +1,27 @@
 import {
   ImportPod,
-  ImportPodConfig,
-  ImportPodPlantOpts,
+  type ImportPodConfig,
+  type ImportPodPlantOpts,
   PublishPod,
-  PublishPodConfig,
-  PublishPodPlantOpts,
+  type PublishPodConfig,
+  type PublishPodPlantOpts,
 } from "../basev3";
-import { JSONSchemaType } from "ajv";
-import { GithubIssueUtilMethods, PodUtils, ShowMessageTypes } from "../utils";
+import type { JSONSchemaType } from "ajv";
+import {
+  type GithubIssueUtilMethods,
+  PodUtils,
+  type ShowMessageTypes,
+} from "../utils";
 import { graphql } from "@octokit/graphql";
 import _ from "lodash";
 import {
   DendronError,
-  DVault,
-  NoteProps,
+  type DVault,
+  type NoteProps,
   NoteUtils,
   stringifyError,
   Time,
-  DEngineClient,
+  type DEngineClient,
   ERROR_SEVERITY,
   getSlugger,
   asyncLoopOneAtATime,

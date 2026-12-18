@@ -1,24 +1,24 @@
 import {
   DendronError,
-  DNodePointer,
+  type DNodePointer,
   DNodeUtils,
-  DStore,
-  DVault,
+  type DStore,
+  type DVault,
   ERROR_STATUS,
   ErrorFactory,
   genUUID,
-  SchemaModuleOpts,
-  SchemaModuleProps,
-  SchemaOpts,
-  SchemaProps,
-  SchemaPropsDict,
-  SchemaRaw,
+  type SchemaModuleOpts,
+  type SchemaModuleProps,
+  type SchemaOpts,
+  type SchemaProps,
+  type SchemaPropsDict,
+  type SchemaRaw,
   SchemaUtils,
 } from "@dendronhq/common-all";
 import _ from "lodash";
 import path from "path";
 import { file2Schema, vault2Path } from "./filesv2";
-import { createLogger, DLogger } from "./logger";
+import { createLogger, type DLogger } from "./logger";
 import Ajv from "ajv";
 import AjvErrors from "ajv-errors";
 

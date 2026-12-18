@@ -2,8 +2,8 @@ import React from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
 import reportWebVitals from "./reportWebVitals";
-import DendronApp, { DendronAppProps } from "./components/DendronApp";
-import { DendronComponent } from "./types";
+import DendronApp, { type DendronAppProps } from "./components/DendronApp";
+import type { DendronComponent } from "./types";
 
 function renderWithDendronApp(props: DendronAppProps) {
   return <DendronApp {...props} />;

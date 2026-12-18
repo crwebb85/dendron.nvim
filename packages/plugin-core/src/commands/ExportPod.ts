@@ -1,8 +1,8 @@
 import {
   getAllExportPods,
   podClassEntryToPodItemV4,
-  PodClassEntryV4,
-  PodItemV4,
+  type PodClassEntryV4,
+  type PodItemV4,
   PodUtils,
 } from "@dendronhq/pods-core";
 import { Uri, window } from "vscode";
@@ -14,7 +14,7 @@ import {
   withProgressOpts,
 } from "../utils/pods";
 import { BaseCommand } from "./base";
-import { IDendronExtension } from "../dendronExtensionInterface";
+import type { IDendronExtension } from "../dendronExtensionInterface";
 
 type CommandOutput = void;
 

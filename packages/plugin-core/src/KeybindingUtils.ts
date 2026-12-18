@@ -1,6 +1,6 @@
 import { DendronError, ERROR_SEVERITY } from "@dendronhq/common-all";
 import {
-  CommentJSONValue,
+  type CommentJSONValue,
   readJSONWithCommentsSync,
 } from "@dendronhq/common-server";
 import { CommentArray, parse } from "comment-json";
@@ -10,7 +10,7 @@ import _ from "lodash";
 import {
   DENDRON_COMMANDS,
   isOSType,
-  KeybindingConflict,
+  type KeybindingConflict,
   KNOWN_KEYBINDING_CONFLICTS,
   KNOWN_CONFLICTING_EXTENSIONS,
 } from "./constants";
@@ -19,7 +19,7 @@ import * as vscode from "vscode";
 import os from "os";
 import path from "path";
 import {
-  CopyToClipboardCommandOpts,
+  type CopyToClipboardCommandOpts,
   CopyToClipboardSourceEnum,
 } from "./commands/CopyToClipboardCommand";
 

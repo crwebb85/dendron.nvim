@@ -1,11 +1,11 @@
 import {
   asyncLoopOneAtATime,
-  DVault,
+  type DVault,
   ErrorFactory,
-  IDataStore,
-  NoteProps,
-  NotePropsByIdDict,
-  NotePropsMeta,
+  type IDataStore,
+  type NoteProps,
+  type NotePropsByIdDict,
+  type NotePropsMeta,
 } from "@dendronhq/common-all";
 import _ from "lodash";
 import { URI } from "vscode-uri";

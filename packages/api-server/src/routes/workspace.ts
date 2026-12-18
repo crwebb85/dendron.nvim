@@ -1,10 +1,10 @@
 import {
   DendronError,
   ERROR_STATUS,
-  WorkspaceInitRequest,
-  WorkspaceSyncRequest,
+  type WorkspaceInitRequest,
+  type WorkspaceSyncRequest,
 } from "@dendronhq/common-all";
-import { Request, Response, Router } from "express";
+import { type Request, type Response, Router } from "express";
 import asyncHandler from "express-async-handler";
 import _ from "lodash";
 import { WorkspaceController } from "../modules/workspace";
@@ -15,10 +15,10 @@ router.post(
   "/initialize",
   asyncHandler(async (req: Request, res: Response) => {
     const resp = await WorkspaceController.instance().init(
-      req.body as WorkspaceInitRequest
+      req.body as WorkspaceInitRequest,
     );
     res.json(resp);
-  })
+  }),
 );
 
 router.post(
@@ -26,7 +26,7 @@ router.post(
   asyncHandler(async (req: Request, res: Response) => {
     try {
       const resp = await WorkspaceController.instance().sync(
-        req.body as WorkspaceSyncRequest
+        req.body as WorkspaceSyncRequest,
       );
       res.json(resp);
     } catch (err) {
@@ -37,7 +37,7 @@ router.post(
         }),
       });
     }
-  })
+  }),
 );
 
 export { router as workspaceRouter };

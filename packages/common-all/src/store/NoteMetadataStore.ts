@@ -2,11 +2,11 @@ import _ from "lodash";
 import { ERROR_STATUS, ERROR_SEVERITY } from "../constants";
 import { DendronError } from "../error";
 import { NoteFnameDictUtils } from "../noteDictsUtils";
-import { NotePropsMeta, NotePropsByFnameDict, RespV3 } from "../types";
-import { FindNoteOpts } from "../types/FindNoteOpts";
+import type { NotePropsMeta, NotePropsByFnameDict, RespV3 } from "../types";
+import type { FindNoteOpts } from "../types/FindNoteOpts";
 import { cleanName, isNotUndefined } from "../utils";
 import { VaultUtils } from "../vault";
-import { INoteMetadataStore } from "./IMetadataStore";
+import type { INoteMetadataStore } from "./IMetadataStore";
 
 export class NoteMetadataStore implements INoteMetadataStore {
   /**
@@ -72,7 +72,7 @@ export class NoteMetadataStore implements INoteMetadataStore {
 
     if (vault) {
       noteMetadata = noteMetadata.filter((note) =>
-        VaultUtils.isEqualV2(note.vault, vault)
+        VaultUtils.isEqualV2(note.vault, vault),
       );
     }
 

@@ -3,7 +3,7 @@ import { before } from "mocha";
 import { expect } from "../testUtilsv2";
 import { describeSingleWS } from "../testUtilsV3";
 import { ExtensionProvider } from "../../ExtensionProvider";
-import { SinonStubbedFn } from "@dendronhq/common-test-utils";
+import type { SinonStubbedFn } from "@dendronhq/common-test-utils";
 import { VSCodeUtils } from "../../vsCodeUtils";
 import { TestSeedUtils } from "@dendronhq/engine-test-utils";
 import { SeedService } from "@dendronhq/engine-server";
@@ -12,13 +12,17 @@ import {
   detectOutOfDateSeeds,
   UPDATE_SEED_CONFIG_PROMPT,
 } from "../../commands/Sync";
-import { ConfigUtils, FOLDERS, DendronConfig } from "@dendronhq/common-all";
+import {
+  ConfigUtils,
+  FOLDERS,
+  type DendronConfig,
+} from "@dendronhq/common-all";
 import { PluginTestSeedUtils } from "../utils/TestSeedUtils";
 
 suite("GIVEN out of date seed check", function () {
   describeSingleWS("WHEN there's a seed with an out-of-date path", {}, () => {
     const seedKey = "dendron.foo";
-    let showMessage: SinonStubbedFn<typeof VSCodeUtils["showMessage"]>;
+    let showMessage: SinonStubbedFn<(typeof VSCodeUtils)["showMessage"]>;
     before(async () => {
       const { engine } = ExtensionProvider.getDWorkspace();
       const wsRoot = engine.wsRoot;
@@ -65,7 +69,7 @@ suite("GIVEN out of date seed check", function () {
       const wsRoot = ExtensionProvider.getDWorkspace().wsRoot;
       const conf = DConfig.getRaw(wsRoot) as DendronConfig;
       const seed = ConfigUtils.getVaults(conf).find(
-        (vault) => vault.seed === seedKey
+        (vault) => vault.seed === seedKey,
       );
       expect(seed?.fsPath).toEqual(FOLDERS.NOTES);
     });

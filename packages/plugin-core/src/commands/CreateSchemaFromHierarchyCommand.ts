@@ -1,11 +1,11 @@
 import {
-  DVault,
-  NotePropsMeta,
+  type DVault,
+  type NotePropsMeta,
   NoteUtils,
   SchemaCreationUtils,
-  SchemaInMaking,
-  SchemaModuleProps,
-  SchemaToken,
+  type SchemaInMaking,
+  type SchemaModuleProps,
+  type SchemaToken,
   SchemaUtils,
 } from "@dendronhq/common-all";
 import { vault2Path } from "@dendronhq/common-server";

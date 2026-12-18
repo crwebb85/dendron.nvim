@@ -1,9 +1,9 @@
 import {
   createFuseNote,
   DendronError,
-  FuseNote,
-  FuseNoteIndex,
-  NotePropsByIdDict,
+  type FuseNote,
+  type FuseNoteIndex,
+  type NotePropsByIdDict,
   ConfigUtils,
 } from "@dendronhq/common-all";
 import { fetchFuseIndex } from "./fetchers";
@@ -22,7 +22,7 @@ type FuseIndexProvider = () => Promise<FuseNoteIndex | FuseNote>;
  */
 function useFuse(
   notes: NotePropsByIdDict | undefined,
-  provider: FuseIndexProvider
+  provider: FuseIndexProvider,
 ) {
   const [error, setError] = useState<any>();
   const [loading, setLoading] = useState<boolean>(false);
@@ -52,7 +52,7 @@ function useFuse(
           if (_.isUndefined(value)) {
             // Sanity check, should never happen unless `provider` typecasts an undefined
             setError(
-              new DendronError({ message: "loaded index is undefined" })
+              new DendronError({ message: "loaded index is undefined" }),
             );
           }
         } catch (error) {
@@ -80,7 +80,7 @@ export function useFetchFuse(notes: NotePropsByIdDict | undefined) {
 /** A react hook to generate the fuse index on the client side. */
 export function useGenerateFuse(
   notes: NotePropsByIdDict,
-  overrideOpts?: Parameters<typeof createFuseNote>[1]
+  overrideOpts?: Parameters<typeof createFuseNote>[1],
 ) {
   return useFuse(notes, async () => {
     return createFuseNote(notes, overrideOpts);

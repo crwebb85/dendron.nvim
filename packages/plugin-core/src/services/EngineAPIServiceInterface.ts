@@ -1,4 +1,4 @@
-import {
+import type {
   BulkGetNoteMetaResp,
   BulkGetNoteResp,
   BulkWriteNotesOpts,
@@ -70,7 +70,7 @@ export interface IEngineAPIService {
 
   writeNote(
     note: NoteProps,
-    opts?: EngineWriteOptsV2 | undefined
+    opts?: EngineWriteOptsV2 | undefined,
   ): Promise<WriteNoteResp>;
 
   writeSchema(schema: SchemaModuleProps): Promise<WriteSchemaResp>;
@@ -79,12 +79,12 @@ export interface IEngineAPIService {
 
   deleteNote(
     id: string,
-    opts?: EngineDeleteOpts | undefined
+    opts?: EngineDeleteOpts | undefined,
   ): Promise<DeleteNoteResp>;
 
   deleteSchema(
     id: string,
-    opts?: EngineDeleteOpts | undefined
+    opts?: EngineDeleteOpts | undefined,
   ): Promise<DEngineInitResp>;
 
   info(): Promise<EngineInfoResp>;

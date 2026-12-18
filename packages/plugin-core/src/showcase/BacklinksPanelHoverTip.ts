@@ -3,7 +3,7 @@ import { ShowcaseEntry } from "@dendronhq/engine-server";
 import { showMeHowView } from "../views/ShowMeHowView";
 import {
   DisplayLocation,
-  IFeatureShowcaseMessage,
+  type IFeatureShowcaseMessage,
 } from "./IFeatureShowcaseMessage";
 
 export class BacklinksPanelHoverTip implements IFeatureShowcaseMessage {

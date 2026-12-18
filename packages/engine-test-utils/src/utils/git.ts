@@ -1,5 +1,5 @@
 import {
-  DEngineClient,
+  type DEngineClient,
   FOLDERS,
   NoteUtils,
   VaultUtils,
@@ -90,7 +90,7 @@ export class GitTestUtils {
     await this.remoteCreate(remoteDir);
     await this.remoteAdd(
       path.join(wsRoot, VaultUtils.getRelPath(vault)),
-      remoteDir
+      remoteDir,
     );
   }
 
@@ -116,7 +116,7 @@ export class GitTestUtils {
    */
   static async createRepoWithReadme(
     root: string,
-    opts?: { remote?: boolean; branchName?: string }
+    opts?: { remote?: boolean; branchName?: string },
   ) {
     const git = new Git({
       localUrl: root,
@@ -145,7 +145,7 @@ export class GitTestUtils {
   static async createRemoteRepoWithRebaseConflict(
     wsRoot: string,
     vaults: DVault[],
-    engine: DEngineClient
+    engine: DEngineClient,
   ) {
     const remoteDir = tmpDir().name;
     await GitTestUtils.createRepoForRemoteWorkspace(wsRoot, remoteDir);

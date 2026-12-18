@@ -1,18 +1,21 @@
-import { LookupNoteType, LookupSelectionType } from "@dendronhq/common-all";
+import type {
+  LookupNoteType,
+  LookupSelectionType,
+} from "@dendronhq/common-all";
 import _ from "lodash";
 import * as vscode from "vscode";
-import { QuickInputButton, ThemeIcon } from "vscode";
+import { type QuickInputButton, ThemeIcon } from "vscode";
 
 export type LookupFilterType = "directChildOnly";
 
 export enum LookupEffectTypeEnum {
-  "copyNoteLink" = "copyNoteLink",
-  "copyNoteRef" = "copyNoteRef",
-  "multiSelect" = "multiSelect",
+  copyNoteLink = "copyNoteLink",
+  copyNoteRef = "copyNoteRef",
+  multiSelect = "multiSelect",
 }
 
 export enum LookupSplitTypeEnum {
-  "horizontal" = "horizontal",
+  horizontal = "horizontal",
 }
 export type LookupSplitType = "horizontal";
 
@@ -29,12 +32,7 @@ export type ButtonType =
   | LookupSelectVaultType;
 
 export type ButtonCategory =
-  | "selection"
-  | "note"
-  | "split"
-  | "filter"
-  | "effect"
-  | "selectVault";
+  "selection" | "note" | "split" | "filter" | "effect" | "selectVault";
 
 export function getButtonCategory(button: DendronBtn): ButtonCategory {
   if (isSelectionBtn(button)) {
@@ -61,7 +59,7 @@ export function getButtonCategory(button: DendronBtn): ButtonCategory {
 function isEffectButton(button: DendronBtn) {
   return _.includes(
     ["copyNoteLink", "copyNoteRef", "multiSelect"],
-    button.type
+    button.type,
   );
 }
 function isFilterButton(button: DendronBtn) {
@@ -71,7 +69,7 @@ function isFilterButton(button: DendronBtn) {
 function isSelectionBtn(button: DendronBtn) {
   return _.includes(
     ["selection2link", "selectionExtract", "selection2Items"],
-    button.type
+    button.type,
   );
 }
 

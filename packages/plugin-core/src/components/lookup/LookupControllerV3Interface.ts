@@ -1,8 +1,8 @@
-import { DNodeType } from "@dendronhq/common-all";
+import type { DNodeType } from "@dendronhq/common-all";
 import { CancellationTokenSource } from "vscode";
 import { DendronBtn } from "./ButtonTypes";
-import { ILookupProviderV3 } from "./LookupProviderV3Interface";
-import { DendronQuickPickerV2 } from "./types";
+import type { ILookupProviderV3 } from "./LookupProviderV3Interface";
+import type { DendronQuickPickerV2 } from "./types";
 
 export type CreateQuickPickOpts = {
   title?: string;
@@ -53,7 +53,7 @@ export interface ILookupControllerV3 {
    * Wire up quickpick and initialize buttons
    */
   prepareQuickPick(
-    opts: PrepareQuickPickOpts
+    opts: PrepareQuickPickOpts,
   ): Promise<{ quickpick: DendronQuickPickerV2 }>;
 
   showQuickPick(opts: ShowQuickPickOpts): Promise<DendronQuickPickerV2>;
@@ -71,7 +71,7 @@ export interface ILookupControllerV3 {
        */
       initialValue?: string;
       provider: ILookupProviderV3;
-    }
+    },
   ): Promise<DendronQuickPickerV2>;
 
   createCancelSource(): CancellationTokenSource;

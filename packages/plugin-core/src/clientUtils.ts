@@ -2,13 +2,13 @@ import {
   assertUnreachable,
   ConfigUtils,
   DendronError,
-  DEngineClient,
+  type DEngineClient,
   DNodeUtils,
   LookupNoteTypeEnum,
-  NoteAddBehavior,
+  type NoteAddBehavior,
   NoteAddBehaviorEnum,
   NoteUtils,
-  SchemaModuleProps,
+  type SchemaModuleProps,
   Time,
 } from "@dendronhq/common-all";
 import _ from "lodash";
@@ -75,7 +75,7 @@ export class DendronClientUtilsV2 {
       | LookupNoteTypeEnum.journal
       | LookupNoteTypeEnum.scratch
       | LookupNoteTypeEnum.task,
-    opts?: CreateFnameOpts
+    opts?: CreateFnameOpts,
   ): {
     noteName: string;
     prefix: string;
@@ -139,7 +139,7 @@ export class DendronClientUtilsV2 {
 
     const prefix = DendronClientUtilsV2.genNotePrefix(
       currentNoteFname,
-      addBehavior
+      addBehavior,
     );
 
     const noteDate = Time.now().toFormat(dateFormat);

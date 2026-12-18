@@ -17,6 +17,11 @@ const compat = new FlatCompat({
 module.exports = defineConfig([
   {
     files: ["**/*.{ts,tsx}"],
+    settings: {
+      react: {
+        version: "detect",
+      },
+    },
     languageOptions: {
       globals: {
         ...globals.browser,
@@ -32,7 +37,7 @@ module.exports = defineConfig([
 
     extends: compat.extends(
       "plugin:react/recommended",
-      "plugin:@typescript-eslint/eslint-recommended"
+      "plugin:@typescript-eslint/eslint-recommended",
     ),
 
     plugins: {

@@ -1,23 +1,29 @@
 import { createLogger } from "@dendronhq/common-frontend";
 import _ from "lodash";
 import React, { useEffect, useRef, useState } from "react";
-import cytoscape, { Core, EdgeDefinition, EventHandler } from "cytoscape";
+import cytoscape from "cytoscape";
+import type { Core, EdgeDefinition, EventHandler } from "cytoscape";
 import euler from "cytoscape-euler";
 import AntThemes from "../styles/theme-antd";
 import GraphFilterView from "./GraphFilterView";
-import { GraphConfig, GraphConfigItem, GraphElements } from "../utils/graph";
+import type {
+  GraphConfig,
+  GraphConfigItem,
+  GraphElements,
+} from "../utils/graph";
 import {
   ConfigUtils,
   DMessageSource,
   GraphThemeEnum,
   GraphTypeEnum,
-  GraphViewMessage,
+  type GraphViewMessage,
   GraphViewMessageEnum,
   VaultUtils,
   assertUnreachable,
+  type DVault,
 } from "@dendronhq/common-all";
 import useApplyGraphConfig from "../hooks/useApplyGraphConfig";
-import { DendronProps } from "../types";
+import type { DendronProps } from "../types";
 import useSyncGraphWithIDE from "../hooks/useSyncGraphWithIDE";
 import { Button, Space, Spin, Typography } from "antd";
 import { useCurrentTheme, useWorkspaceProps } from "../hooks";
@@ -159,7 +165,7 @@ export default function Graph({
 
       // Filter elements using config
       Object.entries(config)
-        .filter(([k, v]) => k.includes("connections"))
+        .filter(([k]) => k.includes("connections"))
         .forEach(([k, v]) => {
           if (v?.value) {
             const keyArray = k.split(".");
@@ -276,7 +282,7 @@ export default function Graph({
       // Get config options for all vaults
       const vaultConfigObject: {
         [key: string]: GraphConfigItem<boolean>;
-      } = engine.vaults.reduce((dict, vault) => {
+      } = engine.vaults.reduce((dict: any, vault: DVault) => {
         const name = VaultUtils.getName(vault);
         const key = `vaults.${name}`;
         const item: GraphConfigItem<boolean> = {

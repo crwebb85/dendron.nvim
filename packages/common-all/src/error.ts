@@ -2,7 +2,7 @@ import { StatusCodes } from "http-status-codes";
 import _ from "lodash";
 import { AxiosError } from "axios";
 import { ERROR_SEVERITY, ERROR_STATUS } from "./constants";
-import { RespV3, RespV3ErrorResp } from "./types";
+import type { RespV3, RespV3ErrorResp } from "./types";
 
 export type DendronErrorProps<TCode = StatusCodes | undefined> = {
   /**
@@ -214,18 +214,7 @@ export function errorsList(error: any) {
 
 export class DendronServerError
   extends DendronError
-  implements IDendronError, ServerErrorProps
-{
-  /**
-   * Optional HTTP status code for error
-   */
-  public code?: StatusCodes;
-
-  /**
-   * Custom status errors
-   */
-  public status?: string;
-}
+  implements IDendronError, ServerErrorProps {}
 
 export class IllegalOperationError extends DendronError {}
 

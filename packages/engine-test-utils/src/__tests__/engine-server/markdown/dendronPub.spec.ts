@@ -1,24 +1,24 @@
 import {
   ConfigUtils,
-  DEngineClient,
-  DVault,
-  DendronConfig,
-  NoteDicts,
+  type DEngineClient,
+  type DVault,
+  type DendronConfig,
+  type NoteDicts,
   NoteDictsUtils,
-  NoteProps,
+  type NoteProps,
   VaultUtils,
-  WorkspaceOpts,
+  type WorkspaceOpts,
 } from "@dendronhq/common-all";
 import { AssertUtils, NoteTestUtilsV4 } from "@dendronhq/common-test-utils";
 import { DConfig } from "@dendronhq/common-server";
 import {
-  DendronASTData,
+  type DendronASTData,
   DendronASTDest,
-  DendronPubOpts,
+  type DendronPubOpts,
   MDUtilsV5,
   ProcFlavor,
   ProcMode,
-  VFile,
+  type VFile,
 } from "@dendronhq/unified";
 import _ from "lodash";
 import { TestConfigUtils } from "../../../config";
@@ -59,14 +59,14 @@ function proc({
       },
       wsRoot,
     },
-    flavor ? { flavor } : undefined
+    flavor ? { flavor } : undefined,
   );
 }
 
 const verifyPrivateLink = async (
   vfile: VFile,
   value: string,
-  capitalize = true
+  capitalize = true,
 ) => {
   return TestUnifiedUtils.verifyPrivateLink({
     contents: vfile.contents as string,
@@ -88,7 +88,7 @@ function verifyPrivateNoteRef(resp: VFile) {
   // <div class=\\"portal-head\\">
   return checkString(
     resp.contents as string,
-    `<p></p><p></p><div class="portal-container">`
+    `<p></p><p></p><div class="portal-container">`,
   );
 }
 
@@ -97,7 +97,7 @@ function verifyPublicNoteRef(resp: VFile, match: string) {
   // return checkString(resp.contents as string, `<a href="/notes/${match}">`);
   return checkString(
     resp.contents as string,
-    `<a href="/notes/${match}" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>`
+    `<a href="/notes/${match}" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>`,
   );
 }
 
@@ -132,7 +132,7 @@ async function createProc({
   let noteCacheForRenderDict;
   if (parsingDependenciesByNoteProps) {
     noteCacheForRenderDict = NoteDictsUtils.createNoteDicts(
-      parsingDependenciesByNoteProps
+      parsingDependenciesByNoteProps,
     );
   }
 
@@ -145,7 +145,7 @@ async function createProc({
       noteCacheForRenderDict,
       vaults,
     },
-    { flavor: ProcFlavor.PUBLISHING }
+    { flavor: ProcFlavor.PUBLISHING },
   );
   return proc.process(linkText);
 }
@@ -176,18 +176,18 @@ describe("GIVEN dendronPub", () => {
           {
             preSetupHook: ENGINE_HOOKS.setupLinks,
             expect,
-          }
+          },
         );
       });
 
       test("THEN asset prefix is added properly", () => {
         checkString(
           resp.contents as string,
-          `<a href="/foo/assets/dummy-pdf.pdf">some pdf</a>`
+          `<a href="/foo/assets/dummy-pdf.pdf">some pdf</a>`,
         );
         checkString(
           resp.contents as string,
-          `<a href="/foo/assets/dummy-pdf2.pdf">some pdf</a>`
+          `<a href="/foo/assets/dummy-pdf2.pdf">some pdf</a>`,
         );
       });
     });
@@ -210,17 +210,17 @@ describe("GIVEN dendronPub", () => {
           {
             preSetupHook: ENGINE_HOOKS.setupLinks,
             expect,
-          }
+          },
         );
       });
       test("THEN link is corrected to start with forward slash", () => {
         checkString(
           resp.contents as string,
-          `<a href="/assets/dummy-pdf.pdf">some pdf</a>`
+          `<a href="/assets/dummy-pdf.pdf">some pdf</a>`,
         );
         checkString(
           resp.contents as string,
-          `<a href="/assets/dummy-pdf2.pdf">some pdf</a>`
+          `<a href="/assets/dummy-pdf2.pdf">some pdf</a>`,
         );
       });
     });
@@ -243,14 +243,14 @@ describe("GIVEN dendronPub", () => {
         {
           preSetupHook: ENGINE_HOOKS.setupLinks,
           expect,
-        }
+        },
       );
     });
 
     test("THEN the href value of the link is untouched", () => {
       checkString(
         resp.contents as string,
-        `<a href="#header-1">header one</a>`
+        `<a href="#header-1">header one</a>`,
       );
     });
   });
@@ -279,7 +279,7 @@ describe("GIVEN dendronPub", () => {
           {
             preSetupHook: ENGINE_HOOKS.setupLinks,
             expect,
-          }
+          },
         );
       });
       test("THEN all links are rendered", async () => {
@@ -332,7 +332,7 @@ describe("GIVEN dendronPub", () => {
               });
             },
             expect,
-          }
+          },
         );
       });
       test("THEN all links are rendered", async () => {
@@ -341,7 +341,7 @@ describe("GIVEN dendronPub", () => {
           "x",
           "priority:high",
           "due:2022-08-28",
-          "@turing"
+          "@turing",
         );
       });
     });
@@ -361,9 +361,7 @@ describe("GIVEN dendronPub", () => {
                 noteToRender: (await opts.engine.getNote("beta")).data!,
                 parsingDependenciesByNoteProps: [
                   (await opts.engine.getNote("beta")).data!,
-                  (
-                    await opts.engine.getNote("alpha")
-                  ).data!, // Alpha is referenced in the beta note
+                  (await opts.engine.getNote("alpha")).data!, // Alpha is referenced in the beta note
                 ],
                 ...opts,
                 config,
@@ -374,7 +372,7 @@ describe("GIVEN dendronPub", () => {
             {
               preSetupHook: ENGINE_HOOKS.setupLinks,
               expect,
-            }
+            },
           );
         });
         test("THEN published note is rendered", async () => {
@@ -404,7 +402,7 @@ describe("GIVEN dendronPub", () => {
             {
               preSetupHook: ENGINE_HOOKS.setupLinks,
               expect,
-            }
+            },
           );
         });
         test("THEN private note is not rendered", async () => {
@@ -433,7 +431,7 @@ describe("GIVEN dendronPub", () => {
           {
             preSetupHook: ENGINE_HOOKS.setupLinks,
             expect,
-          }
+          },
         );
       });
       test("THEN public link is rendered", async () => {
@@ -465,7 +463,7 @@ describe("GIVEN dendronPub", () => {
           {
             preSetupHook: ENGINE_HOOKS.setupLinks,
             expect,
-          }
+          },
         );
       });
       test("THEN public link is rendered", async () => {
@@ -512,7 +510,7 @@ describe("GIVEN dendronPub (old tests - need to be migrated)", () => {
           },
         }).processSync(`![alt-text](/image-url.jpg)`);
         await checkVFile(out, '<img src="/image-url.jpg" alt="alt-text">');
-      }
+      },
     );
   });
 
@@ -520,7 +518,7 @@ describe("GIVEN dendronPub (old tests - need to be migrated)", () => {
     const config = DConfig.readConfigSync(wsRoot);
     const proc = MDUtilsV5.procRemarkParse(
       { mode: ProcMode.IMPORT },
-      { dest: DendronASTDest.HTML, wsRoot, vault: vaults[0], config }
+      { dest: DendronASTDest.HTML, wsRoot, vault: vaults[0], config },
     );
     const out = await proc.process("Testing publishing in IMPORT mode");
     await checkVFile(out, "Testing publishing in IMPORT mode");
@@ -586,7 +584,7 @@ describe("GIVEN dendronPub (old tests - need to be migrated)", () => {
                 });
               },
               expect,
-            }
+            },
           );
         });
 
@@ -610,7 +608,7 @@ describe("GIVEN dendronPub (old tests - need to be migrated)", () => {
                 });
               },
               expect,
-            }
+            },
           );
         });
       });
@@ -633,7 +631,7 @@ describe("GIVEN dendronPub (old tests - need to be migrated)", () => {
                 });
               },
               expect,
-            }
+            },
           );
         });
       });
@@ -667,22 +665,22 @@ describe("GIVEN dendronPub (old tests - need to be migrated)", () => {
                         ConfigUtils.setPublishProp(
                           config,
                           "enableHashesForFMTags",
-                          true
+                          true,
                         );
                       } else {
                         ConfigUtils.setPreviewProps(
                           config,
                           "enableHashesForFMTags",
-                          true
+                          true,
                         );
                       }
                       return config;
                     },
-                    { wsRoot }
+                    { wsRoot },
                   );
                 },
                 expect,
-              }
+              },
             );
           });
         });
@@ -706,18 +704,18 @@ describe("GIVEN dendronPub (old tests - need to be migrated)", () => {
                       ConfigUtils.setPublishProp(
                         c,
                         "enableFrontmatterTags",
-                        false
+                        false,
                       );
                     } else {
                       ConfigUtils.setPreviewProps(
                         c,
                         "enableFrontmatterTags",
-                        false
+                        false,
                       );
                     }
                     return c;
                   },
-                  { wsRoot }
+                  { wsRoot },
                 );
                 await NoteTestUtilsV4.createNote({
                   fname: "has.fmtags",
@@ -727,7 +725,7 @@ describe("GIVEN dendronPub (old tests - need to be migrated)", () => {
                 });
               },
               expect,
-            }
+            },
           );
         });
       });
@@ -768,7 +766,7 @@ describe("GIVEN dendronPub (old tests - need to be migrated)", () => {
             });
           },
           expect,
-        }
+        },
       );
     });
 
@@ -831,7 +829,7 @@ describe("GIVEN dendronPub (old tests - need to be migrated)", () => {
             });
           },
           expect,
-        }
+        },
       );
     });
 
@@ -884,7 +882,7 @@ describe("GIVEN dendronPub (old tests - need to be migrated)", () => {
             });
           },
           expect,
-        }
+        },
       );
     });
 
@@ -902,7 +900,7 @@ describe("GIVEN dendronPub (old tests - need to be migrated)", () => {
           }).process("![[bar]]");
           await checkVFile(
             out,
-            "No note with name bar found in cache during parsing."
+            "No note with name bar found in cache during parsing.",
           );
         },
         {
@@ -919,7 +917,7 @@ describe("GIVEN dendronPub (old tests - need to be migrated)", () => {
             });
           },
           expect,
-        }
+        },
       );
     });
 
@@ -965,7 +963,7 @@ describe("GIVEN dendronPub (old tests - need to be migrated)", () => {
             });
           },
           expect,
-        }
+        },
       );
     });
 
@@ -1023,7 +1021,7 @@ describe("GIVEN dendronPub (old tests - need to be migrated)", () => {
             });
           },
           expect,
-        }
+        },
       );
     });
 
@@ -1041,7 +1039,7 @@ describe("GIVEN dendronPub (old tests - need to be migrated)", () => {
           }).process("![[dendron://vault2/bar]]");
           await checkVFile(
             out,
-            "No note with name bar found in cache during parsing."
+            "No note with name bar found in cache during parsing.",
           );
         },
         {
@@ -1065,7 +1063,7 @@ describe("GIVEN dendronPub (old tests - need to be migrated)", () => {
             });
           },
           expect,
-        }
+        },
       );
     });
 
@@ -1124,7 +1122,7 @@ describe("GIVEN dendronPub (old tests - need to be migrated)", () => {
             });
           },
           expect,
-        }
+        },
       );
     });
 
@@ -1143,7 +1141,7 @@ describe("GIVEN dendronPub (old tests - need to be migrated)", () => {
           }).process("![[baz.*]]");
           await checkVFile(
             out,
-            "Error rendering note reference. There are no matches for"
+            "Error rendering note reference. There are no matches for",
           );
         },
         {
@@ -1167,7 +1165,7 @@ describe("GIVEN dendronPub (old tests - need to be migrated)", () => {
             });
           },
           expect,
-        }
+        },
       );
     });
 
@@ -1232,7 +1230,7 @@ describe("GIVEN dendronPub (old tests - need to be migrated)", () => {
             });
           },
           expect,
-        }
+        },
       );
     });
 
@@ -1268,11 +1266,11 @@ describe("GIVEN dendronPub (old tests - need to be migrated)", () => {
               config,
               noteCacheForRenderDict,
             },
-            { flavor: ProcFlavor.PUBLISHING }
+            { flavor: ProcFlavor.PUBLISHING },
           ).process("![[dupe]]");
           await checkVFile(
             out,
-            "Error rendering note reference. There are multiple notes with the name"
+            "Error rendering note reference. There are multiple notes with the name",
           );
         },
         {
@@ -1298,7 +1296,7 @@ describe("GIVEN dendronPub (old tests - need to be migrated)", () => {
             });
           },
           expect,
-        }
+        },
       );
     });
   });
@@ -1334,17 +1332,17 @@ describe("GIVEN dendronPub (old tests - need to be migrated)", () => {
             noteCacheForRenderDict,
             vaults,
           },
-          { flavor: ProcFlavor.PUBLISHING }
+          { flavor: ProcFlavor.PUBLISHING },
         ).process(`![[bar]]`);
         expect(resp).toMatchSnapshot();
         expect(
           await AssertUtils.assertInString({
             body: resp.contents as string,
             match: ["iframe"],
-          })
+          }),
         ).toBeTruthy();
       },
-      { preSetupHook: ENGINE_HOOKS.setupBasic }
+      { preSetupHook: ENGINE_HOOKS.setupBasic },
     );
 
     testWithEngine(
@@ -1372,17 +1370,17 @@ describe("GIVEN dendronPub (old tests - need to be migrated)", () => {
             noteCacheForRenderDict,
             vaults,
           },
-          { flavor: ProcFlavor.PUBLISHING }
+          { flavor: ProcFlavor.PUBLISHING },
         ).process(`![[bar]]`);
         expect(resp).toMatchSnapshot();
         expect(
           await AssertUtils.assertInString({
             body: resp.contents as string,
             match: ["portal-container"],
-          })
+          }),
         ).toBeTruthy();
       },
-      { preSetupHook: ENGINE_HOOKS.setupBasic }
+      { preSetupHook: ENGINE_HOOKS.setupBasic },
     );
 
     testWithEngine(
@@ -1410,17 +1408,17 @@ describe("GIVEN dendronPub (old tests - need to be migrated)", () => {
             vaults,
             config,
           },
-          { flavor: ProcFlavor.PUBLISHING }
+          { flavor: ProcFlavor.PUBLISHING },
         ).process(`![[bar]]`);
         expect(resp).toMatchSnapshot();
         expect(
           await AssertUtils.assertInString({
             body: `<p>bar body</p>`,
             nomatch: ["portal-container"],
-          })
+          }),
         ).toBeTruthy();
       },
-      { preSetupHook: ENGINE_HOOKS.setupBasic }
+      { preSetupHook: ENGINE_HOOKS.setupBasic },
     );
 
     testWithEngine(
@@ -1448,17 +1446,17 @@ describe("GIVEN dendronPub (old tests - need to be migrated)", () => {
             noteCacheForRenderDict,
             vaults,
           },
-          { flavor: ProcFlavor.PREVIEW }
+          { flavor: ProcFlavor.PREVIEW },
         ).process(`![[bar]]`);
         expect(resp).toMatchSnapshot();
         expect(
           await AssertUtils.assertInString({
             body: resp.contents as string,
             match: ["portal-container"],
-          })
+          }),
         ).toBeTruthy();
       },
-      { preSetupHook: ENGINE_HOOKS.setupBasic }
+      { preSetupHook: ENGINE_HOOKS.setupBasic },
     );
 
     testWithEngine(
@@ -1486,17 +1484,17 @@ describe("GIVEN dendronPub (old tests - need to be migrated)", () => {
             vaults,
             config,
           },
-          { flavor: ProcFlavor.PREVIEW }
+          { flavor: ProcFlavor.PREVIEW },
         ).process(`![[bar]]`);
         expect(resp).toMatchSnapshot();
         expect(
           await AssertUtils.assertInString({
             body: resp.contents as string,
             nomatch: ["portal-container"],
-          })
+          }),
         ).toBeTruthy();
       },
-      { preSetupHook: ENGINE_HOOKS.setupBasic }
+      { preSetupHook: ENGINE_HOOKS.setupBasic },
     );
 
     testWithEngine(
@@ -1525,14 +1523,14 @@ describe("GIVEN dendronPub (old tests - need to be migrated)", () => {
             noteCacheForRenderDict,
             vaults,
           },
-          { flavor: ProcFlavor.PREVIEW }
+          { flavor: ProcFlavor.PREVIEW },
         ).process(`![[bar]]`);
         expect(previewResp).toMatchSnapshot();
         expect(
           await AssertUtils.assertInString({
             body: previewResp.contents as string,
             match: ["portal-container"],
-          })
+          }),
         ).toBeTruthy();
 
         const publishResp = await MDUtilsV5.procRehypeFull(
@@ -1544,7 +1542,7 @@ describe("GIVEN dendronPub (old tests - need to be migrated)", () => {
             noteCacheForRenderDict,
             vaults,
           },
-          { flavor: ProcFlavor.PUBLISHING }
+          { flavor: ProcFlavor.PUBLISHING },
         ).process(`![[bar]]`);
         expect(publishResp).toMatchSnapshot();
         expect(
@@ -1553,10 +1551,10 @@ describe("GIVEN dendronPub (old tests - need to be migrated)", () => {
             match: [
               `<iframe class="noteref-iframe" src="/refs/bar---0" title="Reference to the note called Bar">Your browser does not support iframes.</iframe>`,
             ],
-          })
+          }),
         ).toBeTruthy();
       },
-      { preSetupHook: ENGINE_HOOKS.setupBasic }
+      { preSetupHook: ENGINE_HOOKS.setupBasic },
     );
 
     testWithEngine(
@@ -1580,14 +1578,14 @@ describe("GIVEN dendronPub (old tests - need to be migrated)", () => {
             noteCacheForRenderDict,
             vaults,
           },
-          { flavor: ProcFlavor.PREVIEW }
+          { flavor: ProcFlavor.PREVIEW },
         ).process(`![[bar]]`);
         expect(previewResp).toMatchSnapshot();
         expect(
           await AssertUtils.assertInString({
             body: previewResp.contents as string,
             match: ["portal-container"],
-          })
+          }),
         ).toBeTruthy();
 
         const publishResp = await MDUtilsV5.procRehypeFull(
@@ -1599,17 +1597,17 @@ describe("GIVEN dendronPub (old tests - need to be migrated)", () => {
             noteCacheForRenderDict,
             vaults,
           },
-          { flavor: ProcFlavor.PUBLISHING }
+          { flavor: ProcFlavor.PUBLISHING },
         ).process(`![[bar]]`);
         expect(publishResp).toMatchSnapshot();
         expect(
           await AssertUtils.assertInString({
             body: publishResp.contents as string,
             match: [`portal-container`],
-          })
+          }),
         ).toBeTruthy();
       },
-      { preSetupHook: ENGINE_HOOKS.setupBasic }
+      { preSetupHook: ENGINE_HOOKS.setupBasic },
     );
 
     describe("WHEN config sets enablePrettyRefs true", () => {
@@ -1640,14 +1638,14 @@ describe("GIVEN dendronPub (old tests - need to be migrated)", () => {
                 vaults,
                 config,
               },
-              { flavor: ProcFlavor.PUBLISHING }
+              { flavor: ProcFlavor.PUBLISHING },
             ).process(`![[bar]]`);
             expect(resp).toMatchSnapshot();
             expect(
               await AssertUtils.assertInString({
                 body: `<p>bar body</p>`,
                 nomatch: ["portal-container"],
-              })
+              }),
             ).toBeTruthy();
           },
           {
@@ -1666,7 +1664,7 @@ describe("GIVEN dendronPub (old tests - need to be migrated)", () => {
                 },
               });
             },
-          }
+          },
         );
       });
     });
@@ -1699,14 +1697,14 @@ describe("GIVEN dendronPub (old tests - need to be migrated)", () => {
                 noteCacheForRenderDict,
                 vaults,
               },
-              { flavor: ProcFlavor.PUBLISHING }
+              { flavor: ProcFlavor.PUBLISHING },
             ).process(`![[bar]]`);
             expect(resp).toMatchSnapshot();
             expect(
               await AssertUtils.assertInString({
                 body: resp.contents as string,
                 match: [`portal-container`],
-              })
+              }),
             ).toBeTruthy();
           },
           {
@@ -1725,7 +1723,7 @@ describe("GIVEN dendronPub (old tests - need to be migrated)", () => {
                 },
               });
             },
-          }
+          },
         );
         testWithEngine(
           "THEN renders with pretty refs (enableExperimentalIFrameNoteRef)",
@@ -1758,14 +1756,14 @@ describe("GIVEN dendronPub (old tests - need to be migrated)", () => {
                 noteCacheForRenderDict,
                 vaults,
               },
-              { flavor: ProcFlavor.PUBLISHING }
+              { flavor: ProcFlavor.PUBLISHING },
             ).process(`![[bar]]`);
             expect(resp).toMatchSnapshot();
             expect(
               await AssertUtils.assertInString({
                 body: resp.contents as string,
                 match: [`iframe class="noteref-iframe" src="/refs/bar---0"`],
-              })
+              }),
             ).toBeTruthy();
           },
           {
@@ -1784,7 +1782,7 @@ describe("GIVEN dendronPub (old tests - need to be migrated)", () => {
                 },
               });
             },
-          }
+          },
         );
       });
     });

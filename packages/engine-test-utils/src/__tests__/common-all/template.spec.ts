@@ -1,4 +1,4 @@
-import { NoteProps } from "@dendronhq/common-all";
+import type { NoteProps } from "@dendronhq/common-all";
 import { TemplateUtils } from "@dendronhq/common-server";
 import { AssertUtils, TestNoteFactory } from "@dendronhq/common-test-utils";
 import sinon from "sinon";
@@ -7,7 +7,7 @@ import { ENGINE_HOOKS } from "../../presets";
 
 async function expectStringMatch(note: NoteProps, matchTxt: string) {
   expect(
-    await AssertUtils.assertInString({ body: note.body, match: [matchTxt] })
+    await AssertUtils.assertInString({ body: note.body, match: [matchTxt] }),
   ).toBeTruthy();
 }
 
@@ -24,10 +24,10 @@ describe(`WHEN running applyTemplate tests`, () => {
       templateNoteFname?: string;
       fm: any;
     },
-    cb: ({ targetNote }: { targetNote: NoteProps }) => void
+    cb: ({ targetNote }: { targetNote: NoteProps }) => void,
   ) {
     const targetNote = await noteFactory.createForFName(
-      opts.templateNoteFname || "new-note"
+      opts.templateNoteFname || "new-note",
     );
 
     await runEngineTestV5(
@@ -45,7 +45,7 @@ describe(`WHEN running applyTemplate tests`, () => {
       {
         expect,
         preSetupHook: ENGINE_HOOKS.setupBasic,
-      }
+      },
     );
   }
 
@@ -67,7 +67,7 @@ describe(`WHEN running applyTemplate tests`, () => {
           const templateNote = await noteFactory.createForFName("foo");
           templateNote.body = eqHelper;
           expect(
-            TemplateUtils.genTrackPayload(templateNote).helperStats
+            TemplateUtils.genTrackPayload(templateNote).helperStats,
           ).toMatchObject({
             fnameToDate: 0,
             eq: 1,
@@ -85,7 +85,7 @@ describe(`WHEN running applyTemplate tests`, () => {
             getDayOfWeekHelper,
           ].join("\n");
           expect(
-            TemplateUtils.genTrackPayload(templateNote).helperStats
+            TemplateUtils.genTrackPayload(templateNote).helperStats,
           ).toMatchObject({
             fnameToDate: 1,
             eq: 1,
@@ -106,7 +106,7 @@ describe(`WHEN running applyTemplate tests`, () => {
             },
             ({ targetNote }) => {
               expect(targetNote.body).toEqual("true");
-            }
+            },
           );
         });
       });
@@ -120,7 +120,7 @@ describe(`WHEN running applyTemplate tests`, () => {
             },
             ({ targetNote }) => {
               expect(targetNote.body).toEqual("false");
-            }
+            },
           );
         });
       });
@@ -139,7 +139,7 @@ describe(`WHEN running applyTemplate tests`, () => {
             },
             async ({ targetNote }) => {
               await expectStringMatch(targetNote, "2022.01.10");
-            }
+            },
           );
         });
       });
@@ -155,7 +155,7 @@ describe(`WHEN running applyTemplate tests`, () => {
             },
             async ({ targetNote }) => {
               await expectStringMatch(targetNote, "false");
-            }
+            },
           );
         });
       });
@@ -174,7 +174,7 @@ describe(`WHEN running applyTemplate tests`, () => {
             },
             async ({ targetNote }) => {
               await expectStringMatch(targetNote, "Mon Jan 10 2022 00:00:00");
-            }
+            },
           );
         });
       });
@@ -189,9 +189,9 @@ describe(`WHEN running applyTemplate tests`, () => {
             async ({ targetNote }) => {
               await expectStringMatch(
                 targetNote,
-                "ERROR: no match found for {year}, {month}, or {day}"
+                "ERROR: no match found for {year}, {month}, or {day}",
               );
-            }
+            },
           );
         });
       });
@@ -206,7 +206,7 @@ describe(`WHEN running applyTemplate tests`, () => {
             },
             async ({ targetNote }) => {
               await expectStringMatch(targetNote, "Mon Jan 10 2022 00:00:00");
-            }
+            },
           );
         });
       });
@@ -222,7 +222,7 @@ describe(`WHEN running applyTemplate tests`, () => {
             },
             async ({ targetNote }) => {
               await expectStringMatch(targetNote, "1");
-            }
+            },
           );
         });
       });
@@ -248,7 +248,7 @@ describe(`WHEN running applyTemplate tests`, () => {
           { templateNoteBody: testTemplateNoteBody, fm: testFM },
           ({ targetNote }) => {
             expect(targetNote.body).toEqual("hello james");
-          }
+          },
         );
       });
     });
@@ -259,7 +259,7 @@ describe(`WHEN running applyTemplate tests`, () => {
           { templateNoteBody: testTemplateNoteBody, fm: {} },
           ({ targetNote }) => {
             expect(targetNote.body).toEqual("hello ");
-          }
+          },
         );
       });
     });
@@ -281,7 +281,7 @@ describe(`WHEN running applyTemplate tests`, () => {
           },
           ({ targetNote }) => {
             expect(targetNote.body).toEqual("hello james\n");
-          }
+          },
         );
       });
     });
@@ -295,7 +295,7 @@ describe(`WHEN running applyTemplate tests`, () => {
           },
           ({ targetNote }) => {
             expect(targetNote.body).toEqual("No name\n");
-          }
+          },
         );
       });
     });
@@ -309,7 +309,7 @@ describe(`WHEN running applyTemplate tests`, () => {
           },
           ({ targetNote }) => {
             expect(targetNote.body).toEqual("[[new-note.child]]");
-          }
+          },
         );
       });
     });
@@ -323,7 +323,7 @@ describe(`WHEN running applyTemplate tests`, () => {
           },
           ({ targetNote }) => {
             expect(targetNote.body).toEqual("{{ fm.name }}");
-          }
+          },
         );
       });
     });
@@ -373,9 +373,9 @@ describe(`WHEN running applyTemplate tests`, () => {
                 "CURRENT_DAY_OF_WEEK_SINGLE: M",
                 "TITLE: New Note",
                 "FNAME: new-note",
-              ].join("\n")
+              ].join("\n"),
             );
-          }
+          },
         );
       });
     });

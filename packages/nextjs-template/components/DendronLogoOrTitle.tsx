@@ -1,13 +1,12 @@
 import { ConfigUtils, PublishUtils } from "@dendronhq/common-all";
 import { verifyEngineSliceState } from "@dendronhq/common-frontend";
 import Link from "next/link";
-import React from "react";
 import { useEngineAppSelector } from "../features/engine/hooks";
 import { DENDRON_STYLE_CONSTANTS } from "../styles/constants";
 import { getRootUrl } from "../utils/links";
 
 export default function DendronLogoOrTitle() {
-  const engine = useEngineAppSelector((state) => state.engine);
+  const engine = useEngineAppSelector((state: { engine: any }) => state.engine);
   if (!verifyEngineSliceState(engine)) {
     return null;
   }

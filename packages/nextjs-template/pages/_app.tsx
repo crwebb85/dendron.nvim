@@ -1,8 +1,8 @@
 import {
   ConfigUtils,
   CONSTANTS,
-  DendronConfig,
-  NoteProps,
+  type DendronConfig,
+  type NoteProps,
   Theme,
 } from "@dendronhq/common-all";
 import {
@@ -30,7 +30,7 @@ import { getLogLevel } from "../utils/etc";
 import { fetchConfig, fetchNotes, fetchTreeMenu } from "../utils/fetchers";
 import { useDendronRouter } from "../utils/hooks";
 import { getAssetUrl } from "../utils/links";
-import { NoteData } from "../utils/types";
+import type { NoteData } from "../utils/types";
 
 const themes: { [key in Theme]: string } = {
   dark: getAssetUrl(`/assets-dendron/css/dark.css`),

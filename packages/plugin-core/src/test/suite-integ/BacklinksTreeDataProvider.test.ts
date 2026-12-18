@@ -1,10 +1,10 @@
 import {
-  DVault,
-  NoteChangeEntry,
+  type DVault,
+  type NoteChangeEntry,
   NoteUtils,
   VaultUtils,
   BacklinkPanelSortOrder,
-  NotePropsMeta,
+  type NotePropsMeta,
 } from "@dendronhq/common-all";
 import {
   NOTE_PRESETS_V4,
@@ -18,7 +18,7 @@ import path from "path";
 import sinon from "sinon";
 
 import * as vscode from "vscode";
-import { ProviderResult, Uri } from "vscode";
+import { type ProviderResult, Uri } from "vscode";
 import { ReloadIndexCommand } from "../../commands/ReloadIndex";
 import BacklinksTreeDataProvider from "../../features/BacklinksTreeDataProvider";
 import { ExtensionProvider } from "../../ExtensionProvider";

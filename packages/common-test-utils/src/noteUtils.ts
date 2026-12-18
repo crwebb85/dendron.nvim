@@ -1,15 +1,15 @@
 import {
-  DVault,
+  type DVault,
   genHash,
   genUUID,
-  NoteProps,
+  type NoteProps,
   NoteUtils,
-  SchemaModuleProps,
+  type SchemaModuleProps,
   SchemaUtils,
-  DNodePropsQuickInputV2,
-  DEngineClient,
-  EngineWriteOptsV2,
-  SchemaTemplate,
+  type DNodePropsQuickInputV2,
+  type DEngineClient,
+  type EngineWriteOptsV2,
+  type SchemaTemplate,
   ErrorUtils,
 } from "@dendronhq/common-all";
 import {
@@ -88,7 +88,7 @@ export class TestNoteFactory {
 
   async createForFNameWithEngine(
     fname: string,
-    props: Partial<NoteProps> & { engine: DEngineClient }
+    props: Partial<NoteProps> & { engine: DEngineClient },
   ): Promise<NoteProps> {
     return NoteTestUtilsV4.createNoteWithEngine({
       fname,
@@ -98,10 +98,10 @@ export class TestNoteFactory {
   }
 
   async createNoteInputWithFNames(
-    fnames: string[]
+    fnames: string[],
   ): Promise<DNodePropsQuickInputV2[]> {
     return Promise.all(
-      fnames.map((name) => this.createNoteInputWithFName(name))
+      fnames.map((name) => this.createNoteInputWithFName(name)),
     );
   }
 
@@ -189,7 +189,7 @@ export class NoteTestUtilsV4 {
   static async createNoteWithEngine(
     opts: Omit<CreateNoteOptsV4, "noWrite"> & { engine: DEngineClient } & {
       engineWriteNoteOverride?: EngineWriteOptsV2;
-    }
+    },
   ) {
     const note = await this.createNote({ ...opts, noWrite: true });
     note.contentHash = genHash(note.body);
@@ -198,7 +198,7 @@ export class NoteTestUtilsV4 {
   }
 
   static async createNotePropsInput(
-    opts: CreateNoteInputOpts
+    opts: CreateNoteInputOpts,
   ): Promise<DNodePropsQuickInputV2> {
     const noteProps = await this.createNote(opts);
     const props = {
@@ -213,7 +213,7 @@ export class NoteTestUtilsV4 {
 
   static async modifyNoteByPath(
     opts: { wsRoot: string; vault: DVault; fname: string },
-    cb: (note: NoteProps) => NoteProps
+    cb: (note: NoteProps) => NoteProps,
   ) {
     const { fname, vault, wsRoot } = opts;
     const npath = path.join(vault2Path({ vault, wsRoot }), fname + ".md");
@@ -228,7 +228,7 @@ export class NoteTestUtilsV4 {
 
   static async modifySchemaByPath(
     opts: { wsRoot: string; vault: DVault; fname: string },
-    cb: (schema: SchemaModuleProps) => SchemaModuleProps
+    cb: (schema: SchemaModuleProps) => SchemaModuleProps,
   ) {
     const { fname, vault, wsRoot } = opts;
     const vpath = vault2Path({ vault, wsRoot });

@@ -1,5 +1,5 @@
 import _ from "lodash";
-import { RespV2 } from "../types";
+import type { RespV2 } from "../types";
 import { DendronError } from "../error";
 
 /** Utility for {@link RespV2} */

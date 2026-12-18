@@ -1,6 +1,6 @@
-import { DEngineClient, DVault } from "@dendronhq/common-all";
+import type { DEngineClient, DVault } from "@dendronhq/common-all";
 import _ from "lodash";
-import { CreateNoteOptsV4, NoteTestUtilsV4 } from "../noteUtils";
+import { type CreateNoteOptsV4, NoteTestUtilsV4 } from "../noteUtils";
 
 type CreateNotePresetOptsV4 = {
   wsRoot: string;

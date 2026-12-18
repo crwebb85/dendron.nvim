@@ -1,15 +1,15 @@
 import {
   ConfigUtils,
-  DNodePropsQuickInputV2,
+  type DNodePropsQuickInputV2,
   DNodeUtils,
-  DVault,
-  DendronConfig,
+  type DVault,
+  type DendronConfig,
   LookupNoteTypeEnum,
   LookupSelectionModeEnum,
   LookupSelectionTypeEnum,
-  NoteProps,
-  NoteQuickInput,
-  SchemaTemplate,
+  type NoteProps,
+  type NoteQuickInput,
+  type SchemaTemplate,
   SchemaUtils,
   Time,
   VaultUtils,
@@ -32,15 +32,15 @@ import fs from "fs-extra";
 import _ from "lodash";
 import { afterEach, beforeEach, describe } from "mocha";
 import path from "path";
-import sinon, { SinonStub } from "sinon";
+import sinon, { type SinonStub } from "sinon";
 import * as vscode from "vscode";
 import {
-  CommandOutput,
-  CommandRunOpts,
+  type CommandOutput,
+  type CommandRunOpts,
   NoteLookupCommand,
 } from "../../commands/NoteLookupCommand";
 import {
-  ButtonType,
+  type ButtonType,
   HorizontalSplitBtn,
   JournalBtn,
   ScratchBtn,
@@ -54,7 +54,7 @@ import {
 } from "../../components/lookup/ButtonTypes";
 import { CREATE_NEW_LABEL } from "../../components/lookup/constants";
 import { NotePickerUtils } from "../../components/lookup/NotePickerUtils";
-import { DendronQuickPickerV2 } from "../../components/lookup/types";
+import type { DendronQuickPickerV2 } from "../../components/lookup/types";
 import {
   createNoActiveItem,
   PickerUtilsV2,
@@ -104,13 +104,13 @@ export function expectQuickPick(quickPick: DendronQuickPickerV2 | undefined) {
     toIncludeFname: (fname: string) => {
       assert.ok(
         quickPick.items.some((item) => item.fname === fname),
-        `Did not find item with fname='${fname}' in quick pick when expected to find it.`
+        `Did not find item with fname='${fname}' in quick pick when expected to find it.`,
       );
     },
     toNotIncludeFname: (fname: string) => {
       assert.ok(
         !quickPick.items.some((item) => item.fname === fname),
-        `Found item with fname='${fname}' when expected NOT to find it.`
+        `Found item with fname='${fname}' when expected NOT to find it.`,
       );
     },
     toBeEmpty() {
@@ -133,8 +133,8 @@ function expectCreateNew({
   if (item.label !== CREATE_NEW_LABEL) {
     throw new Error(
       `Actual item='${JSON.stringify(
-        item
-      )}' did NOT have label='${CREATE_NEW_LABEL}'`
+        item,
+      )}' did NOT have label='${CREATE_NEW_LABEL}'`,
     );
   }
   if (fname) {
@@ -144,7 +144,7 @@ function expectCreateNew({
 
 function getButtonByType(
   btnType: ButtonType,
-  buttons: vscode.QuickInputButton[] & DendronBtn[]
+  buttons: vscode.QuickInputButton[] & DendronBtn[],
 ) {
   return _.find(buttons, (button) => {
     return button.type === btnType;
@@ -153,7 +153,7 @@ function getButtonByType(
 
 function getButtonsByTypeArray(
   typeArray: ButtonType[],
-  buttons: vscode.QuickInputButton[] & DendronBtn[]
+  buttons: vscode.QuickInputButton[] & DendronBtn[],
 ) {
   return _.map(typeArray, (btnType) => {
     return getButtonByType(btnType, buttons);
@@ -161,20 +161,20 @@ function getButtonsByTypeArray(
 }
 
 function getSelectionTypeButtons(
-  buttons: vscode.QuickInputButton[] & DendronBtn[]
+  buttons: vscode.QuickInputButton[] & DendronBtn[],
 ): {
   selection2linkBtn: Selection2LinkBtn;
   selectionExtractBtn: SelectionExtractBtn;
 } {
   const [selection2linkBtn, selectionExtractBtn] = getButtonsByTypeArray(
     _.values(LookupSelectionTypeEnum),
-    buttons
+    buttons,
   ) as vscode.QuickInputButton[] & DendronBtn[];
   return { selection2linkBtn, selectionExtractBtn };
 }
 
 function getNoteTypeButtons(
-  buttons: vscode.QuickInputButton[] & DendronBtn[]
+  buttons: vscode.QuickInputButton[] & DendronBtn[],
 ): {
   journalBtn: JournalBtn;
   scratchBtn: ScratchBtn;
@@ -182,19 +182,19 @@ function getNoteTypeButtons(
 } {
   const [journalBtn, scratchBtn, taskBtn] = getButtonsByTypeArray(
     _.values(LookupNoteTypeEnum),
-    buttons
+    buttons,
   ) as vscode.QuickInputButton[] & DendronBtn[];
   return { journalBtn, scratchBtn, taskBtn };
 }
 
 function getSplitTypeButtons(
-  buttons: vscode.QuickInputButton[] & DendronBtn[]
+  buttons: vscode.QuickInputButton[] & DendronBtn[],
 ): {
   horizontalSplitBtn: HorizontalSplitBtn;
 } {
   const [horizontalSplitBtn] = getButtonsByTypeArray(
     _.values(LookupSplitTypeEnum),
-    buttons
+    buttons,
   ) as vscode.QuickInputButton[] & DendronBtn[];
   return { horizontalSplitBtn };
 }
@@ -204,7 +204,7 @@ suite("NoteLookupCommand", function () {
 
   const getTodayInScratchDateFormat = () => {
     const dateFormat = DendronExtension.configuration().get<string>(
-      CONFIG["DEFAULT_SCRATCH_DATE_FORMAT"].key
+      CONFIG["DEFAULT_SCRATCH_DATE_FORMAT"].key,
     ) as string;
     const today = Time.now().toFormat(dateFormat);
     return today.split(".").slice(0, -1).join(".");
@@ -222,14 +222,14 @@ suite("NoteLookupCommand", function () {
           const opts = await cmd.gatherInputs();
           const out = cmd.enrichInputs(opts);
           expect(
-            HistoryService.instance().subscribersv2.lookupProvider.length
+            HistoryService.instance().subscribersv2.lookupProvider.length,
           ).toEqual(1);
           // delicate test
           setTimeout(async () => {
             opts.quickpick.hide();
             await out;
             expect(
-              HistoryService.instance().subscribersv2.lookupProvider.length
+              HistoryService.instance().subscribersv2.lookupProvider.length,
             ).toEqual(0);
             cmd.cleanUp();
             done();
@@ -257,13 +257,13 @@ suite("NoteLookupCommand", function () {
           }))!;
           expect(
             !_.isUndefined(
-              _.find(opts.quickpick.selectedItems, { fname: "root" })
-            )
+              _.find(opts.quickpick.selectedItems, { fname: "root" }),
+            ),
           ).toBeTruthy();
           expect(
             !_.isUndefined(
-              _.find(opts.quickpick.selectedItems, { fname: "foo" })
-            )
+              _.find(opts.quickpick.selectedItems, { fname: "foo" }),
+            ),
           ).toBeTruthy();
           cmd.cleanUp();
           done();
@@ -330,7 +330,7 @@ suite("NoteLookupCommand", function () {
           })!;
           const editor = VSCodeUtils.getActiveTextEditor();
           const actualNote = await WSUtils.getNoteFromDocument(
-            editor!.document
+            editor!.document,
           );
           const expectedNote = (await engine.getNote("foo")).data!;
           expect(actualNote).toEqual(expectedNote);
@@ -359,7 +359,7 @@ suite("NoteLookupCommand", function () {
           })!;
           const editor = VSCodeUtils.getActiveTextEditor();
           const actualNote = await WSUtils.getNoteFromDocument(
-            editor!.document
+            editor!.document,
           );
           const expectedNote = (await engine.getNote("foo.ch1")).data!;
           expect(actualNote).toEqual(expectedNote);
@@ -400,11 +400,11 @@ suite("NoteLookupCommand", function () {
           }))!;
           // Doesn't find grandchildren
           expect(
-            _.find(opts.quickpick.selectedItems, { fname: "foo.ch1.gch1" })
+            _.find(opts.quickpick.selectedItems, { fname: "foo.ch1.gch1" }),
           ).toEqual(undefined);
           // Doesn't find stubs
           expect(
-            _.find(opts.quickpick.selectedItems, { fname: "foo.ch2" })
+            _.find(opts.quickpick.selectedItems, { fname: "foo.ch2" }),
           ).toEqual(undefined);
           expect(_.isUndefined(opts.quickpick.filterMiddleware)).toBeFalsy();
           cmd.cleanUp();
@@ -454,7 +454,7 @@ suite("NoteLookupCommand", function () {
           });
           const schemaItem = _.pick(
             _.find(quickpick.items, { fname: "foo.ch1" }),
-            ["fname", "schemaStub"]
+            ["fname", "schemaStub"],
           );
           expect(schemaItem).toEqual({
             fname: "foo.ch1",
@@ -469,7 +469,7 @@ suite("NoteLookupCommand", function () {
 
   async function runLookupTest(
     initialValue: string,
-    assertions: (out: CommandOutput | undefined) => void
+    assertions: (out: CommandOutput | undefined) => void,
   ) {
     const cmd = new NoteLookupCommand();
     const out = await cmd.run({
@@ -515,7 +515,7 @@ suite("NoteLookupCommand", function () {
         test("THEN find the matching value", async () => {
           await runLookupTest("ends-with-ch1", (out) => {
             expectQuickPick(out?.quickpick).toIncludeFname(
-              "goo.ends-with-ch1.no-ch1-by-itself"
+              "goo.ends-with-ch1.no-ch1-by-itself",
             );
           });
         });
@@ -526,7 +526,7 @@ suite("NoteLookupCommand", function () {
           test("THEN find partial match with in hierarchy and show its children", async () => {
             await runLookupTest("with-ch1.", (out) => {
               expectQuickPick(out?.quickpick).toIncludeFname(
-                "goo.ends-with-ch1.no-ch1-by-itself"
+                "goo.ends-with-ch1.no-ch1-by-itself",
               );
               expectQuickPick(out?.quickpick).toNotIncludeFname("foo.ch1.gch1");
             });
@@ -537,10 +537,10 @@ suite("NoteLookupCommand", function () {
             await runLookupTest("ch1.gch1.", (out) => {
               // Showing direct children of matches in different hierarchies:
               expectQuickPick(out?.quickpick).toIncludeFname(
-                "bar.ch1.gch1.ggch1"
+                "bar.ch1.gch1.ggch1",
               );
               expectQuickPick(out?.quickpick).toIncludeFname(
-                "foo.ch1.gch1.ggch1"
+                "foo.ch1.gch1.ggch1",
               );
               // Not showing our own match
               expectQuickPick(out?.quickpick).toNotIncludeFname("bar.ch1.gch1");
@@ -575,7 +575,7 @@ suite("NoteLookupCommand", function () {
           });
         });
       });
-    }
+    },
   );
 
   describe("onAccept", () => {
@@ -597,7 +597,7 @@ suite("NoteLookupCommand", function () {
           expect(opts.quickpick.selectedItems.length).toEqual(2);
           const createNewItem = _.first(opts.quickpick.selectedItems);
           const createNewWithTemplateItem = _.last(
-            opts.quickpick.selectedItems
+            opts.quickpick.selectedItems,
           );
           expect(_.pick(createNewItem, ["id", "fname"])).toEqual({
             id: "Create New",
@@ -610,9 +610,9 @@ suite("NoteLookupCommand", function () {
           expect(
             (
               await WSUtils.getNoteFromDocument(
-                VSCodeUtils.getActiveTextEditorOrThrow().document
+                VSCodeUtils.getActiveTextEditorOrThrow().document,
               )
-            )?.fname
+            )?.fname,
           ).toEqual("foobar");
         });
 
@@ -726,7 +726,7 @@ suite("NoteLookupCommand", function () {
           cmd.cleanUp();
           getTemplateStub.restore();
         });
-      }
+      },
     );
 
     describeMultiWS(
@@ -747,7 +747,7 @@ suite("NoteLookupCommand", function () {
           expect(opts.quickpick.selectedItems.length).toEqual(2);
           const createNewItem = _.first(opts.quickpick.selectedItems);
           const createNewWithTemplateItem = _.last(
-            opts.quickpick.selectedItems
+            opts.quickpick.selectedItems,
           );
           expect(_.pick(createNewItem, ["id", "fname"])).toEqual({
             id: "Create New",
@@ -758,12 +758,12 @@ suite("NoteLookupCommand", function () {
             fname: "learn.mdone.test",
           });
           const note = await ExtensionProvider.getWSUtils().getNoteFromDocument(
-            VSCodeUtils.getActiveTextEditorOrThrow().document
+            VSCodeUtils.getActiveTextEditorOrThrow().document,
           );
           expect(note?.fname).toEqual("learn.mdone.test");
           expect(note?.title).toEqual("Test");
         });
-      }
+      },
     );
 
     describeMultiWS(
@@ -781,7 +781,7 @@ suite("NoteLookupCommand", function () {
           }))!;
           expectQuickPick(opts.quickpick).toIncludeFname("foo.ch1");
         });
-      }
+      },
     );
 
     describeMultiWS(
@@ -815,7 +815,7 @@ suite("NoteLookupCommand", function () {
           )[0];
           expect(fooNote.stub).toBeFalsy();
         });
-      }
+      },
     );
 
     test("new domain", (done) => {
@@ -856,14 +856,14 @@ suite("NoteLookupCommand", function () {
           }))!;
           expect(opts.quickpick.selectedItems.length).toEqual(0);
           expect(_.last(opts.quickpick.selectedItems)?.title).toNotEqual(
-            "Create New"
+            "Create New",
           );
           expect(
             await EngineTestUtilsV4.checkVault({
               wsRoot,
               vault: vault!,
               match: ["foobar.md"],
-            })
+            }),
           ).toBeTruthy();
           done();
         },
@@ -880,11 +880,11 @@ suite("NoteLookupCommand", function () {
               ConfigUtils.setNoteLookupProps(
                 config,
                 "confirmVaultOnCreate",
-                true
+                true,
               );
               return config;
             },
-            { wsRoot }
+            { wsRoot },
           );
 
           const fname = NOTE_PRESETS_V4.NOTE_SIMPLE_OTHER.fname;
@@ -919,7 +919,7 @@ suite("NoteLookupCommand", function () {
           ConfigUtils.setWorkspaceProp(
             config,
             "enableFullHierarchyNoteTitle",
-            true
+            true,
           );
           return config;
         },
@@ -937,12 +937,12 @@ suite("NoteLookupCommand", function () {
 
           const editor = VSCodeUtils.getActiveTextEditor()!;
           const activeNote = await WSUtilsV2.instance().getNoteFromDocument(
-            editor.document
+            editor.document,
           );
 
           expect(activeNote?.title).toEqual("One Two Three");
         });
-      }
+      },
     );
 
     test("new node with schema template", (done) => {
@@ -1010,7 +1010,7 @@ suite("NoteLookupCommand", function () {
 
           cmd.cleanUp();
         });
-      }
+      },
     );
 
     describeMultiWS(
@@ -1060,12 +1060,12 @@ suite("NoteLookupCommand", function () {
             await engine.findNotes({ fname: "food.ch2", vault: vaults[0] })
           )[0];
           expect(_.trim(newNote?.body)).toEqual(
-            "food ch2 template in vaultThree"
+            "food ch2 template in vaultThree",
           );
 
           cmd.cleanUp();
         });
-      }
+      },
     );
 
     describeMultiWS(
@@ -1126,7 +1126,7 @@ suite("NoteLookupCommand", function () {
           expect(_.trim(newNote?.body)).toEqual("food ch2 template");
           cmd.cleanUp();
         });
-      }
+      },
     );
 
     describeMultiWS(
@@ -1181,7 +1181,7 @@ suite("NoteLookupCommand", function () {
             Promise.resolve({
               label: "vault2",
               vault: vaults[1],
-            }) as Thenable<vscode.QuickPickItem>
+            }) as Thenable<vscode.QuickPickItem>,
           );
           const cmd = new NoteLookupCommand();
           await cmd
@@ -1195,13 +1195,13 @@ suite("NoteLookupCommand", function () {
               )[0];
               expect(showQuickPick.calledOnce).toBeTruthy();
               expect(_.trim(newNote?.body)).toEqual(
-                "food ch2 template in vault 2"
+                "food ch2 template in vault 2",
               );
             });
 
           cmd.cleanUp();
         });
-      }
+      },
     );
 
     describeMultiWS(
@@ -1269,7 +1269,7 @@ suite("NoteLookupCommand", function () {
 
           cmd.cleanUp();
         });
-      }
+      },
     );
 
     describeMultiWS(
@@ -1309,12 +1309,12 @@ suite("NoteLookupCommand", function () {
           });
           const warningMsg = windowSpy.getCall(0).args[0];
           expect(warningMsg).toEqual(
-            `Warning: Problem with food.ch2 schema. No vault found for missingVault`
+            `Warning: Problem with food.ch2 schema. No vault found for missingVault`,
           );
 
           cmd.cleanUp();
         });
-      }
+      },
     );
 
     describeMultiWS(
@@ -1354,12 +1354,12 @@ suite("NoteLookupCommand", function () {
           });
           const warningMsg = windowSpy.getCall(0).args[0];
           expect(warningMsg).toEqual(
-            `Warning: Problem with food.ch2 schema. No note found`
+            `Warning: Problem with food.ch2 schema. No note found`,
           );
 
           cmd.cleanUp();
         });
-      }
+      },
     );
 
     describeMultiWS(
@@ -1388,12 +1388,12 @@ suite("NoteLookupCommand", function () {
           });
           const warningMsg = windowSpy.getCall(0).args[0];
           expect(warningMsg).toEqual(
-            "Warning: Problem with food.ch2 schema. No note found"
+            "Warning: Problem with food.ch2 schema. No note found",
           );
 
           cmd.cleanUp();
         });
-      }
+      },
     );
 
     test("new node matching schema prefix defaults to first matching schema child name", (done) => {
@@ -1469,7 +1469,7 @@ suite("NoteLookupCommand", function () {
           stubVaultPick(vaults);
           const spyFetchPickerResultsNoInput = sinon.spy(
             NotePickerUtils,
-            "fetchPickerResultsNoInput"
+            "fetchPickerResultsNoInput",
           );
           const { quickpick, provider, controller } = await cmd.gatherInputs({
             noConfirm: true,
@@ -1583,7 +1583,7 @@ suite("NoteLookupCommand", function () {
           })) as CommandOutput;
 
           const dateFormat = ConfigUtils.getJournal(
-            DConfig.readConfigSync(wsRoot)
+            DConfig.readConfigSync(wsRoot),
           ).dateFormat;
           expect(dateFormat).toEqual("y.MM.dd");
           // quickpick value should be `foo.journal.yyyy.mm.dd`
@@ -1593,7 +1593,7 @@ suite("NoteLookupCommand", function () {
 
           // note title should be overriden.
           const note = await WSUtils.getNoteFromDocument(
-            VSCodeUtils.getActiveTextEditor()!.document
+            VSCodeUtils.getActiveTextEditor()!.document,
           );
 
           expect(note?.fname).toEqual(noteName);
@@ -1626,12 +1626,12 @@ suite("NoteLookupCommand", function () {
 
           // quickpick value should be `scratch.yyyy.mm.dd.ts`
           const dateFormat = DendronExtension.configuration().get<string>(
-            CONFIG["DEFAULT_SCRATCH_DATE_FORMAT"].key
+            CONFIG["DEFAULT_SCRATCH_DATE_FORMAT"].key,
           ) as string;
           const today = Time.now().toFormat(dateFormat);
           const todayFormatted = today.split(".").slice(0, -1).join(".");
           expect(
-            out.quickpick.value.startsWith(`scratch.${todayFormatted}.`)
+            out.quickpick.value.startsWith(`scratch.${todayFormatted}.`),
           ).toBeTruthy();
 
           cmd.cleanUp();
@@ -1718,7 +1718,7 @@ suite("NoteLookupCommand", function () {
           })) as CommandOutput;
 
           const dateFormat = ConfigUtils.getJournal(
-            DConfig.readConfigSync(wsRoot)
+            DConfig.readConfigSync(wsRoot),
           ).dateFormat;
           expect(dateFormat).toEqual("y.MM.dd");
           // quickpick value should be `foo.journal.yyyy.mm.dd`
@@ -1728,7 +1728,7 @@ suite("NoteLookupCommand", function () {
 
           // note title should be overriden.
           const note = await WSUtils.getNoteFromDocument(
-            VSCodeUtils.getActiveTextEditor()!.document
+            VSCodeUtils.getActiveTextEditor()!.document,
           );
           const titleOverride = today.split(".").join("-");
           expect(note!.title).toEqual(titleOverride);
@@ -1756,7 +1756,7 @@ suite("NoteLookupCommand", function () {
           });
 
           const { journalBtn, scratchBtn } = getNoteTypeButtons(
-            controller.quickPick.buttons
+            controller.quickPick.buttons,
           );
 
           expect(journalBtn.pressed).toBeTruthy();
@@ -1786,7 +1786,7 @@ suite("NoteLookupCommand", function () {
           });
 
           const { journalBtn, scratchBtn } = getNoteTypeButtons(
-            controller.quickPick.buttons
+            controller.quickPick.buttons,
           );
 
           expect(journalBtn.pressed).toBeFalsy();
@@ -1816,7 +1816,7 @@ suite("NoteLookupCommand", function () {
           });
 
           const { journalBtn, scratchBtn, taskBtn } = getNoteTypeButtons(
-            controller.quickPick.buttons
+            controller.quickPick.buttons,
           );
 
           expect(journalBtn.pressed).toBeFalsy();
@@ -1837,7 +1837,7 @@ suite("NoteLookupCommand", function () {
           ConfigUtils.setNoteLookupProps(
             config,
             "selectionMode",
-            LookupSelectionModeEnum.none
+            LookupSelectionModeEnum.none,
           );
           return config;
         },
@@ -1910,9 +1910,7 @@ suite("NoteLookupCommand", function () {
           const cmd = new NoteLookupCommand();
           stubVaultPick(vaults);
           const fooNoteEditor = await WSUtils.openNote(
-            (
-              await engine.getNoteMeta("foo")
-            ).data!
+            (await engine.getNoteMeta("foo")).data!,
           );
 
           // selects "foo body"
@@ -1929,7 +1927,7 @@ suite("NoteLookupCommand", function () {
           expect(getActiveEditorBasename().endsWith("foo.foo-body.md"));
           const newNoteEditor = VSCodeUtils.getActiveTextEditorOrThrow();
           const newNote = await WSUtils.getNoteFromDocument(
-            newNoteEditor.document
+            newNoteEditor.document,
           );
           expect(newNote?.body).toEqual("");
 
@@ -1974,9 +1972,7 @@ suite("NoteLookupCommand", function () {
           const cmd = new NoteLookupCommand();
           stubVaultPick(vaults);
           const fooNoteEditor = await ExtensionProvider.getWSUtils().openNote(
-            (
-              await engine.getNoteMeta("multi-line")
-            ).data!
+            (await engine.getNoteMeta("multi-line")).data!,
           );
 
           // selects "test \n ing \n"
@@ -1994,7 +1990,7 @@ suite("NoteLookupCommand", function () {
           const newNoteEditor = VSCodeUtils.getActiveTextEditorOrThrow();
           const newNote =
             await ExtensionProvider.getWSUtils().getNoteFromDocument(
-              newNoteEditor.document
+              newNoteEditor.document,
             );
           expect(newNote?.body).toEqual("");
 
@@ -2004,7 +2000,7 @@ suite("NoteLookupCommand", function () {
 
           cmd.cleanUp();
         });
-      }
+      },
     );
 
     test("selection2link modifier toggle", (done) => {
@@ -2017,9 +2013,7 @@ suite("NoteLookupCommand", function () {
           const cmd = new NoteLookupCommand();
           stubVaultPick(vaults);
           const fooNoteEditor = await WSUtils.openNote(
-            (
-              await engine.getNoteMeta("foo")
-            ).data!
+            (await engine.getNoteMeta("foo")).data!,
           );
 
           fooNoteEditor.selection = new vscode.Selection(7, 0, 7, 12);
@@ -2053,9 +2047,7 @@ suite("NoteLookupCommand", function () {
           const cmd = new NoteLookupCommand();
           stubVaultPick(vaults);
           const fooNoteEditor = await WSUtils.openNote(
-            (
-              await engine.getNoteMeta("foo")
-            ).data!
+            (await engine.getNoteMeta("foo")).data!,
           );
           // selects "foo body"
           fooNoteEditor.selection = new vscode.Selection(7, 0, 7, 12);
@@ -2072,7 +2064,7 @@ suite("NoteLookupCommand", function () {
           expect(getActiveEditorBasename().endsWith("foo.extracted.md"));
           const newNoteEditor = VSCodeUtils.getActiveTextEditorOrThrow();
           const newNote = await WSUtils.getNoteFromDocument(
-            newNoteEditor.document
+            newNoteEditor.document,
           );
           expect(newNote?.body.trim()).toEqual("foo body");
 
@@ -2101,14 +2093,12 @@ suite("NoteLookupCommand", function () {
               ConfigUtils.setNoteLookupProps(config, "leaveTrace", true);
               return config;
             },
-            { wsRoot }
+            { wsRoot },
           );
           const cmd = new NoteLookupCommand();
           stubVaultPick(vaults);
           const fooNoteEditor = await WSUtils.openNote(
-            (
-              await engine.getNoteMeta("foo")
-            ).data!
+            (await engine.getNoteMeta("foo")).data!,
           );
           // selects "foo body"
           fooNoteEditor.selection = new vscode.Selection(7, 0, 7, 12);
@@ -2125,13 +2115,13 @@ suite("NoteLookupCommand", function () {
           expect(getActiveEditorBasename().endsWith("foo.extracted.md"));
           const newNoteEditor = VSCodeUtils.getActiveTextEditorOrThrow();
           const newNote = await WSUtils.getNoteFromDocument(
-            newNoteEditor.document
+            newNoteEditor.document,
           );
           expect(newNote?.body.trim()).toEqual("foo body");
           // should remove selection
           const changedText = fooNoteEditor.document.getText();
           expect(
-            changedText.includes(`![[${newNote?.title}|${newNote?.fname}]]`)
+            changedText.includes(`![[${newNote?.title}|${newNote?.fname}]]`),
           ).toBeTruthy();
           expect(changedText.includes("foo body")).toBeFalsy();
           cmd.cleanUp();
@@ -2156,7 +2146,7 @@ suite("NoteLookupCommand", function () {
           ]);
           const uri = vscode.Uri.file(path.join(extDir, extPath));
           const editor = (await VSCodeUtils.openFileInEditor(
-            uri
+            uri,
           )) as vscode.TextEditor;
           editor.selection = new vscode.Selection(0, 0, 0, 17);
 
@@ -2168,12 +2158,12 @@ suite("NoteLookupCommand", function () {
 
           const newNoteEditor = VSCodeUtils.getActiveTextEditorOrThrow();
           const newNote = await WSUtils.getNoteFromDocument(
-            newNoteEditor.document
+            newNoteEditor.document,
           );
           expect(newNote?.body.trim()).toEqual("non vault content");
 
           const nonVaultFileEditor = (await VSCodeUtils.openFileInEditor(
-            uri
+            uri,
           )) as vscode.TextEditor;
           expect(nonVaultFileEditor.document.getText()).toEqual(extBody);
           cmd.cleanUp();
@@ -2192,9 +2182,7 @@ suite("NoteLookupCommand", function () {
           const cmd = new NoteLookupCommand();
           stubVaultPick(vaults);
           const fooNoteEditor = await WSUtils.openNote(
-            (
-              await engine.getNoteMeta("foo")
-            ).data!
+            (await engine.getNoteMeta("foo")).data!,
           );
 
           fooNoteEditor.selection = new vscode.Selection(7, 0, 7, 12);
@@ -2268,7 +2256,7 @@ suite("NoteLookupCommand", function () {
           });
 
           const { horizontalSplitBtn } = getSplitTypeButtons(
-            controller.quickPick.buttons
+            controller.quickPick.buttons,
           );
 
           expect(horizontalSplitBtn?.pressed).toBeTruthy();
@@ -2310,9 +2298,7 @@ suite("NoteLookupCommand", function () {
       stubVaultPick(vaults);
 
       const fooNoteEditor = await WSUtils.openNote(
-        (
-          await engine.getNoteMeta("foo")
-        ).data!
+        (await engine.getNoteMeta("foo")).data!,
       );
       // selects "foo body"
       fooNoteEditor.selection = new vscode.Selection(7, 0, 7, 12);
@@ -2339,22 +2325,22 @@ suite("NoteLookupCommand", function () {
           });
 
           const { journalBtn } = getNoteTypeButtons(
-            controller.quickPick.buttons
+            controller.quickPick.buttons,
           );
 
           const { selection2linkBtn } = getSelectionTypeButtons(
-            controller.quickPick.buttons
+            controller.quickPick.buttons,
           );
 
           expect(journalBtn.pressed).toBeTruthy();
           expect(selection2linkBtn.pressed).toBeTruthy();
 
           const dateFormat = ConfigUtils.getJournal(
-            DConfig.readConfigSync(wsRoot)
+            DConfig.readConfigSync(wsRoot),
           ).dateFormat;
           const today = Time.now().toFormat(dateFormat);
           expect(controller.quickPick.value).toEqual(
-            `foo.journal.${today}.foo-body`
+            `foo.journal.${today}.foo-body`,
           );
 
           cmd.cleanUp();
@@ -2369,9 +2355,7 @@ suite("NoteLookupCommand", function () {
         stubVaultPick(vaults);
 
         const fooNoteEditor = await WSUtils.openNote(
-          (
-            await engine.getNoteMeta("foo")
-          ).data!
+          (await engine.getNoteMeta("foo")).data!,
         );
         // selects "foo body"
         fooNoteEditor.selection = new vscode.Selection(7, 0, 7, 12);
@@ -2398,11 +2382,11 @@ suite("NoteLookupCommand", function () {
             });
 
             const { scratchBtn } = getNoteTypeButtons(
-              controller.quickPick.buttons
+              controller.quickPick.buttons,
             );
 
             const { selection2linkBtn } = getSelectionTypeButtons(
-              controller.quickPick.buttons
+              controller.quickPick.buttons,
             );
 
             expect(scratchBtn.pressed).toBeTruthy();
@@ -2411,7 +2395,7 @@ suite("NoteLookupCommand", function () {
             const todayFormatted = getTodayInScratchDateFormat();
             const quickpickValue = controller.quickPick.value;
             expect(
-              quickpickValue.startsWith(`scratch.${todayFormatted}`)
+              quickpickValue.startsWith(`scratch.${todayFormatted}`),
             ).toBeTruthy();
             expect(quickpickValue.endsWith(".foo-body")).toBeTruthy();
 
@@ -2428,9 +2412,7 @@ suite("NoteLookupCommand", function () {
         stubVaultPick(vaults);
 
         const fooNoteEditor = await WSUtils.openNote(
-          (
-            await engine.getNoteMeta("foo")
-          ).data!
+          (await engine.getNoteMeta("foo")).data!,
         );
         // selects "foo body"
         fooNoteEditor.selection = new vscode.Selection(7, 0, 7, 12);
@@ -2457,11 +2439,11 @@ suite("NoteLookupCommand", function () {
             });
 
             const { taskBtn } = getNoteTypeButtons(
-              controller.quickPick.buttons
+              controller.quickPick.buttons,
             );
 
             const { selection2linkBtn } = getSelectionTypeButtons(
-              controller.quickPick.buttons
+              controller.quickPick.buttons,
             );
 
             expect(taskBtn.pressed).toBeTruthy();
@@ -2484,9 +2466,7 @@ suite("NoteLookupCommand", function () {
         stubVaultPick(vaults);
 
         const fooNoteEditor = await WSUtils.openNote(
-          (
-            await engine.getNoteMeta("foo")
-          ).data!
+          (await engine.getNoteMeta("foo")).data!,
         );
         // selects "foo body"
         fooNoteEditor.selection = new vscode.Selection(7, 0, 7, 12);
@@ -2515,7 +2495,7 @@ suite("NoteLookupCommand", function () {
             });
 
             const dateFormat = ConfigUtils.getJournal(
-              DConfig.readConfigSync(wsRoot)
+              DConfig.readConfigSync(wsRoot),
             ).dateFormat;
             const today = Time.now().toFormat(dateFormat);
             const newNote = (
@@ -2583,7 +2563,7 @@ suite("NoteLookupCommand", function () {
               wsRoot,
               vaults,
             });
-          })
+          }),
         )) as NoteQuickInput[];
 
         const runOpts = {
@@ -2612,7 +2592,7 @@ suite("NoteLookupCommand", function () {
             controller: gatherOut.controller,
             provider: gatherOut.provider,
             selectedItems,
-          })
+          }),
         );
         return { cmd };
       };
@@ -2703,7 +2683,7 @@ suite("NoteLookupCommand", function () {
                 "[[Bar|bar]]",
                 "[[Lorem|lorem]]",
                 "[[Ipsum|ipsum]]",
-              ].join("\n")
+              ].join("\n"),
             );
 
             cmd.cleanUp();
@@ -2788,7 +2768,7 @@ suite("NoteLookupCommand", function () {
           const templateNote = (await engine.getNote("template.test")).data;
           expect(createdNote.body).toEqual(templateNote?.body);
         });
-      }
+      },
     );
   });
 });

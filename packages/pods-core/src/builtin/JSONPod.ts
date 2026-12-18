@@ -1,19 +1,19 @@
-import { DVault, NoteProps, NoteUtils } from "@dendronhq/common-all";
+import { type DVault, type NoteProps, NoteUtils } from "@dendronhq/common-all";
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
 import {
   ExportPod,
-  ExportPodPlantOpts,
-  ExportPodConfig,
+  type ExportPodPlantOpts,
+  type ExportPodConfig,
   ImportPod,
-  ImportPodConfig,
-  ImportPodPlantOpts,
+  type ImportPodConfig,
+  type ImportPodPlantOpts,
   PublishPod,
-  PublishPodPlantOpts,
-  PublishPodConfig,
+  type PublishPodPlantOpts,
+  type PublishPodConfig,
 } from "../basev3";
-import { JSONSchemaType } from "ajv";
+import type { JSONSchemaType } from "ajv";
 import { PodUtils } from "../utils";
 
 const ID = "dendron.json";
@@ -51,7 +51,7 @@ export class JSONImportPod extends ImportPod {
     entries: Partial<NoteProps>[],
     opts: Pick<ImportPodConfig, "concatenate" | "destName"> & {
       vault: DVault;
-    }
+    },
   ): Promise<NoteProps[]> {
     const { vault } = opts;
     const notes = _.map(entries, (ent) => {
@@ -64,7 +64,7 @@ export class JSONImportPod extends ImportPod {
     if (opts.concatenate) {
       if (!opts.destName) {
         throw Error(
-          "destname needs to be specified if concatenate is set to true"
+          "destname needs to be specified if concatenate is set to true",
         );
       }
       const acc: string[] = [""];

@@ -1,6 +1,6 @@
 import { TreeViewItemLabelTypeEnum } from "@dendronhq/common-all";
 import { MetadataService } from "@dendronhq/engine-server";
-import { ITreeViewConfig } from "../../common/treeview/ITreeViewConfig";
+import type { ITreeViewConfig } from "../../common/treeview/ITreeViewConfig";
 
 /**
  * Config for Tree View when extension is run locally- this version pull values from

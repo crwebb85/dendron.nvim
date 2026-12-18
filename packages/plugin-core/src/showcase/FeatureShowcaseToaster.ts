@@ -3,7 +3,7 @@ import _ from "lodash";
 import * as vscode from "vscode";
 import {
   DisplayLocation,
-  IFeatureShowcaseMessage,
+  type IFeatureShowcaseMessage,
 } from "./IFeatureShowcaseMessage";
 
 /**

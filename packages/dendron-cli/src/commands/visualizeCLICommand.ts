@@ -1,11 +1,11 @@
 import { generateSVG, InputArgs } from "@dendronhq/dendron-viz";
-import { Argv } from "yargs";
-import { CLICommand, CommandCommonProps } from "./base";
-import { setupEngine, setupEngineArgs, SetupEngineResp } from "./utils";
+import type { Argv } from "yargs";
+import { CLICommand, type CommandCommonProps } from "./base";
+import { setupEngine, setupEngineArgs, type SetupEngineResp } from "./utils";
 
 type CommandOpts = InputArgs & SetupEngineResp & CommandCommonProps;
 
-export { CommandOpts as VisualizeCLICommandOpts };
+export type { CommandOpts as VisualizeCLICommandOpts };
 
 export class VisualizeCLICommand extends CLICommand {
   constructor() {

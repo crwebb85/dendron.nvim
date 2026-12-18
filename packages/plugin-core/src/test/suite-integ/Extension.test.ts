@@ -1,7 +1,7 @@
 import {
   ConfigUtils,
   InstallStatus,
-  DendronConfig,
+  type DendronConfig,
   Time,
 } from "@dendronhq/common-all";
 import {
@@ -88,12 +88,12 @@ suite("GIVEN local config", () => {
           const ext = ExtensionProvider.getExtension();
           const _defaultConfig = getDefaultConfig();
           _defaultConfig.workspace.vaults = localVaults.concat(
-            defaultConfig.workspace.vaults
+            defaultConfig.workspace.vaults,
           );
           const config = ext.getDWorkspace().config;
           expect(config).toEqual(_defaultConfig);
         });
-      }
+      },
     );
   });
 });
@@ -219,10 +219,10 @@ suite("missing default config detection", () => {
         const out = ConfigUtils.detectMissingDefaults({ config });
         expect(out.needsBackfill).toBeTruthy();
         expect(
-          out.backfilledConfig.workspace.workspaceVaultSyncMode
+          out.backfilledConfig.workspace.workspaceVaultSyncMode,
         ).toBeTruthy();
       });
-    }
+    },
   );
 
   describe("GIVEN upgraded", () => {
@@ -244,7 +244,7 @@ suite("missing default config detection", () => {
           });
           expect(out).toBeTruthy();
         });
-      }
+      },
     );
 
     describeMultiWS("AND not missing default key", {}, () => {
@@ -278,13 +278,13 @@ suite("missing default config detection", () => {
                 {
                   ext,
                   extensionInstallStatus,
-                }
+                },
               );
               expect(out).toBeFalsy();
-            }
+            },
           );
         });
-      }
+      },
     );
 
     describeMultiWS("AND not missing default key", {}, () => {
@@ -297,7 +297,7 @@ suite("missing default config detection", () => {
               extensionInstallStatus,
             });
             expect(out).toBeFalsy();
-          }
+          },
         );
       });
     });
@@ -326,7 +326,7 @@ suite("deprecated config detection", () => {
         });
         expect(out).toEqual(["dev.enableWebUI"]);
       });
-    }
+    },
   );
 
   describe("GIVEN upgraded", () => {
@@ -349,7 +349,7 @@ suite("deprecated config detection", () => {
           });
           expect(out).toBeTruthy();
         });
-      }
+      },
     );
 
     describeMultiWS("AND deprecated key doesn't exist", {}, () => {
@@ -385,10 +385,10 @@ suite("deprecated config detection", () => {
                 extensionInstallStatus,
               });
               expect(out).toBeFalsy();
-            }
+            },
           );
         });
-      }
+      },
     );
 
     describeMultiWS("AND deprecated key doesn't exist", {}, () => {
@@ -401,7 +401,7 @@ suite("deprecated config detection", () => {
               extensionInstallStatus,
             });
             expect(out).toBeFalsy();
-          }
+          },
         );
       });
     });
@@ -419,7 +419,7 @@ suite("duplicate config entry detection", () => {
         });
         configContent = configContent.replace(
           "    enablePreviewV2: true",
-          "    enablePreviewV2: true\n    enablePreviewV2: false"
+          "    enablePreviewV2: true\n    enablePreviewV2: false",
         );
         fs.writeFileSync(configPath, configContent);
       },
@@ -434,7 +434,7 @@ suite("duplicate config entry detection", () => {
 
         expect(out.includes("duplicated mapping key")).toBeTruthy();
       });
-    }
+    },
   );
 
   describeMultiWS("GIVEN dendron.yml without duplicate config", {}, () => {
@@ -472,11 +472,11 @@ suite("localhost blocked on user's machine", () => {
         await StartupUtils.showWhitelistingLocalhostDocsIfNecessary();
         expect(warningToaster.callCount).toEqual(1);
         expect(warningToaster.args[0][0]).toEqual(
-          "Dendron is facing issues while connecting with localhost. Please ensure that you don't have anything running that can block localhost."
+          "Dendron is facing issues while connecting with localhost. Please ensure that you don't have anything running that can block localhost.",
         );
         expect(warningToaster.args[0][1]).toEqual("Open troubleshooting docs");
       });
-    }
+    },
   );
   describeMultiWS(
     "GIVEN localhost is not blocked user's machine",
@@ -506,6 +506,6 @@ suite("localhost blocked on user's machine", () => {
         await StartupUtils.showWhitelistingLocalhostDocsIfNecessary();
         expect(warningToaster.callCount).toEqual(0);
       });
-    }
+    },
   );
 });

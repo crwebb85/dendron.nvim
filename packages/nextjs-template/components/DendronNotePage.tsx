@@ -1,4 +1,8 @@
-import { ConfigUtils, DendronConfig, NoteProps } from "@dendronhq/common-all";
+import {
+  ConfigUtils,
+  type DendronConfig,
+  type NoteProps,
+} from "@dendronhq/common-all";
 import {
   createLogger,
   DendronNote,

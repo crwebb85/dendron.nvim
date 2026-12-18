@@ -1,6 +1,6 @@
 import {
   error2PlainObject,
-  IDendronError,
+  type IDendronError,
   setEnv,
 } from "@dendronhq/common-all";
 import { createLogger } from "@dendronhq/common-server";
@@ -10,8 +10,8 @@ import _ from "lodash";
 import path from "path";
 import * as vscode from "vscode";
 import {
-  ExtensionContext,
-  OutputChannel,
+  type ExtensionContext,
+  type OutputChannel,
   Uri,
   window,
   workspace,
@@ -35,7 +35,7 @@ const openFileInEditor = async (
   fileItemOrURI: FileItem | vscode.Uri,
   opts?: Partial<{
     column: vscode.ViewColumn;
-  }>
+  }>,
 ): Promise<vscode.TextEditor | undefined> => {
   let textDocument;
   if (fileItemOrURI instanceof FileItem) {
@@ -149,7 +149,7 @@ export class Logger {
     Logger.log(payload, "debug");
   }
 
-  /** Use this to log an error 
+  /** Use this to log an error
    *
    * This should be used for errors related to users setup etc., where
    * we wouldn't be able to do anything on our part to fix the problem.
@@ -161,7 +161,7 @@ export class Logger {
   static log = (
     payload: LogPayload,
     lvl: TraceLevel,
-    _opts?: { show?: boolean }
+    _opts?: { show?: boolean },
   ) => {
     if (Logger.cmpLevel(lvl)) {
       let stringMsg: string;

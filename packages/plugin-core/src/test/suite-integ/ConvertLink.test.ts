@@ -1,13 +1,13 @@
-import { NoteProps } from "@dendronhq/common-all";
+import type { NoteProps } from "@dendronhq/common-all";
 import {
-  CreateNoteOptsV4,
+  type CreateNoteOptsV4,
   NoteTestUtilsV4,
 } from "@dendronhq/common-test-utils";
-import { LinkUtils, ParseLinkV2Resp } from "@dendronhq/unified";
+import { LinkUtils, type ParseLinkV2Resp } from "@dendronhq/unified";
 import _ from "lodash";
 import { afterEach, beforeEach } from "mocha";
 import sinon from "sinon";
-import vscode, { TextEditor } from "vscode";
+import vscode, { type TextEditor } from "vscode";
 import { ConvertLinkCommand } from "../../commands/ConvertLink";
 import { ExtensionProvider } from "../../ExtensionProvider";
 import { getReferenceAtPosition } from "../../utils/md";
@@ -94,7 +94,7 @@ suite("ConvertLink", function () {
         expect(
           _.findIndex(options, (option) => {
             return option.label === "Alias";
-          })
+          }),
         ).toEqual(-1);
       });
 
@@ -102,7 +102,7 @@ suite("ConvertLink", function () {
         const editor = vscode.window.activeTextEditor as vscode.TextEditor;
         editor.selection = new vscode.Selection(
           aliasBrokenLinkPosition,
-          aliasBrokenLinkPosition
+          aliasBrokenLinkPosition,
         );
         const cmd = new ConvertLinkCommand();
         const reference = await getReference({
@@ -126,7 +126,7 @@ suite("ConvertLink", function () {
         const editor = vscode.window.activeTextEditor as vscode.TextEditor;
         editor.selection = new vscode.Selection(
           aliasBrokenLinkPosition,
-          aliasBrokenLinkPosition
+          aliasBrokenLinkPosition,
         );
         const cmd = new ConvertLinkCommand();
         const reference = await getReference({
@@ -150,7 +150,7 @@ suite("ConvertLink", function () {
         const editor = vscode.window.activeTextEditor as vscode.TextEditor;
         editor.selection = new vscode.Selection(
           aliasBrokenLinkPosition,
-          aliasBrokenLinkPosition
+          aliasBrokenLinkPosition,
         );
         const cmd = new ConvertLinkCommand();
         const reference = await getReference({
@@ -174,7 +174,7 @@ suite("ConvertLink", function () {
         const editor = vscode.window.activeTextEditor as vscode.TextEditor;
         editor.selection = new vscode.Selection(
           aliasBrokenLinkPosition,
-          aliasBrokenLinkPosition
+          aliasBrokenLinkPosition,
         );
         const cmd = new ConvertLinkCommand();
         const reference = await getReference({
@@ -199,7 +199,7 @@ suite("ConvertLink", function () {
         const editor = vscode.window.activeTextEditor as vscode.TextEditor;
         editor.selection = new vscode.Selection(
           aliasBrokenLinkPosition,
-          aliasBrokenLinkPosition
+          aliasBrokenLinkPosition,
         );
         const cmd = new ConvertLinkCommand();
         const reference = await getReference({
@@ -227,7 +227,7 @@ suite("ConvertLink", function () {
         const gatherOut = await cmd.gatherInputs();
         expect(gatherOut.text).toEqual("[[Another|another]]");
       });
-    }
+    },
   );
 
   const userTagPosition = new vscode.Position(7, 0);
@@ -294,7 +294,7 @@ suite("ConvertLink", function () {
         const editor = vscode.window.activeTextEditor as vscode.TextEditor;
         editor.selection = new vscode.Selection(
           userTagPosition,
-          userTagPosition
+          userTagPosition,
         );
         const cmd = new ConvertLinkCommand();
         sandbox.stub(cmd, "promptConfirmation").resolves(true);
@@ -306,7 +306,7 @@ suite("ConvertLink", function () {
         const editor = vscode.window.activeTextEditor as vscode.TextEditor;
         editor.selection = new vscode.Selection(
           userWikiLinkPosition,
-          userWikiLinkPosition
+          userWikiLinkPosition,
         );
         const cmd = new ConvertLinkCommand();
         sandbox.stub(cmd, "promptConfirmation").resolves(true);
@@ -318,7 +318,7 @@ suite("ConvertLink", function () {
         const editor = vscode.window.activeTextEditor as vscode.TextEditor;
         editor.selection = new vscode.Selection(
           hashTagPosition,
-          hashTagPosition
+          hashTagPosition,
         );
         const cmd = new ConvertLinkCommand();
         sandbox.stub(cmd, "promptConfirmation").resolves(true);
@@ -330,7 +330,7 @@ suite("ConvertLink", function () {
         const editor = vscode.window.activeTextEditor as vscode.TextEditor;
         editor.selection = new vscode.Selection(
           tagWikiLinkPosition,
-          tagWikiLinkPosition
+          tagWikiLinkPosition,
         );
         const cmd = new ConvertLinkCommand();
         sandbox.stub(cmd, "promptConfirmation").resolves(true);
@@ -342,7 +342,7 @@ suite("ConvertLink", function () {
         const editor = vscode.window.activeTextEditor as vscode.TextEditor;
         editor.selection = new vscode.Selection(
           regularWikiLinkPosition,
-          regularWikiLinkPosition
+          regularWikiLinkPosition,
         );
         const cmd = new ConvertLinkCommand();
         try {
@@ -356,7 +356,7 @@ suite("ConvertLink", function () {
         const editor = vscode.window.activeTextEditor as vscode.TextEditor;
         editor.selection = new vscode.Selection(
           plainTextPosition,
-          plainTextPosition
+          plainTextPosition,
         );
         const cmd = new ConvertLinkCommand();
         try {
@@ -365,6 +365,6 @@ suite("ConvertLink", function () {
           expect(error).toBeTruthy();
         }
       });
-    }
+    },
   );
 });

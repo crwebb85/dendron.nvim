@@ -3,7 +3,7 @@ import { BacklinksPanelHoverTip } from "./BacklinksPanelHoverTip";
 import { CreateScratchNoteKeybindingTip } from "./CreateScratchNoteKeybindingTip";
 import { GraphPanelTip } from "./GraphPanelTip";
 import { GraphThemeTip } from "./GraphThemeTip";
-import { IFeatureShowcaseMessage } from "./IFeatureShowcaseMessage";
+import type { IFeatureShowcaseMessage } from "./IFeatureShowcaseMessage";
 import { MeetingNotesTip } from "./MeetingNotesTip";
 import { ObsidianImportTip } from "./ObsidianImportTip";
 import { SettingsUITip } from "./SettingsUITip";
@@ -14,7 +14,7 @@ import {
 
 const AUTOCOMPLETE_TIP = createSimpleTipOfDayMsg(
   ShowcaseEntry.AutocompleteTip,
-  "Lookup has Autocomplete. Try pressing 'tab' the next time you have lookup open."
+  "Lookup has Autocomplete. Try pressing 'tab' the next time you have lookup open.",
 );
 
 const TAGS_TIP = createTipOfDayMsgWithDocsLink({
@@ -27,7 +27,7 @@ const TAGS_TIP = createTipOfDayMsgWithDocsLink({
 
 const RENAME_HEADER = createSimpleTipOfDayMsg(
   ShowcaseEntry.RenameHeader,
-  "If you rename a header with the 'Dendron Rename Header' command, all links pointing to that header also get updated."
+  "If you rename a header with the 'Dendron Rename Header' command, all links pointing to that header also get updated.",
 );
 
 const TASK_MANAGEMENT = createTipOfDayMsgWithDocsLink({
@@ -39,12 +39,12 @@ const TASK_MANAGEMENT = createTipOfDayMsgWithDocsLink({
 
 const BLOCK_REFS = createSimpleTipOfDayMsg(
   ShowcaseEntry.BlockRefs,
-  "You can link to a particular paragraph by selecting a block of text and running the 'Copy Note Link' command."
+  "You can link to a particular paragraph by selecting a block of text and running the 'Copy Note Link' command.",
 );
 
 const HEADER_REFS = createSimpleTipOfDayMsg(
   ShowcaseEntry.HeaderRefs,
-  "You can link to a particular header by placing the cursor in the header text and then running the 'Copy Note Link' command."
+  "You can link to a particular header by placing the cursor in the header text and then running the 'Copy Note Link' command.",
 );
 
 const INSERT_NOTE_LINK = createTipOfDayMsgWithDocsLink({

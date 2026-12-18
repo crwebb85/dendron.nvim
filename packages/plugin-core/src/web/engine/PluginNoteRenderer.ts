@@ -1,15 +1,15 @@
 import {
   DendronASTDest,
   DendronError,
-  DVault,
-  DendronConfig,
+  type DVault,
+  type DendronConfig,
   NoteDictsUtils,
-  NoteProps,
+  type NoteProps,
   NoteUtils,
   ProcFlavor,
-  ReducedDEngine,
-  RenderNoteOpts,
-  RenderNoteResp,
+  type ReducedDEngine,
+  type RenderNoteOpts,
+  type RenderNoteResp,
   VaultUtils,
 } from "@dendronhq/common-all";
 import {
@@ -18,7 +18,7 @@ import {
   MDUtilsV5Web,
 } from "@dendronhq/unified";
 import { inject, injectable } from "tsyringe";
-import { INoteRenderer } from "./INoteRenderer";
+import type { INoteRenderer } from "./INoteRenderer";
 
 @injectable()
 export class PluginNoteRenderer implements INoteRenderer {
@@ -29,7 +29,7 @@ export class PluginNoteRenderer implements INoteRenderer {
     @inject("DendronConfig")
     private publishingConfig: DendronConfig, // why is this call publishingConfig?
     @inject("ReducedDEngine") private engine: ReducedDEngine,
-    @inject("vaults") private vaults: DVault[]
+    @inject("vaults") private vaults: DVault[],
   ) {}
 
   async renderNote(opts: RenderNoteOpts): Promise<RenderNoteResp> {
@@ -66,7 +66,7 @@ export class PluginNoteRenderer implements INoteRenderer {
       note,
       this.engine,
       this.publishingConfig,
-      this.vaults
+      this.vaults,
     );
 
     // Also include children to render the 'children' hierarchy at the footer of the page:
@@ -79,10 +79,10 @@ export class PluginNoteRenderer implements INoteRenderer {
         if (childNote.data) {
           NoteDictsUtils.add(childNote.data, noteCacheForRenderDict);
         }
-      })
+      }),
     );
 
-    let proc: ReturnType<typeof MDUtilsV5["procRehypeFull"]>;
+    let proc: ReturnType<(typeof MDUtilsV5)["procRehypeFull"]>;
     if (dest === DendronASTDest.HTML) {
       proc = MDUtilsV5Web.procRehypeWeb(
         {
@@ -92,7 +92,7 @@ export class PluginNoteRenderer implements INoteRenderer {
           config: this.publishingConfig,
           noteCacheForRenderDict,
         },
-        { flavor }
+        { flavor },
       );
     } else {
       // Only support Preview rendering right now:

@@ -2,44 +2,44 @@ import {
   ConfigUtils,
   DateTime,
   debounceAsyncUntilComplete,
-  Decoration,
+  type Decoration,
   DendronASTDest,
-  DEngineClient,
+  type DEngineClient,
   fromPromise,
   groupBy,
   isNotUndefined,
   mapValues,
-  NoteProps,
-  NotePropsMeta,
+  type NoteProps,
+  type NotePropsMeta,
   NoteUtils,
   ProcFlavor,
 } from "@dendronhq/common-all";
 import { DConfig } from "@dendronhq/common-server";
 import {
-  DecorationHashTag,
-  DecorationTaskNote,
-  DecorationTimestamp,
-  DecorationWikilink,
+  type DecorationHashTag,
+  type DecorationTaskNote,
+  type DecorationTimestamp,
+  type DecorationWikilink,
   DECORATION_TYPES,
   isDecorationHashTag,
-  NoteRefDecorator,
+  type NoteRefDecorator,
   NoteRefUtils,
 } from "@dendronhq/unified";
 import _ from "lodash";
 import {
-  DecorationOptions,
+  type DecorationOptions,
   DecorationRangeBehavior,
   Diagnostic,
   Range,
-  TextDocument,
-  TextEditor,
-  TextEditorDecorationType,
+  type TextDocument,
+  type TextEditor,
+  type TextEditorDecorationType,
   ThemeColor,
   window,
 } from "vscode";
 import { ExtensionProvider } from "../ExtensionProvider";
 import { Logger } from "../logger";
-import { CodeConfigKeys, DateTimeFormat } from "../types";
+import { CodeConfigKeys, type DateTimeFormat } from "../types";
 import { delayedFrontmatterWarning } from "../utils/frontmatter";
 import { VSCodeUtils } from "../vsCodeUtils";
 import { NoteRefComment } from "./NoteRefComment";

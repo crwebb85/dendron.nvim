@@ -2,17 +2,17 @@ import {
   assertUnreachable,
   ConfigUtils,
   DendronError,
-  DendronPublishingConfig,
+  type DendronPublishingConfig,
   error2PlainObject,
   getStage,
-  Stage,
+  type Stage,
 } from "@dendronhq/common-all";
 import { SiteUtils } from "@dendronhq/engine-server";
 import {
-  NextjsExportConfig,
+  type NextjsExportConfig,
   NextjsExportPod,
   NextjsExportPodUtils,
-  BuildOverrides,
+  type BuildOverrides,
   PublishTarget,
 } from "@dendronhq/pods-core";
 import _ from "lodash";
@@ -22,10 +22,10 @@ import { CLIUtils, SpinnerUtils } from "../utils/cli";
 import { CLICommand } from "./base";
 import { ExportPodCLICommand } from "./exportPod";
 import { PodSource } from "./pod";
-import { SetupEngineCLIOpts } from "./utils";
+import type { SetupEngineCLIOpts } from "./utils";
 import prompts from "prompts";
 import fs from "fs-extra";
-import ora from "ora";
+import ora, { type Ora } from "ora";
 import { DConfig, GitUtils } from "@dendronhq/common-server";
 
 type CommandCLIOpts = {
@@ -80,8 +80,8 @@ type BuildCmdOpts = Omit<CommandCLIOpts, keyof CommandCLIOnlyOpts> & {
 type DevCmdOpts = BuildCmdOpts & { noBuild?: boolean };
 type ExportCmdOpts = DevCmdOpts & { target?: PublishTarget; yes?: boolean };
 
-export { CommandOpts as PublishCLICommandOpts };
-export { CommandCLIOpts as PublishCLICommandCLIOpts };
+export type { CommandOpts as PublishCLICommandOpts };
+export type { CommandCLIOpts as PublishCLICommandCLIOpts };
 
 const getNextRoot = (wsRoot: string) => {
   return path.join(wsRoot, ".next");
@@ -325,7 +325,7 @@ export class PublishCLICommand extends CLICommand<CommandOpts, CommandOutput> {
     }
   }
 
-  async init(opts: { wsRoot: string; spinner: ora.Ora }) {
+  async init(opts: { wsRoot: string; spinner: Ora }) {
     const { wsRoot, spinner } = opts;
     GitUtils.addToGitignore({ addPath: ".next", root: wsRoot });
     const nextPath = NextjsExportPodUtils.getNextRoot(wsRoot);
@@ -359,7 +359,7 @@ export class PublishCLICommand extends CLICommand<CommandOpts, CommandOutput> {
     return { error: null };
   }
 
-  async _isInitialized(opts: { wsRoot: string; spinner: ora.Ora }) {
+  async _isInitialized(opts: { wsRoot: string; spinner: Ora }) {
     const { spinner, wsRoot } = opts;
     spinner.start();
     SpinnerUtils.renderAndContinue({
@@ -378,7 +378,7 @@ export class PublishCLICommand extends CLICommand<CommandOpts, CommandOutput> {
     return isInitialized;
   }
 
-  async _nextPathExists(opts: { nextPath: string; spinner: ora.Ora }) {
+  async _nextPathExists(opts: { nextPath: string; spinner: Ora }) {
     const { spinner, nextPath } = opts;
     const nextPathBase = path.basename(nextPath);
     SpinnerUtils.renderAndContinue({
@@ -397,7 +397,7 @@ export class PublishCLICommand extends CLICommand<CommandOpts, CommandOutput> {
     return nextPathExists;
   }
 
-  async _updateNextTemplate(opts: { nextPath: string; spinner: ora.Ora }) {
+  async _updateNextTemplate(opts: { nextPath: string; spinner: Ora }) {
     const { spinner, nextPath } = opts;
     SpinnerUtils.renderAndContinue({
       spinner,
@@ -413,7 +413,7 @@ export class PublishCLICommand extends CLICommand<CommandOpts, CommandOutput> {
     });
   }
 
-  async _removeNextPath(opts: { nextPath: string; spinner: ora.Ora }) {
+  async _removeNextPath(opts: { nextPath: string; spinner: Ora }) {
     const { spinner, nextPath } = opts;
     const nextPathBase = path.basename(nextPath);
     await NextjsExportPodUtils.removeNextPath({
@@ -425,7 +425,7 @@ export class PublishCLICommand extends CLICommand<CommandOpts, CommandOutput> {
     });
   }
 
-  async _initialize(opts: { nextPath: string; spinner: ora.Ora }) {
+  async _initialize(opts: { nextPath: string; spinner: Ora }) {
     const { spinner } = opts;
     SpinnerUtils.renderAndContinue({
       spinner,
@@ -435,7 +435,7 @@ export class PublishCLICommand extends CLICommand<CommandOpts, CommandOutput> {
     await this._installDependencies(opts);
   }
 
-  async _cloneTemplate(opts: { nextPath: string; spinner: ora.Ora }) {
+  async _cloneTemplate(opts: { nextPath: string; spinner: Ora }) {
     const { nextPath, spinner } = opts;
     spinner.stop();
     spinner.start("Cloning NextJS template...");
@@ -447,7 +447,7 @@ export class PublishCLICommand extends CLICommand<CommandOpts, CommandOutput> {
     });
   }
 
-  async _installDependencies(opts: { nextPath: string; spinner: ora.Ora }) {
+  async _installDependencies(opts: { nextPath: string; spinner: Ora }) {
     const { nextPath, spinner } = opts;
     spinner.stop();
     spinner.start("Installing dependencies... This may take a while.");

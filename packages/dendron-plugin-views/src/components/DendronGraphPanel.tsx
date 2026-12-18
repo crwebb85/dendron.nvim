@@ -1,15 +1,15 @@
 import {
   DMessageSource,
-  GraphViewMessage,
+  type GraphViewMessage,
   GraphViewMessageEnum,
 } from "@dendronhq/common-all";
 import { createLogger, engineHooks } from "@dendronhq/common-frontend";
 import { useEffect, useState } from "react";
 import useGraphElements from "../hooks/useGraphElements";
-import { DendronComponent } from "../types";
-import { graphConfig, GraphConfig } from "../utils/graph";
+import type { DendronComponent } from "../types";
+import { graphConfig, type GraphConfig } from "../utils/graph";
 import Graph from "./graph";
-import { EventHandler } from "cytoscape";
+import type { EventHandler } from "cytoscape";
 import _ from "lodash";
 import { postVSCodeMessage } from "../utils/vscode";
 

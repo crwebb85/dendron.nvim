@@ -1,13 +1,13 @@
 import {
   DNodeUtils,
   NoteLookupUtils,
-  NoteQuickInputV2,
-  TransformedQueryString,
+  type NoteQuickInputV2,
+  type TransformedQueryString,
   type ReducedDEngine,
 } from "@dendronhq/common-all";
 import { inject, injectable } from "tsyringe";
 import { window } from "vscode";
-import {
+import type {
   ILookupProvider,
   provideItemsProps,
   workspaceState,
@@ -168,8 +168,8 @@ export class NoteLookupProvider implements ILookupProvider {
       nodes.map(async (ent) =>
         DNodeUtils.enhancePropForQuickInputV4({
           props: ent,
-        })
-      )
+        }),
+      ),
     );
   }
 

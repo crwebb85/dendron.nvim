@@ -1,21 +1,21 @@
 import {
-  DEngineClient,
-  DendronConfig,
+  type DEngineClient,
+  type DendronConfig,
   VaultUtils,
-  WorkspaceOpts,
+  type WorkspaceOpts,
 } from "@dendronhq/common-all";
 import { DConfig, tmpDir } from "@dendronhq/common-server";
 import {
   FileTestUtils,
   NoteTestUtilsV4,
   NOTE_PRESETS_V4,
-  RunEngineTestFunctionOpts,
+  type RunEngineTestFunctionOpts,
 } from "@dendronhq/common-test-utils";
 import {
   MarkdownExportPodV2,
-  MarkdownExportReturnType,
+  type MarkdownExportReturnType,
   PodExportScope,
-  RunnableMarkdownV2PodConfig,
+  type RunnableMarkdownV2PodConfig,
 } from "@dendronhq/pods-core";
 import fs from "fs-extra";
 import _ from "lodash";
@@ -121,7 +121,7 @@ describe("GIVEN exporting markdown with siteUrl set somewhere", () => {
             {
               expect,
               preSetupHook,
-            }
+            },
           );
         });
       });
@@ -138,7 +138,7 @@ describe("GIVEN exporting markdown with siteUrl set somewhere", () => {
             {
               expect,
               preSetupHook,
-            }
+            },
           );
         });
       });
@@ -165,7 +165,7 @@ describe("GIVEN exporting markdown with siteUrl set somewhere", () => {
             {
               expect,
               preSetupHook,
-            }
+            },
           );
         });
       });
@@ -187,7 +187,7 @@ describe("GIVEN exporting markdown with siteUrl set somewhere", () => {
             {
               expect,
               preSetupHook,
-            }
+            },
           );
         });
       });
@@ -211,7 +211,7 @@ describe("GIVEN exporting markdown with siteUrl set somewhere", () => {
             {
               expect,
               preSetupHook,
-            }
+            },
           );
         });
       });
@@ -230,7 +230,7 @@ describe("GIVEN exporting markdown with siteUrl set somewhere", () => {
             {
               expect,
               preSetupHook,
-            }
+            },
           );
         });
       });
@@ -253,7 +253,7 @@ describe("GIVEN a Markdown Export Pod with a particular config", () => {
             expect(_.isString(data)).toBeTruthy();
             if (_.isString(data)) {
               expect(
-                data?.includes("[One](/simple-wikilink/one.md)")
+                data?.includes("[One](/simple-wikilink/one.md)"),
               ).toBeTruthy();
             }
           },
@@ -269,7 +269,7 @@ describe("GIVEN a Markdown Export Pod with a particular config", () => {
                 vault: vaults[0],
               });
             },
-          }
+          },
         );
       });
     });
@@ -294,7 +294,7 @@ describe("GIVEN a Markdown Export Pod with a particular config", () => {
                 vault: vaults[0],
               });
             },
-          }
+          },
         );
       });
     });
@@ -323,7 +323,7 @@ describe("GIVEN a Markdown Export Pod with a particular config", () => {
                 vault: vaults[0],
               });
             },
-          }
+          },
         );
       });
     });
@@ -349,7 +349,7 @@ describe("GIVEN a Markdown Export Pod with a particular config", () => {
                 vault: vaults[0],
               });
             },
-          }
+          },
         );
       });
     });
@@ -372,7 +372,7 @@ describe("GIVEN a Markdown Export Pod with a particular config", () => {
               expect(_.isString(data)).toBeTruthy();
               if (_.isString(data)) {
                 expect(data).toContain(
-                  "[Foo](https://foo.com/prefix/notes/foo)"
+                  "[Foo](https://foo.com/prefix/notes/foo)",
                 );
                 expect(data).toContain("foo body");
                 expect(data).not.toContain("[foo](/notes/foo)");
@@ -393,7 +393,7 @@ describe("GIVEN a Markdown Export Pod with a particular config", () => {
                   body: ["![[foo]]", "[[foo]]"].join("\n"),
                 });
               },
-            }
+            },
           );
         });
       });
@@ -430,7 +430,7 @@ describe("GIVEN a Markdown Export Pod with a particular config", () => {
                 body: ["![[foo]]", "[[foo]]"].join("\n"),
               });
             },
-          }
+          },
         );
       });
       test("THEN expect wikilinks inside ref links to be converted to Note URL", async () => {
@@ -470,7 +470,7 @@ describe("GIVEN a Markdown Export Pod with a particular config", () => {
                 body: "[[foo]]",
               });
             },
-          }
+          },
         );
       });
       test("THEN expect cross vault wikilinks inside ref links to be converted to Note URL", async () => {
@@ -516,7 +516,7 @@ describe("GIVEN a Markdown Export Pod with a particular config", () => {
                 body: "[[dendron://vault2/foo]]",
               });
             },
-          }
+          },
         );
       });
     });
@@ -556,7 +556,7 @@ describe("GIVEN a Markdown Export Pod with a particular config", () => {
             await pod.exportNotes([props]);
             const [actualFiles, expectedFiles] = FileTestUtils.cmpFiles(
               path.join(exportDest, "vault1"),
-              ["bar.md"]
+              ["bar.md"],
             );
             expect(actualFiles).toEqual(expectedFiles);
 
@@ -565,14 +565,14 @@ describe("GIVEN a Markdown Export Pod with a particular config", () => {
               path.join(exportDest, "vault1", "bar.md"),
               {
                 encoding: "utf8",
-              }
+              },
             );
             expect(foo).toContain("bar body");
           },
           {
             expect,
             preSetupHook: ENGINE_HOOKS.setupBasic,
-          }
+          },
         );
       });
     });
@@ -597,14 +597,14 @@ describe("GIVEN a Markdown Export Pod with a particular config", () => {
             await pod.exportNotes(notes);
             const [actualFiles, expectedFiles] = FileTestUtils.cmpFiles(
               path.join(exportDest, "vault1"),
-              ["bar.md", "foo.md", "root.md", "foo"] // foo is a directory
+              ["bar.md", "foo.md", "root.md", "foo"], // foo is a directory
             );
             expect(actualFiles).toEqual(expectedFiles);
           },
           {
             expect,
             preSetupHook: ENGINE_HOOKS.setupBasic,
-          }
+          },
         );
       });
     });
@@ -625,25 +625,25 @@ describe("GIVEN a Markdown Export Pod with a particular config", () => {
             await pod.exportNotes(notes);
             let [actualFiles, expectedFiles] = FileTestUtils.cmpFiles(
               exportDest,
-              ["vault1", "vault2", "vaultThree"]
+              ["vault1", "vault2", "vaultThree"],
             );
             expect(actualFiles).toEqual(expectedFiles);
             [actualFiles, expectedFiles] = FileTestUtils.cmpFiles(
               path.join(exportDest, "vault1"),
-              ["bar.md", "foo.md", "root.md", "foo"] // foo is a directory
+              ["bar.md", "foo.md", "root.md", "foo"], // foo is a directory
             );
             expect(actualFiles).toEqual(expectedFiles);
 
             [actualFiles, expectedFiles] = FileTestUtils.cmpFiles(
               path.join(exportDest, "vault1", "foo"),
-              ["ch1.md"]
+              ["ch1.md"],
             );
             expect(actualFiles).toEqual(expectedFiles);
           },
           {
             expect,
             preSetupHook: ENGINE_HOOKS.setupBasic,
-          }
+          },
         );
       });
       test("THEN export assets", async () => {
@@ -662,13 +662,13 @@ describe("GIVEN a Markdown Export Pod with a particular config", () => {
             await pod.exportNotes(notes);
             let [actualFiles, expectedFiles] = FileTestUtils.cmpFiles(
               path.join(exportDest, "vault1"),
-              ["root.md", "assets"]
+              ["root.md", "assets"],
             );
             expect(actualFiles).toEqual(expectedFiles);
 
             [actualFiles, expectedFiles] = FileTestUtils.cmpFiles(
               path.join(exportDest, "vault1", "assets/text"),
-              ["test.txt"]
+              ["test.txt"],
             );
             expect(actualFiles).toEqual(expectedFiles);
           },
@@ -678,12 +678,12 @@ describe("GIVEN a Markdown Export Pod with a particular config", () => {
               const rootDir = path.join(
                 wsRoot,
                 VaultUtils.getRelPath(vaults[0]),
-                "assets/text"
+                "assets/text",
               );
               await fs.ensureDir(rootDir);
               await fs.writeFile(path.join(rootDir, "test.txt"), "hello world");
             },
-          }
+          },
         );
       });
     });

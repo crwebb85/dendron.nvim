@@ -1,7 +1,7 @@
 import {
-  DendronConfig,
-  DVault,
-  WorkspaceSettings,
+  type DendronConfig,
+  type DVault,
+  type WorkspaceSettings,
   ConfigUtils,
   VaultUtils,
   NoteUtils,
@@ -68,13 +68,13 @@ function stubQuickPick(vault: DVault) {
 
 function getConfig() {
   return DConfig.getRaw(
-    ExtensionProvider.getDWorkspace().wsRoot
+    ExtensionProvider.getDWorkspace().wsRoot,
   ) as DendronConfig;
 }
 
 function getWorkspaceFile() {
   const settings = fs.readJSONSync(
-    DendronExtension.workspaceFile().fsPath
+    DendronExtension.workspaceFile().fsPath,
   ) as WorkspaceSettings;
   return settings;
 }
@@ -106,7 +106,7 @@ suite("GIVEN RemoveVaultCommand", function () {
       expect(
         _.find(getWorkspaceFile().folders, {
           path: path.join(remoteWsName, remoteVaultName),
-        })
+        }),
       ).toEqual(undefined);
     });
   });
@@ -127,7 +127,7 @@ suite("GIVEN RemoveVaultCommand", function () {
         FileTestUtils.cmpFilesV2(path.join(wsRoot, vaultToRemove.fsPath), [
           "root.md",
           "root.schema.yml",
-        ])
+        ]),
       ).toBeTruthy();
 
       // check that the config updated
@@ -139,7 +139,7 @@ suite("GIVEN RemoveVaultCommand", function () {
 
       // check vscode settings updated
       const settings = (await fs.readJSON(
-        DendronExtension.workspaceFile().fsPath
+        DendronExtension.workspaceFile().fsPath,
       )) as WorkspaceSettings;
       expect(settings.folders).toEqual([
         { path: vaults[0].fsPath },
@@ -168,7 +168,7 @@ suite("GIVEN RemoveVaultCommand", function () {
           await schemaModuleOpts2File(schema, vault.fsPath, "root");
           const overridePath = DConfig.configOverridePath(
             wsRoot,
-            LocalConfigScope.WORKSPACE
+            LocalConfigScope.WORKSPACE,
           );
           const overridePayload = {
             workspace: {
@@ -205,7 +205,7 @@ suite("GIVEN RemoveVaultCommand", function () {
             ExtensionProvider.getDWorkspace().config;
           expect(postRunConfigWithOverride.workspace.vaults.length).toEqual(3);
         });
-      }
+      },
     );
   });
 
@@ -227,8 +227,8 @@ suite("GIVEN RemoveVaultCommand", function () {
         expect(
           FileTestUtils.cmpFilesV2(
             path.join(wsRoot, VaultUtils.getRelPath(vaultToRemove)),
-            ["root.md", "root.schema.yml"]
-          )
+            ["root.md", "root.schema.yml"],
+          ),
         ).toBeTruthy();
 
         // check that the config updated
@@ -240,14 +240,14 @@ suite("GIVEN RemoveVaultCommand", function () {
 
         // check vscode settings updated
         const settings = (await fs.readJSON(
-          DendronExtension.workspaceFile().fsPath
+          DendronExtension.workspaceFile().fsPath,
         )) as WorkspaceSettings;
         expect(settings.folders).toEqual([
           { path: VaultUtils.getRelPath(vaults[0]) },
           { path: VaultUtils.getRelPath(vaults[2]) },
         ]);
       });
-    }
+    },
   );
 
   describeMultiWS(
@@ -268,8 +268,8 @@ suite("GIVEN RemoveVaultCommand", function () {
         expect(
           FileTestUtils.cmpFilesV2(
             path.join(wsRoot, VaultUtils.getRelPath(vaultToRemove)),
-            ["root.md", "root.schema.yml"]
-          )
+            ["root.md", "root.schema.yml"],
+          ),
         ).toBeTruthy();
 
         // check that the config updated
@@ -281,14 +281,14 @@ suite("GIVEN RemoveVaultCommand", function () {
 
         // check vscode settings updated
         const settings = (await fs.readJSON(
-          DendronExtension.workspaceFile().fsPath
+          DendronExtension.workspaceFile().fsPath,
         )) as WorkspaceSettings;
         expect(settings.folders).toEqual([
           { path: VaultUtils.getRelPath(vaults[1]) },
           { path: VaultUtils.getRelPath(vaults[2]) },
         ]);
       });
-    }
+    },
   );
 
   describeSingleWS("WHEN there's only one vault left after remove", {}, () => {
@@ -370,14 +370,14 @@ suite("GIVEN RemoveVaultCommand", function () {
           fsPath: path.join(wsRoot, vaults[1].fsPath),
         };
         await new RemoveVaultCommand(ExtensionProvider.getExtension()).run(
-          args
+          args,
         );
         const config = getConfig();
         expect(ConfigUtils.getVaults(config)).toNotEqual(vaults);
         expect(
           _.find(getWorkspaceFile().folders, {
             path: path.join(vaults[1].fsPath),
-          })
+          }),
         ).toEqual(undefined);
       });
     });
@@ -395,7 +395,7 @@ suite("GIVEN RemoveVaultCommand", function () {
           fsPath: path.join(wsRoot, remoteWsName, remoteVaultName),
         };
         await new RemoveVaultCommand(ExtensionProvider.getExtension()).run(
-          args
+          args,
         );
         const config = getConfig();
         expect(ConfigUtils.getVaults(config)).toEqual(vaults);
@@ -403,7 +403,7 @@ suite("GIVEN RemoveVaultCommand", function () {
         expect(
           _.find(getWorkspaceFile().folders, {
             path: path.join(remoteWsName, remoteVaultName),
-          })
+          }),
         ).toEqual(undefined);
       });
     });

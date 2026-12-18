@@ -2,21 +2,21 @@ import { ErrorFactory, ResponseUtil } from "@dendronhq/common-all";
 import {
   ConfigFileUtils,
   createRunnableMarkdownV2PodConfigSchema,
-  ExportPodV2,
+  type ExportPodV2,
   isRunnableMarkdownV2PodConfig,
-  JSONSchemaType,
+  type JSONSchemaType,
   MarkdownExportPodV2,
-  MarkdownExportReturnType,
-  MarkdownV2PodConfig,
+  type MarkdownExportReturnType,
+  type MarkdownV2PodConfig,
   PodUtils,
   PodV2Types,
-  RunnableMarkdownV2PodConfig,
+  type RunnableMarkdownV2PodConfig,
 } from "@dendronhq/pods-core";
 import _ from "lodash";
 import * as vscode from "vscode";
 import { QuickPickHierarchySelector } from "../../components/lookup/HierarchySelector";
 import { PodUIControls } from "../../components/pods/PodControls";
-import { IDendronExtension } from "../../dendronExtensionInterface";
+import type { IDendronExtension } from "../../dendronExtensionInterface";
 import { VSCodeUtils } from "../../vsCodeUtils";
 import { BaseExportPodCommand } from "./BaseExportPodCommand";
 
@@ -36,7 +36,7 @@ export class MarkdownExportPodCommand extends BaseExportPodCommand<
   }
 
   public async gatherInputs(
-    opts?: Partial<MarkdownV2PodConfig>
+    opts?: Partial<MarkdownV2PodConfig>,
   ): Promise<RunnableMarkdownV2PodConfig | undefined> {
     if (isRunnableMarkdownV2PodConfig(opts)) {
       const { destination, exportScope } = opts;
@@ -102,7 +102,7 @@ export class MarkdownExportPodCommand extends BaseExportPodCommand<
         vscode.window
           .showInformationMessage(
             `Configuration saved to ${configPath}`,
-            "Open Config"
+            "Open Config",
           )
           .then((selectedItem) => {
             if (selectedItem) {
@@ -131,7 +131,7 @@ export class MarkdownExportPodCommand extends BaseExportPodCommand<
     const count = data?.length ?? 0;
     if (ResponseUtil.hasError(exportReturnValue)) {
       const errorMsg = `Finished Markdown Export. ${count} notes exported; Error encountered: ${ErrorFactory.safeStringify(
-        exportReturnValue.error
+        exportReturnValue.error,
       )}`;
       this.L.error(errorMsg);
     } else {
@@ -140,7 +140,7 @@ export class MarkdownExportPodCommand extends BaseExportPodCommand<
   }
 
   public createPod(
-    config: RunnableMarkdownV2PodConfig
+    config: RunnableMarkdownV2PodConfig,
   ): ExportPodV2<MarkdownExportReturnType> {
     return new MarkdownExportPodV2({
       podConfig: config,

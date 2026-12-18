@@ -4,7 +4,7 @@ import * as vscode from "vscode";
 import { showMeHowView } from "../views/ShowMeHowView";
 import {
   DisplayLocation,
-  IFeatureShowcaseMessage,
+  type IFeatureShowcaseMessage,
 } from "./IFeatureShowcaseMessage";
 
 export class GraphThemeTip implements IFeatureShowcaseMessage {

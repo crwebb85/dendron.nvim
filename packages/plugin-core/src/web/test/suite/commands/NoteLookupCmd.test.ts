@@ -1,15 +1,15 @@
-import {
+import type {
   DVault,
   NoteQuickInput,
-  type ReducedDEngine,
+  ReducedDEngine,
 } from "@dendronhq/common-all";
 import assert from "assert";
 import sinon from "sinon";
 import { stubInterface } from "ts-sinon";
 import * as vscode from "vscode";
-import { ILookupProvider } from "../../../commands/lookup/ILookupProvider";
+import type { ILookupProvider } from "../../../commands/lookup/ILookupProvider";
 import {
-  LookupAcceptPayload,
+  type LookupAcceptPayload,
   LookupQuickpickFactory,
 } from "../../../commands/lookup/LookupQuickpickFactory";
 import { NoteLookupCmd } from "../../../commands/NoteLookupCmd";

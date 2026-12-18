@@ -1,20 +1,20 @@
 import {
   assertUnreachable,
   DendronError,
-  DVault,
-  VaultRemoteSource,
+  type DVault,
+  type VaultRemoteSource,
   VaultUtils,
 } from "@dendronhq/common-all";
 import _ from "lodash";
 import { DENDRON_COMMANDS } from "../constants";
 import { BasicCommand } from "./base";
-import { ProgressLocation, QuickPickItem, window } from "vscode";
+import { ProgressLocation, type QuickPickItem, window } from "vscode";
 import { VSCodeUtils } from "../vsCodeUtils";
 import { getExtension } from "../workspace";
 import { Logger } from "../logger";
 import { ReloadIndexCommand } from "./ReloadIndex";
 import { GitUtils } from "@dendronhq/common-server";
-import { IDendronExtension } from "../dendronExtensionInterface";
+import type { IDendronExtension } from "../dendronExtensionInterface";
 
 type CommandOpts = {
   type: VaultRemoteSource;
@@ -24,7 +24,7 @@ type CommandOpts = {
 
 type CommandOutput = { updatedVault: DVault | null };
 
-export { CommandOpts as ConvertVaultCommandOpts };
+export type { CommandOpts as ConvertVaultCommandOpts };
 
 export class ConvertVaultCommand extends BasicCommand<
   CommandOpts,
@@ -43,7 +43,7 @@ export class ConvertVaultCommand extends BasicCommand<
           label: VaultUtils.getName(ent),
           detail: ent.fsPath,
           data: ent,
-        }))
+        })),
       )
     )?.data;
   }
@@ -94,7 +94,7 @@ export class ConvertVaultCommand extends BasicCommand<
    */
   async promptForFolderMove(
     vault: DVault,
-    remote: string | null
+    remote: string | null,
   ): Promise<boolean> {
     const fromPath = VaultUtils.getRelPath(vault);
     const toPath = GitUtils.getDependencyPathWithRemote({ vault, remote });
@@ -161,7 +161,7 @@ export class ConvertVaultCommand extends BasicCommand<
       // moving the folder.
       const acceptedMove = await this.promptForFolderMove(
         vault,
-        remoteUrl ?? null
+        remoteUrl ?? null,
       );
       if (!acceptedMove) return;
     }
@@ -206,7 +206,7 @@ export class ConvertVaultCommand extends BasicCommand<
           await new ReloadIndexCommand().run({ silent: true });
           progress.report({ increment: 50 });
           window.showInformationMessage(
-            `Converted vault '${VaultUtils.getName(vault)}' to a ${type} vault.`
+            `Converted vault '${VaultUtils.getName(vault)}' to a ${type} vault.`,
           );
           Logger.info({
             ctx,
@@ -214,7 +214,7 @@ export class ConvertVaultCommand extends BasicCommand<
             vault,
             wsRoot,
           });
-        }
+        },
       );
       return { updatedVault: vault };
     } else if (type === "remote") {
@@ -249,10 +249,10 @@ export class ConvertVaultCommand extends BasicCommand<
           progress.report({ increment: 50 });
           window.showInformationMessage(
             `Converted vault '${VaultUtils.getName(
-              vault
+              vault,
             )}' to a ${type} vault. Remote set to ${results.remote} on branch ${
               results.branch
-            }`
+            }`,
           );
           Logger.info({
             ctx,
@@ -261,7 +261,7 @@ export class ConvertVaultCommand extends BasicCommand<
             wsRoot,
             remoteUrl,
           });
-        }
+        },
       );
 
       return { updatedVault: vault };

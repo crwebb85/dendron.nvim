@@ -1,8 +1,8 @@
 import {
   asyncLoopOneAtATime,
   DendronError,
-  DVault,
-  RespV2,
+  type DVault,
+  type RespV2,
   VaultUtils,
 } from "@dendronhq/common-all";
 import { NoteTestUtilsV4 } from "@dendronhq/common-test-utils";
@@ -10,7 +10,7 @@ import { ENGINE_HOOKS, TestEngineUtils } from "@dendronhq/engine-test-utils";
 import { describe } from "mocha";
 import { HistoryService } from "@dendronhq/engine-server";
 import * as vscode from "vscode";
-import { LookupControllerV3CreateOpts } from "../../components/lookup/LookupControllerV3Interface";
+import type { LookupControllerV3CreateOpts } from "../../components/lookup/LookupControllerV3Interface";
 import {
   CONTEXT_DETAIL,
   FULL_MATCH_DETAIL,
@@ -27,7 +27,7 @@ import {
 import sinon from "sinon";
 import _ from "lodash";
 import { ExtensionProvider } from "../../ExtensionProvider";
-import {
+import type {
   ILookupProviderV3,
   OnAcceptHook,
 } from "../../components/lookup/LookupProviderV3Interface";
@@ -275,10 +275,10 @@ suite("Lookup Utils Test", function runSuite() {
 });
 
 function createTestLookupController(
-  lookupCreateOpts: LookupControllerV3CreateOpts
+  lookupCreateOpts: LookupControllerV3CreateOpts,
 ) {
   return ExtensionProvider.getExtension().lookupControllerFactory.create(
-    lookupCreateOpts
+    lookupCreateOpts,
   );
 }
 
@@ -455,6 +455,6 @@ suite("NoteLookupProviderUtils", function () {
           });
         });
       });
-    }
+    },
   );
 });

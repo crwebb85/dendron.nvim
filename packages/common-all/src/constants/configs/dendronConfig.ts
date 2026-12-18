@@ -1,5 +1,5 @@
-import { DendronConfigEntryCollection } from "../../types/configs/base";
-import { DendronConfig } from "../../types/configs/dendronConfig";
+import type { DendronConfigEntryCollection } from "../../types/configs/base";
+import type { DendronConfig } from "../../types/configs/dendronConfig";
 import { GLOBAL } from "./global";
 import { COMMANDS } from "./commands";
 import { WORKSPACE } from "./workspace";

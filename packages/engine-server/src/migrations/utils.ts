@@ -1,4 +1,4 @@
-import { HierarchyConfig } from "@dendronhq/common-all";
+import type { HierarchyConfig } from "@dendronhq/common-all";
 import _ from "lodash";
 
 type mappedConfigPath = {

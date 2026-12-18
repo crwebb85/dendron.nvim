@@ -3,8 +3,8 @@ import {
   DNodeUtils,
   InvalidFilenameReason,
   NoteLookupUtils,
-  NoteProps,
-  NoteQuickInput,
+  type NoteProps,
+  type NoteQuickInput,
   NoteUtils,
   SchemaUtils,
 } from "@dendronhq/common-all";
@@ -12,7 +12,7 @@ import { getDurationMilliseconds } from "@dendronhq/common-server";
 import { HistoryService } from "@dendronhq/engine-server";
 import _ from "lodash";
 import { CancellationTokenSource, window } from "vscode";
-import { IDendronExtension } from "../../dendronExtensionInterface";
+import type { IDendronExtension } from "../../dendronExtensionInterface";
 import { Logger } from "../../logger";
 import { NotePickerUtils } from "./NotePickerUtils";
 import {
@@ -20,16 +20,16 @@ import {
   CREATE_NEW_NOTE_DETAIL,
   CREATE_NEW_WITH_TEMPLATE_LABEL,
 } from "./constants";
-import {
+import type {
   ILookupProviderOptsV3,
   ILookupProviderV3,
   NoteLookupProviderSuccessResp,
   OnAcceptHook,
   OnUpdatePickerItemsOpts,
 } from "./LookupProviderV3Interface";
-import { DendronQuickPickerV2, DendronQuickPickState } from "./types";
+import { type DendronQuickPickerV2, DendronQuickPickState } from "./types";
 import {
-  OldNewLocation,
+  type OldNewLocation,
   PickerUtilsV2,
   shouldBubbleUpCreateNew,
   sortBySimilarity,

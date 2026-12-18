@@ -1,13 +1,13 @@
 import {
   CONSTANTS,
   DENDRON_VSCODE_CONFIG_KEYS,
-  DVault,
+  type DVault,
   ErrorFactory,
   WorkspaceType,
 } from "@dendronhq/common-all";
 import { resolveTilde } from "@dendronhq/common-server";
 import { WorkspaceService, WorkspaceUtils } from "@dendronhq/engine-server";
-import fs from "fs-extra";
+import fs, { type PathLike } from "fs-extra";
 import _ from "lodash";
 import path from "path";
 import vscode, { Uri } from "vscode";
@@ -17,9 +17,8 @@ import { Logger } from "../logger";
 import { VSCodeUtils } from "../vsCodeUtils";
 import { BlankInitializer } from "../workspace/blankInitializer";
 import { WorkspaceActivator } from "../workspace/workspaceActivator";
-import { WorkspaceInitializer } from "../workspace/workspaceInitializer";
+import type { WorkspaceInitializer } from "../workspace/workspaceInitializer";
 import { BasicCommand } from "./base";
-import PathLike = fs.PathLike;
 
 type CommandInput = {
   rootDirRaw: string;
@@ -44,7 +43,7 @@ type CommandOpts = CommandInput & {
 
 type CommandOutput = { wsVault?: DVault; additionalVaults?: DVault[] };
 
-export { CommandOpts as SetupWorkspaceOpts };
+export type { CommandOpts as SetupWorkspaceOpts };
 
 const CODE_WS_LABEL = "Code Workspace";
 const CODE_WS_DETAIL = undefined;

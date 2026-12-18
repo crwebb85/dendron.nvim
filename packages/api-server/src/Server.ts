@@ -1,7 +1,11 @@
 import { error2PlainObject, StatusCodes } from "@dendronhq/common-all";
 import { findInParent } from "@dendronhq/common-server";
 import cors from "cors";
-import express, { NextFunction, Request, Response } from "express";
+import express, {
+  type NextFunction,
+  type Request,
+  type Response,
+} from "express";
 import asyncHandler from "express-async-handler";
 import fs from "fs-extra";
 import morgan from "morgan";

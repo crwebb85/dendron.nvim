@@ -1,7 +1,7 @@
-import { JSONSchemaType } from "ajv";
-import { ExternalTarget } from "../external-services/ExternalConnectionManager";
+import type { JSONSchemaType } from "ajv";
+import type { ExternalTarget } from "../external-services/ExternalConnectionManager";
 import { GoogleDocsConnection } from "../external-services/GoogleDocsConnection";
-import { ExportPodConfigurationV2 } from "./PodV2Types";
+import type { ExportPodConfigurationV2 } from "./PodV2Types";
 
 /**
  * Complete Pod Config for Google Docs V2
@@ -35,7 +35,7 @@ export type RunnableGoogleDocsV2PodConfig = Omit<
  * @returns
  */
 export function isRunnableGoogleDocsV2PodConfig(
-  object: RunnableGoogleDocsV2PodConfig
+  object: RunnableGoogleDocsV2PodConfig,
 ) {
   return (
     object !== undefined &&

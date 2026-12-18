@@ -1,7 +1,11 @@
-import { DVault } from "../../DVault";
-import { GiscusConfig } from "./giscus";
-import { GithubConfig, genDefaultGithubConfig, githubSchema } from "./github";
-import { SEOConfig, genDefaultSEOConfig, seoSchema } from "./seo";
+import type { DVault } from "../../DVault";
+import type { GiscusConfig } from "./giscus";
+import {
+  type GithubConfig,
+  genDefaultGithubConfig,
+  githubSchema,
+} from "./github";
+import { type SEOConfig, genDefaultSEOConfig, seoSchema } from "./seo";
 import { z, schemaForType } from "../../../parse";
 
 export enum Theme {

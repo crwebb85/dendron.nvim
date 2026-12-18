@@ -1,8 +1,8 @@
 import {
   DendronError,
   getSlugger,
-  NoteProps,
-  RenameNoteResp,
+  type NoteProps,
+  type RenameNoteResp,
   VaultUtils,
 } from "@dendronhq/common-all";
 import {
@@ -18,8 +18,8 @@ import { DENDRON_COMMANDS } from "../constants";
 import { delayedUpdateDecorations } from "../features/windowDecorations";
 import { VSCodeUtils } from "../vsCodeUtils";
 import { BasicCommand } from "./base";
-import { Heading } from "@dendronhq/engine-server";
-import { IDendronExtension } from "../dendronExtensionInterface";
+import type { Heading } from "@dendronhq/engine-server";
+import type { IDendronExtension } from "../dendronExtensionInterface";
 
 type CommandOpts =
   | {

@@ -1,4 +1,4 @@
-import { DendronComponent } from "../types";
+import type { DendronComponent } from "../types";
 import DendronGraphPanel from "./DendronGraphPanel";
 
 /**

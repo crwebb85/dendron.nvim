@@ -1,8 +1,8 @@
-import { SeedConfig, SEED_REGISTRY } from "@dendronhq/common-all";
+import { type SeedConfig, SEED_REGISTRY } from "@dendronhq/common-all";
 import { Avatar, Card, Layout, List, PageHeader } from "antd";
 import _ from "lodash";
 import seedStyles from "../styles/scss/seeds.module.scss";
-import { DendronComponent } from "../types";
+import type { DendronComponent } from "../types";
 import { AddToWorkspaceButton, GoToSiteButton } from "./Seeds";
 
 const SeedBrowser: DendronComponent = (props) => {

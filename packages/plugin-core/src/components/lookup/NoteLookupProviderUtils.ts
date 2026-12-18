@@ -1,8 +1,8 @@
 import { DendronError } from "@dendronhq/common-all";
-import { DLogger } from "@dendronhq/common-server";
+import type { DLogger } from "@dendronhq/common-server";
 import { HistoryService } from "@dendronhq/engine-server";
-import { ILookupControllerV3 } from "./LookupControllerV3Interface";
-import { NoteLookupProviderChangeStateResp } from "./LookupProviderV3Interface";
+import type { ILookupControllerV3 } from "./LookupControllerV3Interface";
+import type { NoteLookupProviderChangeStateResp } from "./LookupProviderV3Interface";
 
 export class NoteLookupProviderUtils {
   static cleanup(opts: { id: string; controller: ILookupControllerV3 }) {

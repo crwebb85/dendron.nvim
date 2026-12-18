@@ -1,13 +1,13 @@
 import {
   ConfigUtils,
-  DendronConfig,
-  DendronDevConfig,
+  type DendronConfig,
+  type DendronDevConfig,
   DendronError,
-  DHookDict,
-  DVault,
+  type DHookDict,
+  type DVault,
   DVaultSync,
-  HierarchyConfig,
-  WorkspaceSettings,
+  type HierarchyConfig,
+  type WorkspaceSettings,
 } from "@dendronhq/common-all";
 import _ from "lodash";
 

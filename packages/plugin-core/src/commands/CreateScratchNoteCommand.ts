@@ -1,8 +1,8 @@
 import { Logger } from "../logger";
 import { DENDRON_COMMANDS } from "../constants";
 import { BasicCommand } from "./base";
-import { LookupControllerV3CreateOpts } from "../components/lookup/LookupControllerV3";
-import { ILookupControllerV3 } from "../components/lookup/LookupControllerV3Interface";
+import type { LookupControllerV3CreateOpts } from "../components/lookup/LookupControllerV3";
+import type { ILookupControllerV3 } from "../components/lookup/LookupControllerV3Interface";
 import {
   CopyNoteLinkBtn,
   HorizontalSplitBtn,
@@ -10,10 +10,10 @@ import {
   Selection2LinkBtn,
 } from "../components/lookup/buttons";
 import {
-  CommandRunOpts as NoteLookupRunOpts,
+  type CommandRunOpts as NoteLookupRunOpts,
   NoteLookupCommand,
 } from "./NoteLookupCommand";
-import { IDendronExtension } from "../dendronExtensionInterface";
+import type { IDendronExtension } from "../dendronExtensionInterface";
 import { ConfigUtils } from "@dendronhq/common-all";
 import { VaultSelectionModeConfigUtils } from "../components/lookup/vaultSelectionModeConfigUtils";
 import { FeatureShowcaseToaster } from "../showcase/FeatureShowcaseToaster";
@@ -24,7 +24,7 @@ import semver from "semver";
 type CommandOpts = NoteLookupRunOpts;
 type CommandOutput = void;
 
-export { CommandOpts as LookupScratchNoteOpts };
+export type { CommandOpts as LookupScratchNoteOpts };
 
 export class CreateScratchNoteCommand extends BasicCommand<
   CommandOpts,
@@ -40,7 +40,7 @@ export class CreateScratchNoteCommand extends BasicCommand<
 
   createLookupController(): ILookupControllerV3 {
     const commandConfig = ConfigUtils.getCommands(
-      this.extension.getDWorkspace().config
+      this.extension.getDWorkspace().config,
     );
     const confirmVaultOnCreate = commandConfig.lookup.note.confirmVaultOnCreate;
     const vaultButtonPressed =

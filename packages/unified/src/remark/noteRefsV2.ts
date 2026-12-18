@@ -2,42 +2,42 @@ import {
   ConfigUtils,
   CONSTANTS,
   DendronError,
-  DNoteLoc,
-  DNoteRefLink,
+  type DNoteLoc,
+  type DNoteRefLink,
   DUtils,
-  DVault,
+  type DVault,
   getSlugger,
-  IDendronError,
-  DendronConfig,
+  type IDendronError,
+  type DendronConfig,
   isBlockAnchor,
-  NoteDicts,
+  type NoteDicts,
   NoteDictsUtils,
-  NoteProps,
+  type NoteProps,
   NoteUtils,
   ProcFlavor,
-  RespV2,
+  type RespV2,
   VaultUtils,
 } from "@dendronhq/common-all";
 import _ from "lodash";
-import { Heading } from "mdast";
+import type { Heading } from "mdast";
 import { html, paragraph, root } from "mdast-builder";
-import { Eat } from "remark-parse";
-import Unified, { Plugin, Processor } from "unified";
-import { Data, Node, Parent } from "unist";
+import type { Eat } from "remark-parse";
+import Unified, { type Plugin, type Processor } from "unified";
+import type { Data, Node, Parent } from "unist";
 import { MdastUtils } from "..";
 import { RemarkUtils } from "../remark";
 import { SiteUtils } from "../SiteUtils";
 import {
   DendronASTDest,
-  DendronASTNode,
+  type DendronASTNode,
   DendronASTTypes,
-  NoteRefNoteRawV4,
-  NoteRefNoteV4,
+  type NoteRefNoteRawV4,
+  type NoteRefNoteV4,
 } from "../types";
-import { ParentWithIndex } from "../utils";
+import type { ParentWithIndex } from "../utils";
 import { getRefId, MDUtilsV5, ProcMode } from "../utilsv5";
 import { LinkUtils } from "./utils";
-import { WikiLinksOpts } from "./wikiLinks";
+import type { WikiLinksOpts } from "./wikiLinks";
 
 const LINK_REGEX = /^!\[\[(.+?)\]\]/;
 
@@ -1050,4 +1050,4 @@ ${linkLine}
 }
 
 export { plugin as noteRefsV2 };
-export { PluginOpts as NoteRefsOptsV2 };
+export type { PluginOpts as NoteRefsOptsV2 };

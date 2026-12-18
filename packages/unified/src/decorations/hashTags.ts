@@ -1,28 +1,28 @@
 import {
   ConfigUtils,
-  DendronConfig,
-  NoteProps,
+  type DendronConfig,
+  type NoteProps,
   NoteUtils,
-  Position,
+  type Position,
   position2VSCodeRange,
-  ReducedDEngine,
+  type ReducedDEngine,
 } from "@dendronhq/common-all";
-import { HashTag } from "../types";
-import { Decorator } from "./utils";
-import { DecorationWikilink, linkedNoteType } from "./wikilinks";
+import type { HashTag } from "../types";
+import type { Decorator } from "./utils";
+import { type DecorationWikilink, linkedNoteType } from "./wikilinks";
 
 export type DecorationHashTag = DecorationWikilink & {
   color?: string;
 };
 
 export function isDecorationHashTag(
-  decoration: DecorationWikilink
+  decoration: DecorationWikilink,
 ): decoration is DecorationHashTag {
   return (decoration as DecorationHashTag).color !== undefined;
 }
 
 export const decorateHashTag: Decorator<HashTag, DecorationHashTag> = (
-  opts
+  opts,
 ) => {
   const { node: hashtag, engine, config, note } = opts;
   const { position } = hashtag;

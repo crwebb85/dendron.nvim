@@ -1,5 +1,4 @@
 import { ENGINE_HOOKS } from "@dendronhq/engine-test-utils";
-import ogs from "open-graph-scraper";
 import sinon from "sinon";
 import { PasteLinkCommand } from "../../commands/PasteLink";
 import { ExtensionProvider } from "../../ExtensionProvider";
@@ -7,6 +6,7 @@ import * as utils from "../../utils";
 import { WSUtils } from "../../WSUtils";
 import { expect } from "../testUtilsv2";
 import { describeMultiWS, setupBeforeAfter } from "../testUtilsV3";
+import type { ErrorResult, SuccessResult } from "open-graph-scraper/types";
 
 // Avoid https://minaluke.medium.com/how-to-stub-spy-a-default-exported-function-a2dc1b580a6b
 // function fakeDefaultExport(moduleRelativePath: string, stubs: any) {
@@ -24,13 +24,13 @@ import { describeMultiWS, setupBeforeAfter } from "../testUtilsV3";
 const DEFAULT_OPENGRAPH_RESPONSE_SUCCESS = {
   error: false,
   result: { ogTitle: "Dendron Home" },
-} as ogs.SuccessResult;
-const DEFAULT_OPENGRAPH_RESPONSE_FAIL = { error: true } as ogs.ErrorResult;
+} as SuccessResult;
+const DEFAULT_OPENGRAPH_RESPONSE_FAIL = { error: true } as ErrorResult;
 
 const OPENGRAPH_RESPONSE_SUCCESS_NOTTRIMMED = {
   error: false,
   result: { ogTitle: "\n \t Dendron Home \n \t " },
-} as ogs.SuccessResult;
+} as SuccessResult;
 
 // TODO: issues with stubbing proprty using sinon
 suite("pasteLink", function () {
@@ -56,7 +56,7 @@ suite("pasteLink", function () {
         const formattedLink = await new PasteLinkCommand().run();
         expect(formattedLink).toEqual(`[Dendron Home](https://dendron.so)`);
       });
-    }
+    },
   );
 
   describeMultiWS(
@@ -79,7 +79,7 @@ suite("pasteLink", function () {
         const formattedLink = await new PasteLinkCommand().run();
         expect(formattedLink).toEqual(`[Dendron Home](https://dendron.so)`);
       });
-    }
+    },
   );
 
   describeMultiWS(
@@ -101,6 +101,6 @@ suite("pasteLink", function () {
         const formattedLink = await new PasteLinkCommand().run();
         expect(formattedLink).toEqual(`<https://dendron.so>`);
       });
-    }
+    },
   );
 });

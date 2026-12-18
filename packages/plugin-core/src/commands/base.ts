@@ -1,10 +1,10 @@
 import { DendronError, getStage, isTSError } from "@dendronhq/common-all";
-import { DLogger } from "@dendronhq/common-server";
+import { type DLogger } from "@dendronhq/common-server";
 import _ from "lodash";
 import { window } from "vscode";
-import { IDendronExtension } from "../dendronExtensionInterface";
+import { type IDendronExtension } from "../dendronExtensionInterface";
 import { Logger } from "../logger";
-import { IBaseCommand } from "../types";
+import { type IBaseCommand } from "../types";
 
 export type CodeCommandConstructor = {
   new (extension: IDendronExtension): CodeCommandInstance;

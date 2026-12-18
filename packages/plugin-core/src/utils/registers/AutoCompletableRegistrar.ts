@@ -1,4 +1,4 @@
-import { Event, EventEmitter } from "vscode";
+import { type Event, EventEmitter } from "vscode";
 
 /**
  * Singleton - TODO get rid of singleton in favor of injection in local ext -

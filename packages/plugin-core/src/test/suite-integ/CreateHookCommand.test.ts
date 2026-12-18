@@ -1,4 +1,4 @@
-import { ConfigUtils, IDendronError } from "@dendronhq/common-all";
+import { ConfigUtils, type IDendronError } from "@dendronhq/common-all";
 import { DConfig } from "@dendronhq/common-server";
 import { AssertUtils } from "@dendronhq/common-test-utils";
 import { HookUtils } from "@dendronhq/engine-server";

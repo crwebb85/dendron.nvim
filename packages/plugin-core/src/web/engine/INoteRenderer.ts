@@ -1,4 +1,4 @@
-import { RenderNoteOpts, RenderNoteResp } from "@dendronhq/common-all";
+import type { RenderNoteOpts, RenderNoteResp } from "@dendronhq/common-all";
 
 /**
  * Extracted from DEngine

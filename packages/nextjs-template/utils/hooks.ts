@@ -1,14 +1,14 @@
 import {
   ConfigUtils,
   FuseEngine,
-  DendronConfig,
-  NoteProps,
-  NotePropsByIdDict,
+  type DendronConfig,
+  type NoteProps,
+  type NotePropsByIdDict,
 } from "@dendronhq/common-all";
 import { verifyEngineSliceState } from "@dendronhq/common-frontend";
 import { Grid } from "antd";
 import _ from "lodash";
-import { NextRouter, useRouter } from "next/router";
+import { type NextRouter, useRouter } from "next/router";
 import React from "react";
 import { useEngineAppSelector } from "../features/engine/hooks";
 import { fetchNoteBody } from "./fetchers";
@@ -28,7 +28,7 @@ export function useDendronRouter() {
   const query = getNoteRouterQuery(router);
   const getNoteUrl = (
     id: string,
-    opts: { noteIndex: NoteProps | undefined }
+    opts: { noteIndex: NoteProps | undefined },
   ) => {
     if (id === opts?.noteIndex?.id) {
       return `/`;
@@ -72,12 +72,12 @@ export function useDendronRouter() {
  * @param setNoteIndex
  */
 export function useDendronLookup(notes?: NotePropsByIdDict) {
-  const engine = useEngineAppSelector((state) => state.engine);
+  const engine = useEngineAppSelector((state: { engine: any }) => state.engine);
   const config = engine.config as DendronConfig;
   const fuzzThreshold = ConfigUtils.getLookup(config).note.fuzzThreshold;
 
   const [noteIndex, setNoteIndex] = React.useState<FuseEngine | undefined>(
-    undefined
+    undefined,
   );
   React.useEffect(() => {
     if (notes) {
@@ -90,7 +90,7 @@ export function useDendronLookup(notes?: NotePropsByIdDict) {
           vault,
           updated,
           stub,
-        }))
+        })),
       );
 
       setNoteIndex(noteIndex);
@@ -110,7 +110,7 @@ type DendronNotesHookProps = {
  */
 export function useNoteActive(id: string | undefined): DendronNotesHookProps {
   const [noteActive, setNoteActive] = React.useState<NoteProps | undefined>();
-  const engine = useEngineAppSelector((state) => state.engine);
+  const engine = useEngineAppSelector((state: { engine: any }) => state.engine);
   React.useEffect(() => {
     if (!verifyEngineSliceState(engine) || !id) {
       return;

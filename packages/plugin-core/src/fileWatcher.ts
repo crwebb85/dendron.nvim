@@ -1,17 +1,17 @@
 import {
-  DVault,
+  type DVault,
   ErrorUtils,
-  NoteProps,
+  type NoteProps,
   NoteUtils,
   VaultUtils,
-  WorkspaceOpts,
+  type WorkspaceOpts,
   WorkspaceType,
 } from "@dendronhq/common-all";
 import { DConfig, file2Note } from "@dendronhq/common-server";
 import {
   EngineFileWatcher,
   EngineUtils,
-  FileWatcherAdapter,
+  type FileWatcherAdapter,
   HistoryService,
 } from "@dendronhq/engine-server";
 import _ from "lodash";

@@ -1,26 +1,26 @@
-import Airtable, { Base, FieldSet, Record, Records } from "airtable";
+import Airtable, { Base, type FieldSet, Record, type Records } from "airtable";
 import {
   DendronCompositeError,
   DendronError,
-  DEngineClient,
-  IDendronError,
+  type DEngineClient,
+  type IDendronError,
   minimatch,
-  NoteProps,
+  type NoteProps,
   ResponseUtil,
-  RespV2,
-  RespV3,
+  type RespV2,
+  type RespV3,
   StatusCodes,
 } from "@dendronhq/common-all";
 import { createLogger } from "@dendronhq/common-server";
-import { JSONSchemaType } from "ajv";
+import type { JSONSchemaType } from "ajv";
 import { RateLimiter } from "limiter";
 import _ from "lodash";
 import {
   AirtableUtils,
   ConfigFileUtils,
-  ExportPodV2,
-  PersistedAirtablePodConfig,
-  RunnableAirtableV2PodConfig,
+  type ExportPodV2,
+  type PersistedAirtablePodConfig,
+  type RunnableAirtableV2PodConfig,
 } from "../../..";
 
 type AirtableFieldsMap = { fields: { [key: string]: string | number } };

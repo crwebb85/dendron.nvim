@@ -1,13 +1,13 @@
 import {
   DNodeUtils,
-  DVault,
-  SchemaModuleProps,
+  type DVault,
+  type SchemaModuleProps,
   SchemaUtils,
 } from "@dendronhq/common-all";
 import { vault2Path } from "@dendronhq/common-server";
 import fs from "fs-extra";
 import path from "path";
-import { CreateSchemaOptsV4, NoteTestUtilsV4 } from "../noteUtils";
+import { type CreateSchemaOptsV4, NoteTestUtilsV4 } from "../noteUtils";
 
 type CreateSchemaFactoryOpts = Omit<CreateSchemaOptsV4, "vault" | "wsRoot">;
 type CreateSchemaPresetOptsV4 = {
@@ -72,7 +72,7 @@ export const SCHEMA_PRESETS_V4 = {
 schemas:
 - id: hello
   title: hello`,
-        { encoding: "utf8" }
+        { encoding: "utf8" },
       );
     },
     fname: "hello",

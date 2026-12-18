@@ -1,16 +1,16 @@
 import {
   DNodeUtils,
-  DVault,
-  NoteOpts,
-  NoteProps,
-  NotePropsByIdDict,
+  type DVault,
+  type NoteOpts,
+  type NoteProps,
+  type NotePropsByIdDict,
   NoteUtils,
-  SchemaModuleOpts,
-  SchemaModuleProps,
-  SchemaProps,
+  type SchemaModuleOpts,
+  type SchemaModuleProps,
+  type SchemaProps,
   SchemaUtils,
-  WorkspaceOpts,
-  WorkspaceVault,
+  type WorkspaceOpts,
+  type WorkspaceVault,
 } from "@dendronhq/common-all";
 import {
   note2File,
@@ -23,7 +23,7 @@ import {
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
-import { PreSetupHookFunctionV4 } from "./types";
+import type { PreSetupHookFunctionV4 } from "./types";
 import { AssertUtils } from "./utils";
 export * from "./fileUtils";
 export * from "./noteUtils";
@@ -113,7 +113,7 @@ export class EngineTestUtilsV4 {
           });
           await schemaModuleOpts2File(rootModule, vpath, "root");
 
-          const rootNote = await NoteUtils.createRoot({
+          const rootNote = NoteUtils.createRoot({
             created: 1,
             updated: 1,
             vault,
@@ -232,7 +232,7 @@ export class EngineTestUtilsV2 {
     const { withAssets, withGit } = opts;
     const vaultDir = opts.vaultDir ? opts.vaultDir : tmpDir().name;
     if (opts?.initDirCb) {
-      await opts.initDirCb(vaultDir);
+      opts.initDirCb(vaultDir);
     }
     if (withAssets) {
       const assetsDir = path.join(vaultDir, "assets");
@@ -325,7 +325,7 @@ export class NodeTestUtilsV2 {
       created: 1,
       updated: 1,
     };
-    const rootNote = await NoteUtils.createRoot({
+    const rootNote = NoteUtils.createRoot({
       ...defaultOpts,
       vault,
     });

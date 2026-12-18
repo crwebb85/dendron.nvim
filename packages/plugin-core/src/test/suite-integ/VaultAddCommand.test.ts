@@ -1,9 +1,9 @@
 import {
   ConfigUtils,
   CONSTANTS,
-  DVault,
+  type DVault,
   FOLDERS,
-  DendronConfig,
+  type DendronConfig,
   normalizeUnixPath,
   NoteUtils,
   SchemaUtils,
@@ -20,7 +20,10 @@ import {
   vault2Path,
   writeYAML,
 } from "@dendronhq/common-server";
-import { FileTestUtils, SinonStubbedFn } from "@dendronhq/common-test-utils";
+import {
+  FileTestUtils,
+  type SinonStubbedFn,
+} from "@dendronhq/common-test-utils";
 import { Git, WorkspaceService } from "@dendronhq/engine-server";
 import {
   checkVaults,
@@ -66,7 +69,7 @@ suite("VaultAddCommand", function () {
         const gitIgnoreInsideVault = path.join(
           wsRoot,
           "vaultRemote",
-          ".gitignore"
+          ".gitignore",
         );
 
         const cmd = new VaultAddCommand();
@@ -92,19 +95,19 @@ suite("VaultAddCommand", function () {
               vaults[0],
             ],
           },
-          expect
+          expect,
         );
         expect(
           await FileTestUtils.assertInFile({
             fpath: gitIgnore,
             match: ["vaultRemote"],
-          })
+          }),
         ).toBeTruthy();
         expect(
           await FileTestUtils.assertInFile({
             fpath: gitIgnoreInsideVault,
             match: [".dendron.cache.*"],
-          })
+          }),
         ).toBeTruthy();
       });
     });
@@ -154,19 +157,19 @@ suite("VaultAddCommand", function () {
               vaults[0],
             ],
           },
-          expect
+          expect,
         );
         expect(
           await FileTestUtils.assertInFile({
             fpath: gitIgnore,
             match: [wsName],
-          })
+          }),
         ).toBeTruthy();
         expect(
           await FileTestUtils.assertInFile({
             fpath: gitIgnoreInsideVault,
             match: [".dendron.cache.*"],
-          })
+          }),
         ).toBeTruthy();
       });
     });
@@ -222,16 +225,16 @@ suite("VaultAddCommand", function () {
                 vaults[0],
               ],
             },
-            expect
+            expect,
           );
           expect(
             await FileTestUtils.assertInFile({
               fpath: gitIgnore,
               match: [wsName],
-            })
+            }),
           ).toBeTruthy();
         });
-      }
+      },
     );
 
     describeSingleWS("WHEN vault was already in .gitignore", {}, () => {
@@ -259,7 +262,7 @@ suite("VaultAddCommand", function () {
             await FileTestUtils.assertTimesInFile({
               fpath: gitIgnore,
               match: [[1, vaultPath]],
-            })
+            }),
           ).toBeTruthy();
         });
       });
@@ -304,7 +307,7 @@ suite("VaultAddCommand", function () {
               wsRoot,
               vaults: vaultsAfter,
             },
-            expect
+            expect,
           );
           expect(vaultsAfter.length).toEqual(2);
 
@@ -313,7 +316,7 @@ suite("VaultAddCommand", function () {
             await FileTestUtils.assertInFile({
               fpath: path.join(wsRoot, ".gitignore"),
               match: ["vault2"],
-            })
+            }),
           ).toBeTruthy();
 
           // check note is still existing note
@@ -321,10 +324,10 @@ suite("VaultAddCommand", function () {
             await FileTestUtils.assertInFile({
               fpath: path.join(vpath, "root.md"),
               match: ["existing note"],
-            })
+            }),
           ).toBeTruthy();
         });
-      }
+      },
     );
 
     describeSingleWS(
@@ -341,7 +344,7 @@ suite("VaultAddCommand", function () {
 
           expect(vaultsAfter.length).toEqual(2);
           expect(
-            await fs.readdir(vault2Path({ vault: vaultsAfter[1], wsRoot }))
+            await fs.readdir(vault2Path({ vault: vaultsAfter[1], wsRoot })),
           ).toEqual([
             ".dendron.cache.json",
             ".vscode",
@@ -354,10 +357,10 @@ suite("VaultAddCommand", function () {
               wsRoot,
               vaults: vaultsAfter,
             },
-            expect
+            expect,
           );
         });
-      }
+      },
     );
 
     describeSingleWS(
@@ -372,7 +375,7 @@ suite("VaultAddCommand", function () {
 
           const vaultsAfter = ExtensionProvider.getDWorkspace().vaults;
           expect(
-            await fs.readdir(vault2Path({ vault: vaultsAfter[1], wsRoot }))
+            await fs.readdir(vault2Path({ vault: vaultsAfter[1], wsRoot })),
           ).toEqual([
             ".dendron.cache.json",
             ".vscode",
@@ -385,10 +388,10 @@ suite("VaultAddCommand", function () {
               wsRoot,
               vaults: vaultsAfter,
             },
-            expect
+            expect,
           );
         });
-      }
+      },
     );
 
     describeSingleWS(
@@ -404,7 +407,7 @@ suite("VaultAddCommand", function () {
           await new VaultAddCommand().run();
           const vaultsAfter = ExtensionProvider.getDWorkspace().vaults;
           expect(
-            await fs.readdir(vault2Path({ vault: vaultsAfter[1], wsRoot }))
+            await fs.readdir(vault2Path({ vault: vaultsAfter[1], wsRoot })),
           ).toEqual([
             ".dendron.cache.json",
             ".vscode",
@@ -418,10 +421,10 @@ suite("VaultAddCommand", function () {
               wsRoot,
               vaults: vaultsAfter,
             },
-            expect
+            expect,
           );
         });
-      }
+      },
     );
   });
 });
@@ -460,7 +463,7 @@ describe("GIVEN a workspace with local override", function () {
         // add it to workspace override
         const overridePath = DConfig.configOverridePath(
           wsRoot,
-          LocalConfigScope.WORKSPACE
+          LocalConfigScope.WORKSPACE,
         );
         const overridePayload = {
           workspace: {
@@ -505,7 +508,7 @@ describe("GIVEN a workspace with local override", function () {
           ExtensionProvider.getDWorkspace().config;
         expect(postRunConfigWithOverride.workspace.vaults.length).toEqual(3);
       });
-    }
+    },
   );
 });
 
@@ -531,16 +534,16 @@ describe("GIVEN VaultAddCommand with self contained vaults enabled", function ()
           wsRoot,
           FOLDERS.DEPENDENCIES,
           FOLDERS.LOCAL_DEPENDENCY,
-          vaultName
+          vaultName,
         );
         expect(await fs.pathExists(vaultPath)).toBeTruthy();
         expect(
           await readYAMLAsync(
-            path.join(vaultPath, CONSTANTS.DENDRON_CONFIG_FILE)
-          )
+            path.join(vaultPath, CONSTANTS.DENDRON_CONFIG_FILE),
+          ),
         ).toBeTruthy();
         expect(
-          await fs.pathExists(path.join(vaultPath, FOLDERS.NOTES))
+          await fs.pathExists(path.join(vaultPath, FOLDERS.NOTES)),
         ).toBeTruthy();
       });
 
@@ -558,8 +561,8 @@ describe("GIVEN VaultAddCommand with self contained vaults enabled", function ()
           path.posix.join(
             FOLDERS.DEPENDENCIES,
             FOLDERS.LOCAL_DEPENDENCY,
-            vaultName
-          )
+            vaultName,
+          ),
         );
       });
 
@@ -576,7 +579,7 @@ describe("GIVEN VaultAddCommand with self contained vaults enabled", function ()
         expect(note).toBeTruthy();
         expect(note?.vault.name).toEqual(vaultName);
       });
-    }
+    },
   );
 
   describeSingleWS(
@@ -606,12 +609,12 @@ describe("GIVEN VaultAddCommand with self contained vaults enabled", function ()
         const vaultPath = path.join(wsRoot, FOLDERS.DEPENDENCIES, vaultName);
         expect(await fs.pathExists(vaultPath)).toBeTruthy();
         expect(
-          await fs.pathExists(path.join(vaultPath, FOLDERS.NOTES))
+          await fs.pathExists(path.join(vaultPath, FOLDERS.NOTES)),
         ).toBeTruthy();
         expect(
           await readYAMLAsync(
-            path.join(vaultPath, CONSTANTS.DENDRON_CONFIG_FILE)
-          )
+            path.join(vaultPath, CONSTANTS.DENDRON_CONFIG_FILE),
+          ),
         ).toBeTruthy();
       });
 
@@ -626,7 +629,7 @@ describe("GIVEN VaultAddCommand with self contained vaults enabled", function ()
         expect(vault?.name).toEqual(vaultName);
         expect(vault?.fsPath).toEqual(
           // vault paths always use UNIX style
-          path.posix.join(FOLDERS.DEPENDENCIES, vaultName)
+          path.posix.join(FOLDERS.DEPENDENCIES, vaultName),
         );
         expect(vault?.remote?.url).toEqual(remoteDir);
       });
@@ -644,7 +647,7 @@ describe("GIVEN VaultAddCommand with self contained vaults enabled", function ()
         expect(note).toBeTruthy();
         expect(note?.vault.name).toEqual(vaultName);
       });
-    }
+    },
   );
 
   describeSingleWS(
@@ -654,7 +657,7 @@ describe("GIVEN VaultAddCommand with self contained vaults enabled", function ()
       let vaultName: string;
       let remoteDir: string;
       let transitiveDir: string;
-      let showMessageStub: SinonStubbedFn<typeof VSCodeUtils["showMessage"]>;
+      let showMessageStub: SinonStubbedFn<(typeof VSCodeUtils)["showMessage"]>;
       before(async () => {
         // Create two self contained vaults with git. Add the first one into the second one.
         // The first vault becomes a transitive dependency.
@@ -707,12 +710,12 @@ describe("GIVEN VaultAddCommand with self contained vaults enabled", function ()
         const vaultPath = path.join(wsRoot, FOLDERS.DEPENDENCIES, vaultName);
         expect(await fs.pathExists(vaultPath)).toBeTruthy();
         expect(
-          await fs.pathExists(path.join(vaultPath, FOLDERS.NOTES))
+          await fs.pathExists(path.join(vaultPath, FOLDERS.NOTES)),
         ).toBeTruthy();
         expect(
           await readYAMLAsync(
-            path.join(vaultPath, CONSTANTS.DENDRON_CONFIG_FILE)
-          )
+            path.join(vaultPath, CONSTANTS.DENDRON_CONFIG_FILE),
+          ),
         ).toBeTruthy();
       });
 
@@ -727,7 +730,7 @@ describe("GIVEN VaultAddCommand with self contained vaults enabled", function ()
         expect(vault?.name).toEqual(vaultName);
         // vaults always use unix separators in config files. Added in #3096
         expect(vault?.fsPath).toEqual(
-          path.posix.join(FOLDERS.DEPENDENCIES, vaultName)
+          path.posix.join(FOLDERS.DEPENDENCIES, vaultName),
         );
         expect(vault?.remote?.url).toEqual(remoteDir);
       });
@@ -750,7 +753,7 @@ describe("GIVEN VaultAddCommand with self contained vaults enabled", function ()
         // Called once to prompt the user that the transitive dependency is not supported
         expect(showMessageStub.calledOnce).toBeTruthy();
       });
-    }
+    },
   );
 
   runTestButSkipForWindows()("", () => {
@@ -788,12 +791,12 @@ describe("GIVEN VaultAddCommand with self contained vaults enabled", function ()
           const vaultPath = path.join(wsRoot, FOLDERS.DEPENDENCIES, vaultName);
           expect(await fs.pathExists(vaultPath)).toBeTruthy();
           expect(
-            await fs.pathExists(path.join(vaultPath, FOLDERS.NOTES))
+            await fs.pathExists(path.join(vaultPath, FOLDERS.NOTES)),
           ).toBeTruthy();
           expect(
             await readYAMLAsync(
-              path.join(vaultPath, CONSTANTS.DENDRON_CONFIG_FILE)
-            )
+              path.join(vaultPath, CONSTANTS.DENDRON_CONFIG_FILE),
+            ),
           ).toBeTruthy();
         });
 
@@ -808,7 +811,7 @@ describe("GIVEN VaultAddCommand with self contained vaults enabled", function ()
           expect(vault?.name).toEqual(vaultName);
           expect(vault?.fsPath).toEqual(
             // vault paths always use UNIX style
-            path.posix.join(FOLDERS.DEPENDENCIES, vaultName)
+            path.posix.join(FOLDERS.DEPENDENCIES, vaultName),
           );
         });
 
@@ -827,7 +830,7 @@ describe("GIVEN VaultAddCommand with self contained vaults enabled", function ()
           expect(note).toBeTruthy();
           expect(note?.vault.name).toEqual(vaultName);
         });
-      }
+      },
     );
   });
 
@@ -859,11 +862,11 @@ describe("GIVEN VaultAddCommand with self contained vaults enabled", function ()
         expect(await fs.pathExists(vaultPath)).toBeTruthy();
         expect(
           await readYAMLAsync(
-            path.join(vaultPath, CONSTANTS.DENDRON_CONFIG_FILE)
-          )
+            path.join(vaultPath, CONSTANTS.DENDRON_CONFIG_FILE),
+          ),
         ).toBeTruthy();
         expect(
-          await fs.pathExists(path.join(vaultPath, FOLDERS.NOTES))
+          await fs.pathExists(path.join(vaultPath, FOLDERS.NOTES)),
         ).toBeFalsy();
       });
 
@@ -872,14 +875,14 @@ describe("GIVEN VaultAddCommand with self contained vaults enabled", function ()
         const config = DConfig.getOrCreate(wsRoot);
         expect(ConfigUtils.getVaults(config).length).toEqual(2);
         const vault = ConfigUtils.getVaults(config).find(
-          (vault) => vault.workspace === vaultName
+          (vault) => vault.workspace === vaultName,
         );
         expect(vault?.selfContained).toBeFalsy();
         expect(vault?.fsPath).toEqual("vault");
         expect(config.workspace.workspaces).toBeTruthy();
         expect(config.workspace.workspaces![vaultName]).toBeTruthy();
         expect(config.workspace.workspaces![vaultName]?.remote.url).toEqual(
-          remoteDir
+          remoteDir,
         );
         expect(vault?.remote?.url).toBeFalsy();
       });
@@ -890,14 +893,14 @@ describe("GIVEN VaultAddCommand with self contained vaults enabled", function ()
         const { engine, wsRoot } = ExtensionProvider.getDWorkspace();
         const config = DConfig.getOrCreate(wsRoot);
         const vault = ConfigUtils.getVaults(config).find(
-          (vault) => vault.workspace === vaultName
+          (vault) => vault.workspace === vaultName,
         );
         expect(vault).toBeTruthy();
         const note = (await engine.findNotesMeta({ fname: "root", vault }))[0];
         expect(note).toBeTruthy();
         expect(note?.vault.workspace).toEqual(vaultName);
       });
-    }
+    },
   );
 
   describeSingleWS(
@@ -927,12 +930,12 @@ describe("GIVEN VaultAddCommand with self contained vaults enabled", function ()
         const vaultPath = path.join(wsRoot, FOLDERS.DEPENDENCIES, vaultName);
         expect(await fs.pathExists(vaultPath)).toBeTruthy();
         expect(
-          await fs.pathExists(path.join(vaultPath, FOLDERS.NOTES))
+          await fs.pathExists(path.join(vaultPath, FOLDERS.NOTES)),
         ).toBeFalsy();
         expect(
           await fs.pathExists(
-            path.join(vaultPath, CONSTANTS.DENDRON_CONFIG_FILE)
-          )
+            path.join(vaultPath, CONSTANTS.DENDRON_CONFIG_FILE),
+          ),
         ).toBeFalsy();
       });
 
@@ -948,7 +951,7 @@ describe("GIVEN VaultAddCommand with self contained vaults enabled", function ()
         expect(vault?.selfContained).toBeFalsy();
         expect(vault?.fsPath).toEqual(
           // vault paths always use UNIX style
-          path.posix.join(FOLDERS.DEPENDENCIES, vaultName)
+          path.posix.join(FOLDERS.DEPENDENCIES, vaultName),
         );
         expect(vault?.remote?.url).toEqual(remoteDir);
       });
@@ -966,6 +969,6 @@ describe("GIVEN VaultAddCommand with self contained vaults enabled", function ()
         expect(note).toBeTruthy();
         expect(note?.vault.name).toEqual(vaultName);
       });
-    }
+    },
   );
 });

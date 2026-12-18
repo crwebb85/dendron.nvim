@@ -1,11 +1,15 @@
 import { DendronError } from "@dendronhq/common-all";
 import { getAllExportPods } from "@dendronhq/pods-core";
 import yargs from "yargs";
-import { CLICommand, CommandCommonProps } from "./base";
-import { enrichPodArgs, PodCLIOpts, setupPodArgs } from "./pod";
-import { setupEngineArgs, SetupEngineCLIOpts, SetupEngineResp } from "./utils";
+import { CLICommand, type CommandCommonProps } from "./base";
+import { enrichPodArgs, type PodCLIOpts, setupPodArgs } from "./pod";
+import {
+  setupEngineArgs,
+  type SetupEngineCLIOpts,
+  type SetupEngineResp,
+} from "./utils";
 
-export { CommandCLIOpts as ExportPodCLIOpts };
+export type { CommandCLIOpts as ExportPodCLIOpts };
 
 type CommandCLIOpts = {} & SetupEngineCLIOpts & PodCLIOpts;
 

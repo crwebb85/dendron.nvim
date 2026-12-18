@@ -1,17 +1,17 @@
 import {
   CONSTANTS,
   DendronError,
-  DNoteRefData,
-  DNoteRefLink,
+  type DNoteRefData,
+  type DNoteRefLink,
   getSlugger,
-  NoteProps,
-  NotesCacheEntry,
-  ReducedDEngine,
+  type NoteProps,
+  type NotesCacheEntry,
+  type ReducedDEngine,
 } from "@dendronhq/common-all";
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
-import { WSMeta } from "../types";
+import type { WSMeta } from "../types";
 
 export * from "./engineUtils";
 

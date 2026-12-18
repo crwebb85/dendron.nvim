@@ -4,20 +4,20 @@ import {
   DendronError,
   DMessageEnum,
   DMessageSource,
-  EngineEventEmitter,
+  type EngineEventEmitter,
   getWebEditorViewEntry,
   GraphThemeEnum,
-  GraphViewMessage,
+  type GraphViewMessage,
   GraphViewMessageEnum,
-  NoteProps,
+  type NoteProps,
   NoteUtils,
-  OnDidChangeActiveTextEditorMsg,
+  type OnDidChangeActiveTextEditorMsg,
 } from "@dendronhq/common-all";
 import { MetadataService, WorkspaceUtils } from "@dendronhq/engine-server";
 import _ from "lodash";
 import path from "path";
 import * as vscode from "vscode";
-import { Disposable, TextEditor, ViewColumn, window } from "vscode";
+import { Disposable, type TextEditor, ViewColumn, window } from "vscode";
 import { GotoNoteCommand } from "../../commands/GotoNote";
 import { Logger } from "../../logger";
 import { GraphStyleService } from "../../styles";

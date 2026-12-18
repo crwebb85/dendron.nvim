@@ -1,13 +1,13 @@
 import { WorkspaceService } from "@dendronhq/engine-server";
 import {
   DendronError,
-  DVault,
-  SelfContainedVault,
-  VaultRemoteSource,
+  type DVault,
+  type SelfContainedVault,
+  type VaultRemoteSource,
 } from "@dendronhq/common-all";
 import yargs from "yargs";
-import { CLICommand, CommandCommonProps } from "./base";
-import { setupEngine, setupEngineArgs, SetupEngineResp } from "./utils";
+import { CLICommand, type CommandCommonProps } from "./base";
+import { setupEngine, setupEngineArgs, type SetupEngineResp } from "./utils";
 import { DConfig } from "@dendronhq/common-server";
 
 type CommandCLIOpts = {
@@ -28,7 +28,7 @@ export enum VaultCommands {
   CONVERT = "convert",
 }
 
-export { CommandOpts as VaultCLICommandOpts };
+export type { CommandOpts as VaultCLICommandOpts };
 
 export class VaultCLICommand extends CLICommand<CommandOpts> {
   constructor() {

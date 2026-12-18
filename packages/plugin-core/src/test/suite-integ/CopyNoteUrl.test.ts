@@ -1,4 +1,4 @@
-import { ConfigUtils, DendronConfig } from "@dendronhq/common-all";
+import { ConfigUtils, type DendronConfig } from "@dendronhq/common-all";
 import { NOTE_PRESETS_V4 } from "@dendronhq/common-test-utils";
 import { ENGINE_HOOKS } from "@dendronhq/engine-test-utils";
 import _ from "lodash";
@@ -44,12 +44,12 @@ suite("GIVEN CopyNoteUrlV2", function () {
           const editor = await WSUtils.openNoteByPath({ vault, fname });
           editor.selection = new vscode.Selection(10, 0, 10, 5);
           const link = await new CopyNoteURLCommand(
-            ExtensionProvider.getExtension()
+            ExtensionProvider.getExtension(),
           ).execute();
           const url = [ROOT_URL, "notes", `${fname}#^block-id`].join("/");
           expect(link).toEqual(url);
         });
-      }
+      },
     );
 
     describeMultiWS(
@@ -75,12 +75,12 @@ suite("GIVEN CopyNoteUrlV2", function () {
           const editor = await WSUtils.openNoteByPath({ vault, fname });
           editor.selection = new vscode.Selection(7, 0, 7, 12);
           const link = await new CopyNoteURLCommand(
-            ExtensionProvider.getExtension()
+            ExtensionProvider.getExtension(),
           ).run();
           const url = [ROOT_URL, "notes", `${fname}#h1`].join("/");
           expect(link).toEqual(url);
         });
-      }
+      },
     );
   });
 
@@ -101,12 +101,12 @@ suite("GIVEN CopyNoteUrlV2", function () {
           const fname = "foo";
           await WSUtils.openNoteByPath({ vault, fname });
           const link = await new CopyNoteURLCommand(
-            ExtensionProvider.getExtension()
+            ExtensionProvider.getExtension(),
           ).execute();
           const url = _.join([ROOT_URL, "notes", `${fname}`], "/");
           expect(link).toEqual(url);
         });
-      }
+      },
     );
   });
 
@@ -131,15 +131,15 @@ suite("GIVEN CopyNoteUrlV2", function () {
           const fname = "foo";
           await WSUtils.openNoteByPath({ vault, fname });
           const link = await new CopyNoteURLCommand(
-            ExtensionProvider.getExtension()
+            ExtensionProvider.getExtension(),
           ).execute();
           const url = _.join(
             [ROOT_URL, ASSET_PREFIX, "notes", `${fname}`],
-            "/"
+            "/",
           );
           expect(link).toEqual(url);
         });
-      }
+      },
     );
   });
 });

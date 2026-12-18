@@ -5,11 +5,11 @@ import {
   DMessageEnum,
   getWebEditorViewEntry,
   isWebUri,
-  NoteProps,
+  type NoteProps,
   NoteUtils,
-  NoteViewMessage,
+  type NoteViewMessage,
   NoteViewMessageEnum,
-  OnDidChangeActiveTextEditorMsg,
+  type OnDidChangeActiveTextEditorMsg,
   memoize,
   DendronError,
   ConfigUtils,
@@ -18,21 +18,21 @@ import { DConfig } from "@dendronhq/common-server";
 import { WorkspaceUtils } from "@dendronhq/engine-server";
 import {
   DendronASTTypes,
-  Image,
+  type Image,
   makeImageUrlFullPath,
   MDUtilsV5,
   visit,
 } from "@dendronhq/unified";
 import _ from "lodash";
 import * as vscode from "vscode";
-import { IDendronExtension } from "../../dendronExtensionInterface";
+import type { IDendronExtension } from "../../dendronExtensionInterface";
 import { Logger } from "../../logger";
-import { ITextDocumentService } from "../../services/ITextDocumentService";
+import type { ITextDocumentService } from "../../services/ITextDocumentService";
 import { WebViewUtils } from "../../views/utils";
 import { VSCodeUtils } from "../../vsCodeUtils";
 import { WSUtilsV2 } from "../../WSUtilsV2";
-import { IPreviewLinkHandler } from "./IPreviewLinkHandler";
-import { PreviewProxy } from "./PreviewProxy";
+import type { IPreviewLinkHandler } from "./IPreviewLinkHandler";
+import type { PreviewProxy } from "./PreviewProxy";
 
 /**
  * This is the default implementation of PreviewProxy. It contains a singleton

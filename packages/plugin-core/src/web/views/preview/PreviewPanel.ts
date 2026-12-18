@@ -1,15 +1,15 @@
 import {
   assertUnreachable,
   DendronEditorViewKey,
-  DLogger,
+  type DLogger,
   DMessageEnum,
   getWebEditorViewEntry,
-  NoteProps,
+  type NoteProps,
   NoteUtils,
-  NoteViewMessage,
+  type NoteViewMessage,
   NoteViewMessageEnum,
-  OnUpdatePreviewHTMLData,
-  OnUpdatePreviewHTMLMsg,
+  type OnUpdatePreviewHTMLData,
+  type OnUpdatePreviewHTMLMsg,
 } from "@dendronhq/common-all";
 import _ from "lodash";
 import { inject, injectable } from "tsyringe";

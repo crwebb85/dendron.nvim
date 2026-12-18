@@ -1,23 +1,23 @@
 import {
   DendronError,
-  DEngineClient,
-  NoteChangeEntry,
-  NoteProps,
-  RefactoringCommandUsedPayload,
-  RenameNoteOpts,
+  type DEngineClient,
+  type NoteChangeEntry,
+  type NoteProps,
+  type RefactoringCommandUsedPayload,
+  type RenameNoteOpts,
   StatisticsUtils,
   VaultUtils,
 } from "@dendronhq/common-all";
 import { vault2Path } from "@dendronhq/common-server";
-import { HistoryEvent } from "@dendronhq/engine-server";
+import type { HistoryEvent } from "@dendronhq/engine-server";
 import _ from "lodash";
 import _md from "markdown-it";
 import path from "path";
 import { Disposable, ProgressLocation, Uri, ViewColumn, window } from "vscode";
 import { MultiSelectBtn } from "../components/lookup/buttons";
-import { LookupControllerV3CreateOpts } from "../components/lookup/LookupControllerV3Interface";
+import type { LookupControllerV3CreateOpts } from "../components/lookup/LookupControllerV3Interface";
 import {
-  OldNewLocation,
+  type OldNewLocation,
   ProviderAcceptHooks,
 } from "../components/lookup/utils";
 import { NoteLookupProviderUtils } from "../components/lookup/NoteLookupProviderUtils";
@@ -28,8 +28,8 @@ import { VSCodeUtils } from "../vsCodeUtils";
 import { ProceedCancel, QuickPickUtil } from "../utils/quickPick";
 import { BasicCommand } from "./base";
 import { ExtensionProvider } from "../ExtensionProvider";
-import { NoteLookupProviderSuccessResp } from "../components/lookup/LookupProviderV3Interface";
-import { IDendronExtension } from "../dendronExtensionInterface";
+import type { NoteLookupProviderSuccessResp } from "../components/lookup/LookupProviderV3Interface";
+import type { IDendronExtension } from "../dendronExtensionInterface";
 import { AutoCompletableRegistrar } from "../utils/registers/AutoCompletableRegistrar";
 import { AutoCompleter } from "../utils/autoCompleter";
 
@@ -214,8 +214,8 @@ export class MoveNoteCommand extends BasicCommand<CommandOpts, CommandOutput> {
         items = [];
       }
     } else {
-      const notes = data.selectedItems.map(
-        (item): NoteProps => _.omit(item, ["label", "detail", "alwaysShow"]),
+      const notes = data.selectedItems.map((item): NoteProps =>
+        _.omit(item, ["label", "detail", "alwaysShow"]),
       );
       items = notes;
     }

@@ -1,7 +1,7 @@
 import { AddAndCommit } from "./AddAndCommit";
 import { ApplyTemplateCommand } from "./ApplyTemplateCommand";
 import { ArchiveHierarchyCommand } from "./ArchiveHierarchy";
-import { CodeCommandConstructor } from "./base";
+import type { CodeCommandConstructor } from "./base";
 import { BrowseNoteCommand } from "./BrowseNoteCommand";
 import { ChangeWorkspaceCommand } from "./ChangeWorkspace";
 import { ConfigureCommand } from "./ConfigureCommand";

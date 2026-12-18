@@ -2,10 +2,7 @@
   "extends": "../../tsconfig.build.json",
   "compilerOptions": {
     "outDir": "out",
-    "rootDirs": ["src", "scripts"],
-    "declaration": false,
-    "skipLibCheck": true,
-    "strictNullChecks": true
+    "rootDirs": ["src", "scripts"]
   },
   "exclude": ["node_modules", "lib", "local", ".vscode-test", "out", "dist"]
 }

@@ -1,15 +1,15 @@
-import { Server } from "@dendronhq/api-server";
+import type { Server } from "@dendronhq/api-server";
 import {
   ConfigUtils,
   CONSTANTS,
-  DEngineClient,
-  DVault,
-  DWorkspace,
-  DendronConfig,
-  WorkspaceFolderRaw,
-  WorkspaceOpts,
-  WorkspaceSettings,
-  CleanDendronPublishingConfig,
+  type DEngineClient,
+  type DVault,
+  type DWorkspace,
+  type DendronConfig,
+  type WorkspaceFolderRaw,
+  type WorkspaceOpts,
+  type WorkspaceSettings,
+  type CleanDendronPublishingConfig,
   genDefaultPublishingConfig,
 } from "@dendronhq/common-all";
 import {
@@ -20,11 +20,11 @@ import {
 } from "@dendronhq/common-server";
 import {
   NoteTestUtilsV4,
-  RunEngineTestFunctionOpts,
-  RunEngineTestFunctionV4,
+  type RunEngineTestFunctionOpts,
+  type RunEngineTestFunctionV4,
   runJestHarnessV2,
-  SetupHookFunction,
-  TestResult,
+  type SetupHookFunction,
+  type TestResult,
 } from "@dendronhq/common-test-utils";
 import { LaunchEngineServerCommand } from "@dendronhq/dendron-cli";
 import {
@@ -37,7 +37,7 @@ import fs from "fs-extra";
 import _ from "lodash";
 import os from "os";
 import path from "path";
-import sinon, { SinonStub } from "sinon";
+import sinon, { type SinonStub } from "sinon";
 import { ENGINE_HOOKS } from "./presets";
 import { GitTestUtils } from "./utils";
 
@@ -65,7 +65,7 @@ export type TestSetupWorkspaceOpts = {
 };
 
 export type AsyncCreateEngineFunction = (
-  opts: WorkspaceOpts
+  opts: WorkspaceOpts,
 ) => Promise<{ engine: DEngineClient; port?: number; server?: Server }>;
 
 /**
@@ -90,7 +90,7 @@ export async function createEngineV3FromEngine(opts: WorkspaceOpts) {
   };
 }
 
-export { DEngineClient, DVault, WorkspaceOpts };
+export type { DEngineClient, DVault, WorkspaceOpts };
 
 /**
  * Create a server
@@ -110,14 +110,14 @@ export async function createServer(opts: WorkspaceOpts & { port?: number }) {
  * Create an {@link DendronEngineClient}
  */
 export async function createEngineFromServer(
-  opts: WorkspaceOpts
+  opts: WorkspaceOpts,
 ): Promise<any> {
   const { engine, port, server } = await createServer(opts);
   return { engine, port, server };
 }
 
 export async function createEngineByConnectingToDebugServer(
-  opts: WorkspaceOpts
+  opts: WorkspaceOpts,
 ): Promise<any> {
   // debug port used by launch:engine-server:debug
   const port = 3005;
@@ -129,7 +129,7 @@ export function createPublishingConfig(
   opts: Partial<CleanDendronPublishingConfig> &
     Required<
       Pick<CleanDendronPublishingConfig, "siteRootDir" | "siteHierarchies">
-    >
+    >,
 ): CleanDendronPublishingConfig {
   const defaultPublishingConfig = genDefaultPublishingConfig();
   const copts = {
@@ -166,7 +166,7 @@ export async function setupWS(opts: {
     opts.vaults.map(async (vault) => {
       await ws.createVault({ vault, config, updateConfig: false });
       return vault;
-    })
+    }),
   );
   const vaultsConfig = ConfigUtils.getVaults(config);
   const sortedVaultsConfig = _.sortBy(vaultsConfig, "fsPath");
@@ -193,7 +193,7 @@ export async function setupWS(opts: {
         });
         return ws.addWorkspace({ workspace: ent });
       },
-      Promise.resolve({ vaults: [] } as { vaults: DVault[] })
+      Promise.resolve({ vaults: [] } as { vaults: DVault[] }),
     );
     vaults = vaults.concat(vaultsFromWs.vaults);
   }
@@ -224,7 +224,7 @@ export type RunEngineTestFunctionV5<T = any> = (
     extra?: any;
     engineInitDuration: number;
     port?: number;
-  }
+  },
 ) => Promise<TestResult[] | void | T>;
 
 /**
@@ -239,7 +239,7 @@ export type RunEngineTestFunctionV5<T = any> = (
  */
 export async function runEngineTestV5(
   func: RunEngineTestFunctionV5,
-  opts: RunEngineTestV5Opts
+  opts: RunEngineTestV5Opts,
 ): Promise<any> {
   const {
     preSetupHook,
@@ -291,7 +291,7 @@ export async function runEngineTestV5(
           settings: {},
           extensions: {},
         } as WorkspaceSettings,
-        { spaces: 4 }
+        { spaces: 4 },
       );
     }
 
@@ -319,9 +319,9 @@ export async function runEngineTestV5(
         vaults.map((vault) => {
           return GitTestUtils.createRepoWithReadme(
             vault2Path({ vault, wsRoot }),
-            { remote: git?.initVaultWithRemote, branchName: git?.branchName }
+            { remote: git?.initVaultWithRemote, branchName: git?.branchName },
           );
-        })
+        }),
       );
     }
     if (opts.setupOnly) {
@@ -344,7 +344,7 @@ export async function runEngineTestV5(
 export function testWithEngine(
   prompt: string,
   func: RunEngineTestFunctionV4,
-  opts?: Omit<RunEngineTestV5Opts, "expect"> & { only?: boolean }
+  opts?: Omit<RunEngineTestV5Opts, "expect"> & { only?: boolean },
 ) {
   if (opts?.only) {
     return test.only(prompt, async () => {

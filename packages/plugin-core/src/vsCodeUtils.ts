@@ -5,9 +5,9 @@ import {
   getStage,
   InstallStatus,
   newRange,
-  Point,
-  Position,
-  VSRange,
+  type Point,
+  type Position,
+  type VSRange,
 } from "@dendronhq/common-all";
 import { goUpTo, resolvePath, tmpDir } from "@dendronhq/common-server";
 import _ from "lodash";
@@ -62,10 +62,10 @@ export class VSCodeUtils {
 
   static closeAllEditors() {
     const closeEditorsCmd = vscode.commands.executeCommand(
-      "workbench.action.closeAllEditors"
+      "workbench.action.closeAllEditors",
     );
     const closeGroupsCmd = vscode.commands.executeCommand(
-      "workbench.action.closeAllGroups"
+      "workbench.action.closeAllGroups",
     );
 
     return Promise.all([closeEditorsCmd, closeGroupsCmd]);
@@ -84,7 +84,7 @@ export class VSCodeUtils {
 
   static extractRangeFromActiveEditor = async (
     documentParam?: vscode.TextDocument,
-    rangeParam?: vscode.Range
+    rangeParam?: vscode.Range,
   ) => {
     const document = documentParam || vscode.window.activeTextEditor?.document;
 
@@ -102,7 +102,7 @@ export class VSCodeUtils {
 
   static deleteRange = async (
     document: vscode.TextDocument,
-    range: vscode.Range
+    range: vscode.Range,
   ) => {
     const editor = await vscode.window.showTextDocument(document);
     await editor.edit((edit) => edit.delete(range));
@@ -111,7 +111,7 @@ export class VSCodeUtils {
   /** Wraps the selected range with comment symbols using builtin VSCode command. */
   static async makeBlockComment(
     editor: vscode.TextEditor,
-    range?: vscode.Range
+    range?: vscode.Range,
   ) {
     // The command doesn't accept any arguments, it uses the current selection.
     // So save then restore the selection.
@@ -263,7 +263,7 @@ export class VSCodeUtils {
     fileItemOrURI: FileItem | vscode.Uri,
     opts?: Partial<{
       column: vscode.ViewColumn;
-    }>
+    }>,
   ): Promise<vscode.TextEditor | undefined> {
     let textDocument;
     if (fileItemOrURI instanceof FileItem) {
@@ -272,7 +272,7 @@ export class VSCodeUtils {
       }
 
       textDocument = await vscode.workspace.openTextDocument(
-        fileItemOrURI.path
+        fileItemOrURI.path,
       );
     } else {
       textDocument = await vscode.workspace.openTextDocument(fileItemOrURI);
@@ -303,7 +303,7 @@ export class VSCodeUtils {
   static async openWS(wsFile: string) {
     return vscode.commands.executeCommand(
       "vscode.openFolder",
-      vscode.Uri.file(wsFile)
+      vscode.Uri.file(wsFile),
     );
   }
 
@@ -387,14 +387,14 @@ export class VSCodeUtils {
       _.kebabCase(title),
       title, // Title of the panel displayed to the user
       vscode.ViewColumn.One, // Editor column to show the new webview panel in.
-      {} // Webview options. More on these later.
+      {}, // Webview options. More on these later.
     );
     panel.webview.html = rawHTML ? content : _md().render(content);
   };
 
   static showMessage(
     severity: MessageSeverity,
-    ...opts: Parameters<typeof vscode.window["showInformationMessage"]>
+    ...opts: Parameters<(typeof vscode.window)["showInformationMessage"]>
   ) {
     switch (severity) {
       case MessageSeverity.INFO:
@@ -418,7 +418,7 @@ export class VSCodeUtils {
     return new vscode.Position(
       // remark Point's are 0 indexed
       point.line - 1 + (offset?.line || 0),
-      point.column - 1 + (offset?.column || 0)
+      point.column - 1 + (offset?.column || 0),
     );
   }
 
@@ -431,7 +431,7 @@ export class VSCodeUtils {
     return new vscode.Range(
       // remark Point's are 0 indexed
       this.point2VSCodePosition(position.start, offset),
-      this.point2VSCodePosition(position.end, offset)
+      this.point2VSCodePosition(position.end, offset),
     );
   }
 
@@ -451,12 +451,12 @@ export class VSCodeUtils {
     return new vscode.Range(
       new vscode.Position(
         Math.max(range.start.line - padding, 0),
-        zeroCharacter ? 0 : range.start.character
+        zeroCharacter ? 0 : range.start.character,
       ),
       new vscode.Position(
         range.end.line + padding,
-        zeroCharacter ? 0 : range.end.character
-      )
+        zeroCharacter ? 0 : range.end.character,
+      ),
     );
   }
 
@@ -466,7 +466,7 @@ export class VSCodeUtils {
     ranges = _.sortBy(
       ranges,
       (range) => range.start.line,
-      (range) => range.start.character
+      (range) => range.start.character,
     );
     // Reverse them so `.pop()` gives us the earliest list element.
     ranges.reverse();
@@ -496,7 +496,7 @@ export class VSCodeUtils {
       range.start.line,
       range.start.character,
       range.end.line,
-      range.end.character
+      range.end.character,
     );
   }
 
@@ -506,7 +506,7 @@ export class VSCodeUtils {
       range.start.line,
       range.start.character,
       range.end.line,
-      range.end.character
+      range.end.character,
     );
   }
 
@@ -578,7 +578,7 @@ export class VSCodeUtils {
   static setWorkspaceConfig(
     section: string,
     value: any,
-    configurationTarget?: vscode.ConfigurationTarget | boolean | null
+    configurationTarget?: vscode.ConfigurationTarget | boolean | null,
   ) {
     const config = vscode.workspace.getConfiguration();
     config.update(section, value, configurationTarget);

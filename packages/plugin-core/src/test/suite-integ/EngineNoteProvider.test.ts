@@ -1,8 +1,8 @@
 import {
   DendronError,
-  NoteChangeEntry,
+  type NoteChangeEntry,
   TreeViewItemLabelTypeEnum,
-  WorkspaceOpts,
+  type WorkspaceOpts,
 } from "@dendronhq/common-all";
 import { NoteTestUtilsV4, NOTE_PRESETS_V4 } from "@dendronhq/common-test-utils";
 import { MetadataService } from "@dendronhq/engine-server";
@@ -48,7 +48,7 @@ suite("EngineNoteProvider Tests", function testSuite() {
               vscode.Uri.file(wsRoot),
               engine,
               mockEvents,
-              treeViewConfig
+              treeViewConfig,
             );
 
             provider.onDidChangeTreeData(() => {
@@ -84,7 +84,7 @@ suite("EngineNoteProvider Tests", function testSuite() {
               vscode.Uri.file(wsRoot),
               engine,
               mockEvents,
-              treeViewConfig
+              treeViewConfig,
             );
 
             provider.onDidChangeTreeData(() => {
@@ -121,7 +121,7 @@ suite("EngineNoteProvider Tests", function testSuite() {
               vscode.Uri.file(wsRoot),
               engine,
               mockEvents,
-              treeViewConfig
+              treeViewConfig,
             );
 
             provider.onDidChangeTreeData(() => {
@@ -179,7 +179,7 @@ suite("EngineNoteProvider Tests", function testSuite() {
         () => {
           test("THEN label and sort tree items by title", async () => {
             expect(
-              MetadataService.instance().getTreeViewItemLabelType()
+              MetadataService.instance().getTreeViewItemLabelType(),
             ).toEqual(TreeViewItemLabelTypeEnum.title);
             const provider = container.resolve(EngineNoteProvider);
 
@@ -190,7 +190,7 @@ suite("EngineNoteProvider Tests", function testSuite() {
             const engine = ExtensionProvider.getEngine();
             const titleArray: Promise<string>[] = children?.map(
               async (children) =>
-                (await engine.findNotesMeta({ fname: children }))[0].title
+                (await engine.findNotesMeta({ fname: children }))[0].title,
             )!;
             const result = await Promise.all(titleArray);
             expect(result).toEqual([
@@ -200,7 +200,7 @@ suite("EngineNoteProvider Tests", function testSuite() {
               "aaron",
             ]);
           });
-        }
+        },
       );
       describeMultiWS(
         "WHEN treeViewItemLabelType is title",
@@ -208,7 +208,7 @@ suite("EngineNoteProvider Tests", function testSuite() {
           preSetupHook: async (opts) => {
             await preSetupHookFunc(opts);
             MetadataService.instance().setTreeViewItemLabelType(
-              TreeViewItemLabelTypeEnum.title
+              TreeViewItemLabelTypeEnum.title,
             );
           },
         },
@@ -226,7 +226,7 @@ suite("EngineNoteProvider Tests", function testSuite() {
             const engine = ExtensionProvider.getEngine();
             const titleArray: Promise<string>[] = children?.map(
               async (children) =>
-                (await engine.findNotesMeta({ fname: children }))[0].title
+                (await engine.findNotesMeta({ fname: children }))[0].title,
             )!;
             const result = await Promise.all(titleArray);
             expect(result).toEqual([
@@ -236,7 +236,7 @@ suite("EngineNoteProvider Tests", function testSuite() {
               "aaron",
             ]);
           });
-        }
+        },
       );
 
       describeMultiWS(
@@ -245,7 +245,7 @@ suite("EngineNoteProvider Tests", function testSuite() {
           preSetupHook: async (opts) => {
             await preSetupHookFunc(opts);
             MetadataService.instance().setTreeViewItemLabelType(
-              TreeViewItemLabelTypeEnum.filename
+              TreeViewItemLabelTypeEnum.filename,
             );
           },
         },
@@ -263,7 +263,7 @@ suite("EngineNoteProvider Tests", function testSuite() {
             const engine = ExtensionProvider.getEngine();
             const titleArray: Promise<string>[] = children?.map(
               async (children) =>
-                (await engine.findNotesMeta({ fname: children }))[0].fname
+                (await engine.findNotesMeta({ fname: children }))[0].fname,
             )!;
             const result = await Promise.all(titleArray);
             expect(result.map((fname) => _.last(fname.split(".")))).toEqual([
@@ -273,7 +273,7 @@ suite("EngineNoteProvider Tests", function testSuite() {
               "aaron",
             ]);
           });
-        }
+        },
       );
     });
 
@@ -339,7 +339,7 @@ suite("EngineNoteProvider Tests", function testSuite() {
             }
           });
         });
-      }
+      },
     );
 
     describe("WHEN the engine note provider is providing tree data on the root node with children", function () {
@@ -380,7 +380,7 @@ suite("EngineNoteProvider Tests", function testSuite() {
               "Tags", // tags come last.
             ]);
           });
-        }
+        },
       );
 
       describeMultiWS(
@@ -415,7 +415,7 @@ suite("EngineNoteProvider Tests", function testSuite() {
             const engine = ExtensionProvider.getEngine();
             const titleArray: Promise<string>[] = children?.map(
               async (children) =>
-                (await engine.findNotesMeta({ fname: children }))[0].title
+                (await engine.findNotesMeta({ fname: children }))[0].title,
             )!;
             const result = await Promise.all(titleArray);
             expect(result).toEqual([
@@ -426,7 +426,7 @@ suite("EngineNoteProvider Tests", function testSuite() {
               "aaron",
             ]);
           });
-        }
+        },
       );
     });
   });

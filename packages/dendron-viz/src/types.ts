@@ -1,4 +1,4 @@
-import { DEngineClient } from "@dendronhq/common-all";
+import type { DEngineClient } from "@dendronhq/common-all";
 
 export type ImportType = {
   moduleName: string;

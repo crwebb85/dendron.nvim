@@ -1,33 +1,36 @@
 import {
   DefaultMap,
-  DEngineClient,
-  DVault,
-  DWorkspaceV2,
-  WorkspaceSettings,
+  type DEngineClient,
+  type DVault,
+  type DWorkspaceV2,
+  type WorkspaceSettings,
   WorkspaceType,
 } from "@dendronhq/common-all";
-import { IWorkspaceService, WorkspaceService } from "@dendronhq/engine-server";
 import {
-  CommentController,
-  CommentThread,
+  type IWorkspaceService,
+  WorkspaceService,
+} from "@dendronhq/engine-server";
+import {
+  type CommentController,
+  type CommentThread,
   Disposable,
-  ExtensionContext,
-  FileSystemWatcher,
-  WorkspaceConfiguration,
+  type ExtensionContext,
+  type FileSystemWatcher,
+  type WorkspaceConfiguration,
 } from "vscode";
-import { ILookupControllerV3Factory } from "../components/lookup/LookupControllerV3Interface";
-import {
+import type { ILookupControllerV3Factory } from "../components/lookup/LookupControllerV3Interface";
+import type {
   INoteLookupProviderFactory,
   ISchemaLookupProviderFactory,
 } from "../components/lookup/LookupProviderV3Interface";
-import { IDendronExtension } from "../dendronExtensionInterface";
+import type { IDendronExtension } from "../dendronExtensionInterface";
 import { FileWatcher } from "../fileWatcher";
 import { EngineAPIService } from "../services/EngineAPIService";
-import { IEngineAPIService } from "../services/EngineAPIServiceInterface";
-import { NoteTraitService } from "../services/NoteTraitService";
-import { ISchemaSyncService } from "../services/SchemaSyncServiceInterface";
+import type { IEngineAPIService } from "../services/EngineAPIServiceInterface";
+import type { NoteTraitService } from "../services/NoteTraitService";
+import type { ISchemaSyncService } from "../services/SchemaSyncServiceInterface";
 import { WSUtilsV2 } from "../WSUtilsV2";
-import { IWSUtilsV2 } from "../WSUtilsV2Interface";
+import type { IWSUtilsV2 } from "../WSUtilsV2Interface";
 
 /**
  * Mock version of IDendronExtension for testing purposes. If you require additional

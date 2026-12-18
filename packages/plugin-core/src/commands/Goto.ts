@@ -1,8 +1,8 @@
 import {
   DendronError,
-  DVault,
+  type DVault,
   ERROR_STATUS,
-  RespV3,
+  type RespV3,
   VaultUtils,
 } from "@dendronhq/common-all";
 import { resolvePath, vault2Path } from "@dendronhq/common-server";
@@ -13,7 +13,7 @@ import path from "path";
 import { env, Uri } from "vscode";
 import { PickerUtilsV2 } from "../components/lookup/utils";
 import { DENDRON_COMMANDS } from "../constants";
-import { IDendronExtension } from "../dendronExtensionInterface";
+import type { IDendronExtension } from "../dendronExtensionInterface";
 import { ExtensionProvider } from "../ExtensionProvider";
 import { EditorUtils } from "../utils/EditorUtils";
 import { getURLAt } from "../utils/md";
@@ -21,7 +21,7 @@ import { VSCodeUtils } from "../vsCodeUtils";
 import { getExtension } from "../workspace";
 import { BasicCommand } from "./base";
 import { GotoNoteCommand } from "./GotoNote";
-import { GoToNoteCommandOutput, TargetKind } from "./GoToNoteInterface";
+import { type GoToNoteCommandOutput, TargetKind } from "./GoToNoteInterface";
 import { OpenLinkCommand } from "./OpenLink";
 
 type CommandOpts = {};

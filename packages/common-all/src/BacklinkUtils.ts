@@ -1,6 +1,6 @@
 import _ from "lodash";
 import { DLinkUtils } from "./DLinkUtils";
-import { DLink, NotePropsMeta } from "./types";
+import type { DLink, NotePropsMeta } from "./types";
 
 type BackLink = Omit<DLink, "type"> & { type: "backlink" };
 export class BacklinkUtils {
@@ -37,7 +37,7 @@ export class BacklinkUtils {
   }): void {
     if (
       !note.links.some((linkToCompare) =>
-        DLinkUtils.isEquivalent(backlink, linkToCompare)
+        DLinkUtils.isEquivalent(backlink, linkToCompare),
       )
     ) {
       note.links.push(backlink);

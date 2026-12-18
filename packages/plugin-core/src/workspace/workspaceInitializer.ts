@@ -1,4 +1,4 @@
-import { DVault, DWorkspaceV2 } from "@dendronhq/common-all";
+import type { DVault, DWorkspaceV2 } from "@dendronhq/common-all";
 import { WorkspaceService } from "@dendronhq/engine-server";
 
 export type OnWorkspaceCreationOpts = {

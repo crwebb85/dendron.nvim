@@ -1,5 +1,5 @@
-import React, { useMemo, useRef, useState } from "react";
-import { FileType } from "./types";
+import { useMemo, useRef, useState } from "react";
+import type { FileType } from "./types";
 import countBy from "lodash/countBy";
 import maxBy from "lodash/maxBy";
 import entries from "lodash/entries";

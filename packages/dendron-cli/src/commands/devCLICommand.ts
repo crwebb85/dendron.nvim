@@ -1,15 +1,15 @@
 import {
   assertUnreachable,
   DendronError,
-  DVault,
+  type DVault,
   ERROR_STATUS,
-  NoteProps,
+  type NoteProps,
   NoteUtils,
   stringifyError,
 } from "@dendronhq/common-all";
 import { DConfig, readYAML } from "@dendronhq/common-server";
 import {
-  MigrationChangeSetStatus,
+  type MigrationChangeSetStatus,
   MigrationService,
   MIGRATION_ENTRIES,
   WorkspaceService,
@@ -25,7 +25,7 @@ import {
   PublishEndpoint,
   SemverVersion,
 } from "../utils/build";
-import { CLICommand, CommandCommonProps } from "./base";
+import { CLICommand, type CommandCommonProps } from "./base";
 
 type CommandCLIOpts = {
   cmd: DevCommands;
@@ -86,7 +86,7 @@ type JsonDataForCreateTestVault = {
   };
 };
 
-export { CommandOpts as DevCLICommandOpts };
+export type { CommandOpts as DevCLICommandOpts };
 
 /**
  * To use when working on dendron

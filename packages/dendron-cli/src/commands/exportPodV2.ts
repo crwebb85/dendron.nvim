@@ -1,40 +1,44 @@
 import {
   assertUnreachable,
   DendronError,
-  DEngineClient,
+  type DEngineClient,
   ErrorFactory,
-  NoteProps,
+  type NoteProps,
   ResponseUtil,
 } from "@dendronhq/common-all";
 import {
   AirtableExportPodV2,
-  AirtableExportReturnType,
+  type AirtableExportReturnType,
   AirtableUtils,
   GoogleDocsExportPodV2,
-  GoogleDocsExportReturnType,
+  type GoogleDocsExportReturnType,
   GoogleDocsUtils,
   JSONExportPodV2,
-  JSONExportReturnType,
+  type JSONExportReturnType,
   MarkdownExportPodV2,
-  MarkdownExportReturnType,
+  type MarkdownExportReturnType,
   NotionExportPodV2,
-  NotionExportReturnType,
+  type NotionExportReturnType,
   NotionUtils,
   PodExportScope,
   PodV2Types,
-  RunnableGoogleDocsV2PodConfig,
+  type RunnableGoogleDocsV2PodConfig,
 } from "@dendronhq/pods-core";
 import yargs from "yargs";
-import { CLICommand, CommandCommonProps } from "./base";
-import { enrichPodArgs, PodCLIOpts, setupPodArgs } from "./podsV2";
-import { setupEngineArgs, SetupEngineCLIOpts, SetupEngineResp } from "./utils";
+import { CLICommand, type CommandCommonProps } from "./base";
+import { enrichPodArgs, type PodCLIOpts, setupPodArgs } from "./podsV2";
+import {
+  setupEngineArgs,
+  type SetupEngineCLIOpts,
+  type SetupEngineResp,
+} from "./utils";
 import Airtable from "airtable";
 import _ from "lodash";
 import { EngineUtils, openPortFile } from "@dendronhq/engine-server";
 import clipboard from "clipboardy";
 import { DConfig } from "@dendronhq/common-server";
 
-export { CommandCLIOpts as ExportPodV2CLIOpts };
+export type { CommandCLIOpts as ExportPodV2CLIOpts };
 
 type CommandCLIOpts = {} & SetupEngineCLIOpts & PodCLIOpts;
 

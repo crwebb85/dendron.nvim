@@ -1,9 +1,9 @@
 import {
   DNodeUtils,
   NoteLookupUtils,
-  NoteQuickInput,
+  type NoteQuickInput,
   NoteUtils,
-  SchemaModuleProps,
+  type SchemaModuleProps,
   SchemaUtils,
 } from "@dendronhq/common-all";
 import { getDurationMilliseconds } from "@dendronhq/common-server";
@@ -11,12 +11,12 @@ import { HistoryService } from "@dendronhq/engine-server";
 import _ from "lodash";
 import { CancellationTokenSource, window } from "vscode";
 import { NoteLookupCommand } from "../../commands/NoteLookupCommand";
-import { IDendronExtension } from "../../dendronExtensionInterface";
+import type { IDendronExtension } from "../../dendronExtensionInterface";
 import { Logger } from "../../logger";
 import { NotePickerUtils } from "../lookup/NotePickerUtils";
 import { SchemaPickerUtils } from "../lookup/SchemaPickerUtils";
 import { CREATE_NEW_SCHEMA_DETAIL } from "./constants";
-import {
+import type {
   ILookupProviderOptsV3,
   ILookupProviderV3,
   OnAcceptHook,
@@ -24,8 +24,8 @@ import {
   ProvideOpts,
   SchemaLookupProviderSuccessResp,
 } from "./LookupProviderV3Interface";
-import { DendronQuickPickerV2, DendronQuickPickState } from "./types";
-import { OldNewLocation, PickerUtilsV2 } from "./utils";
+import { type DendronQuickPickerV2, DendronQuickPickState } from "./types";
+import { type OldNewLocation, PickerUtilsV2 } from "./utils";
 
 export class SchemaLookupProvider implements ILookupProviderV3 {
   private _extension: IDendronExtension;

@@ -6,7 +6,7 @@ import normalizePath from "normalize-path";
 import querystring from "querystring";
 import semver from "semver";
 import type { Result } from "neverthrow";
-import { DateTime, LruCache, NotePropsMeta, VaultUtils } from "..";
+import { DateTime, LruCache, type NotePropsMeta, VaultUtils } from "..";
 import { parse, z, schemaForType } from "../parse";
 import { COLORS_LIST } from "../colors";
 import SparkMD5 from "spark-md5";
@@ -16,34 +16,34 @@ import {
   ERROR_SEVERITY,
 } from "../constants";
 import { DENDRON_CONFIG } from "../constants/configs/dendronConfig";
-import { DendronError, ErrorMessages, IDendronError } from "../error";
-import { DHookDict, NoteChangeEntry, NoteProps } from "../types";
-import { GithubConfig } from "../types/configs/publishing/github";
+import { DendronError, ErrorMessages, type IDendronError } from "../error";
+import type { DHookDict, NoteChangeEntry, NoteProps } from "../types";
+import { type GithubConfig } from "../types/configs/publishing/github";
 import {
-  DendronPublishingConfig,
-  DuplicateNoteBehavior,
+  type DendronPublishingConfig,
+  type DuplicateNoteBehavior,
   genDefaultPublishingConfig,
   publishingSchema,
-  HierarchyConfig,
+  type HierarchyConfig,
   SearchMode,
 } from "../types/configs/publishing/publishing";
-import { TaskConfig } from "../types/configs/workspace/task";
+import type { TaskConfig } from "../types/configs/workspace/task";
 import { isWebUri } from "../util/regex";
-import { DVault } from "../types/DVault";
+import type { DVault } from "../types/DVault";
 import {
-  DendronConfig,
-  DendronCommandConfig,
-  DendronPreviewConfig,
-  DendronWorkspaceConfig,
+  type DendronConfig,
+  type DendronCommandConfig,
+  type DendronPreviewConfig,
+  type DendronWorkspaceConfig,
   genDefaultCommandConfig,
   genDefaultPreviewConfig,
   genDefaultWorkspaceConfig,
-  GiscusConfig,
-  JournalConfig,
-  LookupConfig,
-  NonNoteFileLinkAnchorType,
-  NoteLookupConfig,
-  ScratchConfig,
+  type GiscusConfig,
+  type JournalConfig,
+  type LookupConfig,
+  type NonNoteFileLinkAnchorType,
+  type NoteLookupConfig,
+  type ScratchConfig,
 } from "../types/configs";
 
 export {

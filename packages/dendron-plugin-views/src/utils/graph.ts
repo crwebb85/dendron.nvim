@@ -1,4 +1,4 @@
-import { EdgeDefinition, NodeDefinition } from "cytoscape";
+import type { EdgeDefinition, NodeDefinition } from "cytoscape";
 import { GraphThemeEnum } from "@dendronhq/common-all";
 
 export type GraphNodes = NodeDefinition[];

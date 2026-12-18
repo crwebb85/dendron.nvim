@@ -1,11 +1,11 @@
 import {
   ConfigUtils,
   CONSTANTS,
-  DendronConfig,
+  type DendronConfig,
   VaultUtils,
-  WorkspaceFolderRaw,
-  WorkspaceOpts,
-  WorkspaceSettings,
+  type WorkspaceFolderRaw,
+  type WorkspaceOpts,
+  type WorkspaceSettings,
   WorkspaceType,
   normalizeUnixPath,
 } from "@dendronhq/common-all";
@@ -25,7 +25,7 @@ export async function checkString(body: string, ...match: string[]) {
     await AssertUtils.assertInString({
       body,
       match,
-    })
+    }),
   ).toBeTruthy();
 }
 
@@ -72,7 +72,7 @@ export async function checkNotInString(body: string, ...nomatch: string[]) {
     await AssertUtils.assertInString({
       body,
       nomatch,
-    })
+    }),
   ).toBeTruthy();
 }
 
@@ -102,7 +102,7 @@ export async function checkVaults(opts: WorkspaceOpts, expect: any) {
   const config = readYAML(configPath) as DendronConfig;
   const vaultsConfig = ConfigUtils.getVaults(config);
   expect(_.sortBy(vaultsConfig, ["fsPath", "workspace"])).toEqual(
-    _.sortBy(vaults, ["fsPath", "workspace"])
+    _.sortBy(vaults, ["fsPath", "workspace"]),
   );
   if (
     (await WorkspaceUtils.getWorkspaceTypeFromDir(wsRoot)) ===
@@ -118,7 +118,7 @@ export async function checkVaults(opts: WorkspaceOpts, expect: any) {
           out.name = ent.name;
         }
         return out;
-      })
+      }),
     );
   }
 }

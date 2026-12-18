@@ -1,4 +1,4 @@
-import { NonEmptyArray, StatisticsUtils } from "@dendronhq/common-all";
+import { type NonEmptyArray, StatisticsUtils } from "@dendronhq/common-all";
 import { describe } from "mocha";
 import { expect } from "../testUtilsv2";
 

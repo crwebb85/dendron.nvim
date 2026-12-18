@@ -14,7 +14,7 @@ type CommandOpts = { src: string };
 type CommandInput = { data: string };
 
 type CommandOutput = void;
-export { CommandOpts as RestoreVaultCommandOpts };
+export type { CommandOpts as RestoreVaultCommandOpts };
 
 export class RestoreVaultCommand extends BaseCommand<
   CommandOpts,
@@ -30,7 +30,7 @@ export class RestoreVaultCommand extends BaseCommand<
       .sort()
       .map((ent) => ({
         label: `${Time.DateTime.fromMillis(parseInt(ent, 10)).toLocaleString(
-          Time.DateTime.DATETIME_FULL
+          Time.DateTime.DATETIME_FULL,
         )} (${ent})`,
         data: ent,
       }));

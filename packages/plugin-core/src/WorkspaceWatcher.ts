@@ -15,25 +15,25 @@ import fs from "fs";
 import _ from "lodash";
 import path from "path";
 import {
-  ExtensionContext,
-  FileRenameEvent,
-  FileWillRenameEvent,
+  type ExtensionContext,
+  type FileRenameEvent,
+  type FileWillRenameEvent,
   Range,
   Selection,
-  TextDocument,
-  TextDocumentChangeEvent,
+  type TextDocument,
+  type TextDocumentChangeEvent,
   TextDocumentSaveReason,
-  TextDocumentWillSaveEvent,
+  type TextDocumentWillSaveEvent,
   TextEdit,
-  TextEditor,
+  type TextEditor,
   window,
   workspace,
 } from "vscode";
 import { DoctorUtils } from "./components/doctor/utils";
-import { IDendronExtension } from "./dendronExtensionInterface";
+import type { IDendronExtension } from "./dendronExtensionInterface";
 import { Logger } from "./logger";
 import { TextDocumentService } from "./services/node/TextDocumentService";
-import { ISchemaSyncService } from "./services/SchemaSyncServiceInterface";
+import type { ISchemaSyncService } from "./services/SchemaSyncServiceInterface";
 import { VSCodeUtils } from "./vsCodeUtils";
 import { WindowWatcher } from "./windowWatcher";
 
@@ -98,7 +98,7 @@ export class WorkspaceWatcher {
     this._openedDocuments = new Map();
     this._quickDebouncedOnDidChangeTextDocument = _.debounce(
       this.quickOnDidChangeTextDocument,
-      50
+      50,
     );
     this._extension = extension;
     this._windowWatcher = windowWatcher;
@@ -115,16 +115,16 @@ export class WorkspaceWatcher {
       workspace.onWillSaveTextDocument(
         this.onWillSaveTextDocument,
         this,
-        context.subscriptions
-      )
+        context.subscriptions,
+      ),
     );
 
     this._extension.addDisposable(
       workspace.onDidSaveTextDocument(
         this.onDidSaveTextDocument,
         this,
-        context.subscriptions
-      )
+        context.subscriptions,
+      ),
     );
 
     // NOTE: currently, this is only used for logging purposes
@@ -133,8 +133,8 @@ export class WorkspaceWatcher {
         workspace.onDidOpenTextDocument(
           this.onDidOpenTextDocument,
           this,
-          context.subscriptions
-        )
+          context.subscriptions,
+        ),
       );
     }
 
@@ -142,16 +142,16 @@ export class WorkspaceWatcher {
       workspace.onWillRenameFiles(
         this.onWillRenameFiles,
         this,
-        context.subscriptions
-      )
+        context.subscriptions,
+      ),
     );
 
     this._extension.addDisposable(
       workspace.onDidRenameFiles(
         this.onDidRenameFiles,
         this,
-        context.subscriptions
-      )
+        context.subscriptions,
+      ),
     );
 
     this._extension.addDisposable(
@@ -165,8 +165,8 @@ export class WorkspaceWatcher {
           }
         },
         this,
-        context.subscriptions
-      )
+        context.subscriptions,
+      ),
     );
 
     if (this._extension.getDWorkspace().config.workspace.enablePerfMode) {
@@ -177,8 +177,8 @@ export class WorkspaceWatcher {
       workspace.onDidChangeTextDocument(
         this._quickDebouncedOnDidChangeTextDocument,
         this,
-        context.subscriptions
-      )
+        context.subscriptions,
+      ),
     );
   }
 
@@ -240,7 +240,7 @@ export class WorkspaceWatcher {
       });
       DoctorUtils.findDuplicateNoteAndPromptIfNecessary(
         document,
-        "onDidOpenTextDocument"
+        "onDidOpenTextDocument",
       );
       DoctorUtils.validateFilenameFromDocumentAndPromptIfNecessary(document);
     } catch (error) {
@@ -350,7 +350,7 @@ export class WorkspaceWatcher {
     // check and prompt duplicate warning.
     await DoctorUtils.findDuplicateNoteAndPromptIfNecessary(
       document,
-      "onDidSaveNote"
+      "onDidSaveNote",
     );
 
     const fname = path.basename(document.uri.fsPath, ".md");
@@ -358,7 +358,7 @@ export class WorkspaceWatcher {
     const config = this._extension.getDWorkspace().config;
     const { enablePersistentHistory, mainVault } = ConfigUtils.getProp(
       config,
-      "workspace"
+      "workspace",
     );
 
     if (
@@ -372,7 +372,7 @@ export class WorkspaceWatcher {
       // check if file exists
       // format line
       const maybeVault = engine.vaults.find(
-        (vault) => VaultUtils.getName(vault) === mainVault
+        (vault) => VaultUtils.getName(vault) === mainVault,
       );
       if (!maybeVault) {
         Logger.error({
@@ -558,7 +558,7 @@ export class WorkspaceWatcher {
   static moveCursorPastFrontmatter(editor: TextEditor) {
     const ctx = "moveCursorPastFrontmatter";
     const nodePosition = RemarkUtils.getNodePositionPastFrontmatter(
-      editor.document.getText()
+      editor.document.getText(),
     );
     const startFsPath = editor.document.uri.fsPath;
     if (!_.isUndefined(nodePosition)) {

@@ -1,5 +1,5 @@
 import { Menu } from "antd";
-import { MenuProps } from "rc-menu";
+import type { MenuProps } from "rc-menu";
 
 function AntdMenuWrapper(props: MenuProps) {
   // @ts-ignore

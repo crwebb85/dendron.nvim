@@ -1,4 +1,4 @@
-import { DirResult, tmpDir, writeYAML } from "@dendronhq/common-server";
+import { type DirResult, tmpDir, writeYAML } from "@dendronhq/common-server";
 import { ENGINE_HOOKS } from "@dendronhq/engine-test-utils";
 import {
   JSONExportPod,
@@ -38,7 +38,7 @@ suite("ConfigurePod", function () {
         const activePath =
           VSCodeUtils.getActiveTextEditor()?.document.uri.fsPath;
         expect(
-          activePath?.endsWith("pods/dendron.json/config.export.yml")
+          activePath?.endsWith("pods/dendron.json/config.export.yml"),
         ).toBeTruthy();
         done();
       },
@@ -61,7 +61,7 @@ suite("ConfigurePod", function () {
         const configPath = PodUtils.getConfigPath({ podsDir, podClass });
         const exportDest = path.join(
           PodUtils.getPath({ podsDir, podClass }),
-          "export.json"
+          "export.json",
         );
         ensureDirSync(path.dirname(configPath));
 
@@ -70,7 +70,7 @@ suite("ConfigurePod", function () {
         const activePath =
           VSCodeUtils.getActiveTextEditor()?.document.uri.fsPath;
         expect(
-          activePath?.endsWith("pods/dendron.json/config.export.yml")
+          activePath?.endsWith("pods/dendron.json/config.export.yml"),
         ).toBeTruthy();
         done();
       },

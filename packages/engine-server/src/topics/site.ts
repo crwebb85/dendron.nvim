@@ -1,25 +1,25 @@
 import {
   assert,
-  DendronConfig,
+  type DendronConfig,
   DendronError,
-  DendronSiteFM,
+  type DendronSiteFM,
   DNodeUtils,
-  DuplicateNoteBehavior,
-  DVault,
+  type DuplicateNoteBehavior,
+  type DVault,
   DVaultVisibility,
-  HierarchyConfig,
-  NotePropsByIdDict,
-  NoteProps,
+  type HierarchyConfig,
+  type NotePropsByIdDict,
+  type NoteProps,
   NoteUtils,
-  UseVaultBehavior,
+  type UseVaultBehavior,
   VaultUtils,
   ConfigUtils,
-  DendronPublishingConfig,
+  type DendronPublishingConfig,
   isBlockAnchor,
   getSlugger,
-  IDendronError,
+  type IDendronError,
   asyncLoopOneAtATime,
-  NotePropsMeta,
+  type NotePropsMeta,
 } from "@dendronhq/common-all";
 import {
   createLogger,
@@ -30,7 +30,7 @@ import {
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
-import { DEngineClient } from "../types";
+import type { DEngineClient } from "../types";
 import { HierarchyUtils, stripLocalOnlyTags } from "../utils";
 
 const LOGGER_NAME = "SiteUtils";

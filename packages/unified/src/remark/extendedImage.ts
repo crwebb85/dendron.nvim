@@ -1,9 +1,9 @@
 import _ from "lodash";
 import { DendronError } from "@dendronhq/common-all";
-import { Eat } from "remark-parse";
-import Unified, { Plugin } from "unified";
-import { DendronASTDest, DendronASTTypes, ExtendedImage } from "../types";
-import { Element } from "hast";
+import type { Eat } from "remark-parse";
+import Unified, { type Plugin } from "unified";
+import { DendronASTDest, DendronASTTypes, type ExtendedImage } from "../types";
+import type { Element } from "hast";
 import { html } from "mdast-builder";
 import YAML from "js-yaml";
 import { MDUtilsV5 } from "../utilsv5";
@@ -15,7 +15,7 @@ export const EXTENDED_IMAGE_REGEX_LOOSE =
 
 export const matchExtendedImage = (
   text: string,
-  matchLoose: boolean = true
+  matchLoose: boolean = true,
 ): string | undefined => {
   const match = (
     matchLoose ? EXTENDED_IMAGE_REGEX_LOOSE : EXTENDED_IMAGE_REGEX
@@ -28,7 +28,7 @@ type PluginOpts = {};
 
 const plugin: Plugin<[PluginOpts?]> = function (
   this: Unified.Processor,
-  opts?: PluginOpts
+  opts?: PluginOpts,
 ) {
   attachParser(this);
   if (this.Compiler != null) {
@@ -86,7 +86,7 @@ function attachCompiler(proc: Unified.Processor, _opts?: PluginOpts) {
             YAML.dump(node.props, {
               /* Inline-only so we get JSON style {foo: bar} */
               flowLevel: 0,
-            })
+            }),
           )}`;
         case DendronASTDest.MD_REGULAR:
           return `![${alt}](${node.url})`;
@@ -139,4 +139,4 @@ export function extendedImage2html(node: ExtendedImage, opts?: PluginOpts) {
 }
 
 export { plugin as extendedImage };
-export { PluginOpts as ExtendedImageOpts };
+export type { PluginOpts as ExtendedImageOpts };

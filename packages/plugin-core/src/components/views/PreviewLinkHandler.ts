@@ -1,16 +1,16 @@
 import {
-  DEngineClient,
-  DNoteAnchorBasic,
+  type DEngineClient,
+  type DNoteAnchorBasic,
   ErrorFactory,
   isVSCodeCommandUri,
   isWebUri,
-  NotePropsMeta,
-  NoteViewMessage,
+  type NotePropsMeta,
+  type NoteViewMessage,
 } from "@dendronhq/common-all";
 import { FileExtensionUtils, findNonNoteFile } from "@dendronhq/common-server";
 import path from "path";
 import * as vscode from "vscode";
-import { IDendronExtension } from "../../dendronExtensionInterface";
+import type { IDendronExtension } from "../../dendronExtensionInterface";
 import { Logger } from "../../logger";
 import { QuickPickUtil } from "../../utils/quickPick";
 import { VSCodeUtils } from "../../vsCodeUtils";
@@ -18,7 +18,7 @@ import { AnchorUtils } from "@dendronhq/unified";
 import _ from "lodash";
 import { PluginFileUtils } from "../../utils/files";
 import { GotoNoteCommand } from "../../commands/GotoNote";
-import { IPreviewLinkHandler, LinkType } from "./IPreviewLinkHandler";
+import { type IPreviewLinkHandler, LinkType } from "./IPreviewLinkHandler";
 
 /**
  * Default implementation for handling link clicks in preview

@@ -1,11 +1,11 @@
-import {
+import type {
   DendronConfigEntry,
   DendronConfigEntryCollection,
 } from "../../types/configs/base";
-import { DendronPublishingConfig } from "../../types/configs/publishing/publishing";
-import { SEOConfig, SEOImage } from "../../types/configs/publishing/seo";
+import type { DendronPublishingConfig } from "../../types/configs/publishing/publishing";
+import type { SEOConfig, SEOImage } from "../../types/configs/publishing/seo";
 import {
-  GithubConfig,
+  type GithubConfig,
   GithubEditViewModeEnum,
 } from "../../types/configs/publishing/github";
 import {
@@ -17,7 +17,7 @@ import {
   ENABLE_HASHES_FOR_FM_TAGS,
   ENABLE_BACK_LINKS,
 } from "./global";
-import { GiscusConfig } from "../../types";
+import type { GiscusConfig } from "../../types";
 
 const GITHUB_EDIT_VIEW_MODE: Record<
   GithubEditViewModeEnum,

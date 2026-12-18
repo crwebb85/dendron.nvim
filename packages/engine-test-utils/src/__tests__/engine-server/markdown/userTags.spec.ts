@@ -3,9 +3,9 @@ import { DConfig } from "@dendronhq/common-server";
 import {
   DendronASTDest,
   DendronASTTypes,
-  UserTag,
+  type UserTag,
   MDUtilsV5,
-  UnistNode,
+  type UnistNode,
 } from "@dendronhq/unified";
 import _ from "lodash";
 import { TestConfigUtils } from "../../..";
@@ -17,7 +17,7 @@ import {
   checkVFile,
   createProcForTest,
   createProcTests,
-  ProcTests,
+  type ProcTests,
 } from "./utils";
 
 const { getDescendantNode } = TestUnifiedUtils;
@@ -30,7 +30,7 @@ function runAllTests(opts: { name: string; testCases: ProcTests[] }) {
   const { name, testCases } = opts;
   describe(name, () => {
     test.each(
-      testCases.map((ent) => [`${ent.dest}: ${ent.name}`, ent.testCase])
+      testCases.map((ent) => [`${ent.dest}: ${ent.name}`, ent.testCase]),
       // @ts-ignore
     )("%p", async (_key, testCase: TestPresetEntryV4) => {
       await runEngineTestV5(testCase.testFunc, {
@@ -72,11 +72,11 @@ describe("user tags", () => {
     test("parses a user tag in the middle of a paragraph", () => {
       const resp = proc().parse("Lorem ipsum @Hamilton.Margaret dolor amet.");
       expect(getDescendantNode(expect, resp, 0, 1).type).toEqual(
-        DendronASTTypes.USERTAG
+        DendronASTTypes.USERTAG,
       );
       // @ts-ignore
       expect(getDescendantNode(expect, resp, 0, 1).value).toEqual(
-        "@Hamilton.Margaret"
+        "@Hamilton.Margaret",
       );
     });
 
@@ -88,48 +88,48 @@ describe("user tags", () => {
 
     test("doesn't parse trailing punctuation except period (.)", () => {
       const resp1 = proc().parse(
-        "Dolorem vero sed sapiente @Hamilton.Margaret. Et quam id maxime et ratione."
+        "Dolorem vero sed sapiente @Hamilton.Margaret. Et quam id maxime et ratione.",
       );
       expect(getDescendantNode(expect, resp1, 0, 1).type).toEqual(
-        DendronASTTypes.USERTAG
+        DendronASTTypes.USERTAG,
       );
       // @ts-ignore
       expect(getDescendantNode(expect, resp1, 0, 1).value).toEqual(
-        "@Hamilton.Margaret."
+        "@Hamilton.Margaret.",
       );
 
       const resp2 = proc().parse(
-        "Dolorem vero sed sapiente @Hamilton.Margaret, et quam id maxime et ratione."
+        "Dolorem vero sed sapiente @Hamilton.Margaret, et quam id maxime et ratione.",
       );
       expect(getDescendantNode(expect, resp2, 0, 1).type).toEqual(
-        DendronASTTypes.USERTAG
+        DendronASTTypes.USERTAG,
       );
       // @ts-ignore
       expect(getDescendantNode(expect, resp2, 0, 1).value).toEqual(
-        "@Hamilton.Margaret"
+        "@Hamilton.Margaret",
       );
     });
 
     test("doesn't parse trailing unicode punctuation", () => {
       const resp1 = proc().parse("この人は「 @松本.行弘」です。");
       expect(getDescendantNode(expect, resp1, 0, 1).type).toEqual(
-        DendronASTTypes.USERTAG
+        DendronASTTypes.USERTAG,
       );
       // @ts-ignore
       expect(getDescendantNode(expect, resp1, 0, 1).value).toEqual(
-        "@松本.行弘"
+        "@松本.行弘",
       );
     });
 
     test("doesn't parse email addresses", () => {
       const resp1 = proc().parse("user@example.com");
       expect(getDescendantNode(expect, resp1, 0, 0).type).toEqual(
-        DendronASTTypes.LINK
+        DendronASTTypes.LINK,
       );
       // @ts-ignore
       expect(getDescendantNode(expect, resp1, 0, 0).children.length).toEqual(1);
       expect(getDescendantNode(expect, resp1, 0, 0, 0).type).toEqual(
-        DendronASTTypes.TEXT
+        DendronASTTypes.TEXT,
       );
     });
   });
@@ -178,7 +178,7 @@ describe("user tags", () => {
           const { resp } = extra;
           await checkVFile(
             resp,
-            '<a href="user.Hamilton.Margaret">@Hamilton.Margaret</a>'
+            '<a href="user.Hamilton.Margaret">@Hamilton.Margaret</a>',
           );
         },
       },
@@ -195,7 +195,7 @@ describe("user tags", () => {
           config: DConfig.readConfigSync(wsRoot),
         });
         const resp = await proc2.process(
-          "[@dendronhq](https://twitter.com/dendronhq)"
+          "[@dendronhq](https://twitter.com/dendronhq)",
         );
         return { resp };
       },
@@ -204,7 +204,7 @@ describe("user tags", () => {
           const { resp } = extra;
           await checkVFile(
             resp,
-            '<a href="https://twitter.com/dendronhq">@dendronhq</a>'
+            '<a href="https://twitter.com/dendronhq">@dendronhq</a>',
           );
           await checkNotInVFile(resp, `Private`);
         },
@@ -229,7 +229,7 @@ describe("user tags", () => {
               config: DConfig.readConfigSync(wsRoot),
               fname: "root",
             },
-            {}
+            {},
           );
           const out = await proc.process("@test");
           expect(checkVFile(out, "<p>@test</p>"));
@@ -243,10 +243,10 @@ describe("user tags", () => {
                 config.workspace!.enableUserTags = false;
                 return config;
               },
-              { wsRoot }
+              { wsRoot },
             );
           },
-        }
+        },
       );
     });
   });

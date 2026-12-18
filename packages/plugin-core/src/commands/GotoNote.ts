@@ -1,13 +1,13 @@
 import {
   assertUnreachable,
-  Awaited,
+  type Awaited,
   BacklinkUtils,
   ConfigUtils,
-  DNoteAnchorBasic,
+  type DNoteAnchorBasic,
   getSlugger,
   InvalidFilenameReason,
-  NoteProps,
-  NotePropsMeta,
+  type NoteProps,
+  type NotePropsMeta,
   NoteUtils,
   VaultUtils,
 } from "@dendronhq/common-all";
@@ -22,17 +22,17 @@ import { Position, Selection, Uri, window } from "vscode";
 import { VaultSelectionMode } from "../components/lookup/types";
 import { PickerUtilsV2 } from "../components/lookup/utils";
 import { DENDRON_COMMANDS } from "../constants";
-import { IDendronExtension } from "../dendronExtensionInterface";
+import type { IDendronExtension } from "../dendronExtensionInterface";
 import { EditorUtils } from "../utils/EditorUtils";
 import { PluginFileUtils } from "../utils/files";
 import { VSCodeUtils } from "../vsCodeUtils";
 import { WSUtilsV2 } from "../WSUtilsV2";
-import { IWSUtilsV2 } from "../WSUtilsV2Interface";
+import type { IWSUtilsV2 } from "../WSUtilsV2Interface";
 import { BasicCommand } from "./base";
 import {
   GotoFileType,
-  GoToNoteCommandOpts,
-  GoToNoteCommandOutput,
+  type GoToNoteCommandOpts,
+  type GoToNoteCommandOutput,
   TargetKind,
 } from "./GoToNoteInterface";
 

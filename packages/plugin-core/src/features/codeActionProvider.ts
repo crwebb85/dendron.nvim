@@ -8,14 +8,14 @@ import isUrl from "is-url";
 import _ from "lodash";
 import {
   CodeAction,
-  CodeActionContext,
+  type CodeActionContext,
   CodeActionKind,
-  CodeActionProvider,
-  ExtensionContext,
+  type CodeActionProvider,
+  type ExtensionContext,
   languages,
   Range,
   Selection,
-  TextDocument,
+  type TextDocument,
 } from "vscode";
 import { CancellationToken } from "vscode-jsonrpc";
 import { CopyNoteRefCommand } from "../commands/CopyNoteRef";

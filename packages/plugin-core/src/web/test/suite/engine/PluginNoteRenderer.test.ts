@@ -1,4 +1,4 @@
-import {
+import type {
   DendronConfig,
   DendronPublishingConfig,
   DVault,
@@ -79,7 +79,7 @@ suite("GIVEN a PluginNoteRenderer", () => {
     const result = await renderer.renderNote({ id: "foo", note: testNote });
     assert.strictEqual(
       result.data,
-      '<h1 id="foo">foo</h1>\n<p>this is the body</p>'
+      '<h1 id="foo">foo</h1>\n<p>this is the body</p>',
     );
   });
 

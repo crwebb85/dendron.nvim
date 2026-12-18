@@ -1,20 +1,20 @@
-import {
+import type {
   DendronConfigEntry,
   DendronConfigEntryCollection,
 } from "../../types/configs/base";
-import { DendronCommandConfig } from "../../types/configs/commands/commands";
+import type { DendronCommandConfig } from "../../types/configs/commands/commands";
 import {
-  LookupConfig,
-  NoteLookupConfig,
+  type LookupConfig,
+  type NoteLookupConfig,
   LookupSelectionModeEnum,
 } from "../../types/configs/commands/lookup";
-import { RandomNoteConfig } from "../../types/configs/commands/randomNote";
+import type { RandomNoteConfig } from "../../types/configs/commands/randomNote";
 import {
-  InsertNoteLinkConfig,
+  type InsertNoteLinkConfig,
   InsertNoteLinkAliasModeEnum,
 } from "../../types/configs/commands/insertNoteLink";
-import { InsertNoteIndexConfig } from "../../types/configs/commands/insertNoteIndex";
-import { CopyNoteLinkConfig } from "../../types";
+import type { InsertNoteIndexConfig } from "../../types/configs/commands/insertNoteIndex";
+import type { CopyNoteLinkConfig } from "../../types";
 
 /**
  * Lookup

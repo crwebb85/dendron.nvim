@@ -1,12 +1,12 @@
-import { genDefaultJournalConfig, JournalConfig } from "./journal";
-import { genDefaultScratchConfig, ScratchConfig } from "./scratch";
-import { genDefaultGraphConfig, DendronGraphConfig } from "./graph";
-import { SeedSite } from "../../seed";
-import { DHookDict } from "../../hooks";
-import { VaultSyncMode, VaultSyncModeEnum } from "../base";
-import { genDefaultTaskConfig, TaskConfig } from "./task";
-import { DVault } from "../../DVault";
-import { DendronWorkspaceEntry } from "../../DendronWorkspaceEntry";
+import { genDefaultJournalConfig, type JournalConfig } from "./journal";
+import { genDefaultScratchConfig, type ScratchConfig } from "./scratch";
+import { genDefaultGraphConfig, type DendronGraphConfig } from "./graph";
+import type { SeedSite } from "../../seed";
+import type { DHookDict } from "../../hooks";
+import { type VaultSyncMode, VaultSyncModeEnum } from "../base";
+import { genDefaultTaskConfig, type TaskConfig } from "./task";
+import type { DVault } from "../../DVault";
+import type { DendronWorkspaceEntry } from "../../DendronWorkspaceEntry";
 
 /**
  * Namespace for configurations that affect the workspace

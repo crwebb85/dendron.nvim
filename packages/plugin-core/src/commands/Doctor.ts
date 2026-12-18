@@ -1,17 +1,17 @@
 import {
   DendronError,
-  DEngineClient,
+  type DEngineClient,
   DNodeUtils,
-  DVault,
+  type DVault,
   extractNoteChangeEntryCounts,
   isNotUndefined,
-  NoteChangeEntry,
-  NoteDicts,
+  type NoteChangeEntry,
+  type NoteDicts,
   NoteDictsUtils,
   NoteFnameDictUtils,
-  NoteProps,
-  Position,
-  ValidateFnameResp,
+  type NoteProps,
+  type Position,
+  type ValidateFnameResp,
   VaultUtils,
 } from "@dendronhq/common-all";
 import {
@@ -22,13 +22,19 @@ import {
 import _ from "lodash";
 import _md from "markdown-it";
 import fs from "fs-extra";
-import { QuickPick, QuickPickItem, Uri, ViewColumn, window } from "vscode";
+import {
+  type QuickPick,
+  type QuickPickItem,
+  Uri,
+  ViewColumn,
+  window,
+} from "vscode";
 import {
   ChangeScopeBtn,
   DoctorBtn,
-  IDoctorQuickInputButton,
+  type IDoctorQuickInputButton,
 } from "../components/doctor/buttons";
-import { DoctorScopeType } from "../components/doctor/types";
+import type { DoctorScopeType } from "../components/doctor/types";
 import {
   INCOMPATIBLE_EXTENSIONS,
   DENDRON_COMMANDS,
@@ -38,7 +44,7 @@ import { delayedUpdateDecorations } from "../features/windowDecorations";
 import { VSCodeUtils } from "../vsCodeUtils";
 import { BasicCommand } from "./base";
 import { ReloadIndexCommand } from "./ReloadIndex";
-import { IDendronExtension } from "../dendronExtensionInterface";
+import type { IDendronExtension } from "../dendronExtensionInterface";
 import { KeybindingUtils } from "../KeybindingUtils";
 import { QuickPickHierarchySelector } from "../components/lookup/HierarchySelector";
 import { PodUIControls } from "../components/pods/PodControls";

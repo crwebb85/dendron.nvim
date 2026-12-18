@@ -1,6 +1,6 @@
 import {
   NoteUtils,
-  RefactoringCommandUsedPayload,
+  type RefactoringCommandUsedPayload,
 } from "@dendronhq/common-all";
 import _ from "lodash";
 import { DENDRON_COMMANDS } from "../constants";
@@ -9,7 +9,7 @@ import { VSCodeUtils } from "../vsCodeUtils";
 import { BasicCommand } from "./base";
 import {
   RefactorHierarchyCommandV2,
-  CommandOutput as RefactorHierarchyV2CommandOutput,
+  type CommandOutput as RefactorHierarchyV2CommandOutput,
 } from "./RefactorHierarchyV2";
 
 type CommandOpts = {

@@ -29,7 +29,7 @@ export class WebViewUtils {
   constructor(
     @inject("wsRoot") private wsRoot: URI,
     @inject("port") private port: number,
-    @inject("extensionUri") private extensionUri: URI
+    @inject("extensionUri") private extensionUri: URI,
   ) {}
 
   // TODO: Make sure the stage still works properly
@@ -44,7 +44,7 @@ export class WebViewUtils {
     const port = this.port;
     // asExternalUri forwards the port when working remotely
     const externalUri = await vscode.env.asExternalUri(
-      vscode.Uri.parse(APIUtils.getLocalEndpoint(port))
+      vscode.Uri.parse(APIUtils.getLocalEndpoint(port)),
     );
     const uri = externalUri.toString();
     return uri;
@@ -83,13 +83,13 @@ export class WebViewUtils {
       pluginViewsRoot,
       "static",
       "js",
-      `index.bundle.js`
+      `index.bundle.js`,
     );
     const cssSrc = vscode.Uri.joinPath(
       pluginViewsRoot,
       "static",
       "css",
-      `index.styles.css`
+      `index.styles.css`,
     );
     return { jsSrc, cssSrc };
   }
@@ -137,7 +137,7 @@ export class WebViewUtils {
     themes.map((th) => {
       themeMap[th] = panel.webview
         .asWebviewUri(
-          vscode.Uri.joinPath(root, "static", "css", "themes", `${th}.css`)
+          vscode.Uri.joinPath(root, "static", "css", "themes", `${th}.css`),
         )
         .toString();
     });
@@ -156,7 +156,7 @@ export class WebViewUtils {
       // correctly in remote workspaces
       url: (
         await vscode.env.asExternalUri(
-          vscode.Uri.parse(APIUtils.getLocalEndpoint(this.port))
+          vscode.Uri.parse(APIUtils.getLocalEndpoint(this.port)),
         )
       )
         .toString()
@@ -223,7 +223,8 @@ export class WebViewUtils {
     // In addition, if we are serving using a live nextjs server, don't append .html at the end
     const src = `${await this.getClientAPIRootUrl()}vscode/${view.replace(
       /^dendron\./,
-      ""
+      "",
+      // @ts-expect-error
     )}${/*config.dev?.nextServerUrl*/ undefined ? "" : ".html"}?${qs}`; // TODO: Fix
     // Logger.info({ ctx: "genHTML", view, src });
     return `<!DOCTYPE html>
@@ -579,8 +580,8 @@ export class WebViewUtils {
         <div id="main-content-wrap" class="main-content-wrap">
           <div id="main-content" class="main-content">
             <div id="root" data-url="${url}" data-ws="${
-      wsRoot.fsPath
-    }" data-browser="${browser}" data-name="${name}"></div>
+              wsRoot.fsPath
+            }" data-browser="${browser}" data-name="${name}"></div>
           </div>
         </div>
   

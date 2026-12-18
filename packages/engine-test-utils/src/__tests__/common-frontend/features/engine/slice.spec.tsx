@@ -33,7 +33,7 @@ describe("GIVEN syncNote", () => {
           const initNotesOpts = { ws: wsRoot, url };
           await combinedStore.dispatch(engineSlice.initNotes(initNotesOpts));
           await combinedStore.dispatch(
-            engineSlice.syncNote({ ...initNotesOpts, note: newNote })
+            engineSlice.syncNote({ ...initNotesOpts, note: newNote }),
           );
 
           // check results
@@ -50,7 +50,7 @@ describe("GIVEN syncNote", () => {
           expect,
           preSetupHook: ENGINE_HOOKS.setupBasic,
           createEngine: createEngineFromServer,
-        }
+        },
       );
     });
   });
@@ -66,7 +66,7 @@ describe("GIVEN syncNote", () => {
           const initNotesOpts = { ws: wsRoot, url };
           await combinedStore.dispatch(engineSlice.initNotes(initNotesOpts));
           await combinedStore.dispatch(
-            engineSlice.syncNote({ ...initNotesOpts, note })
+            engineSlice.syncNote({ ...initNotesOpts, note }),
           );
           const notesDict = combinedStore.getState().engine.notes;
           expect(notesDict["foo"]).toEqual(note);
@@ -75,7 +75,7 @@ describe("GIVEN syncNote", () => {
           expect,
           preSetupHook: ENGINE_HOOKS.setupBasic,
           createEngine: createEngineFromServer,
-        }
+        },
       );
     });
   });

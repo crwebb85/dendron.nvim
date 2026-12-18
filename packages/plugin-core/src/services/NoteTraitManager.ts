@@ -3,16 +3,16 @@ import {
   CONSTANTS,
   DendronError,
   ERROR_SEVERITY,
-  NoteTrait,
-  OnCreateContext,
+  type NoteTrait,
+  type OnCreateContext,
   ResponseUtil,
-  RespV2,
+  type RespV2,
 } from "@dendronhq/common-all";
 import path from "path";
 import { ExtensionProvider } from "../ExtensionProvider";
 import { UserDefinedTraitV1 } from "../traits/UserDefinedTraitV1";
 import { CommandRegistrar } from "./CommandRegistrar";
-import { NoteTraitService } from "./NoteTraitService";
+import type { NoteTraitService } from "./NoteTraitService";
 import fs from "fs-extra";
 import { Logger } from "../logger";
 import * as vscode from "vscode";

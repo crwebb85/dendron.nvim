@@ -2,11 +2,7 @@
   "extends": "../../tsconfig.build.json",
   "compilerOptions": {
     "outDir": "lib",
-    "jsx": "react",
-    "esModuleInterop": true,
-    "sourceMap": true,
-    "rootDir": "src",
-    "lib": ["dom", "dom.iterable", "esnext"],
+    "rootDir": "src"
   },
   "include": ["src/**/*"],
   "exclude": ["node_modules", "**/*-spec.ts", "**/*.d.ts"]

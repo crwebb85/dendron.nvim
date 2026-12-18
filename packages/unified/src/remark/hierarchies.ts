@@ -5,14 +5,19 @@ import {
   VaultUtils,
 } from "@dendronhq/common-all";
 import _ from "lodash";
-import { Content, FootnoteDefinition, FootnoteReference, Root } from "mdast";
+import type {
+  Content,
+  FootnoteDefinition,
+  FootnoteReference,
+  Root,
+} from "mdast";
 import { heading, html, list, listItem, paragraph, text } from "mdast-builder";
-import Unified, { Plugin } from "unified";
-import { Node } from "unist";
+import Unified, { type Plugin } from "unified";
+import type { Node } from "unist";
 import u from "unist-builder";
 import visit from "unist-util-visit";
 import { HierarchyUtils } from "../HierarchyUtils";
-import { DendronASTDest, DendronASTTypes, WikiLinkNoteV4 } from "../types";
+import { DendronASTDest, DendronASTTypes, type WikiLinkNoteV4 } from "../types";
 import { MDUtilsV5 } from "../utilsv5";
 import { frontmatterTag2WikiLinkNoteV4, RemarkUtils } from "./utils";
 
@@ -247,4 +252,4 @@ const plugin: Plugin = function (this: Unified.Processor, _opts?: PluginOpts) {
 };
 
 export { plugin as hierarchies };
-export { PluginOpts as HierarchiesOpts };
+export type { PluginOpts as HierarchiesOpts };

@@ -1,4 +1,4 @@
-import { FoundRefT } from "../utils/md";
+import type { FoundRefT } from "../utils/md";
 import vscode, { TreeItemCollapsibleState } from "vscode";
 
 export type BacklinkFoundRef = FoundRefT & {
@@ -29,20 +29,20 @@ export class Backlink extends vscode.TreeItem {
       undefined,
       TreeItemCollapsibleState.None,
       BacklinkTreeItemType.referenceLevel,
-      reference
+      reference,
     );
   }
 
   public static createNoteLevelBacklink(
     label: string,
-    references: FoundRefT[]
+    references: FoundRefT[],
   ): Backlink {
     return new Backlink(
       label,
       references,
       TreeItemCollapsibleState.Collapsed,
       BacklinkTreeItemType.noteLevel,
-      undefined
+      undefined,
     );
   }
 
@@ -51,7 +51,7 @@ export class Backlink extends vscode.TreeItem {
     refs: FoundRefT[] | undefined,
     collapsibleState: vscode.TreeItemCollapsibleState,
     public readonly treeItemType: BacklinkTreeItemType,
-    singleRef: FoundRefT | undefined
+    singleRef: FoundRefT | undefined,
   ) {
     super(label, collapsibleState);
 

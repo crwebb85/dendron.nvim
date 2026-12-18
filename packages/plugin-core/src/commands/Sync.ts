@@ -7,7 +7,7 @@ import {
 import { DConfig } from "@dendronhq/common-server";
 import {
   SeedService,
-  SyncActionResult,
+  type SyncActionResult,
   SyncActionStatus,
   WorkspaceUtils,
 } from "@dendronhq/engine-server";

@@ -1,9 +1,9 @@
 import { NoteTestUtilsV4 } from "@dendronhq/common-test-utils";
 import {
-  DNodePropsQuickInputV2,
+  type DNodePropsQuickInputV2,
   NoteLookupUtils,
-  NoteProps,
-  TransformedQueryString,
+  type NoteProps,
+  type TransformedQueryString,
 } from "@dendronhq/common-all";
 import { filterPickerResults } from "../../../../components/lookup/utils";
 import { describe, it, beforeEach } from "mocha";
@@ -203,7 +203,7 @@ describe(`filterPickerResults`, () => {
     ["v1.h2.h3.h1", "v1.h1"].forEach((fname) => {
       it(`THEN '${fname}' is to be filtered out`, () => {
         expect(results.filter((item) => item.fname === fname).length).toEqual(
-          0
+          0,
         );
       });
     });
@@ -239,16 +239,16 @@ describe(`filterPickerResults`, () => {
       (fname) => {
         it(`THEN '${fname}' is to be kept.`, () => {
           expect(results.filter((item) => item.fname === fname).length).toEqual(
-            1
+            1,
           );
         });
-      }
+      },
     );
 
     ["v1.h2.h3.h1GG", "v1.h1GG"].forEach((fname) => {
       it(`THEN '${fname}' is to be filtered out.`, () => {
         expect(results.filter((item) => item.fname === fname).length).toEqual(
-          0
+          0,
         );
       });
     });

@@ -6,15 +6,15 @@ import {
 import {
   DendronASTDest,
   DendronASTTypes,
-  HashTag,
+  type HashTag,
   MDUtilsV5,
-  UnistNode,
+  type UnistNode,
 } from "@dendronhq/unified";
 import _ from "lodash";
 import {
   ConfigUtils,
   NoteDictsUtils,
-  NoteProps,
+  type NoteProps,
   ProcFlavor,
 } from "@dendronhq/common-all";
 import { runEngineTestV5 } from "../../../engine";
@@ -25,7 +25,7 @@ import {
   createProcCompileTests,
   createProcForTest,
   createProcTests,
-  ProcTests,
+  type ProcTests,
 } from "./utils";
 import { TestConfigUtils } from "../../..";
 import { TestUnifiedUtils } from "../../../utils";
@@ -42,7 +42,7 @@ function runAllTests(opts: { name: string; testCases: ProcTests[] }) {
   const { name, testCases } = opts;
   describe(name, () => {
     test.each(
-      testCases.map((ent) => [`${ent.dest}: ${ent.name}`, ent.testCase])
+      testCases.map((ent) => [`${ent.dest}: ${ent.name}`, ent.testCase]),
       // @ts-ignore
     )("%p", async (_key, testCase: TestPresetEntryV4) => {
       await runEngineTestV5(testCase.testFunc, {
@@ -84,45 +84,45 @@ describe("hashtag", () => {
     test("parses a hashtag in the middle of a paragraph", () => {
       const resp = proc().parse("Lorem ipsum #my-hash-tag dolor amet.");
       expect(getDescendantNode(expect, resp, 0, 1).type).toEqual(
-        DendronASTTypes.HASHTAG
+        DendronASTTypes.HASHTAG,
       );
       // @ts-ignore
       expect(getDescendantNode(expect, resp, 0, 1).value).toEqual(
-        "#my-hash-tag"
+        "#my-hash-tag",
       );
     });
 
     test("doesn't parse hashtag starting with number", () => {
       const resp = proc().parse("#123-hash-tag");
       expect(getDescendantNode(expect, resp, 0, 0).type).toEqual(
-        DendronASTTypes.TEXT
+        DendronASTTypes.TEXT,
       );
     });
 
     test("doesn't parse trailing punctuation except period (.)", () => {
       const resp1 = proc().parse(
-        "Dolorem vero sed sapiente #dolores. Et quam id maxime et ratione."
+        "Dolorem vero sed sapiente #dolores. Et quam id maxime et ratione.",
       );
       expect(getDescendantNode(expect, resp1, 0, 1).type).toEqual(
-        DendronASTTypes.HASHTAG
+        DendronASTTypes.HASHTAG,
       );
       // @ts-ignore
       expect(getDescendantNode(expect, resp1, 0, 1).value).toEqual("#dolores.");
 
       const resp2 = proc().parse(
-        "Dolorem vero sed sapiente #dolores, et quam id maxime et ratione."
+        "Dolorem vero sed sapiente #dolores, et quam id maxime et ratione.",
       );
       expect(getDescendantNode(expect, resp2, 0, 1).type).toEqual(
-        DendronASTTypes.HASHTAG
+        DendronASTTypes.HASHTAG,
       );
       // @ts-ignore
       expect(getDescendantNode(expect, resp2, 0, 1).value).toEqual("#dolores");
 
       const resp3 = proc().parse(
-        "Dolorem vero sed (sapiente #dolores) et quam id maxime et ratione."
+        "Dolorem vero sed (sapiente #dolores) et quam id maxime et ratione.",
       );
       expect(getDescendantNode(expect, resp3, 0, 1).type).toEqual(
-        DendronASTTypes.HASHTAG
+        DendronASTTypes.HASHTAG,
       );
       // @ts-ignore
       expect(getDescendantNode(expect, resp3, 0, 1).value).toEqual("#dolores");
@@ -131,7 +131,7 @@ describe("hashtag", () => {
     test("doesn't parse trailing unicode punctuation", () => {
       const resp1 = proc().parse("彼女に「 #よろしく」言って下さい。");
       expect(getDescendantNode(expect, resp1, 0, 1).type).toEqual(
-        DendronASTTypes.HASHTAG
+        DendronASTTypes.HASHTAG,
       );
       // @ts-ignore
       expect(getDescendantNode(expect, resp1, 0, 1).value).toEqual("#よろしく");
@@ -140,7 +140,7 @@ describe("hashtag", () => {
     test("doesn't parse when it's part of a sentence", () => {
       const resp1 = proc().parse("no#tag");
       expect(getDescendantNode(expect, resp1, 0, 0).type).not.toEqual(
-        DendronASTTypes.HASHTAG
+        DendronASTTypes.HASHTAG,
       );
       // @ts-ignore
       expect(getDescendantNode(expect, resp1, 0, 0).value).toEqual("no#tag");
@@ -198,10 +198,10 @@ describe("hashtag", () => {
                 ConfigUtils.setPublishProp(config, "assetsPrefix", "/foo");
                 return config;
               },
-              { wsRoot: opts.wsRoot }
+              { wsRoot: opts.wsRoot },
             );
           },
-        })
+        }),
       );
     });
 
@@ -246,7 +246,7 @@ describe("hashtag", () => {
           const { resp } = extra;
           await checkVFile(
             resp,
-            '<a class="color-tag" style="--tag-color: #c95efb;" href="tags.my-hash.tag0">#my-hash.tag0</a>'
+            '<a class="color-tag" style="--tag-color: #c95efb;" href="tags.my-hash.tag0">#my-hash.tag0</a>',
           );
         },
       },
@@ -268,7 +268,7 @@ describe("hashtag", () => {
             const resp = await proc.process(`#color`);
             await checkVFile(
               resp,
-              '<a class="color-tag" style="--tag-color: #FF0033;" href="tags.color">#color</a>'
+              '<a class="color-tag" style="--tag-color: #FF0033;" href="tags.color">#color</a>',
             );
           },
           {
@@ -281,7 +281,7 @@ describe("hashtag", () => {
                 props: { color: "#FF0033" },
               });
             },
-          }
+          },
         );
       });
 
@@ -299,7 +299,7 @@ describe("hashtag", () => {
             await checkVFile(
               resp,
               '<a class="color-tag" style="--tag-color: #FF0033;" href="tags.color">#color</a>',
-              '<a href="tags.uncolored">#uncolored</a>'
+              '<a href="tags.uncolored">#uncolored</a>',
             );
           },
           {
@@ -321,14 +321,14 @@ describe("hashtag", () => {
                   ConfigUtils.setPublishProp(
                     config,
                     "enableRandomlyColoredTags",
-                    false
+                    false,
                   );
                   return config;
                 },
-                { wsRoot }
+                { wsRoot },
               );
             },
-          }
+          },
         );
       });
 
@@ -345,7 +345,7 @@ describe("hashtag", () => {
             const resp = await proc.process(`#parent.color`);
             await checkVFile(
               resp,
-              '<a class="color-tag" style="--tag-color: #FF0033;" href="tags.parent.color">#parent.color</a>'
+              '<a class="color-tag" style="--tag-color: #FF0033;" href="tags.parent.color">#parent.color</a>',
             );
           },
           {
@@ -358,7 +358,7 @@ describe("hashtag", () => {
                 props: { color: "#FF0033" },
               });
             },
-          }
+          },
         );
       });
 
@@ -375,7 +375,7 @@ describe("hashtag", () => {
             const resp = await proc.process(`#parent.color`);
             await checkVFile(
               resp,
-              '<a class="color-tag" style="--tag-color: #FF0033;" href="tags.parent.color">#parent.color</a>'
+              '<a class="color-tag" style="--tag-color: #FF0033;" href="tags.parent.color">#parent.color</a>',
             );
           },
           {
@@ -393,7 +393,7 @@ describe("hashtag", () => {
                 vault: vaults[0],
               });
             },
-          }
+          },
         );
       });
 
@@ -410,7 +410,7 @@ describe("hashtag", () => {
             const resp = await proc.process(`#parent.color`);
             await checkVFile(
               resp,
-              '<a class="color-tag" style="--tag-color: #00FF11;" href="tags.parent.color">#parent.color</a>'
+              '<a class="color-tag" style="--tag-color: #00FF11;" href="tags.parent.color">#parent.color</a>',
             );
           },
           {
@@ -429,7 +429,7 @@ describe("hashtag", () => {
                 props: { color: "#00FF11" },
               });
             },
-          }
+          },
         );
       });
     });
@@ -444,7 +444,7 @@ describe("hashtag", () => {
           config: DConfig.readConfigSync(wsRoot),
         });
         const resp = await proc2.process(
-          "[#dendron](https://twitter.com/hashtag/dendron)"
+          "[#dendron](https://twitter.com/hashtag/dendron)",
         );
         return { resp };
       },
@@ -453,7 +453,7 @@ describe("hashtag", () => {
           const { resp } = extra;
           await checkVFile(
             resp,
-            '<a href="https://twitter.com/hashtag/dendron">#dendron</a>'
+            '<a href="https://twitter.com/hashtag/dendron">#dendron</a>',
           );
           await checkNotInVFile(resp, `Private`);
         },
@@ -477,7 +477,7 @@ describe("hashtag", () => {
                 config: DConfig.readConfigSync(wsRoot),
                 fname: "root",
               },
-              {}
+              {},
             );
             const out = await proc.process("#test");
             expect(checkVFile(out, "<p>#test</p>"));
@@ -491,10 +491,10 @@ describe("hashtag", () => {
                   ConfigUtils.setWorkspaceProp(config, "enableHashTags", false);
                   return config;
                 },
-                { wsRoot }
+                { wsRoot },
               );
             },
-          }
+          },
         );
       });
     });

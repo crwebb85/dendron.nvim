@@ -1,4 +1,4 @@
-import { NoteViewMessage } from "@dendronhq/common-all";
+import type { NoteViewMessage } from "@dendronhq/common-all";
 
 export enum LinkType {
   WIKI = "WIKI",

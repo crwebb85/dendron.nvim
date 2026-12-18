@@ -1,8 +1,8 @@
 import {
   FuseEngine,
   getCleanThresholdValue,
-  NoteIndexProps,
-  NotePropsByIdDict,
+  type NoteIndexProps,
+  type NotePropsByIdDict,
 } from "@dendronhq/common-all";
 import { NoteTestUtilsV4 } from "@dendronhq/common-test-utils";
 import Fuse from "fuse.js";

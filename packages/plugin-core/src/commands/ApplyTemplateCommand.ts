@@ -1,4 +1,4 @@
-import { DendronError, NoteProps } from "@dendronhq/common-all";
+import { DendronError, type NoteProps } from "@dendronhq/common-all";
 import { TemplateUtils } from "@dendronhq/common-server";
 import _ from "lodash";
 import { QuickPickTemplateSelector } from "../components/lookup/QuickPickTemplateSelector";

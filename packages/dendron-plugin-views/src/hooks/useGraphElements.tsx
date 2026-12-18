@@ -1,25 +1,25 @@
 import {
-  DVault,
+  type DVault,
   NoteDictsUtils,
-  NoteProps,
-  NotePropsByIdDict,
-  NotePropsByFnameDict,
+  type NoteProps,
+  type NotePropsByIdDict,
+  type NotePropsByFnameDict,
   NoteUtils,
-  SchemaModuleDict,
-  SchemaProps,
+  type SchemaModuleDict,
+  type SchemaProps,
   TAGS_HIERARCHY,
   VaultUtils,
   milliseconds,
   FIFOQueue,
-  NotePropsMeta,
+  type NotePropsMeta,
 } from "@dendronhq/common-all";
 import { createLogger, engineSlice } from "@dendronhq/common-frontend";
 import { message } from "antd";
-import { EdgeDefinition } from "cytoscape";
+import type { EdgeDefinition } from "cytoscape";
 import _ from "lodash";
 import { useEffect, useState } from "react";
 import { GraphUtils } from "../components/graph";
-import {
+import type {
   GraphConfig,
   GraphEdges,
   GraphElements,

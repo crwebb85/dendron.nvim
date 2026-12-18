@@ -1,34 +1,34 @@
 import {
   ConfigUtils,
   DendronError,
-  DEngine,
-  Diagnostic,
-  GetDecorationsOpts,
-  IDendronError,
-  DendronConfig,
-  NonOptional,
-  NoteProps,
+  type DEngine,
+  type Diagnostic,
+  type GetDecorationsOpts,
+  type IDendronError,
+  type DendronConfig,
+  type NonOptional,
+  type NoteProps,
   offsetRange,
 } from "@dendronhq/common-all";
 import { decorateUserTag } from "./userTags";
 import {
   DendronASTDest,
-  DendronASTNode,
+  type DendronASTNode,
   DendronASTTypes,
-  UserTag,
-  BlockAnchor,
-  HashTag,
-  NoteRefNoteV4,
-  WikiLinkNoteV4,
+  type UserTag,
+  type BlockAnchor,
+  type HashTag,
+  type NoteRefNoteV4,
+  type WikiLinkNoteV4,
 } from "../types";
 import { decorateHashTag } from "./hashTags";
 import { decorateReference } from "./references";
-import { Decoration, DecoratorIn, DecoratorOut } from "./utils";
+import type { Decoration, DecoratorIn, DecoratorOut } from "./utils";
 import { decorateWikilink } from "./wikilinks";
 import { decorateFrontmatter } from "./frontmatter";
 import { decorateBlockAnchor } from "./blockAnchors";
 import { MDUtilsV5, ProcMode } from "../utilsv5";
-import { FrontmatterContent } from "mdast";
+import type { FrontmatterContent } from "mdast";
 import {
   checkAndWarnBadFrontmatter,
   warnMissingFrontmatter,

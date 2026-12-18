@@ -3,26 +3,26 @@ import { ErrorFactory, ResponseUtil } from "@dendronhq/common-all";
 import {
   AirtableConnection,
   AirtableExportPodV2,
-  AirtableExportReturnType,
+  type AirtableExportReturnType,
   AirtableUtils,
-  AirtableV2PodConfig,
+  type AirtableV2PodConfig,
   ConfigFileUtils,
   createRunnableAirtableV2PodConfigSchema,
-  ExportPodV2,
+  type ExportPodV2,
   ExternalConnectionManager,
   ExternalService,
   isRunnableAirtableV2PodConfig,
-  JSONSchemaType,
+  type JSONSchemaType,
   PodUtils,
   PodV2Types,
-  RunnableAirtableV2PodConfig,
+  type RunnableAirtableV2PodConfig,
 } from "@dendronhq/pods-core";
 import _ from "lodash";
 import * as vscode from "vscode";
 import { window } from "vscode";
 import { QuickPickHierarchySelector } from "../../components/lookup/HierarchySelector";
 import { PodUIControls } from "../../components/pods/PodControls";
-import { IDendronExtension } from "../../dendronExtensionInterface";
+import type { IDendronExtension } from "../../dendronExtensionInterface";
 import { VSCodeUtils } from "../../vsCodeUtils";
 import { BaseExportPodCommand } from "./BaseExportPodCommand";
 

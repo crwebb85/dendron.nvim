@@ -1,12 +1,12 @@
 import {
   DendronError,
-  EngineInfoResp,
-  EngineRenameNoteRequest,
-  NoteQueryRequest,
-  QueryNotesResp,
-  RenameNoteResp,
-  RenderNoteOpts,
-  RenderNoteResp,
+  type EngineInfoResp,
+  type EngineRenameNoteRequest,
+  type NoteQueryRequest,
+  type QueryNotesResp,
+  type RenameNoteResp,
+  type RenderNoteOpts,
+  type RenderNoteResp,
 } from "@dendronhq/common-all";
 import { NodeJSUtils } from "@dendronhq/common-server";
 import { getLogger } from "../../core";

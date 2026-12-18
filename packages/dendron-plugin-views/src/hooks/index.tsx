@@ -1,12 +1,11 @@
-import { NoteProps } from "@dendronhq/common-all";
+import type { NoteProps } from "@dendronhq/common-all";
 import {
   createLogger,
   engineHooks,
   engineSlice,
 } from "@dendronhq/common-frontend";
-import { Mermaid } from "mermaid";
 import React from "react";
-import { DendronProps, WorkspaceProps } from "../types";
+import type { DendronProps, WorkspaceProps } from "../types";
 
 export const useCurrentTheme = () => {
   const [currentTheme, setCurrentTheme] = React.useState<"light" | "dark">(
@@ -95,7 +94,7 @@ export const useMermaid = ({
   noteRenderedBody,
 }: {
   themeType: "light" | "dark";
-  mermaid: Mermaid;
+  mermaid: any; //TODO fix types
   noteRenderedBody?: string;
 }) => {
   React.useEffect(() => {

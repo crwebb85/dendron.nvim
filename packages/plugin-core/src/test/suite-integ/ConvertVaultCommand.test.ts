@@ -12,7 +12,7 @@ import { before, after, describe } from "mocha";
 import {
   ConfigUtils,
   FOLDERS,
-  DendronConfig,
+  type DendronConfig,
   VaultUtils,
 } from "@dendronhq/common-all";
 import { ExtensionProvider } from "../../ExtensionProvider";
@@ -99,7 +99,7 @@ suite("GIVEN ConvertVaultCommand", function () {
           expect(await git.getRemote()).toBeFalsy();
         });
       });
-    }
+    },
   );
 
   describeMultiWS(
@@ -141,11 +141,11 @@ suite("GIVEN ConvertVaultCommand", function () {
           contents.match(
             new RegExp(
               `^dependencies${_.escapeRegExp(path.sep)}${path.basename(
-                remote
+                remote,
               )}`,
-              "m"
-            )
-          )
+              "m",
+            ),
+          ),
         ).toBeTruthy();
       });
 
@@ -163,8 +163,8 @@ suite("GIVEN ConvertVaultCommand", function () {
         const vault = vaults[0];
         expect(
           await fs.pathExists(
-            path.join(wsRoot, VaultUtils.getRelPath(vault), "root.md")
-          )
+            path.join(wsRoot, VaultUtils.getRelPath(vault), "root.md"),
+          ),
         ).toBeTruthy();
         expect(vault.fsPath.startsWith(FOLDERS.DEPENDENCIES)).toBeTruthy();
         expect(vault.fsPath.endsWith(path.basename(remote))).toBeTruthy();
@@ -210,13 +210,13 @@ suite("GIVEN ConvertVaultCommand", function () {
           const vault = vaults[0];
           expect(
             await fs.pathExists(
-              path.join(wsRoot, VaultUtils.getRelPath(vault), "root.md")
-            )
+              path.join(wsRoot, VaultUtils.getRelPath(vault), "root.md"),
+            ),
           ).toBeTruthy();
           expect(
             vault.fsPath.startsWith(
-              path.join(FOLDERS.DEPENDENCIES, FOLDERS.LOCAL_DEPENDENCY)
-            )
+              path.join(FOLDERS.DEPENDENCIES, FOLDERS.LOCAL_DEPENDENCY),
+            ),
           ).toBeTruthy();
         });
 
@@ -228,7 +228,7 @@ suite("GIVEN ConvertVaultCommand", function () {
           expect(await git.getRemote()).toBeFalsy();
         });
       });
-    }
+    },
   );
 
   describeMultiWS(
@@ -283,6 +283,6 @@ suite("GIVEN ConvertVaultCommand", function () {
           expect(ConfigUtils.getVaults(config)[0].remote).toBeTruthy();
         });
       });
-    }
+    },
   );
 });

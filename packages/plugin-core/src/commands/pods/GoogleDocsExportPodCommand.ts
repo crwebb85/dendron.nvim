@@ -1,7 +1,7 @@
 import {
   axios,
   ErrorFactory,
-  NoteProps,
+  type NoteProps,
   ResponseUtil,
   stringifyError,
   Time,
@@ -10,26 +10,26 @@ import { EngineUtils, openPortFile } from "@dendronhq/engine-server";
 import {
   ConfigFileUtils,
   createRunnableGoogleDocsV2PodConfigSchema,
-  ExportPodV2,
+  type ExportPodV2,
   ExternalConnectionManager,
   ExternalService,
   GoogleDocsConnection,
   GoogleDocsExportPodV2,
-  GoogleDocsExportReturnType,
+  type GoogleDocsExportReturnType,
   GoogleDocsUtils,
-  GoogleDocsV2PodConfig,
+  type GoogleDocsV2PodConfig,
   isRunnableGoogleDocsV2PodConfig,
-  JSONSchemaType,
+  type JSONSchemaType,
   PodUtils,
   PodV2Types,
-  RunnableGoogleDocsV2PodConfig,
+  type RunnableGoogleDocsV2PodConfig,
 } from "@dendronhq/pods-core";
 import _ from "lodash";
 import * as vscode from "vscode";
 import { window } from "vscode";
 import { QuickPickHierarchySelector } from "../../components/lookup/HierarchySelector";
 import { PodUIControls } from "../../components/pods/PodControls";
-import { IDendronExtension } from "../../dendronExtensionInterface";
+import type { IDendronExtension } from "../../dendronExtensionInterface";
 import { launchGoogleOAuthFlow } from "../../utils/pods";
 import { VSCodeUtils } from "../../vsCodeUtils";
 import { BaseExportPodCommand } from "./BaseExportPodCommand";
@@ -50,7 +50,7 @@ export class GoogleDocsExportPodCommand extends BaseExportPodCommand<
   }
 
   public createPod(
-    config: RunnableGoogleDocsV2PodConfig
+    config: RunnableGoogleDocsV2PodConfig,
   ): ExportPodV2<GoogleDocsExportReturnType> {
     const { engine, wsRoot } = this.extension.getDWorkspace();
     const fpath = EngineUtils.getPortFilePathForWorkspace({ wsRoot });
@@ -67,7 +67,7 @@ export class GoogleDocsExportPodCommand extends BaseExportPodCommand<
   }
 
   async gatherInputs(
-    opts?: Partial<GoogleDocsV2PodConfig & GoogleDocsConnection>
+    opts?: Partial<GoogleDocsV2PodConfig & GoogleDocsConnection>,
   ): Promise<RunnableGoogleDocsV2PodConfig | undefined> {
     let accessToken: string | undefined = opts?.accessToken;
     let refreshToken: string | undefined = opts?.refreshToken;
@@ -77,7 +77,7 @@ export class GoogleDocsExportPodCommand extends BaseExportPodCommand<
     // Get tokens and expiration time for gdoc services
     if (!accessToken || !refreshToken || !expirationTime || !connectionId) {
       const mngr = new ExternalConnectionManager(
-        PodUtils.getPodDir({ wsRoot })
+        PodUtils.getPodDir({ wsRoot }),
       );
 
       // If the tokens doesn't exist, see if we can first extract it from the connectedServiceId:
@@ -88,7 +88,7 @@ export class GoogleDocsExportPodCommand extends BaseExportPodCommand<
 
         if (!config) {
           window.showErrorMessage(
-            `Couldn't find service config with the passed in connection ID ${opts.connectionId}.`
+            `Couldn't find service config with the passed in connection ID ${opts.connectionId}.`,
           );
           return;
         }
@@ -101,7 +101,7 @@ export class GoogleDocsExportPodCommand extends BaseExportPodCommand<
         // (which will stop execution of current pod command)
         const connection =
           await PodUIControls.promptForExternalServiceConnectionOrNew<GoogleDocsConnection>(
-            ExternalService.GoogleDocs
+            ExternalService.GoogleDocs,
           );
 
         if (!connection) {
@@ -135,12 +135,11 @@ export class GoogleDocsExportPodCommand extends BaseExportPodCommand<
         accessToken = await PodUtils.refreshGoogleAccessToken(
           refreshToken,
           port,
-          connectionId
+          connectionId,
         );
       }
-      const folderIdsHashMap = await this.candidateForParentFolders(
-        accessToken
-      );
+      const folderIdsHashMap =
+        await this.candidateForParentFolders(accessToken);
       const folders = Object.keys(folderIdsHashMap);
       const parentFolder =
         folders.length > 1
@@ -179,7 +178,7 @@ export class GoogleDocsExportPodCommand extends BaseExportPodCommand<
         vscode.window
           .showInformationMessage(
             `Configuration saved to ${configPath}`,
-            "Open Config"
+            "Open Config",
           )
           .then((selectedItem) => {
             if (selectedItem) {
@@ -191,11 +190,11 @@ export class GoogleDocsExportPodCommand extends BaseExportPodCommand<
 
     if (!isRunnableGoogleDocsV2PodConfig(inputs)) {
       const id = await PodUIControls.promptToCreateNewServiceConfig(
-        ExternalService.GoogleDocs
+        ExternalService.GoogleDocs,
       );
       await launchGoogleOAuthFlow(id);
       vscode.window.showInformationMessage(
-        "Google OAuth is a beta feature. Please contact us at support@dendron.so or on Discord to first gain access. Then, try again and authenticate with Google on your browser to continue."
+        "Google OAuth is a beta feature. Please contact us at support@dendron.so or on Discord to first gain access. Then, try again and authenticate with Google on your browser to continue.",
       );
       return;
     } else {
@@ -235,7 +234,7 @@ export class GoogleDocsExportPodCommand extends BaseExportPodCommand<
             },
             headers,
             timeout: 5000,
-          }
+          },
         );
         const files = result?.data.files;
         let folderIdsHashMap: { [key: string]: string } = { root: "root" };
@@ -248,7 +247,7 @@ export class GoogleDocsExportPodCommand extends BaseExportPodCommand<
           };
         });
         return folderIdsHashMap;
-      }
+      },
     );
     return folderIdsHashMap;
   }
@@ -291,25 +290,25 @@ export class GoogleDocsExportPodCommand extends BaseExportPodCommand<
       await GoogleDocsUtils.updateNotesWithCustomFrontmatter(
         createdDocs,
         engine,
-        config.parentFolderId
+        config.parentFolderId,
       );
     }
     if (updatedDocs && updatedCount > 0) {
       await GoogleDocsUtils.updateNotesWithCustomFrontmatter(
         updatedDocs,
         engine,
-        config.parentFolderId
+        config.parentFolderId,
       );
     }
     if (ResponseUtil.hasError(exportReturnValue)) {
       errorMsg = `Finished GoogleDocs Export. ${createdCount} docs created; ${updatedCount} docs updated. Error encountered: ${ErrorFactory.safeStringify(
-        exportReturnValue.error?.message
+        exportReturnValue.error?.message,
       )}`;
 
       this.L.error(errorMsg);
     } else {
       window.showInformationMessage(
-        `Finished GoogleDocs Export. ${createdCount} docs created; ${updatedCount} docs updated.`
+        `Finished GoogleDocs Export. ${createdCount} docs created; ${updatedCount} docs updated.`,
       );
     }
     return errorMsg;

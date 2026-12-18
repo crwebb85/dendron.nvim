@@ -1,13 +1,13 @@
 import {
   ConfigUtils,
   DateTime,
-  DendronConfig,
-  NoteProps,
+  type DendronConfig,
+  type NoteProps,
 } from "@dendronhq/common-all";
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
-import { NoteData } from "../utils/types";
+import type { NoteData } from "../utils/types";
 /**
  * INLINE all typescript dependencies
  */
@@ -28,7 +28,7 @@ export function getNotes() {
   if (_.isUndefined(_NOTES_CACHE)) {
     const dataDir = getDataDir();
     _NOTES_CACHE = fs.readJSONSync(
-      path.join(dataDir, "notes.json")
+      path.join(dataDir, "notes.json"),
     ) as NoteData;
   }
   return _NOTES_CACHE;
@@ -41,7 +41,7 @@ export function getNoteUrl(opts: { note: NoteProps; noteIndex: NoteProps }) {
 
 function getRootUrlStatic() {
   const config = fs.readJSONSync(
-    path.join("data", "dendron.json")
+    path.join("data", "dendron.json"),
   ) as DendronConfig;
   const publishingConfig = ConfigUtils.getPublishing(config);
   let url = publishingConfig.siteUrl;

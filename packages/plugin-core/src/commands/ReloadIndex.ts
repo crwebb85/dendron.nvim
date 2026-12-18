@@ -1,9 +1,9 @@
 import {
-  DEngineClient,
-  DVault,
+  type DEngineClient,
+  type DVault,
   ERROR_SEVERITY,
   FOLDERS,
-  IDendronError,
+  type IDendronError,
   isNotUndefined,
   NoteUtils,
   SchemaUtils,
@@ -25,7 +25,7 @@ import { ProgressLocation, window } from "vscode";
 import { DENDRON_COMMANDS } from "../constants";
 import { ExtensionProvider } from "../ExtensionProvider";
 import { Logger } from "../logger";
-import { IEngineAPIService } from "../services/EngineAPIServiceInterface";
+import type { IEngineAPIService } from "../services/EngineAPIServiceInterface";
 import { MessageSeverity, VSCodeUtils } from "../vsCodeUtils";
 import { BasicCommand } from "./base";
 

@@ -1,33 +1,36 @@
 import {
-  DEngineClient,
-  DNodeProps,
-  DNodePropsQuickInputV2,
+  type DEngineClient,
+  type DNodeProps,
+  type DNodePropsQuickInputV2,
   DNodeUtils,
-  DVault,
+  type DVault,
   NoteUtils,
-  RefactoringCommandUsedPayload,
+  type RefactoringCommandUsedPayload,
   StatisticsUtils,
 } from "@dendronhq/common-all";
 import { vault2Path } from "@dendronhq/common-server";
 import fs from "fs-extra";
 import _ from "lodash";
 import _md from "markdown-it";
-import { HistoryEvent } from "@dendronhq/engine-server";
+import type { HistoryEvent } from "@dendronhq/engine-server";
 import path from "path";
 import { Disposable, ProgressLocation, Uri, ViewColumn, window } from "vscode";
-import { LookupControllerV3CreateOpts } from "../components/lookup/LookupControllerV3Interface";
+import type { LookupControllerV3CreateOpts } from "../components/lookup/LookupControllerV3Interface";
 import { NoteLookupProviderUtils } from "../components/lookup/NoteLookupProviderUtils";
 import { DendronContext, DENDRON_COMMANDS } from "../constants";
 import { VSCodeUtils } from "../vsCodeUtils";
 import { WSUtils } from "../WSUtils";
 import { BasicCommand } from "./base";
-import { RenameNoteOutputV2a, RenameNoteV2aCommand } from "./RenameNoteV2a";
+import {
+  type RenameNoteOutputV2a,
+  RenameNoteV2aCommand,
+} from "./RenameNoteV2a";
 import {
   MultiSelectBtn,
   Selection2ItemsBtn,
 } from "../components/lookup/buttons";
 import { ExtensionProvider } from "../ExtensionProvider";
-import { NoteLookupProviderSuccessResp } from "../components/lookup/LookupProviderV3Interface";
+import type { NoteLookupProviderSuccessResp } from "../components/lookup/LookupProviderV3Interface";
 import { LinkUtils } from "@dendronhq/unified";
 import { AutoCompleter } from "../utils/autoCompleter";
 import { AutoCompletableRegistrar } from "../utils/registers/AutoCompletableRegistrar";

@@ -1,19 +1,19 @@
 import {
   DendronError,
-  DVault,
-  NoteTrait,
-  OnCreateContext,
+  type DVault,
+  type NoteTrait,
+  type OnCreateContext,
   cleanName,
   NoteUtils,
-  SetNameModifierResp,
+  type SetNameModifierResp,
   parseDendronURI,
   VaultUtils,
 } from "@dendronhq/common-all";
-import { HistoryEvent } from "@dendronhq/engine-server";
+import type { HistoryEvent } from "@dendronhq/engine-server";
 import path from "path";
 import * as vscode from "vscode";
-import { IDendronExtension } from "../dendronExtensionInterface";
-import { LookupControllerV3CreateOpts } from "../components/lookup/LookupControllerV3";
+import type { IDendronExtension } from "../dendronExtensionInterface";
+import type { LookupControllerV3CreateOpts } from "../components/lookup/LookupControllerV3";
 import { PickerUtilsV2 } from "../components/lookup/utils";
 import { MessageSeverity, VSCodeUtils } from "../vsCodeUtils";
 import { BaseCommand } from "./base";

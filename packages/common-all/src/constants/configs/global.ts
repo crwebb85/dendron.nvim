@@ -1,12 +1,12 @@
-import { TopLevelDendronConfig } from "../../types/configs/dendronConfig";
-import {
+import type { TopLevelDendronConfig } from "../../types/configs/dendronConfig";
+import type {
   DendronConfigEntry,
   DendronConfigEntryCollection,
 } from "../../types/configs/base";
-import { DendronGlobalConfig } from "../../types/configs/global/global";
+import type { DendronGlobalConfig } from "../../types/configs/global/global";
 
 export const ENABLE_MERMAID = (
-  namespace: TopLevelDendronConfig
+  namespace: TopLevelDendronConfig,
 ): DendronConfigEntry => {
   return {
     label: `Enable Mermaid (${namespace})`,
@@ -15,7 +15,7 @@ export const ENABLE_MERMAID = (
 };
 
 export const ENABLE_PRETTY_REFS = (
-  namespace: TopLevelDendronConfig
+  namespace: TopLevelDendronConfig,
 ): DendronConfigEntry => {
   return {
     label: `Enable Pretty Refs (${namespace})`,
@@ -24,7 +24,7 @@ export const ENABLE_PRETTY_REFS = (
 };
 
 export const ENABLE_KATEX = (
-  namespace: TopLevelDendronConfig
+  namespace: TopLevelDendronConfig,
 ): DendronConfigEntry => {
   return {
     label: `Enable Katex (${namespace})`,
@@ -33,7 +33,7 @@ export const ENABLE_KATEX = (
 };
 
 export const ENABLE_FM_TITLE = (
-  namespace: TopLevelDendronConfig
+  namespace: TopLevelDendronConfig,
 ): DendronConfigEntry => {
   return {
     label: `Enable Frontmatter Title (${namespace})`,
@@ -42,7 +42,7 @@ export const ENABLE_FM_TITLE = (
 };
 
 export const ENABLE_NOTE_TITLE_FOR_LINK = (
-  namespace: TopLevelDendronConfig
+  namespace: TopLevelDendronConfig,
 ): DendronConfigEntry => {
   return {
     label: `Enable Note Title for Links (${namespace})`,
@@ -51,7 +51,7 @@ export const ENABLE_NOTE_TITLE_FOR_LINK = (
 };
 
 export const ENABLE_FRONTMATTER_TAGS = (
-  namespace: TopLevelDendronConfig
+  namespace: TopLevelDendronConfig,
 ): DendronConfigEntry => {
   return {
     label: `Enable Frontmatter Tags (${namespace})`,
@@ -60,7 +60,7 @@ export const ENABLE_FRONTMATTER_TAGS = (
 };
 
 export const ENABLE_HASHES_FOR_FM_TAGS = (
-  namespace: TopLevelDendronConfig
+  namespace: TopLevelDendronConfig,
 ): DendronConfigEntry => {
   return {
     label: `Enable Hashes for Frontmatter Tags (${namespace})`,
@@ -69,7 +69,7 @@ export const ENABLE_HASHES_FOR_FM_TAGS = (
 };
 
 export const ENABLE_CHILD_LINKS = (
-  namespace: TopLevelDendronConfig
+  namespace: TopLevelDendronConfig,
 ): DendronConfigEntry => {
   return {
     label: `Show Child Links (${namespace})`,
@@ -78,7 +78,7 @@ export const ENABLE_CHILD_LINKS = (
 };
 
 export const ENABLE_BACK_LINKS = (
-  namespace: TopLevelDendronConfig
+  namespace: TopLevelDendronConfig,
 ): DendronConfigEntry => {
   return {
     label: `Show Backlinks (${namespace})`,

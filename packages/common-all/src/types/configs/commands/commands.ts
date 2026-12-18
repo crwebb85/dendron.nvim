@@ -1,14 +1,17 @@
-import { CopyNoteLinkConfig, genDefaultCopyNoteLinkConfig } from ".";
+import { type CopyNoteLinkConfig, genDefaultCopyNoteLinkConfig } from ".";
 import {
   genDefaultInsertNoteIndexConfig,
-  InsertNoteIndexConfig,
+  type InsertNoteIndexConfig,
 } from "./insertNoteIndex";
 import {
   genDefaultInsertNoteLinkConfig,
-  InsertNoteLinkConfig,
+  type InsertNoteLinkConfig,
 } from "./insertNoteLink";
-import { genDefaultLookupConfig, LookupConfig } from "./lookup";
-import { genDefaultRandomNoteConfig, RandomNoteConfig } from "./randomNote";
+import { genDefaultLookupConfig, type LookupConfig } from "./lookup";
+import {
+  genDefaultRandomNoteConfig,
+  type RandomNoteConfig,
+} from "./randomNote";
 
 /**
  * Namespace for all command related configurations

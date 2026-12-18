@@ -1,13 +1,13 @@
 import {
   ConfigUtils,
   DendronError,
-  DVault,
+  type DVault,
   ERROR_SEVERITY,
-  DendronConfig,
+  type DendronConfig,
   isNotUndefined,
   isWebUri,
   NoteDictsUtils,
-  NoteProps,
+  type NoteProps,
   NoteUtils,
   ProcFlavor,
   StatusCodes,
@@ -18,33 +18,33 @@ import {
 import _ from "lodash";
 import type { Image, Link, Root } from "mdast";
 import { paragraph, text } from "mdast-builder";
-import Unified, { Processor, Transformer } from "unified";
-import { Node, Parent } from "unist";
+import Unified, { type Processor, type Transformer } from "unified";
+import type { Node, Parent } from "unist";
 import u from "unist-builder";
 import visitParents from "unist-util-visit-parents";
-import { VFile } from "vfile";
+import type { VFile } from "vfile";
 import { SiteUtils } from "../SiteUtils";
 import {
-  BlockAnchor,
+  type BlockAnchor,
   DendronASTDest,
   DendronASTTypes,
-  ExtendedImage,
-  HashTag,
-  NoteRefDataV4,
-  RehypeLinkData,
-  UserTag,
+  type ExtendedImage,
+  type HashTag,
+  type NoteRefDataV4,
+  type RehypeLinkData,
+  type UserTag,
   VaultMissingBehavior,
-  WikiLinkNoteV4,
+  type WikiLinkNoteV4,
 } from "../types";
 import {
   MDUtilsV5,
-  ProcDataFullOptsV5,
+  type ProcDataFullOptsV5,
   ProcMode,
-  ProcOptsV5,
+  type ProcOptsV5,
 } from "../utilsv5";
 import { blockAnchor2html } from "./blockAnchors";
 import { extendedImage2html } from "./extendedImage";
-import { convertNoteRefToHAST, NoteRefsOptsV2 } from "./noteRefsV2";
+import { convertNoteRefToHAST, type NoteRefsOptsV2 } from "./noteRefsV2";
 import {
   addError,
   hashTag2WikiLinkNoteV4,
@@ -661,4 +661,4 @@ function span(className: string, text: string) {
 }
 
 export { plugin as dendronPub };
-export { PluginOpts as DendronPubOpts };
+export type { PluginOpts as DendronPubOpts };

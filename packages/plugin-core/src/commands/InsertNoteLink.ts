@@ -1,11 +1,11 @@
 import {
   ConfigUtils,
-  InsertNoteLinkAliasMode,
+  type InsertNoteLinkAliasMode,
   InsertNoteLinkAliasModeEnum,
-  NoteProps,
+  type NoteProps,
   NoteUtils,
 } from "@dendronhq/common-all";
-import { HistoryEvent } from "@dendronhq/engine-server";
+import type { HistoryEvent } from "@dendronhq/engine-server";
 import _ from "lodash";
 import * as vscode from "vscode";
 import { MultiSelectBtn } from "../components/lookup/buttons";
@@ -14,7 +14,7 @@ import { DendronContext, DENDRON_COMMANDS } from "../constants";
 import { VSCodeUtils } from "../vsCodeUtils";
 import { BasicCommand } from "./base";
 import { ExtensionProvider } from "../ExtensionProvider";
-import { NoteLookupProviderSuccessResp } from "../components/lookup/LookupProviderV3Interface";
+import type { NoteLookupProviderSuccessResp } from "../components/lookup/LookupProviderV3Interface";
 import { Disposable } from "vscode";
 import { AutoCompleter } from "../utils/autoCompleter";
 import { AutoCompletableRegistrar } from "../utils/registers/AutoCompletableRegistrar";

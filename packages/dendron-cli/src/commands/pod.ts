@@ -1,23 +1,27 @@
 import {
-  Conflict,
+  type Conflict,
   DendronError,
-  PodConflictResolveOpts,
-  RespV3,
+  type PodConflictResolveOpts,
+  type RespV3,
 } from "@dendronhq/common-all";
 import {
   HTMLPublishPod,
   JSONPublishPod,
   MarkdownPublishPod,
   NextjsExportPod,
-  PodClassEntryV4,
-  PodKind,
+  type PodClassEntryV4,
+  type PodKind,
   PodUtils,
 } from "@dendronhq/pods-core";
 import _ from "lodash";
 import path from "path";
 import prompts from "prompts";
 import yargs from "yargs";
-import { setupEngine, SetupEngineCLIOpts, SetupEngineResp } from "./utils";
+import {
+  setupEngine,
+  type SetupEngineCLIOpts,
+  type SetupEngineResp,
+} from "./utils";
 
 export type PodCLIOpts = {
   podId: string;
@@ -47,7 +51,7 @@ export function fetchPodClassV4(
     podPkg?: string;
     wsRoot?: string;
     podType: PodKind;
-  }
+  },
 ): PodClassEntryV4 {
   const { podSource, pods } = opts;
   if (podSource === PodSource.BUILTIN) {
@@ -65,11 +69,9 @@ export function fetchPodClassV4(
     if (!opts.podPkg || !opts.wsRoot) {
       throw Error("podPkg not defined");
     }
-    const podEntries = require(`${path.join(
-      opts.wsRoot,
-      "node_modules",
-      opts.podPkg
-    )}`).pods as PodClassEntryV4[];
+    const podEntries = require(
+      `${path.join(opts.wsRoot, "node_modules", opts.podPkg)}`,
+    ).pods as PodClassEntryV4[];
     const podClass = _.find(podEntries, (entry) => {
       return entry.id === podId && entry.kind === opts.podType;
     });
@@ -112,7 +114,7 @@ export function enrichPodArgs(opts: {
   const { pods, podType } = opts;
 
   const enrichFunc = async (
-    args: PodCommandCLIOpts
+    args: PodCommandCLIOpts,
   ): Promise<RespV3<PodCommandOpts>> => {
     const { podId, showConfig, podSource, podPkg, genConfig, config } = args;
 
@@ -193,7 +195,7 @@ export function enrichPodArgs(opts: {
       }
     } else if (podId !== NextjsExportPod.id) {
       console.log(
-        `WARN: --query and --vault parameter not implemented for podType ${podType}`
+        `WARN: --query and --vault parameter not implemented for podType ${podType}`,
       );
     }
 
@@ -235,7 +237,7 @@ export enum PodSource {
 
 export const handleConflict = async (
   conflict: Conflict,
-  conflictResolveOpts: PodConflictResolveOpts
+  conflictResolveOpts: PodConflictResolveOpts,
 ) => {
   const options = conflictResolveOpts.options();
   let optionsMessage = "What would you like to do? Choose 0/1..";

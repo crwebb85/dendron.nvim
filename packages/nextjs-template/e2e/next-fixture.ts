@@ -3,7 +3,7 @@ import { parse } from "url";
 import { test as base } from "@playwright/test";
 import next from "next";
 import path from "path";
-import { AddressInfo } from "net";
+import type { AddressInfo } from "net";
 import importFresh from "import-fresh";
 import type { env } from "../env/server";
 

@@ -3,13 +3,13 @@ import {
   FIFOQueue,
   getSlugger,
   getStage,
-  DendronConfig,
-  NoteProps,
+  type DendronConfig,
+  type NoteProps,
 } from "@dendronhq/common-all";
 // @ts-ignore
 // @ts-ignore
 import _ from "lodash";
-import { Heading } from "mdast";
+import type { Heading } from "mdast";
 import { blockquote, paragraph, root, text } from "mdast-builder";
 import path from "path";
 // @ts-ignore
@@ -17,9 +17,9 @@ import path from "path";
 // @ts-ignore
 import { Node, Parent } from "unist";
 import { RemarkUtils } from "./remark";
-import { DendronASTNode, DendronASTTypes } from "./types";
+import { type DendronASTNode, DendronASTTypes } from "./types";
 
-const toString = require("mdast-util-to-string");
+import { toString } from "mdast-util-to-string";
 
 export const renderFromNote = (opts: { note: NoteProps }) => {
   const { note } = opts;

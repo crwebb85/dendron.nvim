@@ -1,4 +1,4 @@
-import { DVault } from "@dendronhq/common-all";
+import type { DVault } from "@dendronhq/common-all";
 import { tmpDir } from "@dendronhq/common-server";
 import { WorkspaceService } from "@dendronhq/engine-server";
 

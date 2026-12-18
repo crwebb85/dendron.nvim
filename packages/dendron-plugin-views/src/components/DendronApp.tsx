@@ -6,9 +6,9 @@ import {
   LookupViewMessageEnum,
   NoteViewMessageEnum,
   NoteUtils,
-  OnDidChangeActiveTextEditorMsg,
+  type OnDidChangeActiveTextEditorMsg,
   SeedBrowserMessageType,
-  OnUpdatePreviewHTMLMsg,
+  type OnUpdatePreviewHTMLMsg,
 } from "@dendronhq/common-all";
 import {
   combinedStore,
@@ -26,7 +26,7 @@ import _ from "lodash";
 import React from "react";
 import { useWorkspaceProps } from "../hooks";
 import "../styles/scss/main-plugin.scss";
-import { DendronComponent } from "../types";
+import type { DendronComponent } from "../types";
 import { postVSCodeMessage, useVSCodeMessage } from "../utils/vscode";
 
 const { Content } = Layout;
@@ -35,8 +35,8 @@ const { useEngineAppSelector } = engineHooks;
 
 function DendronVSCodeApp({ Component }: { Component: DendronComponent }) {
   const ctx = "DendronVSCodeApp";
-  const ide = ideHooks.useIDEAppSelector((state) => state.ide);
-  const engine = useEngineAppSelector((state) => state.engine);
+  const ide = ideHooks.useIDEAppSelector((state: { ide: any }) => state.ide);
+  const engine = useEngineAppSelector((state: { engine: any }) => state.engine);
   const ideDispatch = ideHooks.useIDEAppDispatch();
   const [workspace] = useWorkspaceProps();
   const logger = createLogger("DendronApp");

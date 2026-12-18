@@ -1,10 +1,10 @@
 import { URI } from "vscode-uri";
-import { Decoration, DendronConfig, Diagnostic } from ".";
-import { IDendronError } from "../error";
-import { VSRange } from "./compat";
-import { DVault } from "./DVault";
-import { FindNoteOpts } from "./FindNoteOpts";
-import {
+import type { Decoration, DendronConfig, Diagnostic } from ".";
+import type { IDendronError } from "../error";
+import type { VSRange } from "./compat";
+import type { DVault } from "./DVault";
+import type { FindNoteOpts } from "./FindNoteOpts";
+import type {
   DNodeProps,
   DNodeType,
   DNoteAnchorPositioned,
@@ -15,7 +15,7 @@ import {
   SchemaData,
   SchemaProps,
 } from "./foundation";
-import { DHookDict } from "./hooks";
+import type { DHookDict } from "./hooks";
 import { DendronASTDest, ProcFlavor } from "./unified";
 
 export type OptionalExceptFor<T, TRequired extends keyof T> = Partial<T> &
@@ -416,12 +416,12 @@ export type DCommonMethods = {
    */
   writeNote: (
     note: NoteProps,
-    opts?: EngineWriteOptsV2
+    opts?: EngineWriteOptsV2,
   ) => Promise<WriteNoteResp>;
 
   writeSchema: (
     schema: SchemaModuleProps,
-    opts?: EngineSchemaWriteOpts
+    opts?: EngineSchemaWriteOpts,
   ) => Promise<WriteSchemaResp>;
 };
 
@@ -499,11 +499,11 @@ export type DEngine = DCommonProps &
      */
     deleteNote: (
       id: string,
-      opts?: EngineDeleteOpts
+      opts?: EngineDeleteOpts,
     ) => Promise<DeleteNoteResp>;
     deleteSchema: (
       id: string,
-      opts?: EngineDeleteOpts
+      opts?: EngineDeleteOpts,
     ) => Promise<DeleteSchemaResp>;
     info: () => Promise<EngineInfoResp>;
 
@@ -560,7 +560,7 @@ export type DStore = DCommonProps &
      */
     updateNote(
       note: NoteProps,
-      opts?: EngineUpdateNodesOptsV2
+      opts?: EngineUpdateNodesOptsV2,
     ): Promise<UpdateNoteResp>;
 
     /**
@@ -569,11 +569,11 @@ export type DStore = DCommonProps &
     findNotes: (opts: FindNoteOpts) => Promise<FindNotesResp>;
     deleteNote: (
       id: string,
-      opts?: EngineDeleteOpts
+      opts?: EngineDeleteOpts,
     ) => Promise<NoteChangeEntry[]>;
     deleteSchema: (
       id: string,
-      opts?: EngineDeleteOpts
+      opts?: EngineDeleteOpts,
     ) => Promise<DeleteSchemaResp>;
     renameNote: (opts: RenameNoteOpts) => Promise<NoteChangeEntry[]>;
   };
@@ -665,51 +665,51 @@ export enum DMessageEnum {
 }
 
 export enum GraphViewMessageEnum {
-  "onSelect" = "onSelect",
-  "onGetActiveEditor" = "onGetActiveEditor",
-  "onReady" = "onReady",
-  "onRequestGraphOpts" = "onRequestGraphOpts",
-  "onGraphLoad" = "onGraphLoad",
-  "onGraphThemeChange" = "onGraphThemeChange",
-  "configureCustomStyling" = "configureCustomStyling",
-  "toggleGraphView" = "toggleGraphView",
-  "onGraphDepthChange" = "onGraphDepthChange",
-  "toggleGraphEdges" = "toggleGraphEdges",
+  onSelect = "onSelect",
+  onGetActiveEditor = "onGetActiveEditor",
+  onReady = "onReady",
+  onRequestGraphOpts = "onRequestGraphOpts",
+  onGraphLoad = "onGraphLoad",
+  onGraphThemeChange = "onGraphThemeChange",
+  configureCustomStyling = "configureCustomStyling",
+  toggleGraphView = "toggleGraphView",
+  onGraphDepthChange = "onGraphDepthChange",
+  toggleGraphEdges = "toggleGraphEdges",
 }
 
 export enum CalendarViewMessageType {
-  "onSelect" = "onSelect",
-  "onGetActiveEditor" = "onGetActiveEditor",
-  "messageDispatcherReady" = "messageDispatcherReady",
+  onSelect = "onSelect",
+  onGetActiveEditor = "onGetActiveEditor",
+  messageDispatcherReady = "messageDispatcherReady",
 }
 
 export enum NoteViewMessageEnum {
-  "onClick" = "onClick",
-  "onGetActiveEditor" = "onGetActiveEditor",
-  "onLock" = "onLock",
-  "onUnlock" = "onUnlock",
+  onClick = "onClick",
+  onGetActiveEditor = "onGetActiveEditor",
+  onLock = "onLock",
+  onUnlock = "onUnlock",
 }
 
 export enum LookupViewMessageEnum {
-  "onUpdate" = "onUpdate",
-  "onValuesChange" = "onValuesChange",
-  "onRequestControllerState" = "onRequestControllerState",
+  onUpdate = "onUpdate",
+  onValuesChange = "onValuesChange",
+  onRequestControllerState = "onRequestControllerState",
 }
 
 export enum ThemeMessageType {
-  "onThemeChange" = "onThemeChange",
-  "getTheme" = "getTheme",
+  onThemeChange = "onThemeChange",
+  getTheme = "getTheme",
 }
 
 export enum SeedBrowserMessageType {
-  "onSeedAdd" = "onSeedAdd",
-  "onOpenUrl" = "onOpenUrl",
-  "onSeedStateChange" = "onSeedStateChange",
+  onSeedAdd = "onSeedAdd",
+  onOpenUrl = "onOpenUrl",
+  onSeedStateChange = "onSeedStateChange",
 }
 
 export enum ConfigureUIMessageEnum {
-  "onUpdateConfig" = "onUpdateConfig",
-  "openDendronConfigYaml" = "openDendronConfigYaml",
+  onUpdateConfig = "onUpdateConfig",
+  openDendronConfigYaml = "openDendronConfigYaml",
 }
 
 export enum GraphThemeEnum {

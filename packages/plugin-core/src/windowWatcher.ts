@@ -1,8 +1,12 @@
 import { WorkspaceUtils } from "@dendronhq/engine-server";
 import _ from "lodash";
-import { TextEditor, TextEditorVisibleRangesChangeEvent, window } from "vscode";
-import { PreviewProxy } from "./components/views/PreviewProxy";
-import { IDendronExtension } from "./dendronExtensionInterface";
+import {
+  type TextEditor,
+  type TextEditorVisibleRangesChangeEvent,
+  window,
+} from "vscode";
+import type { PreviewProxy } from "./components/views/PreviewProxy";
+import type { IDendronExtension } from "./dendronExtensionInterface";
 import { ExtensionProvider } from "./ExtensionProvider";
 import { debouncedUpdateDecorations } from "./features/windowDecorations";
 import { Logger } from "./logger";

@@ -1,30 +1,34 @@
-import { ErrorFactory, NoteProps, ResponseUtil } from "@dendronhq/common-all";
+import {
+  ErrorFactory,
+  type NoteProps,
+  ResponseUtil,
+} from "@dendronhq/common-all";
 import {
   Client,
   ConfigFileUtils,
   createRunnableNotionV2PodConfigSchema,
-  ExportPodV2,
+  type ExportPodV2,
   ExternalConnectionManager,
   ExternalService,
   isRunnableNotionV2PodConfig,
-  JSONSchemaType,
+  type JSONSchemaType,
   NotionConnection,
   NotionExportPodV2,
-  NotionExportReturnType,
+  type NotionExportReturnType,
   NotionUtils,
-  NotionV2PodConfig,
-  Page,
+  type NotionV2PodConfig,
+  type Page,
   PodUtils,
   PodV2Types,
-  RunnableNotionV2PodConfig,
-  TitlePropertyValue,
+  type RunnableNotionV2PodConfig,
+  type TitlePropertyValue,
 } from "@dendronhq/pods-core";
 import _ from "lodash";
 import * as vscode from "vscode";
 import { ProgressLocation, window } from "vscode";
 import { QuickPickHierarchySelector } from "../../components/lookup/HierarchySelector";
 import { PodUIControls } from "../../components/pods/PodControls";
-import { IDendronExtension } from "../../dendronExtensionInterface";
+import type { IDendronExtension } from "../../dendronExtensionInterface";
 import { VSCodeUtils } from "../../vsCodeUtils";
 import { BaseExportPodCommand } from "./BaseExportPodCommand";
 
@@ -43,7 +47,7 @@ export class NotionExportPodCommand extends BaseExportPodCommand<
   }
 
   public createPod(
-    config: RunnableNotionV2PodConfig
+    config: RunnableNotionV2PodConfig,
   ): ExportPodV2<NotionExportReturnType> {
     return new NotionExportPodV2({
       podConfig: config,
@@ -55,7 +59,7 @@ export class NotionExportPodCommand extends BaseExportPodCommand<
   }
 
   async gatherInputs(
-    opts?: Partial<NotionV2PodConfig & NotionConnection>
+    opts?: Partial<NotionV2PodConfig & NotionConnection>,
   ): Promise<RunnableNotionV2PodConfig | undefined> {
     if (isRunnableNotionV2PodConfig(opts)) return opts;
     let apiKey: string | undefined = opts?.apiKey;
@@ -64,7 +68,7 @@ export class NotionExportPodCommand extends BaseExportPodCommand<
     // Get an Notion API Key
     if (!apiKey) {
       const mngr = new ExternalConnectionManager(
-        PodUtils.getPodDir({ wsRoot })
+        PodUtils.getPodDir({ wsRoot }),
       );
       // If the apiKey doesn't exist, see if we can first extract it from the connectedServiceId:
       if (opts?.connectionId) {
@@ -74,7 +78,7 @@ export class NotionExportPodCommand extends BaseExportPodCommand<
 
         if (!config) {
           window.showErrorMessage(
-            `Couldn't find service config with the specified connection ID ${opts.connectionId}. Ensure that the connection ID is correct. You can check existing connections with the Dendron: Configure Service Connection command.`
+            `Couldn't find service config with the specified connection ID ${opts.connectionId}. Ensure that the connection ID is correct. You can check existing connections with the Dendron: Configure Service Connection command.`,
           );
           return;
         }
@@ -84,7 +88,7 @@ export class NotionExportPodCommand extends BaseExportPodCommand<
         // (which will stop execution of current pod command)
         const connection =
           await PodUIControls.promptForExternalServiceConnectionOrNew<NotionConnection>(
-            ExternalService.Notion
+            ExternalService.Notion,
           );
 
         if (!connection) {
@@ -139,7 +143,7 @@ export class NotionExportPodCommand extends BaseExportPodCommand<
         vscode.window
           .showInformationMessage(
             `Configuration saved to ${configPath}`,
-            "Open Config"
+            "Open Config",
           )
           .then((selectedItem) => {
             if (selectedItem) {
@@ -164,19 +168,19 @@ export class NotionExportPodCommand extends BaseExportPodCommand<
     if (data?.created) {
       await NotionUtils.updateNotionIdForNewlyCreatedNotes(
         data.created,
-        engine
+        engine,
       );
     }
     const createdCount = data?.created?.length ?? 0;
     if (ResponseUtil.hasError(exportReturnValue)) {
       const errorMsg = `Finished Notion Export. ${createdCount} notes created in Notion; Error encountered: ${ErrorFactory.safeStringify(
-        exportReturnValue.error
+        exportReturnValue.error,
       )}`;
 
       this.L.error(errorMsg);
     } else {
       window.showInformationMessage(
-        `Finished Notion Export. ${createdCount} notes created in Notion`
+        `Finished Notion Export. ${createdCount} notes created in Notion`,
       );
     }
   }
@@ -204,7 +208,7 @@ export class NotionExportPodCommand extends BaseExportPodCommand<
           pagesMap[key] = value;
         });
         return pagesMap;
-      }
+      },
     );
     return pagesMap;
   };
@@ -227,7 +231,7 @@ export class NotionExportPodCommand extends BaseExportPodCommand<
    * @returns pageId of selected page.
    */
   promptForParentPage = async (
-    pagesMap: string[]
+    pagesMap: string[],
   ): Promise<string | undefined> => {
     const pickItems = pagesMap.map((page) => {
       return {

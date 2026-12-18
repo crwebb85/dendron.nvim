@@ -1,23 +1,23 @@
 import {
   assertUnreachable,
   DendronError,
-  NoteProps,
+  type NoteProps,
   NoteUtils,
   VaultUtils,
 } from "@dendronhq/common-all";
-import { HistoryEvent } from "@dendronhq/engine-server";
-import { LinkUtils, ParseLinkV2Resp } from "@dendronhq/unified";
+import type { HistoryEvent } from "@dendronhq/engine-server";
+import { LinkUtils, type ParseLinkV2Resp } from "@dendronhq/unified";
 import _ from "lodash";
-import { Disposable, QuickPickItem, Range, TextEditor } from "vscode";
-import { LookupControllerV3CreateOpts } from "../components/lookup/LookupControllerV3Interface";
-import { NoteLookupProviderSuccessResp } from "../components/lookup/LookupProviderV3Interface";
+import { Disposable, type QuickPickItem, Range, type TextEditor } from "vscode";
+import type { LookupControllerV3CreateOpts } from "../components/lookup/LookupControllerV3Interface";
+import type { NoteLookupProviderSuccessResp } from "../components/lookup/LookupProviderV3Interface";
 import { NoteLookupProviderUtils } from "../components/lookup/NoteLookupProviderUtils";
 import { DendronContext, DENDRON_COMMANDS } from "../constants";
 import { ExtensionProvider } from "../ExtensionProvider";
 import { AutoCompleter } from "../utils/autoCompleter";
 import {
   getReferenceAtPosition,
-  getReferenceAtPositionResp,
+  type getReferenceAtPositionResp,
 } from "../utils/md";
 import { AutoCompletableRegistrar } from "../utils/registers/AutoCompletableRegistrar";
 import { VSCodeUtils } from "../vsCodeUtils";

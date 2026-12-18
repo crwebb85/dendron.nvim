@@ -1,10 +1,9 @@
+import { error2PlainObject, ERROR_SEVERITY } from "@dendronhq/common-all";
 import {
-  DEngineInitResp,
-  error2PlainObject,
-  ERROR_SEVERITY,
+  type DEngineInitResp,
   NoteDictsUtils,
-  WorkspaceInitRequest,
-  WorkspaceSyncRequest,
+  type WorkspaceInitRequest,
+  type WorkspaceSyncRequest,
 } from "@dendronhq/common-all";
 import { DendronEngineV2, DendronEngineV3 } from "@dendronhq/engine-server";
 import { getLogger } from "../../core";

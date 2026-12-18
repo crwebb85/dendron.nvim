@@ -4,10 +4,10 @@ import {
   CONSTANTS,
   DendronError,
   DendronTreeViewKey,
-  DWorkspaceV2,
+  type DWorkspaceV2,
   ERROR_STATUS,
   getStage,
-  WorkspaceSettings,
+  type WorkspaceSettings,
   WorkspaceType,
   BacklinkPanelSortOrder,
   DefaultMap,
@@ -25,18 +25,18 @@ import path from "path";
 import * as vscode from "vscode";
 import { Uri } from "vscode";
 import { LookupControllerV3Factory } from "./components/lookup/LookupControllerV3Factory";
-import { ILookupControllerV3Factory } from "./components/lookup/LookupControllerV3Interface";
+import type { ILookupControllerV3Factory } from "./components/lookup/LookupControllerV3Interface";
 import {
   NoteLookupProviderFactory,
   SchemaLookupProviderFactory,
 } from "./components/lookup/LookupProviderV3Factory";
-import {
+import type {
   INoteLookupProviderFactory,
   ISchemaLookupProviderFactory,
 } from "./components/lookup/LookupProviderV3Interface";
 import { PreviewPanelFactory } from "./components/views/PreviewViewFactory";
 import { DENDRON_COMMANDS, GLOBAL_STATE } from "./constants";
-import {
+import type {
   DendronWorkspaceSettings,
   IDendronExtension,
 } from "./dendronExtensionInterface";
@@ -49,9 +49,9 @@ import { Logger } from "./logger";
 import { CommandRegistrar } from "./services/CommandRegistrar";
 import { EngineAPIService } from "./services/EngineAPIService";
 import { NoteTraitManager } from "./services/NoteTraitManager";
-import { NoteTraitService } from "./services/NoteTraitService";
+import type { NoteTraitService } from "./services/NoteTraitService";
 import { SchemaSyncService } from "./services/SchemaSyncService";
-import { ISchemaSyncService } from "./services/SchemaSyncServiceInterface";
+import type { ISchemaSyncService } from "./services/SchemaSyncServiceInterface";
 import { ALL_FEATURE_SHOWCASES } from "./showcase/AllFeatureShowcases";
 import { DisplayLocation } from "./showcase/IFeatureShowcaseMessage";
 import { DisposableStore } from "./utils";
@@ -63,7 +63,7 @@ import { VSCodeUtils } from "./vsCodeUtils";
 import { WindowWatcher } from "./windowWatcher";
 import { WorkspaceWatcher } from "./WorkspaceWatcher";
 import { WSUtilsV2 } from "./WSUtilsV2";
-import { IWSUtilsV2 } from "./WSUtilsV2Interface";
+import type { IWSUtilsV2 } from "./WSUtilsV2Interface";
 
 let _DendronWorkspace: DendronExtension | null;
 

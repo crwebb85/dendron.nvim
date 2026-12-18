@@ -1,18 +1,18 @@
-import { IDendronExtension } from "./dendronExtensionInterface";
-import vscode, { Position, Selection, TextEditor } from "vscode";
+import type { IDendronExtension } from "./dendronExtensionInterface";
+import vscode, { Position, Selection, type TextEditor } from "vscode";
 import path from "path";
 import {
   DendronError,
-  DNoteAnchorBasic,
-  DVault,
-  NoteProps,
-  NotePropsMeta,
-  RespV3,
-  SchemaModuleProps,
+  type DNoteAnchorBasic,
+  type DVault,
+  type NoteProps,
+  type NotePropsMeta,
+  type RespV3,
+  type SchemaModuleProps,
   VaultUtils,
 } from "@dendronhq/common-all";
 import _ from "lodash";
-import { IWSUtilsV2 } from "./WSUtilsV2Interface";
+import type { IWSUtilsV2 } from "./WSUtilsV2Interface";
 import { Logger } from "./logger";
 import { VSCodeUtils } from "./vsCodeUtils";
 import { ExtensionProvider } from "./ExtensionProvider";
@@ -117,7 +117,7 @@ export class WSUtilsV2 implements IWSUtilsV2 {
         return {
           vault: noteProps.vault,
           label: `${noteProps.fname} from ${VaultUtils.getName(
-            noteProps.vault
+            noteProps.vault,
           )}`,
         };
       });
@@ -164,7 +164,7 @@ export class WSUtilsV2 implements IWSUtilsV2 {
   }
 
   async tryGetNoteFromDocument(
-    document: vscode.TextDocument
+    document: vscode.TextDocument,
   ): Promise<NoteProps | undefined> {
     const { wsRoot, vaults } = this.extension.getDWorkspace();
     if (
@@ -194,7 +194,7 @@ export class WSUtilsV2 implements IWSUtilsV2 {
 
   async trySelectRevealNonNoteAnchor(
     editor: TextEditor,
-    anchor: DNoteAnchorBasic
+    anchor: DNoteAnchorBasic,
   ): Promise<void> {
     let position: Position | undefined;
     switch (anchor.type) {
@@ -205,7 +205,7 @@ export class WSUtilsV2 implements IWSUtilsV2 {
       case "block":
         // We don't parse non note files for anchors, so read the document and find where the anchor is
         position = editor?.document.positionAt(
-          editor?.document.getText().indexOf(AnchorUtils.anchor2string(anchor))
+          editor?.document.getText().indexOf(AnchorUtils.anchor2string(anchor)),
         );
         break;
       default:
@@ -243,13 +243,13 @@ export class WSUtilsV2 implements IWSUtilsV2 {
 
   async openFileInEditorUsingFullFname(
     vault: DVault,
-    fnameWithExtension: string
+    fnameWithExtension: string,
   ) {
     const wsRoot = this.extension.getDWorkspace().wsRoot;
     const vpath = vault2Path({ vault, wsRoot });
     const notePath = path.join(vpath, fnameWithExtension);
     const editor = await VSCodeUtils.openFileInEditor(
-      vscode.Uri.file(notePath)
+      vscode.Uri.file(notePath),
     );
     return editor as vscode.TextEditor;
   }

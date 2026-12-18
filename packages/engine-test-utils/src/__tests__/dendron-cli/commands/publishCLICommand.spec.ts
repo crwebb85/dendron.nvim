@@ -1,8 +1,8 @@
-import { ConfigUtils, DendronConfig, URI } from "@dendronhq/common-all";
+import { ConfigUtils, type DendronConfig, URI } from "@dendronhq/common-all";
 import {
   PublishCLICommand,
-  PublishCLICommandCLIOpts,
-  PublishCLICommandOpts,
+  type PublishCLICommandCLIOpts,
+  type PublishCLICommandOpts,
   PublishCommands,
 } from "@dendronhq/dendron-cli";
 import { NextjsExportPodUtils, PublishTarget } from "@dendronhq/pods-core";
@@ -53,7 +53,7 @@ describe("WHEN run `dendron publish init`", () => {
       },
       {
         expect,
-      }
+      },
     );
   });
 });
@@ -74,7 +74,7 @@ describe("WHEN run `dendron publish build`", () => {
       },
       {
         expect,
-      }
+      },
     );
   });
 
@@ -89,7 +89,7 @@ describe("WHEN run `dendron publish build`", () => {
           });
           const buildSiteMapstub = stub(
             NextjsExportPodUtils,
-            "buildSiteMap"
+            "buildSiteMap",
           ).resolves(0);
           await runPublishCmd({
             cli,
@@ -101,13 +101,13 @@ describe("WHEN run `dendron publish build`", () => {
             _.every(
               [buildNext, buildSiteMapstub].map((ent) => {
                 return ent.calledOnce;
-              })
-            )
+              }),
+            ),
           ).toBeTruthy();
         },
         {
           expect,
-        }
+        },
       );
     });
   });
@@ -122,13 +122,13 @@ describe("WHEN run `dendron publish build`", () => {
             overrides: "foo=bar",
           });
           expect(out?.error?.message).toEqual(
-            "bad key for override. foo is not a valid key"
+            "bad key for override. foo is not a valid key",
           );
         },
         {
           expect,
           preSetupHook: ENGINE_HOOKS.setupBasic,
-        }
+        },
       );
     });
   });
@@ -142,7 +142,7 @@ describe("WHEN run `dendron publish build`", () => {
               ConfigUtils.setPublishProp(config, "assetsPrefix", "foo");
               return config;
             },
-            { wsRoot }
+            { wsRoot },
           );
           await evalPublishCmd({
             cmd,
@@ -157,7 +157,7 @@ describe("WHEN run `dendron publish build`", () => {
         {
           expect,
           preSetupHook: ENGINE_HOOKS.setupBasic,
-        }
+        },
       );
     });
   });
@@ -183,7 +183,7 @@ describe("WHEN run `dendron publish build`", () => {
         {
           expect,
           preSetupHook: ENGINE_HOOKS.setupBasic,
-        }
+        },
       );
     });
   });
@@ -208,7 +208,7 @@ describe("WHEN run `dendron publish dev`", () => {
       },
       {
         expect,
-      }
+      },
     );
   });
 });
@@ -229,7 +229,7 @@ describe("WHEN run `dendron publish export`", () => {
             fs.ensureDirSync(docsPath);
             fs.ensureFileSync(path.join(docsPath, "canary-fail"));
             fs.ensureFileSync(
-              path.join(wsRoot, ".next", "out", "canary-success")
+              path.join(wsRoot, ".next", "out", "canary-success"),
             );
             const initStub = stub(cli, "init").resolves({ error: null });
             const buildStub = stub(cli, "build").resolves({ error: null });
@@ -247,20 +247,20 @@ describe("WHEN run `dendron publish export`", () => {
             expect(exportStub.calledOnce).toBeTruthy();
             // old docs removed
             expect(
-              fs.pathExistsSync(path.join(docsPath, "canary-fail"))
+              fs.pathExistsSync(path.join(docsPath, "canary-fail")),
             ).toBeFalsy();
             // contents of out moved over
             expect(
-              fs.pathExistsSync(path.join(docsPath, "canary-success"))
+              fs.pathExistsSync(path.join(docsPath, "canary-success")),
             ).toBeTruthy();
             // no jekyll file generated
             expect(
-              fs.pathExistsSync(path.join(docsPath, ".nojekyll"))
+              fs.pathExistsSync(path.join(docsPath, ".nojekyll")),
             ).toBeTruthy();
           },
           {
             expect,
-          }
+          },
         );
       });
 
@@ -272,7 +272,7 @@ describe("WHEN run `dendron publish export`", () => {
             fs.ensureDirSync(docsPath);
             fs.ensureFileSync(path.join(docsPath, "canary-fail"));
             fs.ensureFileSync(
-              path.join(wsRoot, ".next", "out", "canary-success")
+              path.join(wsRoot, ".next", "out", "canary-success"),
             );
             const initStub = stub(cli, "init").resolves({ error: null });
             const buildStub = stub(cli, "build").resolves({ error: null });
@@ -290,20 +290,20 @@ describe("WHEN run `dendron publish export`", () => {
             expect(exportStub.calledOnce).toBeTruthy();
             // old docs removed
             expect(
-              fs.pathExistsSync(path.join(docsPath, "canary-fail"))
+              fs.pathExistsSync(path.join(docsPath, "canary-fail")),
             ).toBeTruthy();
             // contents of out moved over
             expect(
-              fs.pathExistsSync(path.join(docsPath, "canary-success"))
+              fs.pathExistsSync(path.join(docsPath, "canary-success")),
             ).toBeFalsy();
             // no jekyll file generated
             expect(
-              fs.pathExistsSync(path.join(docsPath, ".nojekyll"))
+              fs.pathExistsSync(path.join(docsPath, ".nojekyll")),
             ).toBeFalsy();
           },
           {
             expect,
-          }
+          },
         );
       });
     });

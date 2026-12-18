@@ -1,5 +1,5 @@
 import { BlankInitializer } from "./blankInitializer";
-import {
+import type {
   OnWorkspaceCreationOpts,
   WorkspaceInitializer,
 } from "./workspaceInitializer";
