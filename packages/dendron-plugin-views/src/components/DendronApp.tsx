@@ -12,14 +12,11 @@ import {
 } from "@dendronhq/common-all";
 import {
   combinedStore,
-  createLogger,
   engineHooks,
   engineSlice,
   ideHooks,
   ideSlice,
-  LOG_LEVEL,
   Provider,
-  setLogLevel,
 } from "@dendronhq/common-frontend";
 import { Layout } from "antd";
 import _ from "lodash";
@@ -28,6 +25,7 @@ import { useWorkspaceProps } from "../hooks";
 import "../styles/scss/main-plugin.scss";
 import type { DendronComponent } from "../types";
 import { postVSCodeMessage, useVSCodeMessage } from "../utils/vscode";
+import { createLogger } from "@dendronhq/common-server";
 
 const { Content } = Layout;
 
@@ -52,7 +50,6 @@ function DendronVSCodeApp({ Component }: { Component: DendronComponent }) {
   // === Hooks
   // run once
   React.useEffect(() => {
-    setLogLevel(LOG_LEVEL.INFO);
     // tell vscode that the client is ready
     postVSCodeMessage({
       type: DMessageEnum.INIT,

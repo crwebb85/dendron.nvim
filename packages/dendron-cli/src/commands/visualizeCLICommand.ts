@@ -1,4 +1,4 @@
-import { generateSVG, InputArgs } from "@dendronhq/dendron-viz";
+import { generateSVG, type InputArgs } from "@dendronhq/dendron-viz";
 import type { Argv } from "yargs";
 import { CLICommand, type CommandCommonProps } from "./base";
 import { setupEngine, setupEngineArgs, type SetupEngineResp } from "./utils";

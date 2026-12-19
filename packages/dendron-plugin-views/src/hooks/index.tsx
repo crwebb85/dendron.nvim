@@ -1,11 +1,8 @@
 import type { NoteProps } from "@dendronhq/common-all";
-import {
-  createLogger,
-  engineHooks,
-  engineSlice,
-} from "@dendronhq/common-frontend";
+import { engineHooks, engineSlice } from "@dendronhq/common-frontend";
 import React from "react";
 import type { DendronProps, WorkspaceProps } from "../types";
+import { createLogger } from "@dendronhq/common-server";
 
 export const useCurrentTheme = () => {
   const [currentTheme, setCurrentTheme] = React.useState<"light" | "dark">(

@@ -6,7 +6,7 @@ import {
   FOOTNOTE_REF_CLASS,
   NoteViewMessageEnum,
 } from "@dendronhq/common-all";
-import { createLogger, DendronNote } from "@dendronhq/common-frontend";
+import { DendronNote } from "@dendronhq/common-frontend";
 import { Button } from "antd";
 import _ from "lodash";
 import mermaid from "mermaid";
@@ -15,6 +15,7 @@ import React from "react";
 import { useCurrentTheme, useMermaid, useRenderedNoteBody } from "../hooks";
 import type { DendronComponent } from "../types";
 import { postVSCodeMessage } from "../utils/vscode";
+import { createLogger } from "@dendronhq/common-server";
 
 function isHTMLAnchorElement(element: Element): element is HTMLAnchorElement {
   return element.nodeName === "A";

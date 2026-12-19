@@ -10,8 +10,9 @@ import {
   type GraphViewMessage,
   GraphViewMessageEnum,
 } from "@dendronhq/common-all";
-import { createLogger, engineHooks } from "@dendronhq/common-frontend";
+import { engineHooks } from "@dendronhq/common-frontend";
 import type { DendronComponent } from "../types";
+import { createLogger } from "../../../common-server/lib";
 
 const DendronSchemaGraphPanel: DendronComponent = (props) => {
   const logger = createLogger("DendronSchemaGraphView");

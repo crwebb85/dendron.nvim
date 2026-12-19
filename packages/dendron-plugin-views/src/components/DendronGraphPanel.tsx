@@ -3,7 +3,7 @@ import {
   type GraphViewMessage,
   GraphViewMessageEnum,
 } from "@dendronhq/common-all";
-import { createLogger, engineHooks } from "@dendronhq/common-frontend";
+import { engineHooks } from "@dendronhq/common-frontend";
 import { useEffect, useState } from "react";
 import useGraphElements from "../hooks/useGraphElements";
 import type { DendronComponent } from "../types";
@@ -12,6 +12,7 @@ import Graph from "./graph";
 import type { EventHandler } from "cytoscape";
 import _ from "lodash";
 import { postVSCodeMessage } from "../utils/vscode";
+import { createLogger } from "@dendronhq/common-server";
 
 const DendronGraphPanel: DendronComponent = (props) => {
   const logger = createLogger("DendronNoteGraphView");

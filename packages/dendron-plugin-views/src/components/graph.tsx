@@ -1,4 +1,3 @@
-import { createLogger } from "@dendronhq/common-frontend";
 import _ from "lodash";
 import React, { useEffect, useRef, useState } from "react";
 import cytoscape from "cytoscape";
@@ -35,6 +34,7 @@ import MonokaiTheme from "../styles/theme-monokai";
 import popper from "cytoscape-popper";
 import tippy from "tippy.js";
 import "tippy.js/dist/tippy.css";
+import { createLogger } from "@dendronhq/common-server";
 
 export class GraphUtils {
   static isLocalGraph(config: GraphConfig) {

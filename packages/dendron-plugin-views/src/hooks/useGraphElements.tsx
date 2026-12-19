@@ -13,7 +13,7 @@ import {
   FIFOQueue,
   type NotePropsMeta,
 } from "@dendronhq/common-all";
-import { createLogger, engineSlice } from "@dendronhq/common-frontend";
+import { engineSlice } from "@dendronhq/common-frontend";
 import { message } from "antd";
 import type { EdgeDefinition } from "cytoscape";
 import _ from "lodash";
@@ -26,6 +26,7 @@ import type {
   GraphNodes,
 } from "../utils/graph";
 import { RiseOutlined } from "@ant-design/icons";
+import { createLogger } from "@dendronhq/common-server";
 
 const getVaultClass = (vault: DVault) => {
   const vaultName = VaultUtils.getName(vault);

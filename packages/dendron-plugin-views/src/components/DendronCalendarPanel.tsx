@@ -6,7 +6,7 @@ import {
   Time,
   VaultUtils,
 } from "@dendronhq/common-all";
-import { createLogger, engineHooks } from "@dendronhq/common-frontend";
+import { engineHooks } from "@dendronhq/common-frontend";
 import {
   Badge,
   Button,
@@ -22,6 +22,7 @@ import { useWorkspaceProps } from "../hooks";
 import type { DendronProps } from "../types";
 import luxonGenerateConfig from "../utils/luxonGenerateConfig";
 import { postVSCodeMessage } from "../utils/vscode";
+import { createLogger } from "@dendronhq/common-server";
 
 const { useEngine } = engineHooks;
 
