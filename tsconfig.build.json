@@ -8,8 +8,6 @@
     "sourceMap": true,
     "lib": ["ES2022", "DOM"],
     "types": ["node", "jest"],
-    "allowSyntheticDefaultImports": true,
-    "esModuleInterop": true,
     "declaration": true,
     // --- checks
     "strict": true,
@@ -23,6 +21,5 @@
     "emitDecoratorMetadata": true,
     "skipLibCheck": true
   },
-  "compileOnSave": true,
-  "exclude": ["node_modules", "lib", "local", ".vscode-test", "out"]
+  "compileOnSave": true
 }

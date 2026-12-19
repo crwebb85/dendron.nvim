@@ -1,8 +1,4 @@
 {
-  "extends": "../../tsconfig.build.json",
-  "compilerOptions": {
-    "outDir": "lib",
-    "rootDir": "src"
-  },
+  "extends": "tsconfig.json",
   "exclude": ["lib", "node_modules"]
 }

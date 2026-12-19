@@ -1,10 +1,12 @@
 {
   "extends": "../../tsconfig.json",
   "compilerOptions": {
+    "outDir": "./lib",
+    "rootDir": "src",
     "sourceMap": true,
-    "allowSyntheticDefaultImports": true,
     "types": ["node", "jest"]
   },
   "compileOnSave": true,
+  "include": ["src/**/*"],
   "exclude": ["node_modules", "lib", "local", ".vscode-test", "out"]
 }
