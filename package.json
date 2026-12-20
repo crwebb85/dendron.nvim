@@ -30,6 +30,7 @@
     "bootstrap:build:common-server": "npm run build --workspace @dendronhq/common-server",
     "bootstrap:build:common-test-utils": "npm run build --workspace @dendronhq/common-test-utils",
     "bootstrap:build:dendron-cli": "npm run build --workspace @dendronhq/dendron-cli",
+    "bootstrap:build:dendron-plugin-views": "npm run build --workspace @dendronhq/dendron-plugin-views",
     "bootstrap:build:engine-server": "npm run build --workspace @dendronhq/engine-server",
     "bootstrap:build:engine-test-utils": "npm run build --workspace @dendronhq/engine-test-utils",
     "bootstrap:build:fast": "npm run bootstrap:build:common-all && npm run bootstrap:build:common-server && npm run bootstrap:build:common-test-utils && npm run bootstrap:build:engine-server && npm run bootstrap:build:api-server && npm run bootstrap:build:engine-test-utils && npm run bootstrap:build:dendron-cli && npm run bootstrap:build:plugin-core",
