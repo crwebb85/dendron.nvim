@@ -2,9 +2,6 @@
   "name": "@dendronhq/common-frontend",
   "version": "0.124.0",
   "description": "common-frontend",
-  "keywords": [
-    "common"
-  ],
   "repository": {
     "type": "git",
     "url": "ssh://git@github.com/crwebb85/dendron.nvim.git",
@@ -38,8 +35,5 @@
   "devDependencies": {
     "@types/react": "^17.0.5",
     "@types/redux-logger": "^3.0.9"
-  },
-  "publishConfig": {
-    "access": "public"
   }
 }

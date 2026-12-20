@@ -2,8 +2,16 @@
   "extends": "../../tsconfig.json",
   "compilerOptions": {
     "outDir": "./lib",
-    "rootDirs": ["src", "bin"]
+    "rootDirs": ["./src", "./bin"],
+    "composite": true
   },
-  "rootDirs": ["src", "bin"],
-  "include": ["src/**/*", "bin/*"]
+  "include": ["src/**/*", "bin/*"],
+  "references": [
+    { "path": "../api-server" },
+    { "path": "../common-all" },
+    { "path": "../common-server" },
+    { "path": "../dendron-viz" },
+    { "path": "../engine-server" },
+    { "path": "../pods-core" }
+  ]
 }

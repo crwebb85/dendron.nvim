@@ -1,7 +1,17 @@
 {
   "extends": "../../tsconfig.json",
   "compilerOptions": {
-    "outDir": "out",
-    "rootDirs": ["src", "scripts"]
-  }
+    "outDir": "./out",
+    "rootDirs": ["./src", "./scripts"]
+  },
+  "include": ["src/**/*", "scripts/*"],
+  "references": [
+    { "path": "../api-server" },
+    { "path": "../common-all" },
+    { "path": "../common-server" },
+    { "path": "../engine-server" },
+    { "path": "../pods-core" },
+    { "path": "../common-test-utils" },
+    { "path": "../engine-test-utils" }
+  ]
 }

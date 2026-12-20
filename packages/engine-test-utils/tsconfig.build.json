@@ -1,11 +1,21 @@
 {
-  "extends": "tsconfig.json",
-  "exclude": [
-    "node_modules",
-    "lib",
-    "local",
-    ".vscode-test",
-    "out",
-    "**/*-spec.ts"
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./lib",
+    "rootDir": "./src",
+    "composite": true
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "lib", "local", "out", "**/*-spec.ts"],
+  "references": [
+    { "path": "../api-server" },
+    { "path": "../common-all" },
+    { "path": "../common-frontend" },
+    { "path": "../common-server" },
+    { "path": "../common-test-utils" },
+    { "path": "../dendron-cli" },
+    { "path": "../engine-server" },
+    { "path": "../pods-core" },
+    { "path": "../unified" }
   ]
 }

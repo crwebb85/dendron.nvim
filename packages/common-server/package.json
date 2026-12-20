@@ -2,9 +2,6 @@
   "name": "@dendronhq/common-server",
   "version": "0.124.0",
   "description": "common-server",
-  "keywords": [
-    ""
-  ],
   "repository": {
     "type": "git",
     "url": "ssh://git@github.com/crwebb85/dendron.nvim.git",
@@ -52,8 +49,5 @@
     "@types/pino": "^6.3.0",
     "@types/spark-md5": "^3.0.2",
     "@types/tmp": "^0.2.0"
-  },
-  "publishConfig": {
-    "access": "public"
   }
 }

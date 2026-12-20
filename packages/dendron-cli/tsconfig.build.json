@@ -1,4 +1,18 @@
 {
-  "extends": "tsconfig.json",
-  "exclude": ["node_modules", "**/*-spec.ts", "**/*.d.ts"]
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./lib",
+    "rootDirs": ["./src", "./bin"],
+    "composite": true
+  },
+  "include": ["src/**/*", "bin/*"],
+  "exclude": ["node_modules", "**/*-spec.ts", "**/*.d.ts"],
+  "references": [
+    { "path": "../api-server" },
+    { "path": "../common-all" },
+    { "path": "../common-server" },
+    { "path": "../dendron-viz" },
+    { "path": "../engine-server" },
+    { "path": "../pods-core" }
+  ]
 }

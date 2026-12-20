@@ -36,6 +36,7 @@
     "bootstrap:build:nextjs-template": "npm run build --workspace @dendronhq/nextjs-template",
     "bootstrap:build:plugin-core": "npm run build --workspace @dendronhq/plugin-core",
     "bootstrap:build:pods-core": "npm run build --workspace @dendronhq/pods-core",
+    "bootstrap:build:unified": "npm run build --workspace @dendronhq/unified",
     "bootstrap:buildCI": "node bootstrap/scripts/buildAllForTest.js",
     "bootstrap:init": "npm run bootstrap:bootstrap && npm run bootstrap:build",
     "ci:init": "npm run bootstrap:bootstrap && npm run bootstrap:build",

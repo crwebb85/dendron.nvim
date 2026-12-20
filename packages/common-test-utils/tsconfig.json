@@ -2,11 +2,17 @@
   "extends": "../../tsconfig.json",
   "compilerOptions": {
     "outDir": "./lib",
-    "rootDir": "src",
+    "rootDir": "./src",
+    "composite": true,
     "sourceMap": true,
     "types": ["node", "jest"]
   },
   "compileOnSave": true,
   "include": ["src/**/*"],
-  "exclude": ["node_modules", "lib", "local", ".vscode-test", "out"]
+  "exclude": ["node_modules", "lib", "local", ".vscode-test", "out"],
+  "references": [
+    { "path": "../common-all" },
+    { "path": "../common-server" },
+    { "path": "../pods-core" }
+  ]
 }

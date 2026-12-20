@@ -3,7 +3,6 @@
   "version": "0.124.0",
   "private": true,
   "description": "",
-  "keywords": [],
   "repository": {
     "type": "git",
     "url": "ssh://git@github.com/crwebb85/dendron.nvim.git",
@@ -32,8 +31,5 @@
     "@dendronhq/pods-core": "^0.124.0",
     "@types/sinon": "^9.0.9",
     "sinon": "^9.2.1"
-  },
-  "publishConfig": {
-    "access": "public"
   }
 }

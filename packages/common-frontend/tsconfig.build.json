@@ -1,5 +1,11 @@
 {
-  "extends": "tsconfig.json",
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./lib",
+    "rootDir": "./src",
+    "composite": true
+  },
   "include": ["src/**/*"],
-  "exclude": ["node_modules", "**/*-spec.ts", "**/*.d.ts"]
+  "exclude": ["node_modules", "**/*-spec.ts", "**/*.d.ts"],
+  "references": [{ "path": "../common-all" }]
 }

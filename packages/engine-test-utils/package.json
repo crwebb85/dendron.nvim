@@ -2,8 +2,6 @@
   "name": "@dendronhq/engine-test-utils",
   "version": "0.124.0",
   "private": true,
-  "description": "",
-  "keywords": [],
   "repository": {
     "type": "git",
     "url": "ssh://git@github.com/crwebb85/dendron.nvim.git",
@@ -47,8 +45,5 @@
   "devDependencies": {
     "@testing-library/react": "12.1.0",
     "@testing-library/react-hooks": "7.0.2"
-  },
-  "publishConfig": {
-    "access": "public"
   }
 }

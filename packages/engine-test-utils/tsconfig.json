@@ -2,12 +2,23 @@
   "extends": "../../tsconfig.json",
   "compilerOptions": {
     "outDir": "./lib",
-    "rootDir": "src",
+    "rootDir": "./src",
+    "composite": true,
     "lib": ["ES2022", "DOM"],
     "jsx": "react-jsx",
     "sourceMap": true
   },
   "compileOnSave": true,
   "include": ["src/**/*"],
-  "exclude": ["node_modules", "lib", "local", ".vscode-test", "out"]
+  "references": [
+    { "path": "../api-server" },
+    { "path": "../common-all" },
+    { "path": "../common-frontend" },
+    { "path": "../common-server" },
+    { "path": "../common-test-utils" },
+    { "path": "../dendron-cli" },
+    { "path": "../engine-server" },
+    { "path": "../pods-core" },
+    { "path": "../unified" }
+  ]
 }
