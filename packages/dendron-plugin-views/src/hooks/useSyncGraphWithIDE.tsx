@@ -1,4 +1,4 @@
-import { createLogger, engineSliceUtils } from "@dendronhq/common-frontend";
+import { engineSliceUtils } from "@dendronhq/common-frontend";
 import cytoscape from "cytoscape";
 import { useEffect, useState } from "react";
 import { GraphUtils } from "../components/graph";
@@ -16,8 +16,6 @@ const useSyncGraphWithIDE = ({ graph, ide, engine, config }: Props) => {
   const { noteActive } = ide;
   const engineInitialized = engineSliceUtils.hasInitialized(engine);
 
-  const logger = createLogger("useSyncGraphWithIDE");
-
   useEffect(() => {
     if (
       noteActive &&
@@ -27,8 +25,6 @@ const useSyncGraphWithIDE = ({ graph, ide, engine, config }: Props) => {
     ) {
       const selected = graph.$(`:selected`);
       const graphActiveNode = graph.$(`[id = "${noteActive.id}"]`);
-
-      logger.log("noteActive", noteActive.fname);
 
       if (selected.length > 0) {
         selected.forEach((node) => {

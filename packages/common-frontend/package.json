@@ -25,15 +25,16 @@
   },
   "dependencies": {
     "@dendronhq/common-all": "^0.124.0",
-    "@reduxjs/toolkit": "1.7.2",
+    "@reduxjs/toolkit": "^2.16.0",
     "querystring": "^0.2.1",
-    "react": "^17.0.2",
-    "react-dom": "^17.0.2",
-    "react-redux": "^7.2.3",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0",
+    "react-redux": "^9.3.2",
     "redux-logger": "^3.0.6"
   },
   "devDependencies": {
-    "@types/react": "^17.0.5",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
     "@types/redux-logger": "^3.0.9"
   }
 }

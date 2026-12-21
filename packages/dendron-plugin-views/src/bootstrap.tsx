@@ -18,7 +18,7 @@ export function renderOnDOM(
   opts: DendronAppProps["opts"],
 ) {
   const container = document.getElementById("root");
-  const root = createRoot(container);
+  const root = createRoot(container!);
   root.render(
     <React.StrictMode>
       {renderWithDendronApp({ Component, opts })}

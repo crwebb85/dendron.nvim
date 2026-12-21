@@ -1,7 +1,7 @@
 import {
   engineSlice,
   ideSlice,
-  WorkspaceProps,
+  type WorkspaceProps,
 } from "@dendronhq/common-frontend";
 
 export type { WorkspaceProps };

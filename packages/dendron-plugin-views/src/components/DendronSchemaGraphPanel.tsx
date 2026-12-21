@@ -12,19 +12,14 @@ import {
 } from "@dendronhq/common-all";
 import { engineHooks } from "@dendronhq/common-frontend";
 import type { DendronComponent } from "../types";
-import { createLogger } from "../../../common-server/lib";
 
 const DendronSchemaGraphPanel: DendronComponent = (props) => {
-  const logger = createLogger("DendronSchemaGraphView");
   const { workspace, ide, engine } = props;
   const { useEngine } = engineHooks;
   // initialize engine. This is necessary because graph view require full engine state.
   useEngine({
     engineState: engine,
     opts: { url: workspace.url, ws: workspace.ws },
-  });
-  logger.info({
-    msg: "enter",
   });
   const [config, setConfig] = useState<GraphConfig>(graphConfig.schema);
   const elements = useGraphElements({
@@ -79,9 +74,6 @@ const DendronSchemaGraphPanel: DendronComponent = (props) => {
     }
   };
 
-  logger.info({
-    msg: "exit",
-  });
   return (
     <Graph
       elements={elements}
