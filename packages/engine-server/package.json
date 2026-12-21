@@ -21,7 +21,7 @@
     "build": "npm run compile && npm run buildPrismaClient",
     "buildCI": "npm run compile && npm run buildPrismaClient",
     "buildPrismaClient": "npx prisma generate && node copyPrismaClient.js",
-    "clean": "rimraf lib && rimraf coverage && rimraf src/drivers/generated-prisma-client",
+    "clean": "rimraf lib && rimraf coverage && rimraf src/drivers/generated-prisma-client && rimraf tsconfig.build.tsbuildinfo",
     "compile": "tsc -p tsconfig.build.json ",
     "lint": "echo stub",
     "prepublishOnly": "npm run build",

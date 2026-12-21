@@ -18,7 +18,7 @@
     "prebuild": "npm run clean  && npm run lint && echo Using TypeScript && tsc --version",
     "build": "npm run compile",
     "buildCI": "npm run compile",
-    "clean": "rimraf lib && rimraf coverage",
+    "clean": "rimraf lib && rimraf coverage && rimraf tsconfig.build.tsbuildinfo",
     "compile": "tsc -p tsconfig.build.json ",
     "coverage": "echo no-op",
     "lint": "echo stub",
