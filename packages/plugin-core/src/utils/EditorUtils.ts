@@ -8,7 +8,6 @@ import {
   type NoteProps,
 } from "@dendronhq/common-all";
 import { DConfig } from "@dendronhq/common-server";
-import type { Heading } from "@dendronhq/engine-server";
 import {
   AnchorUtils,
   type BlockAnchor,
@@ -22,6 +21,7 @@ import {
   select,
   type UserTag,
   type WikiLinkNoteV4,
+  type Heading,
 } from "@dendronhq/unified";
 import visit from "unist-util-visit";
 import _ from "lodash";

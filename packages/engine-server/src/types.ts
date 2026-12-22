@@ -1,12 +1,10 @@
 import type { DEngineClient, DNoteLoc } from "@dendronhq/common-all";
-import type { Heading } from "mdast";
 import type {
   Literal as UnistLiteral,
   Node as UnistNode,
   Parent as UnistParent,
 } from "unist";
 export type { DEngineClient };
-export type { Heading };
 export type { UnistNode as Node };
 
 export type ReplaceLinkOpts = { from: DNoteLoc; to: DNoteLoc };

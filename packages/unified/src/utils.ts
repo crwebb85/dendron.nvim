@@ -42,6 +42,8 @@ type VisitorParentsIndices = ({
   ancestors: ParentWithIndex[];
 }) => boolean | undefined | "skip";
 
+export type { Heading };
+
 export type FindHeaderAnchor = {
   type: "header";
   index: number;

@@ -11,6 +11,7 @@ import {
   DendronASTTypes,
   MDUtilsV5,
   visit,
+  type Heading,
 } from "@dendronhq/unified";
 import _ from "lodash";
 import { Range, window } from "vscode";
@@ -18,7 +19,6 @@ import { DENDRON_COMMANDS } from "../constants";
 import { delayedUpdateDecorations } from "../features/windowDecorations";
 import { VSCodeUtils } from "../vsCodeUtils";
 import { BasicCommand } from "./base";
-import type { Heading } from "@dendronhq/engine-server";
 import type { IDendronExtension } from "../dendronExtensionInterface";
 
 type CommandOpts =

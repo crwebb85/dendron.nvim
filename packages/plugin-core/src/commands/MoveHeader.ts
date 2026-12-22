@@ -17,7 +17,7 @@ import {
   VaultUtils,
 } from "@dendronhq/common-all";
 import { DConfig, file2Note, vault2Path } from "@dendronhq/common-server";
-import type { Heading, HistoryEvent, Node } from "@dendronhq/engine-server";
+import type { HistoryEvent, Node } from "@dendronhq/engine-server";
 import {
   MDUtilsV5,
   type Processor,
@@ -28,6 +28,7 @@ import {
   type Anchor,
   AnchorUtils,
   LinkUtils,
+  type Heading,
 } from "@dendronhq/unified";
 import _ from "lodash";
 import path from "path";
