@@ -72,7 +72,6 @@ export abstract class BaseCommand<
 
   async run(args?: Partial<TRunOpts>): Promise<TOut | undefined> {
     const ctx = `${this.key}:run`;
-    let isError = false;
     let opts: TOpts | undefined;
     let resp: TOut | undefined;
 
@@ -125,7 +124,6 @@ export abstract class BaseCommand<
         error: cerror,
       });
 
-      isError = true;
       // During development only, rethrow the errors to make them easier to debug
       if (getStage() === "dev") {
         throw error;

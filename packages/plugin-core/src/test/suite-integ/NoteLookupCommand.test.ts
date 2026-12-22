@@ -1755,9 +1755,9 @@ suite("NoteLookupCommand", function () {
             noteType: LookupNoteTypeEnum.journal,
           });
 
-          const { journalBtn, scratchBtn } = getNoteTypeButtons(
-            controller.quickPick.buttons,
-          );
+          const { journalBtn, scratchBtn } = getNoteTypeButtons([
+            ...controller.quickPick.buttons,
+          ]);
 
           expect(journalBtn.pressed).toBeTruthy();
           expect(scratchBtn.pressed).toBeFalsy();
@@ -1785,9 +1785,9 @@ suite("NoteLookupCommand", function () {
             noteType: LookupNoteTypeEnum.scratch,
           });
 
-          const { journalBtn, scratchBtn } = getNoteTypeButtons(
-            controller.quickPick.buttons,
-          );
+          const { journalBtn, scratchBtn } = getNoteTypeButtons([
+            ...controller.quickPick.buttons,
+          ]);
 
           expect(journalBtn.pressed).toBeFalsy();
           expect(scratchBtn.pressed).toBeTruthy();
@@ -1815,9 +1815,9 @@ suite("NoteLookupCommand", function () {
             noteType: LookupNoteTypeEnum.task,
           });
 
-          const { journalBtn, scratchBtn, taskBtn } = getNoteTypeButtons(
-            controller.quickPick.buttons,
-          );
+          const { journalBtn, scratchBtn, taskBtn } = getNoteTypeButtons([
+            ...controller.quickPick.buttons,
+          ]);
 
           expect(journalBtn.pressed).toBeFalsy();
           expect(scratchBtn.pressed).toBeFalsy();
@@ -1849,7 +1849,7 @@ suite("NoteLookupCommand", function () {
           stubVaultPick(vaults);
           const gatherOut = await cmd.gatherInputs({});
           const { selection2linkBtn, selectionExtractBtn } =
-            getSelectionTypeButtons(gatherOut.quickpick.buttons);
+            getSelectionTypeButtons([...gatherOut.quickpick.buttons]);
           expect(selection2linkBtn.pressed).toBeFalsy();
           expect(selectionExtractBtn.pressed).toBeFalsy();
           cmd.cleanUp();
@@ -1871,7 +1871,7 @@ suite("NoteLookupCommand", function () {
             selectionType: LookupSelectionTypeEnum.none,
           });
           const { selection2linkBtn, selectionExtractBtn } =
-            getSelectionTypeButtons(gatherOut.quickpick.buttons);
+            getSelectionTypeButtons([...gatherOut.quickpick.buttons]);
           expect(selection2linkBtn.pressed).toBeFalsy();
           expect(selectionExtractBtn.pressed).toBeFalsy();
           cmd.cleanUp();
@@ -1891,7 +1891,7 @@ suite("NoteLookupCommand", function () {
           stubVaultPick(vaults);
           const gatherOut = await cmd.gatherInputs({});
           const { selection2linkBtn, selectionExtractBtn } =
-            getSelectionTypeButtons(gatherOut.quickpick.buttons);
+            getSelectionTypeButtons([...gatherOut.quickpick.buttons]);
           expect(selection2linkBtn.pressed).toBeFalsy();
           expect(selectionExtractBtn.pressed).toBeTruthy();
           cmd.cleanUp();
@@ -2025,7 +2025,7 @@ suite("NoteLookupCommand", function () {
           });
 
           const { selection2linkBtn, selectionExtractBtn } =
-            getSelectionTypeButtons(controller.quickPick.buttons);
+            getSelectionTypeButtons([...controller.quickPick.buttons]);
 
           expect(selection2linkBtn?.pressed).toBeTruthy();
           expect(selectionExtractBtn.pressed).toBeFalsy();
@@ -2194,7 +2194,7 @@ suite("NoteLookupCommand", function () {
           });
 
           const { selection2linkBtn, selectionExtractBtn } =
-            getSelectionTypeButtons(controller.quickPick.buttons);
+            getSelectionTypeButtons([...controller.quickPick.buttons]);
 
           expect(selection2linkBtn?.pressed).toBeFalsy();
           expect(selectionExtractBtn.pressed).toBeTruthy();
@@ -2255,9 +2255,9 @@ suite("NoteLookupCommand", function () {
             splitType: "horizontal",
           });
 
-          const { horizontalSplitBtn } = getSplitTypeButtons(
-            controller.quickPick.buttons,
-          );
+          const { horizontalSplitBtn } = getSplitTypeButtons([
+            ...controller.quickPick.buttons,
+          ]);
 
           expect(horizontalSplitBtn?.pressed).toBeTruthy();
 
@@ -2324,13 +2324,13 @@ suite("NoteLookupCommand", function () {
             engine,
           });
 
-          const { journalBtn } = getNoteTypeButtons(
-            controller.quickPick.buttons,
-          );
+          const { journalBtn } = getNoteTypeButtons([
+            ...controller.quickPick.buttons,
+          ]);
 
-          const { selection2linkBtn } = getSelectionTypeButtons(
-            controller.quickPick.buttons,
-          );
+          const { selection2linkBtn } = getSelectionTypeButtons([
+            ...controller.quickPick.buttons,
+          ]);
 
           expect(journalBtn.pressed).toBeTruthy();
           expect(selection2linkBtn.pressed).toBeTruthy();
@@ -2381,13 +2381,13 @@ suite("NoteLookupCommand", function () {
               engine,
             });
 
-            const { scratchBtn } = getNoteTypeButtons(
-              controller.quickPick.buttons,
-            );
+            const { scratchBtn } = getNoteTypeButtons([
+              ...controller.quickPick.buttons,
+            ]);
 
-            const { selection2linkBtn } = getSelectionTypeButtons(
-              controller.quickPick.buttons,
-            );
+            const { selection2linkBtn } = getSelectionTypeButtons([
+              ...controller.quickPick.buttons,
+            ]);
 
             expect(scratchBtn.pressed).toBeTruthy();
             expect(selection2linkBtn.pressed).toBeTruthy();
@@ -2438,13 +2438,13 @@ suite("NoteLookupCommand", function () {
               engine,
             });
 
-            const { taskBtn } = getNoteTypeButtons(
-              controller.quickPick.buttons,
-            );
+            const { taskBtn } = getNoteTypeButtons([
+              ...controller.quickPick.buttons,
+            ]);
 
-            const { selection2linkBtn } = getSelectionTypeButtons(
-              controller.quickPick.buttons,
-            );
+            const { selection2linkBtn } = getSelectionTypeButtons([
+              ...controller.quickPick.buttons,
+            ]);
 
             expect(taskBtn.pressed).toBeTruthy();
             expect(selection2linkBtn.pressed).toBeTruthy();

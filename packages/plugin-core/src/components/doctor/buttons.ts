@@ -75,10 +75,6 @@ export class DoctorBtn implements IDoctorQuickInputButton {
   get tooltip(): string {
     return `${this.title}, status: ${this.pressed ? "on" : "off"}`;
   }
-
-  toggle() {
-    this.pressed = !this.pressed;
-  }
 }
 
 export class ChangeScopeBtn extends DoctorBtn {

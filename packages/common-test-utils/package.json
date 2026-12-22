@@ -19,7 +19,7 @@
     "build": "npm run compile",
     "buildCI": "npm run compile",
     "clean": "rimraf lib && rimraf coverage && rimraf tsconfig.build.tsbuildinfo",
-    "compile": "tsc -p tsconfig.json ",
+    "compile": "tsc -p tsconfig.build.json ",
     "coverage": "echo 0 ",
     "lint": "echo stub",
     "prepublishOnly": "npm run build",

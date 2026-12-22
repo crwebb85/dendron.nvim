@@ -1,6 +1,6 @@
 import type { AppDispatch, RootState } from "./store";
 import {
-  TypedUseSelectorHook,
+  type TypedUseSelectorHook,
   useDispatch,
   useSelector,
 } from "@dendronhq/common-frontend";

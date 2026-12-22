@@ -154,10 +154,4 @@ export class DendronBtn implements IDendronQuickInputButton {
         }`
       : `${this.title}, status: ${this.pressed ? "on" : "off"}`;
   }
-
-  toggle() {
-    if (this.canToggle) {
-      this.pressed = !this.pressed;
-    }
-  }
 }

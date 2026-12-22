@@ -4,11 +4,8 @@ import {
   type DendronConfig,
   Time,
 } from "@dendronhq/common-all";
-import {
-  DEPRECATED_PATHS,
-  execa,
-  MetadataService,
-} from "@dendronhq/engine-server";
+import { DEPRECATED_PATHS, MetadataService } from "@dendronhq/engine-server";
+import * as engineServer from "@dendronhq/engine-server";
 import { VAULTS } from "@dendronhq/engine-test-utils";
 import * as mocha from "mocha";
 import { describe } from "mocha";
@@ -21,6 +18,7 @@ import { describeMultiWS, describeSingleWS } from "../testUtilsV3";
 import { DConfig, LocalConfigScope } from "@dendronhq/common-server";
 import * as vscode from "vscode";
 import os from "os";
+import type { Options, Result } from "execa";
 
 async function inactiveMessageTest(opts: {
   done: mocha.Done;
@@ -456,7 +454,7 @@ suite("localhost blocked on user's machine", () => {
     { timeout: 5e3 },
     () => {
       test("THEN warning toaster with mitigation docs link is displayed", async () => {
-        sinon.stub(execa, "command").resolves({
+        sinon.stub(engineServer, "execa").resolves({
           failed: true,
           stderr: Buffer.from("error"),
           stdout: Buffer.from(""),
@@ -464,8 +462,7 @@ suite("localhost blocked on user's machine", () => {
           command: "ping",
           exitCode: 0,
           timedOut: false,
-          killed: false,
-        });
+        } as unknown as Result<Options>);
         const warningToaster = sinon
           .stub(vscode.window, "showWarningMessage")
           .resolves(undefined);
@@ -487,8 +484,9 @@ suite("localhost blocked on user's machine", () => {
           os.platform() === "win32"
             ? "ping -n 1 127.0.0.1"
             : "ping -c 1 127.0.0.1";
+
         sinon
-          .stub(execa, "command")
+          .stub(engineServer, "execa")
           .withArgs(pingArgs)
           .resolves({
             failed: false,
@@ -498,8 +496,7 @@ suite("localhost blocked on user's machine", () => {
             command: "ping",
             exitCode: 0,
             timedOut: false,
-            killed: false,
-          });
+          } as unknown as Result<Options>);
         const warningToaster = sinon
           .stub(vscode.window, "showWarningMessage")
           .resolves(undefined);

@@ -5,7 +5,7 @@ import type {
 } from "@dendronhq/common-all";
 import {
   createSlice,
-  EngineSliceState,
+  type EngineSliceState,
   LoadingStatus,
   PayloadAction,
 } from "@dendronhq/common-frontend";

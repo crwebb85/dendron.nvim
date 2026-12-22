@@ -6,14 +6,7 @@
     "composite": true
   },
   "include": ["src/**/*"],
-  "exclude": [
-    "node_modules",
-    "lib",
-    "local",
-    ".vscode-test",
-    "out",
-    "**/*-spec.ts"
-  ],
+  "exclude": ["node_modules", "lib", "local", "out", "**/*-spec.ts"],
   "references": [
     { "path": "../common-all" },
     { "path": "../common-server" },

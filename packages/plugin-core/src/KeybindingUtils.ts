@@ -3,7 +3,7 @@ import {
   type CommentJSONValue,
   readJSONWithCommentsSync,
 } from "@dendronhq/common-server";
-import { CommentArray, parse } from "comment-json";
+import { CommentArray, parse, type CommentObject } from "comment-json";
 import _md from "markdown-it";
 import fs from "fs-extra";
 import _ from "lodash";
@@ -276,7 +276,7 @@ export class KeybindingUtils {
 
   static checkKeybindingsExist(
     val: CommentJSONValue,
-  ): val is CommentArray<Keybindings> {
+  ): val is CommentArray<CommentObject> {
     if (_.isNull(val)) {
       return false;
     }
@@ -328,7 +328,11 @@ export class KeybindingUtils {
         item.args === podId,
     );
 
-    if (result.length === 1 && result[0].key) {
+    if (
+      result.length === 1 &&
+      result[0].key &&
+      typeof result[0].key === "string"
+    ) {
       return result[0].key;
     } else if (result.length > 1) {
       throw new DendronError({
@@ -359,7 +363,11 @@ export class KeybindingUtils {
       );
     });
 
-    if (result.length === 1 && result[0].key) {
+    if (
+      result.length === 1 &&
+      result[0].key &&
+      typeof result[0].key === "string"
+    ) {
       return result[0].key;
     } else if (result.length > 1) {
       throw new DendronError({

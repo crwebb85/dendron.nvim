@@ -10,7 +10,6 @@ import {
   type TreeMenuNode,
   TreeUtils,
 } from "@dendronhq/common-all";
-import { createLogger } from "@dendronhq/common-frontend";
 import { Typography } from "antd";
 import _ from "lodash";
 import dynamic from "next/dynamic";
@@ -42,7 +41,6 @@ export default function DendronTreeMenu(
 ) {
   const ide = useCombinedSelector((state: { ide: any }) => state.ide);
   const tree = ide.tree;
-  const logger = createLogger("DendronTreeMenu");
   const dendronRouter = useDendronRouter();
   const [activeNoteIds, setActiveNoteIds] = useState<string[]>([]);
   const noteActiveId = _.isUndefined(dendronRouter.query.id)
@@ -54,9 +52,6 @@ export default function DendronTreeMenu(
     if (!noteActiveId || !tree) {
       return undefined;
     }
-    logger.info({
-      state: "useEffect:preCalculateTree",
-    });
 
     // all parents should be in expanded position
     const newActiveNoteIds = TreeUtils.getAllParents({
@@ -81,18 +76,15 @@ export default function DendronTreeMenu(
   });
 
   // --- Methods
-  const onSubMenuSelect = (noteId: string) => {
-    logger.info({ ctx: "onSubMenuSelect", id: noteId });
+  const onSubMenuSelect = (_noteId: string) => {
     setCollapsed(true);
   };
 
-  const onMenuItemClick = (noteId: string) => {
-    logger.info({ ctx: "onMenuItemClick", id: noteId });
+  const onMenuItemClick = (_noteId: string) => {
     setCollapsed(true);
   };
 
   const onExpand = (noteId: string) => {
-    logger.info({ ctx: "onExpand", id: noteId });
     if (_.isUndefined(notes)) {
       return;
     }
