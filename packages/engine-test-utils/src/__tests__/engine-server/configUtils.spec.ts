@@ -1,5 +1,10 @@
 import { ConfigUtils, type DendronConfig } from "@dendronhq/common-all";
-import type { DeepPartial } from "@reduxjs/toolkit";
+
+export type DeepPartial<T> = T extends object
+  ? {
+      [P in keyof T]?: DeepPartial<T[P]>;
+    }
+  : T;
 
 function getConfig(override?: DeepPartial<DendronConfig>): DendronConfig {
   const config = ConfigUtils.genDefaultConfig();

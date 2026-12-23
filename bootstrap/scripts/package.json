@@ -15,6 +15,9 @@
     "lib"
   ],
   "scripts": {
+    "prebuild": "npm run clean",
+    "build": "npm run compile",
+    "clean": "rimraf lib && rimraf tsconfig.build.tsbuildinfo",
     "compile": "tsc -p tsconfig.build.json ",
     "watch": "npm run compile -- --watch"
   },

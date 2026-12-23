@@ -5,5 +5,15 @@
   "main": "index.js",
   "dependencies": {
     "@dendronhq/dendron-cli": "^0.124.0"
+  },
+  "scripts": {
+    "prebuild": "echo stub",
+    "build": "echo stub",
+    "buildCI": "echo stub",
+    "clean": "echo stub",
+    "compile": "echo stub",
+    "lint": "echo stub",
+    "prepublishOnly": "echo stub",
+    "watch": "echo stub"
   }
 }

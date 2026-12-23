@@ -94,7 +94,6 @@ function DendronApp({
   }, []);
 
   return (
-    // @ts-ignore
     <DendronProvider>
       <DendronLayout
         {...noteData}

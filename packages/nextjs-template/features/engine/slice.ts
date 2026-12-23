@@ -4,11 +4,10 @@ import type {
   NotePropsByIdDict,
 } from "@dendronhq/common-all";
 import {
-  createSlice,
   type EngineSliceState,
   LoadingStatus,
-  PayloadAction,
 } from "@dendronhq/common-frontend";
+import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
 export type BrowserEngineSliceState = Omit<EngineSliceState, "noteFName"> & {
   noteIndex: NoteProps;

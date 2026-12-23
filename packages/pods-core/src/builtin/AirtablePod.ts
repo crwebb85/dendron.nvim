@@ -176,6 +176,7 @@ export class AirtableUtils {
             ) {
               payload = _.merge(payload, error.response.data);
               _error = new DendronError({
+                // @ts-expect-error
                 message: error.response.data.message,
                 payload,
                 severity: ERROR_SEVERITY.MINOR,

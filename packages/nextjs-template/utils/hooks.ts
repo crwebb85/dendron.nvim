@@ -110,7 +110,7 @@ type DendronNotesHookProps = {
  */
 export function useNoteActive(id: string | undefined): DendronNotesHookProps {
   const [noteActive, setNoteActive] = React.useState<NoteProps | undefined>();
-  const engine = useEngineAppSelector((state: { engine: any }) => state.engine);
+  const engine = useEngineAppSelector((state) => state.engine);
   React.useEffect(() => {
     if (!verifyEngineSliceState(engine) || !id) {
       return;

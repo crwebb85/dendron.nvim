@@ -40,7 +40,7 @@
     "ajv-formats": "^2.1.0",
     "async": "^3.2.4",
     "csv-stringify": "^6.9.0",
-    "emailjs": "^3.4.0",
+    "emailjs": "^6.1.0",
     "form-data": "^4.0.0",
     "googleapis": "^88.2.0",
     "image-downloader": "^4.0.3",
