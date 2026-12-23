@@ -1,12 +1,12 @@
-const { env } = require("./env/server");
+const { env } = require("./env/server.js");
 
 // throws if validation fails
-require("./utils/validation");
+require("./utils/validation.js");
 
 const { NEXT_PUBLIC_ASSET_PREFIX, BUILD_DIR, DATA_DIR, PUBLIC_DIR } = env;
 const isProd = process.env.NODE_ENV !== "development";
 
-// NOTE: __dirname is the dirname where this configuration file is located
+/** @type {import('next').NextConfig} */
 const payload = {
   reactStrictMode: true,
   trailingSlash: true,
@@ -19,7 +19,8 @@ const payload = {
     PUBLIC_DIR,
   },
   distDir: BUILD_DIR || ".next",
-  swcMinify: true,
+  transpilePackages: ["@dendronhq/common-all", "@dendronhq/common-frontend"],
+  bundlePagesRouterDependencies: true,
 };
 
 if (!isProd && process.env.ANALYZE) {

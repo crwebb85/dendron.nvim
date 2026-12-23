@@ -5,7 +5,7 @@
   "scripts": {
     "build": "npm run build:dev && npm run build:styles",
     "build:dev": "npm run setup && npx cross-env BUILD_DEV=1 node scripts/build.js",
-    "build:index": "node scripts/buildIndex.js",
+    "build:index": "node scripts/buildIndex.cjs",
     "build:prod": "npm run setup && GENERATE_SOURCEMAP=false node scripts/build.js",
     "build:styles": "node scripts/buildStyles.js",
     "buildCI": "echo nop",

@@ -60,8 +60,5 @@
     "@types/semver": "^7.3.4",
     "@types/title": "^3.4.1",
     "@types/unist": "^2.0.3"
-  },
-  "publishConfig": {
-    "access": "public"
   }
 }
