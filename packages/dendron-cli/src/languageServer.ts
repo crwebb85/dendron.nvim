@@ -1,13 +1,25 @@
-import { NoteUtils, VaultUtils } from "@dendronhq/common-all";
-import { resolvePath } from "@dendronhq/common-server";
-import { DendronEngineV3 } from "@dendronhq/engine-server";
+import {
+  cleanName,
+  getSlugger,
+  NoteUtils,
+  type DNoteRefLink,
+  VaultUtils,
+} from "@dendronhq/common-all";
+import { resolvePath, vault2Path } from "@dendronhq/common-server";
+import { DendronEngineV3, refLink2Stringv2 } from "@dendronhq/engine-server";
+import clipboard from "clipboardy";
 import matter from "gray-matter";
 import fs from "fs";
 import path from "path";
 import { fileURLToPath, pathToFileURL } from "url";
 import {
+  CodeAction,
+  CodeActionKind,
   CompletionItemKind,
+  CreateFile,
   createConnection,
+  Diagnostic,
+  DiagnosticSeverity,
   Location,
   ProposedFeatures,
   RenameFile,
@@ -16,9 +28,11 @@ import {
   TextDocuments,
   TextEdit,
   TextDocumentSyncKind,
+  Position,
 } from "vscode-languageserver/node";
 import { TextDocument } from "vscode-languageserver-textdocument";
 import type {
+  CodeActionParams,
   CompletionParams,
   DefinitionParams,
   HoverParams,
@@ -30,6 +44,10 @@ import type {
 } from "vscode-languageserver";
 import type { NotePropsMeta } from "@dendronhq/common-all";
 
+const BAD_FRONTMATTER_CODE = "bad frontmatter";
+const NOT_A_STUB_CODE = "not a stub";
+const COPY_HEADER_REFERENCE_COMMAND = "dendron.copyHeaderReference";
+
 type WikiLink = {
   start: number;
   end: number;
@@ -40,6 +58,31 @@ type LinkTarget = {
   fname: string;
   vaultName?: string;
 };
+
+type MarkdownHeading = {
+  text: string;
+  range: Range;
+};
+
+function getMarkdownHeadingAtPosition(
+  document: TextDocument,
+  position: { line: number; character: number },
+): MarkdownHeading | undefined {
+  const lineRange = Range.create(position.line, 0, position.line, 1000000);
+  const line = document.getText(lineRange);
+  const match = /^(#{1,6})\s+(.+?)\s*#*\s*$/.exec(line);
+  if (!match) return undefined;
+  const textStart = line.indexOf(match[2], match[1].length);
+  return {
+    text: match[2],
+    range: Range.create(
+      position.line,
+      textStart,
+      position.line,
+      textStart + match[2].length,
+    ),
+  };
+}
 
 export function getWikiLinkAtOffset(
   text: string,
@@ -156,6 +199,7 @@ export async function startLanguageServer(cliWorkspaceRoot?: string) {
   let workspaceRoot: string;
   let engine: DendronEngineV3;
   let notes: NotePropsMeta[] = [];
+  let supportsCreateFile = false;
 
   function getNotePath(note: NotePropsMeta) {
     return NoteUtils.getFullPath({ note, wsRoot: workspaceRoot });
@@ -194,6 +238,231 @@ export async function startLanguageServer(cliWorkspaceRoot?: string) {
     }
   }
 
+  function getDocumentNoteInfo(document: TextDocument) {
+    const sourceNote = getSourceNote(document);
+    if (sourceNote) return sourceNote;
+    let filePath: string;
+    try {
+      filePath = fileURLToPath(document.uri);
+    } catch (error) {
+      if (error instanceof TypeError) return undefined;
+      throw error;
+    }
+    if (path.extname(filePath).toLowerCase() !== ".md") return undefined;
+    const vault = engine.vaults.find((candidate) => {
+      const vaultPath = path.resolve(
+        vault2Path({ vault: candidate, wsRoot: workspaceRoot }),
+      );
+      const relativePath = path.relative(vaultPath, filePath);
+      return (
+        relativePath === "" ||
+        (!path.isAbsolute(relativePath) &&
+          relativePath !== ".." &&
+          !relativePath.startsWith(`..${path.sep}`))
+      );
+    });
+    if (!vault) return undefined;
+    const relativePath = path.relative(
+      vault2Path({ vault, wsRoot: workspaceRoot }),
+      filePath,
+    );
+    return {
+      fname: relativePath.replace(/\.md$/i, "").split(path.sep).join("."),
+      vault,
+    };
+  }
+
+  function isValidNoteName(fname: string) {
+    const validation = NoteUtils.validateFname(fname);
+    return (
+      validation.isValid &&
+      path.basename(fname) === fname &&
+      !fname.includes("/") &&
+      !fname.includes("\\") &&
+      !/\.md$/i.test(fname)
+    );
+  }
+
+  async function getAvailableNoteName(
+    requestedName: string,
+    vault: NotePropsMeta["vault"],
+  ) {
+    const baseName = cleanName(requestedName).replace(/\.+$/g, "");
+    if (!baseName || !isValidNoteName(baseName)) return undefined;
+    let candidate = baseName;
+    let suffix = 2;
+    const exists = async (fname: string) => {
+      if (
+        notes.some(
+          (note) =>
+            note.fname.toLowerCase() === fname.toLowerCase() &&
+            VaultUtils.isEqualV2(note.vault, vault),
+        )
+      ) {
+        return true;
+      }
+      try {
+        await fs.promises.access(
+          NoteUtils.getFullPath({
+            note: { fname, vault } as NotePropsMeta,
+            wsRoot: workspaceRoot,
+          }),
+        );
+        return true;
+      } catch (error) {
+        if ((error as NodeJS.ErrnoException).code === "ENOENT") return false;
+        throw error;
+      }
+    };
+    while (await exists(candidate)) {
+      candidate = `${baseName}-${suffix}`;
+      suffix += 1;
+    }
+    return candidate;
+  }
+
+  async function createNoteWorkspaceEdit(opts: {
+    document: TextDocument;
+    fname: string;
+    vault: NotePropsMeta["vault"];
+    body: string;
+    selectionRange?: Range;
+  }): Promise<WorkspaceEdit> {
+    const { document, fname, vault, body, selectionRange } = opts;
+    const note = await NoteUtils.createWithSchema({
+      noteOpts: { fname, vault, body },
+      engine,
+    });
+    const newUri = pathToFileURL(
+      NoteUtils.getFullPath({ note, wsRoot: workspaceRoot }),
+    ).href;
+    const documentChanges: NonNullable<WorkspaceEdit["documentChanges"]> = [
+      CreateFile.create(newUri, { overwrite: false, ignoreIfExists: false }),
+      TextDocumentEdit.create(
+        { uri: newUri, version: null },
+        [TextEdit.insert(Position.create(0, 0), NoteUtils.serialize(note))],
+      ),
+    ];
+    if (selectionRange) {
+      documentChanges.push(
+        TextDocumentEdit.create(
+          { uri: document.uri, version: document.version },
+          [TextEdit.replace(selectionRange, `[[${fname}]]`)],
+        ),
+      );
+    }
+    return { documentChanges };
+  }
+
+  function getFrontmatterDiagnostics(document: TextDocument): Diagnostic[] {
+    if (document.languageId !== "markdown") return [];
+    const text = document.getText();
+    const delimiter = /^---\r?\n([\s\S]*?)\r?\n---(?=\r?\n|$)/.exec(text);
+    if (!delimiter) {
+      return [
+        Diagnostic.create(
+          Range.create(0, 0, 0, 0),
+          "The frontmatter is missing.",
+          DiagnosticSeverity.Error,
+          BAD_FRONTMATTER_CODE,
+          "Dendron",
+        ),
+      ];
+    }
+    try {
+      const data = matter(text).data;
+      if (typeof data.id !== "string") {
+        return [
+          Diagnostic.create(
+            Range.create(0, 0, 0, delimiter[0].length),
+            "Note id is missing.",
+            DiagnosticSeverity.Error,
+            BAD_FRONTMATTER_CODE,
+            "Dendron",
+          ),
+        ];
+      }
+      if (/^[-_]|[-_]$/.test(data.id)) {
+        return [
+          Diagnostic.create(
+            Range.create(0, 0, 0, delimiter[0].length),
+            "Note id is invalid for GitHub publishing.",
+            DiagnosticSeverity.Warning,
+            BAD_FRONTMATTER_CODE,
+            "Dendron",
+          ),
+        ];
+      }
+      if (data.stub && /\S/.test(matter(text).content)) {
+        return [
+          Diagnostic.create(
+            Range.create(0, 0, 0, delimiter[0].length),
+            "This note has content but is marked as a stub.",
+            DiagnosticSeverity.Warning,
+            NOT_A_STUB_CODE,
+            "Dendron",
+          ),
+        ];
+      }
+      return [];
+    } catch {
+      return [
+        Diagnostic.create(
+          Range.create(0, 0, 0, delimiter[0].length),
+          "The frontmatter is broken.",
+          DiagnosticSeverity.Error,
+          BAD_FRONTMATTER_CODE,
+          "Dendron",
+        ),
+      ];
+    }
+  }
+
+  function fixFrontmatter(document: TextDocument) {
+    const text = document.getText();
+    const noteInfo = getDocumentNoteInfo(document);
+    if (!noteInfo) return undefined;
+    const delimiters = /^---\r?\n([\s\S]*?)\r?\n---(?=\r?\n|$)/.exec(text);
+    const noteFname = noteInfo.fname;
+    if (!delimiters) {
+      const note = NoteUtils.create({
+        fname: noteFname,
+        vault: noteInfo.vault,
+        body: text,
+      });
+      return NoteUtils.serialize(note);
+    }
+    const body = text.slice(delimiters[0].length).replace(/^\r?\n/, "");
+    let data: Record<string, unknown>;
+    try {
+      data = matter(text).data as Record<string, unknown>;
+    } catch {
+      const note = NoteUtils.create({
+        fname: noteFname,
+        vault: noteInfo.vault,
+        body,
+      });
+      return NoteUtils.serialize(note);
+    }
+    const id = data.id;
+    if (
+      typeof id !== "string" ||
+      /^[-_]|[-_]$/.test(id) ||
+      (data.stub && /\S/.test(body))
+    ) {
+      const defaults = NoteUtils.create({
+        fname: noteFname,
+        vault: noteInfo.vault,
+      });
+      if (typeof id !== "string" || /^[-_]|[-_]$/.test(id)) {
+        data.id = defaults.id;
+      }
+      if (data.stub && /\S/.test(body)) data.stub = false;
+      return matter.stringify(body, data);
+    }
+    return undefined;
+  }
+
   function getRenameContext(params: {
     textDocument: { uri: string };
     position: { line: number; character: number };
@@ -210,6 +479,99 @@ export async function startLanguageServer(cliWorkspaceRoot?: string) {
     );
     if (candidates.length !== 1) return undefined;
     return { ...current, note: candidates[0], range };
+  }
+
+  function getHeaderRenameContext(params: {
+    textDocument: { uri: string };
+    position: { line: number; character: number };
+  }) {
+    const document = documents.get(params.textDocument.uri);
+    if (!document || !getSourceNote(document)) return undefined;
+    const heading = getMarkdownHeadingAtPosition(document, params.position);
+    return heading ? { document, heading, note: getSourceNote(document)! } : undefined;
+  }
+
+  async function getHeaderRenameWorkspaceEdit(
+    context: NonNullable<ReturnType<typeof getHeaderRenameContext>>,
+    newName: string,
+  ): Promise<WorkspaceEdit> {
+    const oldSlug = getSlugger().slug(context.heading.text);
+    const newSlug = getSlugger().slug(newName);
+    const sourceDocuments = new Map<string, TextDocument>();
+    for (const note of notes) {
+      const filePath = getNotePath(note);
+      const openDocument = documents.all().find((candidate) => {
+        try {
+          return samePath(fileURLToPath(candidate.uri), filePath);
+        } catch {
+          return false;
+        }
+      });
+      if (openDocument) {
+        sourceDocuments.set(path.resolve(filePath), openDocument);
+        continue;
+      }
+      try {
+        sourceDocuments.set(
+          path.resolve(filePath),
+          TextDocument.create(
+            pathToFileURL(filePath).href,
+            "markdown",
+            0,
+            await fs.promises.readFile(filePath, "utf8"),
+          ),
+        );
+      } catch (error) {
+        if ((error as NodeJS.ErrnoException).code === "ENOENT") continue;
+        throw error;
+      }
+    }
+    const documentChanges: NonNullable<WorkspaceEdit["documentChanges"]> = [];
+    for (const [filePath, document] of sourceDocuments) {
+      const edits: TextEdit[] = [];
+      if (samePath(filePath, fileURLToPath(context.document.uri))) {
+        edits.push(TextEdit.replace(context.heading.range, newName));
+      }
+      const sourceNote = getSourceNote(document);
+      const linkPattern = /\[\[([^\[\]]+)\]\]/g;
+      let match: RegExpExecArray | null;
+      while ((match = linkPattern.exec(document.getText())) !== null) {
+        const target = parseLinkTarget(match[1]);
+        const targetsHeader =
+          target.fname.toLowerCase() === context.note.fname.toLowerCase() &&
+          (target.vaultName
+            ? target.vaultName === VaultUtils.getName(context.note.vault)
+            : sourceNote &&
+              VaultUtils.isEqualV2(sourceNote.vault, context.note.vault));
+        if (!targetsHeader) continue;
+        const hash = match[1].lastIndexOf("#");
+        if (hash < 0) continue;
+        const anchor = match[1].slice(hash + 1);
+        if (anchor !== oldSlug && anchor !== context.heading.text) continue;
+        const anchorStart = match.index + 2 + hash + 1;
+        edits.push(
+          TextEdit.replace(
+            Range.create(
+              document.positionAt(anchorStart),
+              document.positionAt(anchorStart + anchor.length),
+            ),
+            newSlug,
+          ),
+        );
+      }
+      if (edits.length > 0) {
+        documentChanges.push(
+          TextDocumentEdit.create(
+            {
+              uri: document.uri,
+              version: documents.get(document.uri)?.version ?? null,
+            },
+            edits,
+          ),
+        );
+      }
+    }
+    return { documentChanges };
   }
 
   function linkTargetsNote(
@@ -251,6 +613,10 @@ export async function startLanguageServer(cliWorkspaceRoot?: string) {
     await refreshNotes();
     const workspaceEditCapabilities =
       params.capabilities.workspace?.workspaceEdit;
+    supportsCreateFile =
+      workspaceEditCapabilities?.documentChanges === true &&
+      workspaceEditCapabilities.resourceOperations?.includes("create") ===
+        true;
     const supportsRename =
       workspaceEditCapabilities?.documentChanges === true &&
       workspaceEditCapabilities.resourceOperations?.includes("rename") ===
@@ -264,6 +630,16 @@ export async function startLanguageServer(cliWorkspaceRoot?: string) {
         hoverProvider: true,
         completionProvider: {
           triggerCharacters: ["["],
+        },
+        codeActionProvider: {
+          codeActionKinds: [
+            CodeActionKind.QuickFix,
+            CodeActionKind.RefactorExtract,
+            CodeActionKind.RefactorInline,
+          ],
+        },
+        executeCommandProvider: {
+          commands: [COPY_HEADER_REFERENCE_COMMAND],
         },
         ...(supportsRename
           ? { renameProvider: { prepareProvider: true } }
@@ -289,6 +665,215 @@ export async function startLanguageServer(cliWorkspaceRoot?: string) {
   });
 
   connection.workspace.onDidRenameFiles(refreshNotes);
+
+  documents.onDidOpen(({ document }) => {
+    connection.sendDiagnostics({
+      uri: document.uri,
+      version: document.version,
+      diagnostics: getFrontmatterDiagnostics(document),
+    });
+  });
+  documents.onDidChangeContent(({ document }) => {
+    connection.sendDiagnostics({
+      uri: document.uri,
+      version: document.version,
+      diagnostics: getFrontmatterDiagnostics(document),
+    });
+  });
+  documents.onDidClose(({ document }) => {
+    connection.sendDiagnostics({ uri: document.uri, diagnostics: [] });
+  });
+
+  connection.onCodeAction(async (params: CodeActionParams) => {
+    const document = documents.get(params.textDocument.uri);
+    if (!document) return [];
+    const actions: CodeAction[] = [];
+    const sourceNote = getDocumentNoteInfo(document);
+    const selectedText = document.getText(params.range);
+    const requestedKinds = params.context.only;
+    const allowsKind = (kind: string) =>
+      !requestedKinds ||
+      requestedKinds.some((requested) => kind.startsWith(requested));
+
+    if (
+      params.context.diagnostics.some(
+        (diagnostic) =>
+          diagnostic.code === BAD_FRONTMATTER_CODE ||
+          diagnostic.code === NOT_A_STUB_CODE,
+      ) &&
+      allowsKind(CodeActionKind.QuickFix)
+    ) {
+      const fixedText = fixFrontmatter(document);
+      if (fixedText !== undefined) {
+        actions.push(
+          CodeAction.create(
+            "Fix the frontmatter",
+            {
+              documentChanges: [
+                TextDocumentEdit.create(
+                  { uri: document.uri, version: document.version },
+                  [
+                    TextEdit.replace(
+                      Range.create(
+                        document.positionAt(0),
+                        document.positionAt(document.getText().length),
+                      ),
+                      fixedText,
+                    ),
+                  ],
+                ),
+              ],
+            },
+            CodeActionKind.QuickFix,
+          ),
+        );
+      }
+    }
+
+    if (allowsKind(CodeActionKind.RefactorInline)) {
+      const heading = getMarkdownHeadingAtPosition(
+        document,
+        params.range.start,
+      );
+      if (heading && getSourceNote(document)) {
+        actions.push(
+          CodeAction.create(
+            "Copy Header Reference",
+            {
+              command: COPY_HEADER_REFERENCE_COMMAND,
+              title: "Copy Header Reference",
+              arguments: [document.uri, heading.text],
+            },
+            CodeActionKind.RefactorInline,
+          ),
+        );
+      }
+      const url = selectedText.trim();
+      if (/^https?:\/\/\S+$/i.test(url)) {
+        const label = url.replace(/[\\[\]]/g, "\\$&");
+        const destination = url.replace(/[\\()]/g, "\\$&");
+        actions.push(
+          CodeAction.create(
+            "Wrap as Markdown Link",
+            {
+              documentChanges: [
+                TextDocumentEdit.create(
+                  { uri: document.uri, version: document.version },
+                  [
+                    TextEdit.replace(
+                      params.range,
+                      `[${label}](${destination})`,
+                    ),
+                  ],
+                ),
+              ],
+            },
+            CodeActionKind.RefactorInline,
+          ),
+        );
+      }
+    }
+
+    if (supportsCreateFile && sourceNote) {
+      if (selectedText.trim() && allowsKind(CodeActionKind.RefactorExtract)) {
+        const firstLine = selectedText
+          .trim()
+          .split(/\r?\n/, 1)[0]
+          .replace(/^#{1,6}\s+/, "");
+        const fname = await getAvailableNoteName(firstLine, sourceNote.vault);
+        if (fname) {
+          actions.push(
+            CodeAction.create(
+              "Extract text to new note",
+              await createNoteWorkspaceEdit({
+                document,
+                fname,
+                vault: sourceNote.vault,
+                body: selectedText,
+                selectionRange: params.range,
+              }),
+              CodeActionKind.RefactorExtract,
+            ),
+          );
+        }
+      }
+
+      const current = getCurrentTarget({
+        textDocument: params.textDocument,
+        position: params.range.start,
+      });
+      if (
+        current &&
+        findNotesForTarget(current.target).length === 0 &&
+        allowsKind(CodeActionKind.RefactorExtract)
+      ) {
+        const vault = current.target.vaultName
+          ? engine.vaults.find(
+              (candidate) =>
+                VaultUtils.getName(candidate) === current.target.vaultName,
+            )
+          : sourceNote.vault;
+        if (vault && isValidNoteName(current.target.fname)) {
+          const fname = await getAvailableNoteName(
+            current.target.fname,
+            vault,
+          );
+          if (fname) {
+            actions.push(
+              CodeAction.create(
+                "Add missing note for wikilink declaration",
+                await createNoteWorkspaceEdit({
+                  document,
+                  fname,
+                  vault,
+                  body: "",
+                }),
+                CodeActionKind.RefactorExtract,
+              ),
+            );
+          }
+        }
+      }
+    }
+    return actions;
+  });
+
+  connection.onExecuteCommand(async ({ command, arguments: args }) => {
+    if (command !== COPY_HEADER_REFERENCE_COMMAND) return;
+    const [uri, headingText] = args ?? [];
+    if (typeof uri !== "string" || typeof headingText !== "string") {
+      throw new Error("Copy Header Reference requires a document and heading.");
+    }
+    const document = documents.get(uri);
+    const note = document && getSourceNote(document);
+    if (!document || !note) {
+      throw new Error("The header is not in an indexed Dendron note.");
+    }
+    const link: DNoteRefLink = {
+      data: {
+        type: "file",
+        anchorStart: getSlugger().slug(headingText),
+      },
+      type: "ref",
+      from: {
+        fname: note.fname,
+        vaultName: VaultUtils.getName(note.vault),
+      },
+    };
+    const useVaultPrefix = notes.some(
+      (candidate) =>
+        candidate.fname.toLowerCase() === note.fname.toLowerCase() &&
+        !VaultUtils.isEqualV2(candidate.vault, note.vault),
+    );
+    const reference = refLink2Stringv2({
+      link,
+      rawAnchors: true,
+      useVaultPrefix,
+    });
+    await clipboard.write(reference);
+    await connection.window.showInformationMessage(`${reference} copied`);
+    return reference;
+  });
 
   connection.onDefinition((params: DefinitionParams) => {
     const current = getCurrentTarget(params);
@@ -426,16 +1011,34 @@ export async function startLanguageServer(cliWorkspaceRoot?: string) {
 
   connection.onPrepareRename((params: PrepareRenameParams) => {
     const context = getRenameContext(params);
-    if (!context) return null;
-    return {
-      range: context.range,
-      placeholder: context.note.fname,
-    };
+    if (context) {
+      return {
+        range: context.range,
+        placeholder: context.note.fname,
+      };
+    }
+    const headerContext = getHeaderRenameContext(params);
+    return headerContext
+      ? {
+          range: headerContext.heading.range,
+          placeholder: headerContext.heading.text,
+        }
+      : null;
   });
 
   connection.onRenameRequest(async (params: RenameParams) => {
     const context = getRenameContext(params);
-    if (!context) return null;
+    if (!context) {
+      const headerContext = getHeaderRenameContext(params);
+      if (!headerContext) return null;
+      const newName = params.newName.trim();
+      if (!newName || /[\r\n]/.test(newName)) {
+        throw new Error(
+          "A heading name must not be empty or span multiple lines.",
+        );
+      }
+      return getHeaderRenameWorkspaceEdit(headerContext, newName);
+    }
     const { note: targetNote } = context;
     const newName = params.newName;
     const validation = NoteUtils.validateFname(newName);

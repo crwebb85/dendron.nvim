@@ -117,7 +117,7 @@ Interested in trying out Dendron? Jump right in with the [Getting Started Guide]
 
 ## Language Server
 
-The CLI can run as a stdio language server for Markdown note navigation. Start it with `dendron lsp` from a Dendron workspace, or pass `--wsRoot <path>`; LSP clients should launch the command with the workspace folder as their root. It provides wiki-link definitions, references, hover information, note completion, and note renaming.
+The CLI can run as a stdio language server for Markdown note navigation. Start it with `dendron lsp` from a Dendron workspace, or pass `--wsRoot <path>`; LSP clients should launch the command with the workspace folder as their root. It provides wiki-link definitions, references, hover information, note completion, note and heading renaming, frontmatter diagnostics and quick fixes, Markdown-link wrapping, header-reference copying, and note extraction or creation from unresolved wiki links. Note creation and extraction are offered when the client supports `CreateFile` workspace edits; extraction derives the new note name from the selected text and uses the source note's vault.
 
 ## License
 
