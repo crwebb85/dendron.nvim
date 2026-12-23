@@ -16,10 +16,14 @@ import { SeedCLICommand } from "../src/commands/seedCLICommand";
 import { VaultCLICommand } from "../src/commands/vaultCLICommand";
 import { WorkspaceCLICommand } from "../src/commands/workspaceCLICommand";
 import { VisualizeCLICommand } from "../src/commands/visualizeCLICommand";
+import { LanguageServerCLICommand } from "../src/commands/languageServer";
 // import { WorkspaceCLICommand } from "../src/commands/workspace";
 
 if (_.isUndefined(env("LOG_LEVEL", { shouldThrow: false }))) {
   process.env.LOG_LEVEL = "error";
+}
+if (process.argv[2] === "lsp") {
+  process.env.LOG_LEVEL = "silent";
 }
 
 const buildYargs = yargs;
@@ -37,5 +41,6 @@ new DevCLICommand().buildCmd(buildYargs);
 new PublishCLICommand().buildCmd(buildYargs);
 new ExportPodV2CLICommand().buildCmd(buildYargs);
 new VisualizeCLICommand().buildCmd(buildYargs);
+new LanguageServerCLICommand().buildCmd(buildYargs);
 
 buildYargs.strictCommands().demandCommand(1).help().argv;
