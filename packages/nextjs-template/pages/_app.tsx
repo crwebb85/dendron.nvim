@@ -39,9 +39,20 @@ type PageProps = {
 };
 
 function AppContainer(appProps: AppProps & { pageProps: PageProps }) {
-  const { config } = appProps.pageProps;
-
   const router = useRouter();
+  const statusCode = (appProps.pageProps as PageProps & { statusCode?: number })
+    .statusCode;
+  if (
+    router.pathname === "/404" ||
+    router.pathname === "/500" ||
+    statusCode === 404 ||
+    statusCode === 500
+  ) {
+    const { Component, pageProps } = appProps;
+    return <Component {...pageProps} />;
+  }
+
+  const { config } = appProps.pageProps;
 
   const defaultTheme = ConfigUtils.getPublishing(config).theme || Theme.LIGHT;
   const body = appProps.pageProps.body ?? "";

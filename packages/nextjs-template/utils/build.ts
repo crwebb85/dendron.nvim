@@ -28,10 +28,14 @@ export function getDataDir(): string {
  */
 export function getNoteBody(id: string): Promise<string> {
   const dataDir = getDataDir();
-  const body = fs.readFile(path.join(dataDir, NOTE_BODY_DIR, `${id}.html`), {
-    encoding: "utf8",
-  });
-  return body;
+  if (!id) {
+    return Promise.resolve("");
+  }
+  const bodyPath = path.join(dataDir, NOTE_BODY_DIR, `${id}.html`);
+  if (!fs.existsSync(bodyPath)) {
+    return Promise.resolve("");
+  }
+  return fs.readFile(bodyPath, { encoding: "utf8" });
 }
 
 let _NOTES_CACHE: NoteData | undefined;
@@ -39,9 +43,17 @@ let _NOTES_CACHE: NoteData | undefined;
 export function getNotes(): NoteData {
   if (_.isUndefined(_NOTES_CACHE)) {
     const dataDir = getDataDir();
-    _NOTES_CACHE = fs.readJSONSync(
-      path.join(dataDir, "notes.json"),
-    ) as NoteData;
+    const notesPath = path.join(dataDir, "notes.json");
+    if (!fs.existsSync(notesPath)) {
+      _NOTES_CACHE = {
+        notes: {},
+        domains: [],
+        noteIndex: {} as NoteProps,
+        vaults: [],
+      };
+    } else {
+      _NOTES_CACHE = fs.readJSONSync(notesPath) as NoteData;
+    }
   }
   return _NOTES_CACHE;
 }
@@ -101,12 +113,17 @@ export function getNoteMeta(id: string): Promise<NoteProps> {
 }
 
 let _CONFIG_CACHE: DendronConfig | undefined;
-export function getConfig(): Promise<DendronConfig> {
+export async function getConfig(): Promise<DendronConfig> {
   if (_.isUndefined(_CONFIG_CACHE)) {
     const dataDir = getDataDir();
-    return fs.readJSON(path.join(dataDir, "dendron.json"));
+    const configPath = path.join(dataDir, "dendron.json");
+    if (!fs.existsSync(configPath)) {
+      _CONFIG_CACHE = {} as DendronConfig;
+    } else {
+      _CONFIG_CACHE = await fs.readJSON(configPath);
+    }
   }
-  return new Promise(() => _CONFIG_CACHE);
+  return _CONFIG_CACHE as DendronConfig;
 }
 
 export function getPublicDir(): string {
