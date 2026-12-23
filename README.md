@@ -115,6 +115,10 @@ Dendron has hundreds of features. The following is a list of highlights.
 
 Interested in trying out Dendron? Jump right in with the [Getting Started Guide](https://wiki.dendron.so/notes/678c77d9-ef2c-4537-97b5-64556d6337f1/)!
 
+## Language Server
+
+The CLI can run as a stdio language server for Markdown note navigation. Start it with `dendron lsp` from a Dendron workspace, or pass `--wsRoot <path>`; LSP clients should launch the command with the workspace folder as their root. It provides wiki-link definitions, references, hover information, and note completion.
+
 ## License
 
 Dendron is distributed under the Apache License, Version 2.0.
