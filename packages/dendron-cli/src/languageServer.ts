@@ -14,7 +14,12 @@ import {
   type SchemaProps,
   VaultUtils,
 } from "@dendronhq/common-all";
-import { DConfig, resolvePath, vault2Path } from "@dendronhq/common-server";
+import {
+  DConfig,
+  resolvePath,
+  TemplateUtils,
+  vault2Path,
+} from "@dendronhq/common-server";
 import { DendronEngineV3, refLink2Stringv2 } from "@dendronhq/engine-server";
 import clipboard from "clipboardy";
 import matter from "gray-matter";
@@ -722,6 +727,17 @@ export async function startLanguageServer(cliWorkspaceRoot?: string) {
       },
       engine,
     });
+    const templateResponse = await TemplateUtils.findAndApplyTemplate({
+      note,
+      engine,
+      pickNote: async (choices) => ({
+        data:
+          choices.find((choice) =>
+            VaultUtils.isEqualV2(choice.vault, vault),
+          ) ?? choices[0],
+      }),
+    });
+    if (templateResponse.error) throw templateResponse.error;
     if (kind === "task") {
       note.custom = TaskNoteUtils.genDefaultTaskNoteProps(
         note,
