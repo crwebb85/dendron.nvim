@@ -282,6 +282,28 @@ local function test_language_server_features_with_demo_workspace()
         .. [=[
       local vault = vim.fs.joinpath(root, "vault")
       vim.fn.writefile({
+        "version: 1",
+        "schemas:",
+        "  - id: daily",
+        "    parent: root",
+        "    children:",
+        "      - pattern: journal",
+        "        children:",
+        "          - pattern: \"[0-2][0-9][0-9][0-9]\"",
+        "            children:",
+        "              - pattern: \"[0-1][0-9]\"",
+        "                children:",
+        "                  - pattern: \"[0-3][0-9]\"",
+      }, vim.fs.joinpath(vault, "daily.schema.yml"))
+      vim.fn.writefile({
+        "version: 1",
+        "schemas:",
+        "  - id: scratch",
+        "    parent: root",
+        "    children:",
+        "      - pattern: template",
+      }, vim.fs.joinpath(vault, "scratch.schema.yml"))
+      vim.fn.writefile({
         "---",
         "id: 11111111-1111-4111-8111-111111111111",
         "title: Source",
@@ -310,6 +332,26 @@ local function test_language_server_features_with_demo_workspace()
         "---",
         "Body without an id",
       }, vim.fs.joinpath(vault, "broken.md"))
+      vim.fn.writefile({
+        "---",
+        "id: 33333333-3333-4333-8333-333333333333",
+        "title: Journal",
+        "created: 20261226000000000",
+        "updated: 20261226000000000",
+        "---",
+        "Journal body",
+      }, vim.fs.joinpath(vault, "daily.journal.1999.12.25.md"))
+      local scratch_note_dir = vim.fs.joinpath(vault, "scratch")
+      vim.fn.mkdir(scratch_note_dir, "p")
+      vim.fn.writefile({
+        "---",
+        "id: 44444444-4444-4444-8444-444444444444",
+        "title: Scratch existing",
+        "created: 20261226000000000",
+        "updated: 20261226000000000",
+        "---",
+        "Scratch body",
+      }, vim.fs.joinpath(scratch_note_dir, "existing.md"))
     ]=]
     )
 
@@ -361,6 +403,8 @@ local function test_language_server_features_with_demo_workspace()
       for _, command in ipairs(execute_commands) do command_set[command] = true end
       assert(command_set["dendron.note.get"], "Note-get command was not advertised")
       assert(command_set["dendron.note.find"], "Note-find command was not advertised")
+      assert(command_set["dendron.note.complete"],
+        "Note completion command was not advertised")
       assert(command_set["dendron.workspace.info"],
         "Workspace-info command was not advertised")
       assert(vim.lsp.buf_attach_client(target_buf, client_id))
@@ -441,6 +485,48 @@ local function test_language_server_features_with_demo_workspace()
       assert(type(workspace_info.version) == "string",
         "Workspace-info command did not return a version")
 
+      local function complete_names(prefix)
+        return request("workspace/executeCommand", source_buf, {
+          command = "dendron.note.complete",
+          arguments = { { kind = "name", prefix = prefix } },
+        })
+      end
+      local top_level_names = complete_names("")
+      local daily_children = complete_names("daily.")
+      local fuzzy_daily_children = complete_names("daily.jou")
+      local invalid_parent_children = complete_names("dail.jou")
+      local year_children = complete_names("daily.journal.199")
+      local month_children = complete_names("daily.journal.1999.")
+      local vault_names = request("workspace/executeCommand", source_buf, {
+        command = "dendron.note.complete",
+        arguments = { { kind = "vault", prefix = "va" } },
+      })
+      local function has_candidate(candidates, expected)
+        for _, candidate in ipairs(candidates) do
+          if candidate == expected then return true end
+        end
+        return false
+      end
+      assert(has_candidate(top_level_names, "daily"),
+        "Top-level completion did not include a schema hierarchy")
+      assert(has_candidate(top_level_names, "scratch"),
+        "Top-level completion did not include another schema hierarchy")
+      assert(has_candidate(top_level_names, "source"),
+        "Top-level completion did not include an existing note hierarchy")
+      assert(has_candidate(daily_children, "daily.journal"),
+        "Second-level completion did not include the schema value")
+      assert(has_candidate(fuzzy_daily_children, "daily.journal"),
+        "Leaf-level completion did not fuzzy match a schema value")
+      assert(#invalid_parent_children == 0,
+        "Completion fuzzy-matched a previous hierarchy level")
+      assert(has_candidate(year_children, "daily.journal.1999"),
+        "Completion did not suggest an existing year hierarchy: "
+          .. vim.inspect(year_children))
+      assert(has_candidate(month_children, "daily.journal.1999.12"),
+        "Completion did not suggest an existing month hierarchy")
+      assert(has_candidate(vault_names, "vault"),
+        "Vault completion did not include the workspace vault")
+
       local lookup_results = request("workspace/executeCommand", source_buf, {
         command = "dendron.note.lookup",
         arguments = { "target" },
@@ -496,6 +582,22 @@ local function test_language_server_features_with_demo_workspace()
         "Task note did not include default task properties")
 
       vim.api.nvim_set_current_buf(source_buf)
+      local lsp_commands = require("dendron.lsp_commands")
+      local command_name_completion = lsp_commands.note_name_complete(
+        "daily.jou",
+        ":DendronCreateNote daily.jou",
+        34
+      )
+      local command_vault_completion = lsp_commands.note_name_complete(
+        "va",
+        ":DendronCreateNote daily.journal va",
+        38
+      )
+      assert(has_candidate(command_name_completion, "daily.journal"),
+        "Create-note command did not use hierarchical completion")
+      assert(has_candidate(command_vault_completion, "vault"),
+        "Create-note command did not complete vault names")
+
       local command_notifications = {}
       local original_notify = vim.notify
       vim.notify = function(message)
@@ -550,7 +652,7 @@ local function test_language_server_features_with_demo_workspace()
           .. "; notifications: " .. vim.inspect(user_command_notifications))
       end
       run_note_command("DendronLookupNote", { "target" }, "target")
-      run_note_command("DendronCreateNote", { "created-by-usercommand" },
+      run_note_command("DendronCreateNote", { "created-by-usercommand", "vault" },
         "created-by-usercommand")
       run_note_command("DendronCreateDailyJournalNote", {}, "daily.journal.")
       assert(file_contains(vim.uri_from_bufnr(0), "journalNote"),
@@ -698,6 +800,9 @@ local function test_language_server_features_with_demo_workspace()
         note_find = #note_find,
         workspace_info = workspace_info.version,
         note_lookup = lookup_results[1].fname,
+        top_level_completions = top_level_names,
+        name_completions = fuzzy_daily_children,
+        vault_completions = vault_names,
         note_creation_previews = note_previews,
         note_creation = created_note.fname,
         task_creation = created_task.fname,

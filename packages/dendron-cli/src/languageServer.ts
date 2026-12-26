@@ -5,10 +5,13 @@ import {
   getSlugger,
   NoteAddBehaviorEnum,
   NoteLookupUtils,
+  SchemaUtils,
   NoteUtils,
   TaskNoteUtils,
   Time,
   type DNoteRefLink,
+  type SchemaModuleProps,
+  type SchemaProps,
   VaultUtils,
 } from "@dendronhq/common-all";
 import { DConfig, resolvePath, vault2Path } from "@dendronhq/common-server";
@@ -56,6 +59,7 @@ const COPY_HEADER_REFERENCE_COMMAND = "dendron.copyHeaderReference";
 const NOTE_GET_COMMAND = "dendron.note.get";
 const NOTE_FIND_COMMAND = "dendron.note.find";
 const NOTE_LOOKUP_COMMAND = "dendron.note.lookup";
+const NOTE_COMPLETION_COMMAND = "dendron.note.complete";
 const NOTE_CREATE_PREVIEW_COMMAND = "dendron.note.createPreview";
 const NOTE_CREATE_COMMAND = "dendron.note.create";
 const WORKSPACE_INFO_COMMAND = "dendron.workspace.info";
@@ -70,6 +74,52 @@ function isNoteCreationKind(kind: unknown): kind is NoteCreationKind {
     kind === "meeting" ||
     kind === "task"
   );
+}
+
+function fuzzyMatchScore(value: string, query: string): number | undefined {
+  const candidate = value.toLowerCase();
+  const search = query.toLowerCase();
+  if (!search) return 0;
+  if (candidate === search) return 0;
+  if (candidate.startsWith(search)) return 1 + candidate.length - search.length;
+
+  let cursor = 0;
+  let gaps = 0;
+  let lastMatch = -1;
+  for (const char of search) {
+    const match = candidate.indexOf(char, cursor);
+    if (match < 0) {
+      cursor = -1;
+      break;
+    }
+    if (lastMatch >= 0) gaps += match - lastMatch - 1;
+    lastMatch = match;
+    cursor = match + 1;
+  }
+  if (cursor >= 0) return 100 + gaps;
+
+  let previous = Array.from({ length: candidate.length + 1 }, (_, index) => index);
+  for (let row = 1; row <= search.length; row += 1) {
+    const current = [row];
+    for (let column = 1; column <= candidate.length; column += 1) {
+      current[column] = Math.min(
+        current[column - 1] + 1,
+        previous[column] + 1,
+        previous[column - 1] +
+          (search[row - 1] === candidate[column - 1] ? 0 : 1),
+      );
+    }
+    previous = current;
+  }
+  const distance = previous[candidate.length];
+  return distance <= Math.max(1, Math.floor(search.length / 3))
+    ? 200 + distance
+    : undefined;
+}
+
+function getSimpleSchemaName(schema: SchemaProps): string | undefined {
+  const pattern = SchemaUtils.getPattern(schema);
+  return /^[A-Za-z0-9_-]+$/.test(pattern) ? pattern : undefined;
 }
 
 type WikiLink = {
@@ -454,7 +504,139 @@ export async function startLanguageServer(cliWorkspaceRoot?: string) {
       .join(".");
   }
 
-  async function createNote(kind: NoteCreationKind, uri: unknown, requestedName: unknown) {
+  async function getNoteNameCompletionCandidates(
+    requestedPrefix: string,
+  ): Promise<string[]> {
+    const normalized = requestedPrefix.replace(/\//g, ".");
+    const segments = normalized.split(".");
+    const trailingDot = normalized.endsWith(".");
+    const leafQuery = trailingDot ? "" : (segments.pop() ?? "");
+    const parentSegments = trailingDot ? segments.slice(0, -1) : segments;
+    if (parentSegments.some((segment) => !segment)) return [];
+    const schemaResponse = await engine.querySchema("*");
+    if (schemaResponse.error) throw schemaResponse.error;
+    const schemaModules = schemaResponse.data ?? [];
+    const candidates = new Map<string, number>();
+    const addCandidate = (candidate: string | undefined) => {
+      if (!candidate || candidate.toLowerCase() === "root") return;
+      const score = fuzzyMatchScore(candidate, leafQuery);
+      if (score !== undefined) {
+        const fullName = [...parentSegments, candidate].join(".");
+        const previousScore = candidates.get(fullName);
+        if (previousScore === undefined || score < previousScore) {
+          candidates.set(fullName, score);
+        }
+      }
+    };
+    const addSchemaChildren = (
+      schemaModule: SchemaModuleProps,
+      schema: SchemaProps,
+    ) => {
+      for (const childId of schema.children) {
+        const child = schemaModule.schemas[childId];
+        if (child) addCandidate(getSimpleSchemaName(child));
+      }
+    };
+    const findSchemaAtPath = (
+      schemaModule: SchemaModuleProps,
+      pathSegments: string[],
+    ) => {
+      let candidates = [schemaModule.root];
+      let matchNamespace = true;
+      let match: ReturnType<typeof SchemaUtils.matchNotePathWithSchemaAtLevel>;
+      for (let index = 0; index < pathSegments.length; index += 1) {
+        match = SchemaUtils.matchNotePathWithSchemaAtLevel({
+          notePath: pathSegments.slice(0, index + 1).join("."),
+          schemas: candidates,
+          schemaModule,
+          matchNamespace,
+        });
+        if (!match) return undefined;
+        const nextMatchNamespace: boolean = !(
+          match.schema.data?.namespace && matchNamespace
+        );
+        candidates = nextMatchNamespace
+          ? match.schema.children
+              .map((childId) => schemaModule.schemas[childId])
+              .filter((child): child is SchemaProps => Boolean(child))
+          : [match.schema];
+        matchNamespace = nextMatchNamespace;
+      }
+      return match;
+    };
+
+    if (parentSegments.length === 0) {
+      const rootModule = schemaModules.find(
+        (schemaModule) => schemaModule.root.id === "root",
+      );
+      if (rootModule) addSchemaChildren(rootModule, rootModule.root);
+      for (const schemaModule of schemaModules) {
+        if (schemaModule.root.id !== "root") {
+          addCandidate(getSimpleSchemaName(schemaModule.root));
+        }
+      }
+    } else {
+      const rootModule = schemaModules.find(
+        (schemaModule) => schemaModule.root.id === "root",
+      );
+      const domainModule = schemaModules.find(
+        (schemaModule) => schemaModule.root.id === parentSegments[0],
+      );
+      const schemaModule = domainModule ?? rootModule;
+      if (schemaModule) {
+        const match = findSchemaAtPath(schemaModule, parentSegments);
+        if (match) {
+          if (match.namespace) {
+            addCandidate(getSimpleSchemaName(match.schema));
+          } else {
+            addSchemaChildren(schemaModule, match.schema);
+          }
+        }
+      }
+    }
+
+    for (const note of notes) {
+      const noteSegments = note.fname.split(".");
+      if (
+        parentSegments.every(
+          (segment, index) => noteSegments[index] === segment,
+        )
+      ) {
+        addCandidate(noteSegments[parentSegments.length]);
+      }
+    }
+
+    return [...candidates.entries()]
+      .sort(([firstName, firstScore], [secondName, secondScore]) =>
+        firstScore === secondScore
+          ? firstName.localeCompare(secondName)
+          : firstScore - secondScore,
+      )
+      .map(([name]) => name);
+  }
+
+  function getVaultNameCompletionCandidates(prefix: string): string[] {
+    return engine.vaults
+      .map((vault) => VaultUtils.getName(vault))
+      .map((name) => ({ name, score: fuzzyMatchScore(name, prefix) }))
+      .filter(
+        (candidate): candidate is { name: string; score: number } =>
+          candidate.score !== undefined,
+      )
+      .sort((first, second) =>
+        first.score === second.score
+          ? first.name.localeCompare(second.name)
+          : first.score - second.score,
+      )
+      .map((candidate) => candidate.name);
+  }
+
+  async function createNote(
+    kind: NoteCreationKind,
+    uri: unknown,
+    requestedName: unknown,
+    requestedVault: unknown,
+  ) {
     const sourceNote = getNoteCreationContext(uri);
     if (
       kind !== "note" &&
@@ -473,9 +655,17 @@ export async function startLanguageServer(cliWorkspaceRoot?: string) {
       throw new Error(`Invalid Dendron note name: ${requestedName}`);
     }
 
+    if (requestedVault !== undefined && typeof requestedVault !== "string") {
+      throw new Error("Dendron note vault must be a string.");
+    }
     const config = DConfig.readConfigSync(workspaceRoot);
     let vault = sourceNote.vault;
-    if (kind === "journal") {
+    if (requestedVault) {
+      vault = VaultUtils.getVaultByNameOrThrow({
+        vaults: engine.vaults,
+        vname: requestedVault,
+      });
+    } else if (kind === "journal") {
       const dailyVault = ConfigUtils.getJournal(config).dailyVault;
       if (dailyVault) {
         vault = VaultUtils.getVaultByNameOrThrow({
@@ -832,6 +1022,7 @@ export async function startLanguageServer(cliWorkspaceRoot?: string) {
             NOTE_GET_COMMAND,
             NOTE_FIND_COMMAND,
             NOTE_LOOKUP_COMMAND,
+            NOTE_COMPLETION_COMMAND,
             NOTE_CREATE_PREVIEW_COMMAND,
             NOTE_CREATE_COMMAND,
             WORKSPACE_INFO_COMMAND,
@@ -1035,6 +1226,22 @@ export async function startLanguageServer(cliWorkspaceRoot?: string) {
   });
 
   connection.onExecuteCommand(async ({ command, arguments: args }) => {
+    if (command === NOTE_COMPLETION_COMMAND) {
+      const options = args?.[0];
+      if (
+        options === null ||
+        typeof options !== "object" ||
+        Array.isArray(options) ||
+        (options.kind !== "name" && options.kind !== "vault") ||
+        typeof options.prefix !== "string"
+      ) {
+        throw new Error("Dendron completion expects a type and prefix.");
+      }
+      return options.kind === "name"
+        ? getNoteNameCompletionCandidates(options.prefix)
+        : getVaultNameCompletionCandidates(options.prefix);
+    }
+
     if (command === NOTE_LOOKUP_COMMAND) {
       const query = args?.[0];
       if (typeof query !== "string") {
@@ -1081,7 +1288,12 @@ export async function startLanguageServer(cliWorkspaceRoot?: string) {
       ) {
         throw new Error("Dendron note create expects a note type, name, and document URI.");
       }
-      return createNote(options.kind, options.uri, options.fname);
+      return createNote(
+        options.kind,
+        options.uri,
+        options.fname,
+        options.vault,
+      );
     }
 
     if (command === NOTE_GET_COMMAND) {
