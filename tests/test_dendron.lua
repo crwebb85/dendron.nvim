@@ -2,10 +2,12 @@ local MiniTest = require("mini.test")
 local eq = MiniTest.expect.equality
 local child = MiniTest.new_child_neovim()
 local plugin_root = vim.fn.getcwd()
+local child_running = false
 
 ---@return nil
 local function start_child()
   child.start({ "-u", "NONE" })
+  child_running = true
   child.lua("vim.opt.rtp:prepend(" .. vim.inspect(plugin_root) .. ")")
   child.lua("vim.cmd('runtime plugin/dendron.lua')")
   child.lua([[
@@ -60,7 +62,10 @@ end
 
 ---@return nil
 local function stop_child()
-  child.stop()
+  if child_running then
+    child.stop()
+    child_running = false
+  end
 end
 
 local T = MiniTest.new_set({
@@ -331,9 +336,10 @@ local function test_language_server_features_with_demo_workspace()
         "rename",
         "delete",
       }
+      local lsp_config = vim.lsp.config.dendron
       local client_id = assert(vim.lsp.start({
-        name = "dendron-test",
-        cmd = { "node", cli, "lsp" },
+        name = "dendron",
+        cmd = lsp_config.cmd or { "node", cli, "lsp" },
         root_dir = root,
         capabilities = capabilities,
       }, { bufnr = source_buf }))
@@ -349,13 +355,23 @@ local function test_language_server_features_with_demo_workspace()
       end, 50)
       assert(ready, "Dendron LSP did not initialize")
       local client = assert(vim.lsp.get_client_by_id(client_id))
+      local execute_commands =
+        client.server_capabilities.executeCommandProvider.commands
+      local command_set = {}
+      for _, command in ipairs(execute_commands) do command_set[command] = true end
+      assert(command_set["dendron.note.get"], "Note-get command was not advertised")
+      assert(command_set["dendron.note.find"], "Note-find command was not advertised")
+      assert(command_set["dendron.workspace.info"],
+        "Workspace-info command was not advertised")
       assert(vim.lsp.buf_attach_client(target_buf, client_id))
       assert(vim.lsp.buf_attach_client(broken_buf, client_id))
 
       local source_uri = vim.uri_from_bufnr(source_buf)
       local target_uri = vim.uri_from_bufnr(target_buf)
       local function request(method, buffer, params)
-        params.textDocument = { uri = vim.uri_from_bufnr(buffer) }
+        if method:match("^textDocument/") then
+          params.textDocument = { uri = vim.uri_from_bufnr(buffer) }
+        end
         local response, request_err = client:request_sync(method, params, 15000, buffer)
         assert(response, method .. " timed out: " .. tostring(request_err))
         assert(not response.err, method .. " failed: " .. vim.inspect(response.err))
@@ -405,6 +421,55 @@ local function test_language_server_features_with_demo_workspace()
         if item.label == "target" then found_target = true end
       end
       assert(found_target, "Completion did not suggest target")
+
+      local note_get = request("workspace/executeCommand", source_buf, {
+        command = "dendron.note.get",
+        arguments = { "22222222-2222-4222-8222-222222222222" },
+      })
+      assert(note_get.fname == "target" and note_get.title == "Target",
+        "Note-get command returned the wrong note")
+      local note_find = request("workspace/executeCommand", source_buf, {
+        command = "dendron.note.find",
+        arguments = { { fname = "target" } },
+      })
+      assert(#note_find == 1 and note_find[1].fname == "target",
+        "Note-find command returned unexpected results")
+      local workspace_info = request("workspace/executeCommand", source_buf, {
+        command = "dendron.workspace.info",
+        arguments = {},
+      })
+      assert(type(workspace_info.version) == "string",
+        "Workspace-info command did not return a version")
+
+      vim.api.nvim_set_current_buf(source_buf)
+      local command_notifications = {}
+      local original_notify = vim.notify
+      vim.notify = function(message)
+        command_notifications[#command_notifications + 1] = message
+      end
+      vim.api.nvim_cmd({
+        cmd = "DendronNoteGet",
+        args = { "22222222-2222-4222-8222-222222222222" },
+      }, {})
+      vim.api.nvim_cmd({ cmd = "DendronNoteFind", args = { "target" } }, {})
+      vim.api.nvim_cmd({ cmd = "DendronWorkspaceInfo" }, {})
+      local commands_completed = vim.wait(15000, function()
+        return #command_notifications == 3
+      end, 50)
+      vim.notify = original_notify
+      assert(commands_completed, "Neovim Dendron user commands did not complete")
+      local function notification_contains(text)
+        for _, message in ipairs(command_notifications) do
+          if message:find(text, 1, true) then return true end
+        end
+        return false
+      end
+      assert(notification_contains("ID: 22222222-2222-4222-8222-222222222222"),
+        "DendronNoteGet did not display the note")
+      assert(notification_contains("target - Target"),
+        "DendronNoteFind did not display its results")
+      assert(notification_contains(workspace_info.version),
+        "DendronWorkspaceInfo did not display the engine version")
 
       local prepared_rename = request("textDocument/prepareRename", source_buf, {
         position = link_position,
@@ -532,6 +597,10 @@ local function test_language_server_features_with_demo_workspace()
         references = #references,
         hover = vim.inspect(hover.contents),
         completion = found_target,
+        note_get = note_get.fname,
+        note_find = #note_find,
+        workspace_info = workspace_info.version,
+        user_commands = command_notifications,
         note_rename = saw_note_file_rename,
         note_link_update = saw_wikilink_rename,
         heading_rename = true,
@@ -548,6 +617,10 @@ local function test_language_server_features_with_demo_workspace()
     local results = child.lua_get("dendron_test.lsp_results")
     eq(results.definition:match("target%.md$"), "target.md")
     eq(results.completion, true)
+    eq(results.note_get, "target")
+    eq(results.note_find, 1)
+    eq(type(results.workspace_info), "string")
+    eq(#results.user_commands, 3)
     eq(results.note_rename, true)
     eq(results.note_link_update, true)
     eq(results.heading_rename, true)
@@ -564,12 +637,13 @@ local function test_language_server_features_with_demo_workspace()
       vim.env.USERPROFILE = dendron_test.original_userprofile
     ]=])
   end)
+  stop_child()
   vim.fn.delete(workspace_root, "rf")
-  if vim.fn.isdirectory(workspace_root) == 1 then
-    error("Failed to remove the temporary LSP demo workspace")
-  end
   if not ok then
     error(err, 0)
+  end
+  if vim.fn.isdirectory(workspace_root) == 1 then
+    error("Failed to remove the temporary LSP demo workspace")
   end
 end
 T["LSP integration"]["supports navigation, refactors, and code actions"] =

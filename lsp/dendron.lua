@@ -9,6 +9,8 @@ local cli_path = vim.fs.joinpath(
   "dendron-cli.js"
 )
 
+require("dendron.lsp_commands").register()
+
 return {
   cmd = { "node", cli_path, "lsp" },
   filetypes = { "markdown" },
