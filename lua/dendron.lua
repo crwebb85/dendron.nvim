@@ -86,4 +86,9 @@ function M.setup(opts)
   end
 end
 
+---@return string cli_path
+function M.ensure_cli()
+  return ensure_cli(get_plugin_root())
+end
+
 return M
