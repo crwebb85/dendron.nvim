@@ -1,3 +1,8 @@
+.PHONY: test-nvim
+
+test-nvim:
+	NVIM_APPNAME=dendron-tests nvim --headless -u ./scripts/minitest.lua
+
 clean:
 	echo "Cleaning project"
 	./bootstrap/scripts/cleanup.sh
