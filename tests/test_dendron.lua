@@ -233,6 +233,348 @@ end
 T["workspace command"]["defaults to the current directory"] =
   test_initializes_workspace_in_current_directory_by_default
 
+T["LSP integration"] = MiniTest.new_set()
+
+---@return nil
+local function test_language_server_features_with_demo_workspace()
+  local workspace_root = vim.fn.tempname()
+  local cli_path = vim.fs.joinpath(
+    plugin_root,
+    "packages",
+    "dendron-cli",
+    "lib",
+    "bin",
+    "dendron-cli.js"
+  )
+
+  local ok, err = pcall(function()
+    child.lua([[
+      vim.system = dendron_test.original_system
+      dendron_test.use_real_cli = true
+      dendron_test.original_home = vim.env.HOME
+      dendron_test.original_userprofile = vim.env.USERPROFILE
+    ]])
+    child.lua("require('dendron').ensure_cli()")
+    child.lua(
+      "vim.env.HOME = "
+        .. vim.inspect(workspace_root)
+        .. "; vim.env.USERPROFILE = "
+        .. vim.inspect(workspace_root)
+    )
+
+    child.lua(
+      "local result = vim.system({ 'node', "
+        .. vim.inspect(cli_path)
+        .. ", 'workspace', 'create', '--wsRoot', "
+        .. vim.inspect(workspace_root)
+        .. " }, { text = true }):wait(); dendron_test.create_exit = result.code"
+    )
+    eq(child.lua_get("dendron_test.create_exit"), 0)
+
+    child.lua(
+      "local root = "
+        .. vim.inspect(workspace_root)
+        .. [=[
+      local vault = vim.fs.joinpath(root, "vault")
+      vim.fn.writefile({
+        "---",
+        "id: 11111111-1111-4111-8111-111111111111",
+        "title: Source",
+        "created: 20260101000000000",
+        "updated: 20260101000000000",
+        "---",
+        "See [[target#original-header]]",
+        "[[tar",
+        "Visit https://example.com",
+        "See [[missing-note]]",
+        "Selection for extraction",
+      }, vim.fs.joinpath(vault, "source.md"))
+      vim.fn.writefile({
+        "---",
+        "id: 22222222-2222-4222-8222-222222222222",
+        "title: Target",
+        "created: 20260101000000000",
+        "updated: 20260101000000000",
+        "---",
+        "# Original Header",
+        "Target body",
+      }, vim.fs.joinpath(vault, "target.md"))
+      vim.fn.writefile({
+        "---",
+        "title: Broken",
+        "---",
+        "Body without an id",
+      }, vim.fs.joinpath(vault, "broken.md"))
+    ]=]
+    )
+
+    child.lua(
+      "dendron_test.lsp_results = (function() "
+        .. "local root = "
+        .. vim.inspect(workspace_root)
+        .. "; local cli = "
+        .. vim.inspect(cli_path)
+        .. [=[
+      local function open_note(name)
+        local buffer = vim.fn.bufadd(vim.fs.joinpath(root, "vault", name))
+        vim.fn.bufload(buffer)
+        vim.bo[buffer].filetype = "markdown"
+        return buffer
+      end
+      local source_buf = open_note("source.md")
+      local target_buf = open_note("target.md")
+      local broken_buf = open_note("broken.md")
+      local capabilities = vim.lsp.protocol.make_client_capabilities()
+      capabilities.workspace.workspaceEdit.documentChanges = true
+      capabilities.workspace.workspaceEdit.resourceOperations = {
+        "create",
+        "rename",
+        "delete",
+      }
+      local client_id = assert(vim.lsp.start({
+        name = "dendron-test",
+        cmd = { "node", cli, "lsp" },
+        root_dir = root,
+        capabilities = capabilities,
+      }, { bufnr = source_buf }))
+      vim.api.nvim_create_autocmd("VimLeavePre", {
+        once = true,
+        callback = function()
+          vim.lsp.stop_client(client_id, true)
+        end,
+      })
+      local ready = vim.wait(30000, function()
+        local client = vim.lsp.get_client_by_id(client_id)
+        return client ~= nil and client.initialized
+      end, 50)
+      assert(ready, "Dendron LSP did not initialize")
+      local client = assert(vim.lsp.get_client_by_id(client_id))
+      assert(vim.lsp.buf_attach_client(target_buf, client_id))
+      assert(vim.lsp.buf_attach_client(broken_buf, client_id))
+
+      local source_uri = vim.uri_from_bufnr(source_buf)
+      local target_uri = vim.uri_from_bufnr(target_buf)
+      local function request(method, buffer, params)
+        params.textDocument = { uri = vim.uri_from_bufnr(buffer) }
+        local response, request_err = client:request_sync(method, params, 15000, buffer)
+        assert(response, method .. " timed out: " .. tostring(request_err))
+        assert(not response.err, method .. " failed: " .. vim.inspect(response.err))
+        return response.result
+      end
+      local function position(line, text, needle)
+        local start = assert(text:find(needle, 1, true))
+        return { line = line, character = start - 1 }
+      end
+      local function range(line, text, needle)
+        local start = assert(text:find(needle, 1, true)) - 1
+        return {
+          start = { line = line, character = start },
+          ["end"] = { line = line, character = start + #needle },
+        }
+      end
+      local source_lines = vim.api.nvim_buf_get_lines(source_buf, 0, -1, false)
+      local target_lines = vim.api.nvim_buf_get_lines(target_buf, 0, -1, false)
+
+      local link_position = position(6, source_lines[7], "target")
+      local definition = request("textDocument/definition", source_buf, {
+        position = link_position,
+      })
+      assert(definition and #definition == 1, "Expected one wiki-link definition")
+      assert(definition[1].uri == target_uri, "Definition did not target target.md")
+
+      local references = request("textDocument/references", source_buf, {
+        position = link_position,
+        context = { includeDeclaration = true },
+      })
+      assert(references and #references >= 1, "Expected wiki-link references")
+      assert(references[1].uri == source_uri, "Reference did not include source.md")
+
+      local hover = request("textDocument/hover", source_buf, {
+        position = link_position,
+      })
+      assert(hover and vim.inspect(hover.contents):find("Target", 1, true),
+        "Hover did not include the target title")
+
+      local completion = request("textDocument/completion", source_buf, {
+        position = { line = 7, character = #source_lines[8] },
+      })
+      local completion_items = completion and (completion.items or completion)
+      assert(completion_items, "Expected completion items")
+      local found_target = false
+      for _, item in ipairs(completion_items) do
+        if item.label == "target" then found_target = true end
+      end
+      assert(found_target, "Completion did not suggest target")
+
+      local prepared_rename = request("textDocument/prepareRename", source_buf, {
+        position = link_position,
+      })
+      assert(prepared_rename and prepared_rename.placeholder == "target",
+        "Note rename was not prepared")
+      local note_rename = request("textDocument/rename", source_buf, {
+        position = link_position,
+        newName = "renamed-target",
+      })
+      local saw_note_file_rename = false
+      local saw_wikilink_rename = false
+      for _, change in ipairs(note_rename.documentChanges or {}) do
+        if change.kind == "rename" and change.newUri:find("renamed-target.md", 1, true) then
+          saw_note_file_rename = true
+        elseif change.edits then
+          for _, edit in ipairs(change.edits) do
+            if edit.newText == "renamed-target" then
+              saw_wikilink_rename = true
+            end
+          end
+        end
+      end
+      assert(saw_note_file_rename, "Note rename did not include a RenameFile operation")
+      assert(saw_wikilink_rename, "Note rename did not update its wiki link")
+
+      local header_position = position(6, target_lines[7], "Original Header")
+      local prepared_header_rename = request("textDocument/prepareRename", target_buf, {
+        position = header_position,
+      })
+      assert(prepared_header_rename and prepared_header_rename.placeholder == "Original Header",
+        "Heading rename was not prepared")
+      local header_rename = request("textDocument/rename", target_buf, {
+        position = header_position,
+        newName = "Updated Header",
+      })
+      assert(header_rename and #(header_rename.documentChanges or {}) >= 1,
+        "Heading rename did not return workspace edits")
+      local saw_heading_text_update = false
+      local saw_header_reference_update = false
+      for _, change in ipairs(header_rename.documentChanges or {}) do
+        for _, edit in ipairs(change.edits or {}) do
+          if edit.newText == "Updated Header" then saw_heading_text_update = true end
+          if edit.newText == "updated-header" then saw_header_reference_update = true end
+        end
+      end
+      assert(saw_heading_text_update, "Heading rename did not update the heading")
+      assert(saw_header_reference_update, "Heading rename did not update its reference")
+
+      local function actions(buffer, line, selected_text, diagnostics)
+        return request("textDocument/codeAction", buffer, {
+          range = range(line, vim.api.nvim_buf_get_lines(buffer, line, line + 1, false)[1],
+            selected_text),
+          context = { diagnostics = diagnostics or {} },
+        })
+      end
+      local url_actions = actions(source_buf, 8, "https://example.com")
+      local saw_wrap_url = false
+      for _, action in ipairs(url_actions or {}) do
+        if action.title == "Wrap as Markdown Link" then
+          saw_wrap_url = true
+          assert(action.edit.documentChanges[1].edits[1].newText
+            == "[https://example.com](https://example.com)",
+            "URL wrapping returned an unexpected edit")
+        end
+      end
+      assert(saw_wrap_url, "URL wrapping code action was not offered")
+
+      local extraction_actions = actions(source_buf, 10, "Selection for extraction")
+      local saw_extract = false
+      for _, action in ipairs(extraction_actions or {}) do
+        if action.title == "Extract text to new note" then
+          saw_extract = true
+          assert(action.edit.documentChanges[1].kind == "create",
+            "Extract action did not create a note")
+        end
+      end
+      assert(saw_extract, "Extract-to-note code action was not offered")
+
+      local missing_actions = request("textDocument/codeAction", source_buf, {
+        range = range(9, source_lines[10], "missing-note"),
+        context = { diagnostics = {} },
+      })
+      local saw_missing_note = false
+      for _, action in ipairs(missing_actions or {}) do
+        if action.title == "Add missing note for wikilink declaration" then
+          saw_missing_note = true
+          assert(action.edit.documentChanges[1].kind == "create",
+            "Missing-note action did not create a file")
+        end
+      end
+      assert(saw_missing_note, "Missing-note code action was not offered")
+
+      local header_actions = request("textDocument/codeAction", target_buf, {
+        range = { start = header_position, ["end"] = header_position },
+        context = { diagnostics = {} },
+      })
+      local copy_header_command
+      for _, action in ipairs(header_actions or {}) do
+        if action.title == "Copy Header Reference" then
+          copy_header_command = action.command and action.command.command
+        end
+      end
+      assert(copy_header_command == "dendron.copyHeaderReference",
+        "Copy-header-reference code action was not offered")
+
+      local has_frontmatter_diagnostics = vim.wait(10000, function()
+        return #vim.diagnostic.get(broken_buf) > 0
+      end, 50)
+      assert(has_frontmatter_diagnostics, "Expected Dendron frontmatter diagnostics")
+      local broken_diagnostics = vim.diagnostic.get(broken_buf)
+      local quick_fixes = request("textDocument/codeAction", broken_buf, {
+        range = { start = { line = 0, character = 0 }, ["end"] = { line = 3, character = 0 } },
+        context = { diagnostics = broken_diagnostics },
+      })
+      local saw_frontmatter_fix = false
+      for _, action in ipairs(quick_fixes or {}) do
+        if action.title == "Fix the frontmatter" then saw_frontmatter_fix = true end
+      end
+      assert(saw_frontmatter_fix, "Frontmatter fix code action was not offered")
+
+      vim.lsp.stop_client(client_id, true)
+      return {
+        definition = definition[1].uri,
+        references = #references,
+        hover = vim.inspect(hover.contents),
+        completion = found_target,
+        note_rename = saw_note_file_rename,
+        note_link_update = saw_wikilink_rename,
+        heading_rename = true,
+        wrap_url = saw_wrap_url,
+        extract_note = saw_extract,
+        missing_note = saw_missing_note,
+        copy_header = copy_header_command,
+        frontmatter_fix = saw_frontmatter_fix,
+      }
+    end)()
+    ]=]
+    )
+
+    local results = child.lua_get("dendron_test.lsp_results")
+    eq(results.definition:match("target%.md$"), "target.md")
+    eq(results.completion, true)
+    eq(results.note_rename, true)
+    eq(results.note_link_update, true)
+    eq(results.heading_rename, true)
+    eq(results.wrap_url, true)
+    eq(results.extract_note, true)
+    eq(results.missing_note, true)
+    eq(results.copy_header, "dendron.copyHeaderReference")
+    eq(results.frontmatter_fix, true)
+  end)
+
+  pcall(function()
+    child.lua([=[
+      vim.env.HOME = dendron_test.original_home
+      vim.env.USERPROFILE = dendron_test.original_userprofile
+    ]=])
+  end)
+  vim.fn.delete(workspace_root, "rf")
+  if vim.fn.isdirectory(workspace_root) == 1 then
+    error("Failed to remove the temporary LSP demo workspace")
+  end
+  if not ok then
+    error(err, 0)
+  end
+end
+T["LSP integration"]["supports navigation, refactors, and code actions"] =
+  test_language_server_features_with_demo_workspace
+
 T["LSP config"] = MiniTest.new_set()
 
 ---@return nil
