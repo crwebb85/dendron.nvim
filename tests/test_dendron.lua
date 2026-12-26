@@ -576,6 +576,11 @@ local function test_language_server_features_with_demo_workspace()
         local contents = table.concat(vim.fn.readfile(vim.uri_to_fname(uri)), "\n")
         return contents:find(text, 1, true) ~= nil
       end
+      local existing_target = create_note("note", "target")
+      assert(existing_target.uri == lookup_results[1].uri,
+        "Creating an existing note did not return its existing URI")
+      assert(file_contains(existing_target.uri, "Target body"),
+        "Creating an existing note changed its contents")
       assert(file_contains(created_meeting.uri, "meetingNote"),
         "Meeting note did not include its trait")
       assert(file_contains(created_task.uri, "status:"),
@@ -652,6 +657,10 @@ local function test_language_server_features_with_demo_workspace()
           .. "; notifications: " .. vim.inspect(user_command_notifications))
       end
       run_note_command("DendronLookupNote", { "target" }, "target")
+      vim.api.nvim_set_current_buf(source_buf)
+      run_note_command("DendronCreateNote", { "target", "vault" }, "target")
+      assert(file_contains(vim.uri_from_bufnr(0), "Target body"),
+        "Create-note user command did not open the existing note")
       run_note_command("DendronCreateNote", { "created-by-usercommand", "vault" },
         "created-by-usercommand")
       run_note_command("DendronCreateDailyJournalNote", {}, "daily.journal.")

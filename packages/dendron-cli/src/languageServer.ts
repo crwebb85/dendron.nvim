@@ -675,24 +675,31 @@ export async function startLanguageServer(cliWorkspaceRoot?: string) {
       }
     }
 
-    if (
-      notes.some(
-        (note) =>
-          note.fname.toLowerCase() === fname.toLowerCase() &&
-          VaultUtils.isEqualV2(note.vault, vault),
-      )
-    ) {
-      throw new Error(`Dendron note already exists: ${fname}`);
+    const existingNote = notes.find(
+      (note) =>
+        note.fname.toLowerCase() === fname.toLowerCase() &&
+        VaultUtils.isEqualV2(note.vault, vault),
+    );
+    if (existingNote) {
+      return {
+        fname: existingNote.fname,
+        title: existingNote.title,
+        uri: pathToFileURL(getNotePath(existingNote)).href,
+      };
     }
     const notePath = NoteUtils.getFullPath({
       note: { fname, vault } as NotePropsMeta,
       wsRoot: workspaceRoot,
     });
+    let noteExists = false;
     try {
       await fs.promises.access(notePath);
-      throw new Error(`Dendron note already exists: ${fname}`);
+      noteExists = true;
     } catch (error) {
       if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+    }
+    if (noteExists) {
+      return { fname, uri: pathToFileURL(notePath).href };
     }
 
     let title: string | undefined;
