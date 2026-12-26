@@ -158,6 +158,16 @@ return {
 }
 ```
 
+### Neovim plugin tests
+
+The Neovim plugin tests use [mini.test](https://github.com/echasnovski/mini.nvim). Add the mini.nvim checkout to Neovim's runtime path, then run from the repository root:
+
+```sh
+nvim --headless --clean -u NONE \
+  --cmd "set rtp+=/path/to/mini.nvim" \
+  -c "lua require('mini.test').run()"
+```
+
 ## License
 
 Dendron is distributed under the Apache License, Version 2.0.
