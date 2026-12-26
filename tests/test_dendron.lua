@@ -7,31 +7,44 @@ local plugin_root = vim.fn.getcwd()
 local function start_child()
   child.start({ "-u", "NONE" })
   child.lua("vim.opt.rtp:prepend(" .. vim.inspect(plugin_root) .. ")")
+  child.lua("vim.cmd('runtime plugin/dendron.lua')")
   child.lua([[
     _G.dendron_test = {
       cli_exists = true,
       cli_checks = 0,
       build_calls = 0,
+      workspace_calls = 0,
+      original_system = vim.system,
+      original_filereadable = vim.fn.filereadable,
       build_result = { code = 0, stdout = "", stderr = "" },
       enabled = {},
     }
 
-    local original_filereadable = vim.fn.filereadable
     vim.fn.filereadable = function(path)
       if path:match("dendron%-cli%.js$") then
         dendron_test.cli_checks = dendron_test.cli_checks + 1
+        if dendron_test.use_real_cli then
+          return dendron_test.original_filereadable(path)
+        end
         return dendron_test.cli_exists and 1 or 0
       end
-      return original_filereadable(path)
+      return dendron_test.original_filereadable(path)
     end
 
     vim.system = function(command, options)
-      dendron_test.build_calls = dendron_test.build_calls + 1
-      dendron_test.build_command = command
-      dendron_test.build_cwd = options.cwd
+      local is_build = command[1] == "npm"
+      if is_build then
+        dendron_test.build_calls = dendron_test.build_calls + 1
+        dendron_test.build_command = command
+        dendron_test.build_cwd = options.cwd
+      else
+        dendron_test.workspace_calls = dendron_test.workspace_calls + 1
+        dendron_test.workspace_command = command
+        dendron_test.workspace_cwd = options.cwd
+      end
       return {
         wait = function()
-          if dendron_test.build_result.code == 0 then
+          if is_build and dendron_test.build_result.code == 0 then
             dendron_test.cli_exists = true
           end
           return dendron_test.build_result
@@ -149,6 +162,76 @@ local function test_validates_options()
   eq(child.lua_get("dendron_test.validation.err_enable"):match("enable_lsp"), "enable_lsp")
 end
 T["setup"]["validates options"] = test_validates_options
+
+T["workspace command"] = MiniTest.new_set()
+
+---@return nil
+local function test_initializes_workspace_in_given_directory()
+  local workspace_root = vim.fn.tempname()
+  local created_files = {
+    vim.fs.joinpath(workspace_root, "dendron.yml"),
+    vim.fs.joinpath(workspace_root, ".gitignore"),
+    vim.fs.joinpath(workspace_root, "dendron.code-workspace"),
+    vim.fs.joinpath(workspace_root, "vault", "root.md"),
+    vim.fs.joinpath(workspace_root, "vault", "root.schema.yml"),
+    vim.fs.joinpath(
+      workspace_root,
+      "vault",
+      ".vscode",
+      "dendron.code-snippets"
+    ),
+  }
+
+  local ok, err = pcall(function()
+    child.lua([[
+      dendron_test.use_real_cli = true
+      vim.system = dendron_test.original_system
+      dendron_test.original_home = vim.env.HOME
+      dendron_test.original_userprofile = vim.env.USERPROFILE
+    ]])
+    child.lua("require('dendron').ensure_cli()")
+    child.lua(
+      "vim.env.HOME = "
+        .. vim.inspect(workspace_root)
+        .. "; vim.env.USERPROFILE = "
+        .. vim.inspect(workspace_root)
+    )
+    child.lua(
+      "vim.api.nvim_cmd({ cmd = 'DendronInitializeWorkspace', args = { "
+        .. vim.inspect(workspace_root)
+        .. " } }, {})"
+    )
+
+    for _, file_path in ipairs(created_files) do
+      eq(child.lua_get("vim.fn.filereadable(" .. vim.inspect(file_path) .. ")"), 1)
+    end
+  end)
+
+  pcall(function()
+    child.lua([[
+      vim.env.HOME = dendron_test.original_home
+      vim.env.USERPROFILE = dendron_test.original_userprofile
+    ]])
+  end)
+  vim.fn.delete(workspace_root, "rf")
+  if vim.fn.isdirectory(workspace_root) == 1 then
+    error("Failed to remove the temporary workspace directory")
+  end
+  if not ok then
+    error(err, 0)
+  end
+end
+T["workspace command"]["uses the provided directory"] = test_initializes_workspace_in_given_directory
+
+---@return nil
+local function test_initializes_workspace_in_current_directory_by_default()
+  child.lua("vim.api.nvim_cmd({ cmd = 'DendronInitializeWorkspace' }, {})")
+
+  local command = child.lua_get("dendron_test.workspace_command")
+  eq(vim.fs.normalize(command[6]), vim.fs.normalize(vim.fn.getcwd()))
+end
+T["workspace command"]["defaults to the current directory"] =
+  test_initializes_workspace_in_current_directory_by_default
 
 T["LSP config"] = MiniTest.new_set()
 

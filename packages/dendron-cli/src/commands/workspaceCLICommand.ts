@@ -1,5 +1,12 @@
-import { type DEngineClient, WorkspaceService } from "@dendronhq/engine-server";
+import { CONSTANTS } from "@dendronhq/common-all";
+import {
+  type DEngineClient,
+  Snippets,
+  WorkspaceService,
+} from "@dendronhq/engine-server";
 import _ from "lodash";
+import { existsSync } from "node:fs";
+import path from "node:path";
 import yargs from "yargs";
 import { CLICommand, type CommandCommonProps } from "./base";
 import {
@@ -10,16 +17,19 @@ import {
 } from "./utils";
 
 type CommandCLIOpts = {
-  wsRoot: string;
+  wsRoot?: string;
   vault?: string;
   enginePort?: number;
   cmd: WorkspaceCommands;
 };
 
-type CommandOpts = CommandCLIOpts &
-  Omit<SetupEngineResp, "engine"> & {
-    engine?: DEngineClient;
-  } & CommandCommonProps;
+type CommandOpts = CommandCLIOpts & {
+  wsRoot: string;
+  port?: SetupEngineResp["port"];
+  server?: SetupEngineResp["server"];
+  serverSockets?: SetupEngineResp["serverSockets"];
+  engine?: DEngineClient;
+} & CommandCommonProps;
 
 type CommandOutput = CommandCommonProps & { data?: any };
 
@@ -31,6 +41,7 @@ export enum WorkspaceCommands {
   REMOVE_CACHE = "removeCache",
   INIT = "init",
   INFO = "info",
+  CREATE = "create",
 }
 
 export type { CommandOpts as WorkspaceCLICommandOpts };
@@ -41,6 +52,15 @@ export class WorkspaceCLICommand extends CLICommand<
 > {
   constructor() {
     super({ name: "workspace <cmd>", desc: "workspace related commands" });
+    this.skipValidation = true;
+
+    const baseEval = this.eval;
+    this.eval = async (args: any) => {
+      if (args.cmd === WorkspaceCommands.CREATE && !args.wsRoot) {
+        args.wsRoot = process.cwd();
+      }
+      return baseEval(args);
+    };
   }
 
   buildArgs(args: yargs.Argv) {
@@ -54,7 +74,25 @@ export class WorkspaceCLICommand extends CLICommand<
   }
 
   async enrichArgs(args: CommandCLIOpts) {
-    const engineOpts: SetupEngineCLIOpts = _.defaults(args, { init: false });
+    if (args.cmd === WorkspaceCommands.CREATE) {
+      return {
+        data: {
+          ...args,
+          wsRoot: path.resolve(args.wsRoot ?? process.cwd()),
+        },
+      };
+    }
+
+    const wsRoot = args.wsRoot;
+    if (!wsRoot) {
+      throw new Error("no workspace detected. --wsRoot must be set");
+    }
+    await this.validateConfig({ wsRoot });
+
+    const engineOpts: SetupEngineCLIOpts = _.defaults(
+      { ...args, wsRoot },
+      { init: false },
+    );
     const engineArgs = await setupEngine(engineOpts);
     return { data: { ...args, ...engineArgs } };
   }
@@ -64,6 +102,10 @@ export class WorkspaceCLICommand extends CLICommand<
 
     try {
       switch (cmd) {
+        case WorkspaceCommands.CREATE: {
+          await this.createWorkspace(wsRoot);
+          break;
+        }
         case WorkspaceCommands.PULL: {
           const ws = new WorkspaceService({ wsRoot });
           await ws.pullVaults();
@@ -121,11 +163,38 @@ export class WorkspaceCLICommand extends CLICommand<
       return { error: undefined };
     } catch (err: any) {
       this.L.error(err);
+      if (cmd === WorkspaceCommands.CREATE) {
+        this.printError(err instanceof Error ? err.message : String(err));
+        process.exitCode = 1;
+      }
       return { error: err };
     } finally {
-      if (opts.server.close) {
-        opts.server.close();
-      }
+      opts.server?.close();
     }
+  }
+
+  private async createWorkspace(wsRoot: string) {
+    const configPath = path.join(wsRoot, "dendron.yml");
+    const codeWorkspacePath = path.join(wsRoot, CONSTANTS.DENDRON_WS_NAME);
+    const existingPath = [configPath, codeWorkspacePath].find((filePath) =>
+      existsSync(filePath),
+    );
+    if (existingPath) {
+      throw new Error(
+        `Cannot initialize a Dendron workspace because ${existingPath} already exists.`,
+      );
+    }
+
+    const ws = await WorkspaceService.createWorkspace({
+      wsRoot,
+      wsVault: { fsPath: "vault" },
+      createCodeWorkspace: true,
+    });
+    try {
+      await Snippets.upgradeOrCreate(path.join(wsRoot, "vault", ".vscode"));
+    } finally {
+      ws.dispose();
+    }
+    this.print(`Initialized Dendron workspace at ${wsRoot}`);
   }
 }

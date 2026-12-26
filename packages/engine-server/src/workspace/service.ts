@@ -1076,16 +1076,33 @@ export class WorkspaceService implements Disposable, IWorkspaceService {
 
   static async createGitIgnore(wsRoot: string) {
     const gitIgnore = path.join(wsRoot, ".gitignore");
+    const defaults = [
+      "node_modules",
+      ".dendron.*",
+      "build",
+      "seeds",
+      ".next",
+      "pods/service-connections",
+    ];
+    const existing = (await fs.pathExists(gitIgnore))
+      ? await fs.readFile(gitIgnore, "utf8")
+      : "";
+    const existingEntries = new Set(
+      existing.split(/\r?\n/).map((entry) => entry.trim()),
+    );
+    const missingEntries = defaults.filter(
+      (entry) => !existingEntries.has(entry),
+    );
+    if (missingEntries.length === 0) {
+      return;
+    }
+
+    const lineEnding = existing.includes("\r\n") ? "\r\n" : "\n";
+    const separator =
+      existing.length > 0 && !existing.endsWith("\n") ? lineEnding : "";
     await fs.writeFile(
       gitIgnore,
-      [
-        "node_modules",
-        ".dendron.*",
-        "build",
-        "seeds",
-        ".next",
-        "pods/service-connections",
-      ].join("\n"),
+      `${existing}${separator}${missingEntries.join(lineEnding)}${lineEnding}`,
       { encoding: "utf8" },
     );
   }
@@ -1126,7 +1143,7 @@ export class WorkspaceService implements Disposable, IWorkspaceService {
       wsRoot,
     });
     // add gitignore
-    WorkspaceService.createGitIgnore(wsRoot);
+    await WorkspaceService.createGitIgnore(wsRoot);
     if (opts.createCodeWorkspace) {
       WorkspaceConfig.write(wsRoot, vaults);
     }

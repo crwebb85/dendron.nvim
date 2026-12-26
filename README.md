@@ -149,6 +149,8 @@ For lazy.nvim, configure it like this:
 
 When the bundled CLI has not been built, `setup()` builds it with the repository's npm workspace script. Node.js, npm, and the repository dependencies must be installed; run `npm install` from the plugin directory if needed. The server starts for Markdown files beneath a workspace containing `dendron.yml`.
 
+To create a workspace in Neovim, run `:DendronInitializeWorkspace`; an optional directory argument selects a different location. The equivalent CLI command is `dendron workspace create --wsRoot <path>`. Both create a `dendron.yml`, `dendron.code-workspace`, a default `vault` with its root note and schema, and Dendron snippets. Existing workspace config files are not overwritten.
+
 To customize the LSP configuration, add `after/lsp/dendron.lua` to your Neovim config directory. It is merged over the plugin's defaults:
 
 ```lua
@@ -160,7 +162,7 @@ return {
 
 ### Neovim plugin tests
 
-The Neovim plugin tests use [mini.test](https://github.com/echasnovski/mini.nvim), installed at a pinned commit with `vim.pack` in an isolated `dendron-tests` Neovim app. Running them requires Neovim 0.12 or newer and Git. Run from the repository root:
+The Neovim plugin tests use [mini.test](https://github.com/echasnovski/mini.nvim), installed at a pinned commit with `vim.pack` in an isolated `dendron-tests` Neovim app. Running them requires Neovim 0.12 or newer and Git. The workspace initialization test runs the bundled CLI; if it is not built, Node.js, npm, and the repository dependencies are also required. Run from the repository root:
 
 ```sh
 make test-nvim
