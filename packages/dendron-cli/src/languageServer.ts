@@ -1,11 +1,17 @@
 import {
   cleanName,
+  ConfigUtils,
+  DNodeUtils,
   getSlugger,
+  NoteAddBehaviorEnum,
+  NoteLookupUtils,
   NoteUtils,
+  TaskNoteUtils,
+  Time,
   type DNoteRefLink,
   VaultUtils,
 } from "@dendronhq/common-all";
-import { resolvePath, vault2Path } from "@dendronhq/common-server";
+import { DConfig, resolvePath, vault2Path } from "@dendronhq/common-server";
 import { DendronEngineV3, refLink2Stringv2 } from "@dendronhq/engine-server";
 import clipboard from "clipboardy";
 import matter from "gray-matter";
@@ -49,7 +55,22 @@ const NOT_A_STUB_CODE = "not a stub";
 const COPY_HEADER_REFERENCE_COMMAND = "dendron.copyHeaderReference";
 const NOTE_GET_COMMAND = "dendron.note.get";
 const NOTE_FIND_COMMAND = "dendron.note.find";
+const NOTE_LOOKUP_COMMAND = "dendron.note.lookup";
+const NOTE_CREATE_PREVIEW_COMMAND = "dendron.note.createPreview";
+const NOTE_CREATE_COMMAND = "dendron.note.create";
 const WORKSPACE_INFO_COMMAND = "dendron.workspace.info";
+
+type NoteCreationKind = "note" | "journal" | "scratch" | "meeting" | "task";
+
+function isNoteCreationKind(kind: unknown): kind is NoteCreationKind {
+  return (
+    kind === "note" ||
+    kind === "journal" ||
+    kind === "scratch" ||
+    kind === "meeting" ||
+    kind === "task"
+  );
+}
 
 type WikiLink = {
   start: number;
@@ -357,6 +378,170 @@ export async function startLanguageServer(cliWorkspaceRoot?: string) {
     return { documentChanges };
   }
 
+  function getNoteCreationContext(uri: unknown) {
+    if (typeof uri !== "string") {
+      throw new Error("Dendron note creation requires a document URI.");
+    }
+    const document = documents.get(uri);
+    if (!document) {
+      throw new Error("Dendron note creation requires an open Markdown document.");
+    }
+    const sourceNote = getDocumentNoteInfo(document);
+    if (!sourceNote) {
+      throw new Error("Dendron note creation must be run from a Markdown file in a vault.");
+    }
+    return sourceNote;
+  }
+
+  function getNoteNamePrefix(
+    fname: string,
+    addBehavior: NoteAddBehaviorEnum,
+  ) {
+    switch (addBehavior) {
+      case NoteAddBehaviorEnum.childOfDomain:
+        return DNodeUtils.domainName(fname);
+      case NoteAddBehaviorEnum.childOfDomainNamespace:
+        return NoteUtils.getPathUpTo(fname, 2);
+      case NoteAddBehaviorEnum.childOfCurrent:
+        return fname;
+      case NoteAddBehaviorEnum.asOwnDomain:
+        return "";
+    }
+  }
+
+  function getDefaultNoteName(
+    kind: NoteCreationKind,
+    currentFname: string,
+  ): string {
+    const config = DConfig.readConfigSync(workspaceRoot);
+    let name: string;
+    let dateFormat: string;
+    let addBehavior: NoteAddBehaviorEnum;
+    let currentDomain = currentFname;
+
+    switch (kind) {
+      case "journal": {
+        const journal = ConfigUtils.getJournal(config);
+        name = journal.name;
+        dateFormat = journal.dateFormat;
+        addBehavior = journal.addBehavior;
+        currentDomain = journal.dailyDomain;
+        break;
+      }
+      case "scratch": {
+        const scratch = ConfigUtils.getScratch(config);
+        name = scratch.name;
+        dateFormat = scratch.dateFormat;
+        addBehavior = scratch.addBehavior;
+        break;
+      }
+      case "task": {
+        const task = ConfigUtils.getTask(config);
+        name = task.name;
+        dateFormat = task.dateFormat;
+        addBehavior = task.addBehavior;
+        break;
+      }
+      case "meeting":
+        return `meet.${Time.now().toFormat("y.MM.dd")}`;
+      case "note":
+        throw new Error("A note name must be provided.");
+    }
+
+    const prefix = getNoteNamePrefix(currentDomain, addBehavior);
+    return [prefix, name, Time.now().toFormat(dateFormat)]
+      .filter(Boolean)
+      .join(".");
+  }
+
+  async function createNote(kind: NoteCreationKind, uri: unknown, requestedName: unknown) {
+    const sourceNote = getNoteCreationContext(uri);
+    if (
+      kind !== "note" &&
+      kind !== "journal" &&
+      kind !== "scratch" &&
+      kind !== "meeting" &&
+      kind !== "task"
+    ) {
+      throw new Error("Unsupported Dendron note creation type.");
+    }
+    if (typeof requestedName !== "string" || !requestedName.trim()) {
+      throw new Error("Dendron note creation requires a note name.");
+    }
+    const fname = cleanName(requestedName).replace(/\.+$/g, "");
+    if (!fname || !isValidNoteName(fname)) {
+      throw new Error(`Invalid Dendron note name: ${requestedName}`);
+    }
+
+    const config = DConfig.readConfigSync(workspaceRoot);
+    let vault = sourceNote.vault;
+    if (kind === "journal") {
+      const dailyVault = ConfigUtils.getJournal(config).dailyVault;
+      if (dailyVault) {
+        vault = VaultUtils.getVaultByNameOrThrow({
+          vaults: engine.vaults,
+          vname: dailyVault,
+        });
+      }
+    }
+
+    if (
+      notes.some(
+        (note) =>
+          note.fname.toLowerCase() === fname.toLowerCase() &&
+          VaultUtils.isEqualV2(note.vault, vault),
+      )
+    ) {
+      throw new Error(`Dendron note already exists: ${fname}`);
+    }
+    const notePath = NoteUtils.getFullPath({
+      note: { fname, vault } as NotePropsMeta,
+      wsRoot: workspaceRoot,
+    });
+    try {
+      await fs.promises.access(notePath);
+      throw new Error(`Dendron note already exists: ${fname}`);
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+    }
+
+    let title: string | undefined;
+    let traits: string[] | undefined;
+    if (kind === "journal") {
+      title = NoteUtils.genJournalNoteTitle({
+        fname,
+        journalName: ConfigUtils.getJournal(config).name,
+      });
+      traits = ["journalNote"];
+    } else if (kind === "meeting") {
+      traits = ["meetingNote"];
+    }
+    const note = await NoteUtils.createWithSchema({
+      noteOpts: {
+        fname,
+        vault,
+        ...(title ? { title } : {}),
+        ...(traits ? { traits } : {}),
+      },
+      engine,
+    });
+    if (kind === "task") {
+      note.custom = TaskNoteUtils.genDefaultTaskNoteProps(
+        note,
+        ConfigUtils.getTask(config),
+      ).custom;
+    }
+    const response = await engine.writeNote(note);
+    if (response.error) throw response.error;
+    notes.push(note);
+    return {
+      fname: note.fname,
+      title: note.title,
+      uri: pathToFileURL(NoteUtils.getFullPath({ note, wsRoot: workspaceRoot }))
+        .href,
+    };
+  }
+
   function getFrontmatterDiagnostics(document: TextDocument): Diagnostic[] {
     if (document.languageId !== "markdown") return [];
     const text = document.getText();
@@ -646,6 +831,9 @@ export async function startLanguageServer(cliWorkspaceRoot?: string) {
             COPY_HEADER_REFERENCE_COMMAND,
             NOTE_GET_COMMAND,
             NOTE_FIND_COMMAND,
+            NOTE_LOOKUP_COMMAND,
+            NOTE_CREATE_PREVIEW_COMMAND,
+            NOTE_CREATE_COMMAND,
             WORKSPACE_INFO_COMMAND,
           ],
         },
@@ -847,6 +1035,55 @@ export async function startLanguageServer(cliWorkspaceRoot?: string) {
   });
 
   connection.onExecuteCommand(async ({ command, arguments: args }) => {
+    if (command === NOTE_LOOKUP_COMMAND) {
+      const query = args?.[0];
+      if (typeof query !== "string") {
+        throw new Error("Dendron note lookup requires a query string.");
+      }
+      const results = await NoteLookupUtils.lookup({
+        qsRaw: query,
+        engine,
+      });
+      return results.map((note) => ({
+        fname: note.fname,
+        title: note.title,
+        vault: VaultUtils.getName(note.vault),
+        uri: pathToFileURL(getNotePath(note)).href,
+      }));
+    }
+
+    if (command === NOTE_CREATE_PREVIEW_COMMAND) {
+      const options = args?.[0];
+      if (
+        options === null ||
+        typeof options !== "object" ||
+        Array.isArray(options) ||
+        !isNoteCreationKind(options.kind)
+      ) {
+        throw new Error("Dendron note create preview expects a note type and document URI.");
+      }
+      const sourceNote = getNoteCreationContext(options.uri);
+      return {
+        fname:
+          options.kind === "note"
+            ? ""
+            : getDefaultNoteName(options.kind, sourceNote.fname),
+      };
+    }
+
+    if (command === NOTE_CREATE_COMMAND) {
+      const options = args?.[0];
+      if (
+        options === null ||
+        typeof options !== "object" ||
+        Array.isArray(options) ||
+        !isNoteCreationKind(options.kind)
+      ) {
+        throw new Error("Dendron note create expects a note type, name, and document URI.");
+      }
+      return createNote(options.kind, options.uri, options.fname);
+    }
+
     if (command === NOTE_GET_COMMAND) {
       const noteId = args?.[0];
       if (typeof noteId !== "string" || !noteId.trim()) {
