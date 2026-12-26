@@ -47,6 +47,9 @@ import type { NotePropsMeta } from "@dendronhq/common-all";
 const BAD_FRONTMATTER_CODE = "bad frontmatter";
 const NOT_A_STUB_CODE = "not a stub";
 const COPY_HEADER_REFERENCE_COMMAND = "dendron.copyHeaderReference";
+const NOTE_GET_COMMAND = "dendron.note.get";
+const NOTE_FIND_COMMAND = "dendron.note.find";
+const WORKSPACE_INFO_COMMAND = "dendron.workspace.info";
 
 type WikiLink = {
   start: number;
@@ -639,7 +642,12 @@ export async function startLanguageServer(cliWorkspaceRoot?: string) {
           ],
         },
         executeCommandProvider: {
-          commands: [COPY_HEADER_REFERENCE_COMMAND],
+          commands: [
+            COPY_HEADER_REFERENCE_COMMAND,
+            NOTE_GET_COMMAND,
+            NOTE_FIND_COMMAND,
+            WORKSPACE_INFO_COMMAND,
+          ],
         },
         ...(supportsRename
           ? { renameProvider: { prepareProvider: true } }
@@ -839,6 +847,53 @@ export async function startLanguageServer(cliWorkspaceRoot?: string) {
   });
 
   connection.onExecuteCommand(async ({ command, arguments: args }) => {
+    if (command === NOTE_GET_COMMAND) {
+      const noteId = args?.[0];
+      if (typeof noteId !== "string" || !noteId.trim()) {
+        throw new Error("Dendron note get requires a note id.");
+      }
+      const response = await engine.getNote(noteId);
+      if (response.error) throw response.error;
+      if (!response.data) {
+        throw new Error(`Dendron note not found: ${noteId}`);
+      }
+      return response.data;
+    }
+
+    if (command === NOTE_FIND_COMMAND) {
+      const options = args?.[0];
+      if (
+        options !== undefined &&
+        (options === null || typeof options !== "object" || Array.isArray(options))
+      ) {
+        throw new Error("Dendron note find expects an options object.");
+      }
+      const fname = options?.fname;
+      const vaultName = options?.vault;
+      if (fname !== undefined && typeof fname !== "string") {
+        throw new Error("Dendron note find fname must be a string.");
+      }
+      if (vaultName !== undefined && typeof vaultName !== "string") {
+        throw new Error("Dendron note find vault must be a string.");
+      }
+      const vault = vaultName
+        ? VaultUtils.getVaultByNameOrThrow({
+            vaults: engine.vaults,
+            vname: vaultName,
+          })
+        : undefined;
+      return engine.findNotes({
+        ...(fname ? { fname } : {}),
+        ...(vault ? { vault } : {}),
+      });
+    }
+
+    if (command === WORKSPACE_INFO_COMMAND) {
+      const response = await engine.info();
+      if (response.error) throw response.error;
+      return response.data;
+    }
+
     if (command !== COPY_HEADER_REFERENCE_COMMAND) return;
     const [uri, headingText] = args ?? [];
     if (typeof uri !== "string" || typeof headingText !== "string") {
