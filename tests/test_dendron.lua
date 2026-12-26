@@ -304,6 +304,30 @@ local function test_language_server_features_with_demo_workspace()
         "      - pattern: template",
       }, vim.fs.joinpath(vault, "scratch.schema.yml"))
       vim.fn.writefile({
+        "version: 1",
+        "imports: []",
+        "",
+        "_anchors:",
+        "  person_expansion: &person_expansion",
+        "    title: Person-Title",
+        "    template: templates.person",
+        "",
+        "schemas:",
+        "  - <<: *person_expansion",
+        "    id: public_persona",
+        "    parent: root",
+        "    children: []",
+      }, vim.fs.joinpath(vault, "person.schema.yml"))
+      vim.fn.writefile({
+        "---",
+        "id: 55555555-5555-4555-8555-555555555555",
+        "title: Person Template",
+        "created: 20260101000000000",
+        "updated: 20260101000000000",
+        "---",
+        "Schema template body marker",
+      }, vim.fs.joinpath(vault, "templates.person.md"))
+      vim.fn.writefile({
         "---",
         "id: 11111111-1111-4111-8111-111111111111",
         "title: Source",
@@ -559,7 +583,12 @@ local function test_language_server_features_with_demo_workspace()
           arguments = { { kind = kind, fname = fname, uri = source_uri } },
         })
       end
+      local function file_contains(uri, text)
+        local contents = table.concat(vim.fn.readfile(vim.uri_to_fname(uri)), "\n")
+        return contents:find(text, 1, true) ~= nil
+      end
       local created_note = create_note("note", "created-by-lsp")
+      local created_from_template = create_note("note", "public_persona")
       local created_scratch = create_note("scratch", "scratch-from-lsp")
       local created_meeting = create_note("meeting", "meeting-from-lsp")
       local created_task = create_note("task", "task-from-lsp")
@@ -572,10 +601,8 @@ local function test_language_server_features_with_demo_workspace()
         assert(vim.fn.filereadable(vim.uri_to_fname(note.uri)) == 1,
           "LSP note creation did not write " .. note.fname)
       end
-      local function file_contains(uri, text)
-        local contents = table.concat(vim.fn.readfile(vim.uri_to_fname(uri)), "\n")
-        return contents:find(text, 1, true) ~= nil
-      end
+      assert(file_contains(created_from_template.uri, "Schema template body marker"),
+          "Schema-matched note did not include its configured template")
       local existing_target = create_note("note", "target")
       assert(existing_target.uri == lookup_results[1].uri,
         "Creating an existing note did not return its existing URI")
