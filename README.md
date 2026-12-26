@@ -162,6 +162,8 @@ return {
 
 With the Dendron LSP attached to a Markdown buffer, use `:DendronNoteGet <id>` to display a note, `:DendronNoteFind [fname] [vault]` to list matching notes, and `:DendronWorkspaceInfo` to show the engine version. Note find accepts an exact filename and an optional vault name.
 
+The note workflows are also available as `:DendronLookupNote [query]`, `:DendronCreateNote [name]`, `:DendronCreateDailyJournalNote [name]`, `:DendronCreateScratchNote [name]`, `:DendronCreateMeetingNote [name]`, and `:DendronCreateTaskNote [name]`. Lookup opens a selectable list of matches; creation commands prompt for names when needed, use workspace configuration for generated names, and open the new note. Note creation uses the running language server's engine and applies matching schema/template defaults.
+
 ### Neovim plugin tests
 
 The Neovim plugin tests use [mini.test](https://github.com/echasnovski/mini.nvim), installed at a pinned commit with `vim.pack` in an isolated `dendron-tests` Neovim app. Running them requires Neovim 0.12 or newer and Git. The workspace initialization test runs the bundled CLI; if it is not built, Node.js, npm, and the repository dependencies are also required. Run from the repository root:

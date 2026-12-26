@@ -441,6 +441,60 @@ local function test_language_server_features_with_demo_workspace()
       assert(type(workspace_info.version) == "string",
         "Workspace-info command did not return a version")
 
+      local lookup_results = request("workspace/executeCommand", source_buf, {
+        command = "dendron.note.lookup",
+        arguments = { "target" },
+      })
+      assert(#lookup_results > 0 and lookup_results[1].fname == "target",
+        "Note lookup did not return the matching note")
+      local note_kinds = { "journal", "scratch", "meeting", "task" }
+      local note_previews = {}
+      for _, kind in ipairs(note_kinds) do
+        note_previews[kind] = request("workspace/executeCommand", source_buf, {
+          command = "dendron.note.createPreview",
+          arguments = { { kind = kind, uri = source_uri } },
+        })
+        assert(type(note_previews[kind].fname) == "string"
+          and note_previews[kind].fname ~= "",
+          "Note creation preview did not return a filename for " .. kind)
+      end
+      assert(note_previews.journal.fname:match("^daily%.journal%."),
+        "Journal preview did not use the configured daily domain and name")
+      assert(note_previews.scratch.fname:match("^scratch%."),
+        "Scratch preview did not use the configured name")
+      assert(note_previews.meeting.fname:match("^meet%."),
+        "Meeting preview did not use the meeting name")
+      assert(note_previews.task.fname:match("^task%."),
+        "Task preview did not use the configured name")
+
+      local function create_note(kind, fname)
+        return request("workspace/executeCommand", source_buf, {
+          command = "dendron.note.create",
+          arguments = { { kind = kind, fname = fname, uri = source_uri } },
+        })
+      end
+      local created_note = create_note("note", "created-by-lsp")
+      local created_scratch = create_note("scratch", "scratch-from-lsp")
+      local created_meeting = create_note("meeting", "meeting-from-lsp")
+      local created_task = create_note("task", "task-from-lsp")
+      for _, note in ipairs({
+        created_note,
+        created_scratch,
+        created_meeting,
+        created_task,
+      }) do
+        assert(vim.fn.filereadable(vim.uri_to_fname(note.uri)) == 1,
+          "LSP note creation did not write " .. note.fname)
+      end
+      local function file_contains(uri, text)
+        local contents = table.concat(vim.fn.readfile(vim.uri_to_fname(uri)), "\n")
+        return contents:find(text, 1, true) ~= nil
+      end
+      assert(file_contains(created_meeting.uri, "meetingNote"),
+        "Meeting note did not include its trait")
+      assert(file_contains(created_task.uri, "status:"),
+        "Task note did not include default task properties")
+
       vim.api.nvim_set_current_buf(source_buf)
       local command_notifications = {}
       local original_notify = vim.notify
@@ -470,6 +524,49 @@ local function test_language_server_features_with_demo_workspace()
         "DendronNoteFind did not display its results")
       assert(notification_contains(workspace_info.version),
         "DendronWorkspaceInfo did not display the engine version")
+
+      local original_select = vim.ui.select
+      local original_user_notify = vim.notify
+      local user_command_notifications = {}
+      vim.notify = function(message)
+        user_command_notifications[#user_command_notifications + 1] = message
+      end
+      vim.ui.select = function(items, _, on_choice)
+        local target
+        for _, item in ipairs(items) do
+          if item.fname == "target" then target = item end
+        end
+        on_choice(target)
+      end
+      local function run_note_command(command, args, expected_name)
+        vim.api.nvim_cmd({ cmd = command, args = args or {} }, {})
+        local opened = vim.wait(15000, function()
+          local current_name = vim.api.nvim_buf_get_name(0)
+          return current_name:find(expected_name, 1, true) ~= nil
+            and current_name:match("%.md$") ~= nil
+        end, 50)
+        assert(opened, command .. " did not open " .. expected_name
+          .. "; current file: " .. vim.api.nvim_buf_get_name(0)
+          .. "; notifications: " .. vim.inspect(user_command_notifications))
+      end
+      run_note_command("DendronLookupNote", { "target" }, "target")
+      run_note_command("DendronCreateNote", { "created-by-usercommand" },
+        "created-by-usercommand")
+      run_note_command("DendronCreateDailyJournalNote", {}, "daily.journal.")
+      assert(file_contains(vim.uri_from_bufnr(0), "journalNote"),
+        "Daily journal note did not include its trait")
+      run_note_command("DendronCreateScratchNote", { "scratch-from-usercommand" },
+        "scratch-from-usercommand")
+      run_note_command("DendronCreateMeetingNote", { "meeting-from-usercommand" },
+        "meeting-from-usercommand")
+      assert(file_contains(vim.uri_from_bufnr(0), "meetingNote"),
+        "Meeting command did not include its trait")
+      run_note_command("DendronCreateTaskNote", { "task-from-usercommand" },
+        "task-from-usercommand")
+      assert(file_contains(vim.uri_from_bufnr(0), "status:"),
+        "Task command did not include default task properties")
+      vim.ui.select = original_select
+      vim.notify = original_user_notify
 
       local prepared_rename = request("textDocument/prepareRename", source_buf, {
         position = link_position,
@@ -600,6 +697,10 @@ local function test_language_server_features_with_demo_workspace()
         note_get = note_get.fname,
         note_find = #note_find,
         workspace_info = workspace_info.version,
+        note_lookup = lookup_results[1].fname,
+        note_creation_previews = note_previews,
+        note_creation = created_note.fname,
+        task_creation = created_task.fname,
         user_commands = command_notifications,
         note_rename = saw_note_file_rename,
         note_link_update = saw_wikilink_rename,
@@ -620,6 +721,13 @@ local function test_language_server_features_with_demo_workspace()
     eq(results.note_get, "target")
     eq(results.note_find, 1)
     eq(type(results.workspace_info), "string")
+    eq(results.note_lookup, "target")
+    eq(results.note_creation, "created-by-lsp")
+    eq(results.task_creation, "task-from-lsp")
+    eq(results.note_creation_previews.journal.fname:match("^daily%.journal%."), "daily.journal.")
+    eq(results.note_creation_previews.scratch.fname:match("^scratch%."), "scratch.")
+    eq(results.note_creation_previews.meeting.fname:match("^meet%."), "meet.")
+    eq(results.note_creation_previews.task.fname:match("^task%."), "task.")
     eq(#results.user_commands, 3)
     eq(results.note_rename, true)
     eq(results.note_link_update, true)

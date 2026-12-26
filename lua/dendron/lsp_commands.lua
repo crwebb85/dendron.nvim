@@ -7,6 +7,9 @@ local M = {}
 local COMMANDS = {
   note_get = "dendron.note.get",
   note_find = "dendron.note.find",
+  note_lookup = "dendron.note.lookup",
+  note_create_preview = "dendron.note.createPreview",
+  note_create = "dendron.note.create",
   workspace_info = "dendron.workspace.info",
 }
 
@@ -47,7 +50,7 @@ local function execute(command, arguments, on_result)
       )
       return
     end
-    on_result(result)
+    on_result(result, client)
   end, vim.api.nvim_get_current_buf())
   if not sent then
     vim.notify(
@@ -113,23 +116,105 @@ local function workspace_info()
   end)
 end
 
+---@param uri string
+---@param client table
 ---@return nil
-function M.register()
-  vim.api.nvim_create_user_command("DendronNoteGet", note_get, {
-    nargs = 1,
-    desc = "Get a Dendron note by ID",
-    force = true,
-  })
-  vim.api.nvim_create_user_command("DendronNoteFind", note_find, {
-    nargs = "*",
-    desc = "Find Dendron notes by filename and optional vault",
-    force = true,
-  })
-  vim.api.nvim_create_user_command("DendronWorkspaceInfo", workspace_info, {
-    nargs = 0,
-    desc = "Show Dendron workspace engine information",
-    force = true,
-  })
+local function open_note(uri, client)
+  vim.api.nvim_cmd({ cmd = "edit", args = { vim.uri_to_fname(uri) } }, {})
+  local bufnr = vim.api.nvim_get_current_buf()
+  if #vim.lsp.get_clients({ bufnr = bufnr, id = client.id }) == 0 then
+    vim.lsp.buf_attach_client(bufnr, client.id)
+  end
 end
+
+---@param command_opts DendronLspCommandOpts
+---@return nil
+local function note_lookup(command_opts)
+  local function lookup(query)
+    execute(COMMANDS.note_lookup, { query }, function(notes, client)
+      if #notes == 0 then
+        vim.notify("No matching Dendron notes.", vim.log.levels.INFO)
+        return
+      end
+      vim.ui.select(notes, {
+        prompt = "Dendron notes",
+        format_item = function(note)
+          return ("%s - %s [%s]"):format(note.fname, note.title, note.vault)
+        end,
+      }, function(note)
+        if note then
+          open_note(note.uri, client)
+        end
+      end)
+    end)
+  end
+
+  if command_opts.args ~= "" then
+    lookup(command_opts.args)
+    return
+  end
+  vim.ui.input({ prompt = "Lookup Dendron note: " }, function(query)
+    if query ~= nil then
+      lookup(query)
+    end
+  end)
+end
+
+---@param kind string
+---@param command_opts DendronLspCommandOpts
+---@return nil
+local function create_note(kind, command_opts)
+  local uri = vim.uri_from_bufnr(vim.api.nvim_get_current_buf())
+  local function request_preview()
+    execute(COMMANDS.note_create_preview, {
+      { kind = kind, uri = uri },
+    }, function(preview)
+      local function create(fname)
+        execute(COMMANDS.note_create, {
+          { kind = kind, fname = fname, uri = uri },
+        }, function(note, client)
+          open_note(note.uri, client)
+        end)
+      end
+
+      if command_opts.args ~= "" then
+        create(command_opts.args)
+      elseif kind == "journal" then
+        create(preview.fname)
+      elseif kind == "note" then
+        vim.ui.input({ prompt = "New Dendron note name: " }, function(fname)
+          if fname and fname ~= "" then
+            create(fname)
+          end
+        end)
+      else
+        vim.ui.input({
+          prompt = "New Dendron note name: ",
+          default = preview.fname,
+        }, function(fname)
+          if fname == nil then
+            return
+          end
+          create(fname ~= "" and fname or preview.fname)
+        end)
+      end
+    end)
+  end
+
+  request_preview()
+end
+
+---@param kind string
+---@return fun(command_opts: DendronLspCommandOpts): nil
+function M.create_note_command(kind)
+  return function(command_opts)
+    create_note(kind, command_opts)
+  end
+end
+
+M.note_get = note_get
+M.note_find = note_find
+M.workspace_info = workspace_info
+M.note_lookup = note_lookup
 
 return M
