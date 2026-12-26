@@ -162,7 +162,7 @@ return {
 
 With the Dendron LSP attached to a Markdown buffer, use `:DendronNoteGet <id>` to display a note, `:DendronNoteFind [fname] [vault]` to list matching notes, and `:DendronWorkspaceInfo` to show the engine version. Note find accepts an exact filename and an optional vault name.
 
-The note workflows are also available as `:DendronLookupNote [query]`, `:DendronCreateNote [name]`, `:DendronCreateDailyJournalNote [name]`, `:DendronCreateScratchNote [name]`, `:DendronCreateMeetingNote [name]`, and `:DendronCreateTaskNote [name]`. Lookup opens a selectable list of matches; creation commands prompt for names when needed, use workspace configuration for generated names, and open the new note. Note creation uses the running language server's engine and applies matching schema/template defaults.
+The note workflows are also available as `:DendronLookupNote [query]`, `:DendronCreateNote [name] [vault]`, `:DendronCreateDailyJournalNote [name] [vault]`, `:DendronCreateScratchNote [name] [vault]`, `:DendronCreateMeetingNote [name] [vault]`, and `:DendronCreateTaskNote [name] [vault]`. Lookup opens a selectable list of matches; creation commands prompt for names when needed, use workspace configuration for generated names, and open the new note. Note-name completion follows schema and existing-note hierarchies, fuzzy-matching only the current level; vault names are also completable. Note creation uses the running language server's engine and applies matching schema/template defaults.
 
 ### Neovim plugin tests
 

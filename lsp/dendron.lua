@@ -36,6 +36,7 @@ vim.api.nvim_create_user_command(
   commands.create_note_command("note"),
   {
     nargs = "*",
+    complete = commands.note_name_complete,
     desc = "Create and open a Dendron note",
     force = true,
   }
@@ -44,7 +45,8 @@ vim.api.nvim_create_user_command(
   "DendronCreateDailyJournalNote",
   commands.create_note_command("journal"),
   {
-    nargs = "?",
+    nargs = "*",
+    complete = commands.note_name_complete,
     desc = "Create and open today's Dendron journal note",
     force = true,
   }
@@ -53,7 +55,8 @@ vim.api.nvim_create_user_command(
   "DendronCreateScratchNote",
   commands.create_note_command("scratch"),
   {
-    nargs = "?",
+    nargs = "*",
+    complete = commands.note_name_complete,
     desc = "Create and open a Dendron scratch note",
     force = true,
   }
@@ -62,7 +65,8 @@ vim.api.nvim_create_user_command(
   "DendronCreateMeetingNote",
   commands.create_note_command("meeting"),
   {
-    nargs = "?",
+    nargs = "*",
+    complete = commands.note_name_complete,
     desc = "Create and open a Dendron meeting note",
     force = true,
   }
@@ -71,7 +75,8 @@ vim.api.nvim_create_user_command(
   "DendronCreateTaskNote",
   commands.create_note_command("task"),
   {
-    nargs = "?",
+    nargs = "*",
+    complete = commands.note_name_complete,
     desc = "Create and open a Dendron task note",
     force = true,
   }

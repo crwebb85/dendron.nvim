@@ -8,6 +8,7 @@ local COMMANDS = {
   note_get = "dendron.note.get",
   note_find = "dendron.note.find",
   note_lookup = "dendron.note.lookup",
+  note_completion = "dendron.note.complete",
   note_create_preview = "dendron.note.createPreview",
   note_create = "dendron.note.create",
   workspace_info = "dendron.workspace.info",
@@ -58,6 +59,43 @@ local function execute(command, arguments, on_result)
       vim.log.levels.ERROR
     )
   end
+end
+
+---@param kind string
+---@param prefix string
+---@return string[]
+local function request_completion(kind, prefix)
+  local client = get_client()
+  if not client then
+    return {}
+  end
+  local bufnr = vim.api.nvim_get_current_buf()
+  local response, request_err = client:request_sync(
+    "workspace/executeCommand",
+    {
+      command = COMMANDS.note_completion,
+      arguments = { { kind = kind, prefix = prefix } },
+    },
+    3000,
+    bufnr
+  )
+  if not response then
+    vim.notify(
+      "Dendron completion failed: " .. tostring(request_err),
+      vim.log.levels.ERROR
+    )
+    return {}
+  end
+  if response.err then
+    local message = type(response.err) == "table" and response.err.message
+      or response.err
+    vim.notify(
+      "Dendron completion failed: " .. tostring(message),
+      vim.log.levels.ERROR
+    )
+    return {}
+  end
+  return response.result or {}
 end
 
 ---@param command_opts DendronLspCommandOpts
@@ -160,25 +198,46 @@ local function note_lookup(command_opts)
   end)
 end
 
+---@param arg_lead string
+---@param command_line string
+---@return string[]
+local function note_name_complete(arg_lead, command_line)
+  local arguments = command_line:match("^%s*:%S+%s*(.*)$")
+    or command_line:match("^%s*%S+%s*(.*)$")
+    or ""
+  local before_current = arguments:sub(
+    1,
+    math.max(0, #arguments - #arg_lead)
+  )
+  local prior_arguments = 0
+  for _ in before_current:gmatch("%S+") do
+    prior_arguments = prior_arguments + 1
+  end
+  local kind = prior_arguments > 0 and "vault" or "name"
+  return request_completion(kind, arg_lead)
+end
+
 ---@param kind string
 ---@param command_opts DendronLspCommandOpts
 ---@return nil
 local function create_note(kind, command_opts)
   local uri = vim.uri_from_bufnr(vim.api.nvim_get_current_buf())
+  local requested_name = command_opts.fargs[1] or ""
+  local vault_name = command_opts.fargs[2]
   local function request_preview()
     execute(COMMANDS.note_create_preview, {
       { kind = kind, uri = uri },
     }, function(preview)
       local function create(fname)
         execute(COMMANDS.note_create, {
-          { kind = kind, fname = fname, uri = uri },
+          { kind = kind, fname = fname, uri = uri, vault = vault_name },
         }, function(note, client)
           open_note(note.uri, client)
         end)
       end
 
-      if command_opts.args ~= "" then
-        create(command_opts.args)
+      if requested_name ~= "" then
+        create(requested_name)
       elseif kind == "journal" then
         create(preview.fname)
       elseif kind == "note" then
@@ -216,5 +275,6 @@ M.note_get = note_get
 M.note_find = note_find
 M.workspace_info = workspace_info
 M.note_lookup = note_lookup
+M.note_name_complete = note_name_complete
 
 return M
