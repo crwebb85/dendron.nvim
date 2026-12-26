@@ -119,6 +119,45 @@ Interested in trying out Dendron? Jump right in with the [Getting Started Guide]
 
 The CLI can run as a stdio language server for Markdown note navigation. Start it with `dendron lsp` from a Dendron workspace, or pass `--wsRoot <path>`; LSP clients should launch the command with the workspace folder as their root. It provides wiki-link definitions, references, hover information, note completion, note and heading renaming, frontmatter diagnostics and quick fixes, Markdown-link wrapping, header-reference copying, and note extraction or creation from unresolved wiki links. Note creation and extraction are offered when the client supports `CreateFile` workspace edits; extraction derives the new note name from the selected text and uses the source note's vault.
 
+### Neovim
+
+The included Neovim plugin uses Neovim's built-in LSP client and requires Neovim 0.11 or newer. Install this repository with your plugin manager and call:
+
+```lua
+require("dendron").setup()
+```
+
+By default, `setup()` builds the CLI if needed and enables the LSP. Either step can be skipped:
+
+```lua
+require("dendron").setup({
+  ensure_cli = false,
+  enable_lsp = false,
+})
+```
+
+For lazy.nvim, configure it like this:
+
+```lua
+{
+  "crwebb85/dendron.nvim",
+  config = function()
+    require("dendron").setup()
+  end,
+}
+```
+
+When the bundled CLI has not been built, `setup()` builds it with the repository's npm workspace script. Node.js, npm, and the repository dependencies must be installed; run `npm install` from the plugin directory if needed. The server starts for Markdown files beneath a workspace containing `dendron.yml`.
+
+To customize the LSP configuration, add `after/lsp/dendron.lua` to your Neovim config directory. It is merged over the plugin's defaults:
+
+```lua
+return {
+  cmd = { "dendron", "lsp" },
+  root_markers = { "dendron.yml", ".git" },
+}
+```
+
 ## License
 
 Dendron is distributed under the Apache License, Version 2.0.
