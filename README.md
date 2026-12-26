@@ -121,7 +121,7 @@ The CLI can run as a stdio language server for Markdown note navigation. Start i
 
 ### Neovim
 
-The included Neovim plugin uses Neovim's built-in LSP client and requires Neovim 0.11 or newer. Install this repository with your plugin manager and call:
+The included Neovim plugin uses Neovim's built-in LSP client and requires Neovim 0.12 or newer. Install this repository with your plugin manager and call:
 
 ```lua
 require("dendron").setup()
@@ -160,12 +160,10 @@ return {
 
 ### Neovim plugin tests
 
-The Neovim plugin tests use [mini.test](https://github.com/echasnovski/mini.nvim). Add the mini.nvim checkout to Neovim's runtime path, then run from the repository root:
+The Neovim plugin tests use [mini.test](https://github.com/echasnovski/mini.nvim), installed at a pinned commit with `vim.pack` in an isolated `dendron-tests` Neovim app. Running them requires Neovim 0.12 or newer and Git. Run from the repository root:
 
 ```sh
-nvim --headless --clean -u NONE \
-  --cmd "set rtp+=/path/to/mini.nvim" \
-  -c "lua require('mini.test').run()"
+make test-nvim
 ```
 
 ## License

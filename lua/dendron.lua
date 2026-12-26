@@ -72,10 +72,10 @@ function M.setup(opts)
   vim.validate("opts.enable_lsp", opts.enable_lsp, "boolean", true)
   vim.validate(
     "Neovim version",
-    vim.fn.has("nvim-0.11"),
+    vim.fn.has("nvim-0.12"),
     is_supported_nvim_version,
     false,
-    "requires Neovim 0.11 or newer"
+    "requires Neovim 0.12 or newer"
   )
 
   if opts.ensure_cli ~= false then
