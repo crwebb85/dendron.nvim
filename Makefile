@@ -5,11 +5,7 @@ test-nvim:
 
 clean:
 	echo "Cleaning project"
-	./bootstrap/scripts/cleanup.sh
-
-install:
-	echo "Installing npm dependencies..."
-	npm run setup
+	npm run cleanup
 
 lint:
 	echo "Linting"
