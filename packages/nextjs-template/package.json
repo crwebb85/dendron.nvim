@@ -9,17 +9,17 @@
   },
   "license": "Apache-2.0",
   "scripts": {
+    "prebuild": "npm run clean && echo Using TypeScript && tsc --version",
     "build": "node scripts/prepareBuild.js && next build",
     "build:sitemap": "next-sitemap --config sitemap.js",
     "build:sitemap:ts": "tsc -p tsconfig.sitemap.json && mv dist/scripts/sitemap.js . ",
-    "buildCI": "echo nop",
-    "clean": "rimraf -- public data out",
+    "buildCI": "npm run build",
+    "clean": "rimraf public data out",
     "dev": "next dev",
     "export": "npm run build && next export",
-    "lint": "echo stub",
     "start": "next start",
-    "test": "NODE_ENV=test playwright test",
-    "test:skipbuild": "SKIP_BUILD=1 npm run test"
+    "test": "cross-env NODE_ENV=test playwright test",
+    "test:skipbuild": "cross-env SKIP_BUILD=1 npm run test"
   },
   "dependencies": {
     "@dendronhq/common-all": "^0.124.0",

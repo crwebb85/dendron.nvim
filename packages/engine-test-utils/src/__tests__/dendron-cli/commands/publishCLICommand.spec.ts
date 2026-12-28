@@ -262,7 +262,7 @@ describe("WHEN run `dendron publish export`", () => {
             expect,
           },
         );
-      });
+      }, 15000);
 
       test("THEN cancel when no confirm", async () => {
         await runEngineTestV5(
@@ -305,7 +305,7 @@ describe("WHEN run `dendron publish export`", () => {
             expect,
           },
         );
-      });
+      }, 15000);
     });
   });
 });

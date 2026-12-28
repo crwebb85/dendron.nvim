@@ -1,5 +1,5 @@
-const path = require("path");
-const cli = require("next/dist/cli/next-build");
+import path from "path";
+import cli from "next/dist/cli/next-build";
 
 /**
  * The export globalSetup function will build our application by spawning a new process that runs `npm run build`.
@@ -15,7 +15,14 @@ async function globalSetup() {
     console.log(
       "Building application. To skip build, run `npm run test:skipbuild`",
     );
-    await cli.nextBuild([path.join(__dirname, "..")]);
+    await cli.nextBuild(
+      {
+        mangling: false,
+        experimentalDebugMemoryUsage: false,
+        experimentalBuildMode: "default",
+      },
+      path.join(__dirname, ".."),
+    );
   }
 }
 export default globalSetup;

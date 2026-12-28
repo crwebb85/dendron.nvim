@@ -1,9 +1,10 @@
-@import "./main";
+@use "main";
+@use "variables";
 
 // content.scss
 
 .main-content {
-  font-size: $root-font-size;
+  font-size: variables.$root-font-size;
 
   ul {
     > li {

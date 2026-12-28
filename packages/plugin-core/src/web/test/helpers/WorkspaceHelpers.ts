@@ -2,6 +2,8 @@ import { CONSTANTS } from "@dendronhq/common-all";
 import YAML from "js-yaml";
 import * as vscode from "vscode";
 import { URI, Utils } from "vscode-uri";
+import * as os from "os";
+import { randomUUID } from "node:crypto";
 
 export class WorkspaceHelpers {
   /**
@@ -9,10 +11,7 @@ export class WorkspaceHelpers {
    * workspace root. This function works in the browser environment
    */
   static async createTestWorkspaceDirectory(): Promise<URI> {
-    const os = require("os");
-    const tmp = os.tmpDir();
-
-    const randomUUID = require("crypto-randomuuid");
+    const tmp = os.tmpdir();
 
     const tmpDirectory = Utils.joinPath(URI.file(tmp), randomUUID());
     await vscode.workspace.fs.createDirectory(tmpDirectory);

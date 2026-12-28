@@ -1,5 +1,6 @@
 .PHONY: test-nvim
 
+
 test-nvim:
 	NVIM_APPNAME=dendron-tests nvim --headless -u ./scripts/minitest.lua
 
@@ -23,14 +24,6 @@ cleanBuild:
 
 db-gen:
 	cd packages/engine-server && npx prisma generate
-
-publish-local:
-	npm publish --workspaces --ignore-scripts --registry http://localhost:4873/
-
-build-plugin:
-	npm install --no-package-lock
-	npm run build:prod
-	vsce package
 
 docs-build:
 	npx typedoc --plugin typedoc-plugin-markdown --out docs/generated-api-docs --entryPointStrategy packages "packages/{common-all,common-server}"

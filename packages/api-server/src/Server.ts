@@ -31,7 +31,7 @@ export function appModule({
   nextServerUrl?: string;
   nextStaticRoot?: string;
   googleOauthClientId?: string;
-  googleOauthClientSecret: string;
+  googleOauthClientSecret?: string;
 }) {
   const ctx = "appModule:start";
   const logger = getLogger();
@@ -94,7 +94,7 @@ export function appModule({
 
   registerOauthHandler(
     OauthService.GOOGLE,
-    new GoogleAuthController(googleOauthClientId!, googleOauthClientSecret),
+    new GoogleAuthController(googleOauthClientId!, googleOauthClientSecret!),
   );
   baseRouter.use("/oauth", oauthRouter);
 

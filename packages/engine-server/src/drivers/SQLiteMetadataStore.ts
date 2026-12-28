@@ -229,13 +229,6 @@ export class SQLiteMetadataStore implements IDataStore<string, NotePropsMeta> {
     try {
       await prisma.$queryRawUnsafe(fullQuery);
     } catch (error) {
-      // uncomment to log
-      // console.log("---> ERROR START");
-      // console.log(fullQuery);
-      // // eslint-disable-next-line global-require
-      // const fs = require("fs-extra");
-      // fs.writeFileSync("/tmp/query.txt", fullQuery);
-      // console.log("---> ERROR END");
       throw error;
     }
     return { query: fullQuery };

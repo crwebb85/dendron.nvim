@@ -17,7 +17,7 @@
     "lib"
   ],
   "scripts": {
-    "prebuild": "npm run clean",
+    "prebuild": "npm run clean && echo Using TypeScript && tsc --version",
     "build": "npm run copyNonTSFiles && npm run compile",
     "buildCI": "npm run copyNonTSFiles && npm run compile",
     "clean": "rimraf lib && rimraf coverage && rimraf tsconfig.build.tsbuildinfo",

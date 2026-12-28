@@ -1,3 +1,6 @@
+@use "main";
+
+@use "sass:color";
 @use "sass:math";
 
 // Clear normal iframe styles
@@ -91,7 +94,7 @@ iframe {
       pointer-events: none;
     }
     .portal-parent-text {
-			padding:math.div($base-line-height, 2);
+			padding:math.div(main.$base-line-height, 2);
       color: #5c6d73;
       z-index: 40;
     }
@@ -109,7 +112,7 @@ iframe {
 // making quoted text look like a link.
 .portal-quote-text {
   background-color: #c2dfe3;
-  color: lighten($text-color, 15%);
+  color: color.adjust(main.$text-color, $lightness: 15%);
 
   // This fixes hovers behaving wrong on safari when using an <a> tag to highlight
   &:hover {

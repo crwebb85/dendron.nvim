@@ -1,24 +1,24 @@
 //
 // Base
 //
-@import "./support/support";
+@use "support/support";
 
 //
 // Modules
 //
-@import "./variables";
-@import "./base";
-@import "./content";
+@use "variables";
+@use "base";
+@use "content";
 // @import "variables.scss";
-@import "./typography";
-@import "./utilities/utilities";
+@use "typography";
+@use "utilities/utilities";
 
 // Portal Start
 $base-line-height: 1 !default;
 $spacing-unit: 30px !default;
 $text-color: #111 !default;
 // Portal end
-@import "portal.scss";
+@use "portal.scss";
 
 // for task links, the decorations around the links
 .task-before {

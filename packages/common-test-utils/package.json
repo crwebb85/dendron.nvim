@@ -15,13 +15,11 @@
     "lib"
   ],
   "scripts": {
-    "prebuild": "npm run clean && npm run lint && echo Using TypeScript && tsc --version",
+    "prebuild": "npm run clean && echo Using TypeScript && tsc --version",
     "build": "npm run compile",
     "buildCI": "npm run compile",
     "clean": "rimraf lib && rimraf coverage && rimraf tsconfig.build.tsbuildinfo",
     "compile": "tsc -p tsconfig.build.json ",
-    "coverage": "echo 0 ",
-    "lint": "echo stub",
     "prepublishOnly": "npm run build",
     "watch": "npm run compile -- --watch"
   },

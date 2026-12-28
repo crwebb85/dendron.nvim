@@ -4,15 +4,15 @@
   "private": true,
   "scripts": {
     "build": "npm run build:dev && npm run build:styles",
-    "build:dev": "npm run setup && npx cross-env BUILD_DEV=1 node scripts/build.js",
+    "build:dev": "npm run setup && cross-env BUILD_DEV=1 node scripts/build.js",
     "build:index": "node scripts/buildIndex.cjs",
-    "build:prod": "npm run setup && GENERATE_SOURCEMAP=false node scripts/build.js",
+    "build:prod": "npm run setup && cross-env GENERATE_SOURCEMAP=false node scripts/build.js",
     "build:styles": "node scripts/buildStyles.js",
-    "buildCI": "echo nop",
-    "clean": "rimraf -- build public/static public/*.css public/index.html node_modules",
+    "buildCI": "npm run build",
+    "clean": "rimraf build public/static public/*.css public/index.html node_modules",
     "setup": "npm run build:index && npm run build:styles",
     "start": "npm run build:index && node scripts/start.js",
-    "test": "echo 0",
+    "test": "npm run test-local",
     "test-local": "node scripts/test.js"
   },
   "babel": {

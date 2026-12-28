@@ -15,13 +15,11 @@
     "lib"
   ],
   "scripts": {
-    "prebuild": "npm run clean  && npm run lint && echo Using TypeScript && tsc --version",
+    "prebuild": "npm run clean && echo Using TypeScript && tsc --version",
     "build": "npm run compile",
     "buildCI": "npm run compile",
     "clean": "rimraf lib && rimraf coverage && rimraf tsconfig.build.tsbuildinfo",
     "compile": "tsc -p tsconfig.build.json ",
-    "coverage": "echo no-op",
-    "lint": "echo stub",
     "local:dev:custom": "env LOCAL=true PORT=3005 LOG_LEVEL=info nodemon --watch 'server/**/*.ts' dist/server/index.js | pino-pretty | tee /tmp/out.txt",
     "prepublishOnly": "npm run build",
     "start:integ:debug": "cross-env PORT=3005 node --inspect ./src/start.ts",

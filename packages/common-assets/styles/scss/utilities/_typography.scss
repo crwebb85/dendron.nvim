@@ -1,3 +1,6 @@
+@use "typography";
+@use "../variables";
+
 //
 // Utility classes for typography
 //
@@ -5,43 +8,43 @@
 // stylelint-disable primer/selector-no-utility, primer/no-override
 
 .fs-1 {
-  @include fs-1;
+  @include typography.fs-1;
 }
 
 .fs-2 {
-  @include fs-2;
+  @include typography.fs-2;
 }
 
 .fs-3 {
-  @include fs-3;
+  @include typography.fs-3;
 }
 
 .fs-4 {
-  @include fs-4;
+  @include typography.fs-4;
 }
 
 .fs-5 {
-  @include fs-5;
+  @include typography.fs-5;
 }
 
 .fs-6 {
-  @include fs-6;
+  @include typography.fs-6;
 }
 
 .fs-7 {
-  @include fs-7;
+  @include typography.fs-7;
 }
 
 .fs-8 {
-  @include fs-8;
+  @include typography.fs-8;
 }
 
 .fs-9 {
-  @include fs-9;
+  @include typography.fs-9;
 }
 
 .fs-10 {
-  @include fs-10;
+  @include typography.fs-10;
 }
 
 .fw-300 {
@@ -65,11 +68,11 @@
 }
 
 .lh-default {
-  line-height: $body-line-height;
+  line-height: variables.$body-line-height;
 }
 
 .lh-tight {
-  line-height: $body-heading-line-height;
+  line-height: variables.$body-heading-line-height;
 }
 
 .ls-5 {

@@ -5,8 +5,10 @@
   "license": "Apache 2.0",
   "main": "index.js",
   "scripts": {
+    "prebuild": "npm run clean",
     "build": "node scripts/buildAssets.js",
     "buildCI": "npm run build",
+    "clean": "rimraf build && rimraf public",
     "watch": "echo nop"
   },
   "devDependencies": {

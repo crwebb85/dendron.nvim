@@ -2,6 +2,7 @@ import type { LogLvl } from "@dendronhq/common-server";
 import express from "express";
 import { Socket } from "net";
 import { configureLogger, getLogger } from "./core";
+import { appModule } from "./Server";
 
 export { ServerUtils, SubProcessExitType } from "./utils";
 export { express, launchv2 };
@@ -33,7 +34,6 @@ function launchv2(
   configureLogger({ logPath: LOG_DST });
 
   return new Promise((resolve) => {
-    const appModule = require("./Server").appModule;
     const app = appModule({
       logPath: LOG_DST,
       nextServerUrl: opts?.nextServerUrl,

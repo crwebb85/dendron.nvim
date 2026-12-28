@@ -1,3 +1,7 @@
+@use "support/mixins/layout";
+@use "support/mixins/typography";
+@use "variables";
+
 @charset "UTF-8";
 
 //
@@ -6,7 +10,7 @@
 // stylelint-disable selector-no-type, max-nesting-depth, selector-max-compound-selectors, selector-max-type
 
 .main-content {
-  line-height: $content-line-height;
+  line-height: variables.$content-line-height;
 
   /* to protect the layout to break from long words */
   overflow-wrap: break-word;
@@ -38,7 +42,7 @@
       // The actual style of the tag color box
       width: 0.8rem;
       height: 0.8rem;
-      border: 1px solid $body-text-color;
+      border: 1px solid variables.$body-text-color;
       margin: auto 0.2rem;
       background-color: var(--tag-color); // Set when generating the link
     }
@@ -51,7 +55,7 @@
 
   li {
     .highlight {
-      margin-top: $sp-1;
+      margin-top: variables.$sp-1;
     }
   }
 
@@ -66,12 +70,12 @@
         position: absolute;
         top: 0.2em;
         left: -1.6em;
-        color: $grey-dk-000;
+        color: variables.$grey-dk-000;
         content: counter(step-counter);
         counter-increment: step-counter;
-        @include fs-3;
+        @include typography.fs-3;
 
-        @include mq(sm) {
+        @include layout.mq(sm) {
           top: 0.11em;
         }
       }
@@ -96,7 +100,7 @@
       &::before {
         position: absolute;
         margin-left: -1.4em;
-        color: $grey-dk-000;
+        color: variables.$grey-dk-000;
         content: none;
       }
     }
@@ -174,7 +178,7 @@
     margin-bottom: 0.25em;
 
     &:first-child {
-      margin-top: $sp-2;
+      margin-top: variables.$sp-2;
     }
 
     + table,
@@ -197,7 +201,7 @@ blockquote {
   padding-left: 1em;
   padding-right: 1em;
   font-style: italic;
-  border-left: 0.25em solid $primary-color;
+  border-left: 0.25em solid variables.$primary-color;
 
   cite {
     font-style: italic;
