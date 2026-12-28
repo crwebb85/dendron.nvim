@@ -1,6 +1,7 @@
 @use "support/mixins/layout";
 @use "support/mixins/typography";
-@use "variables";
+@use "support/variables" as variables;
+@use "variables" as site-variables;
 
 @charset "UTF-8";
 
@@ -201,7 +202,7 @@ blockquote {
   padding-left: 1em;
   padding-right: 1em;
   font-style: italic;
-  border-left: 0.25em solid variables.$primary-color;
+  border-left: 0.25em solid site-variables.$primary-color;
 
   cite {
     font-style: italic;

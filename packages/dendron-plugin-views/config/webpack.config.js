@@ -43,6 +43,11 @@ const shouldInlineRuntimeChunk = process.env.INLINE_RUNTIME_CHUNK !== "false";
 
 const emitErrorsAsWarnings = process.env.ESLINT_NO_DEV_ERRORS === "true";
 const disableESLintPlugin = process.env.DISABLE_ESLINT_PLUGIN === "true";
+const eslintMajorVersion = Number(
+  require("eslint/package.json").version.split(".")[0],
+);
+const shouldDisableESLintPlugin =
+  disableESLintPlugin || eslintMajorVersion >= 9;
 
 const imageInlineSizeLimit = parseInt(
   process.env.IMAGE_INLINE_SIZE_LIMIT || "10000",
@@ -110,7 +115,10 @@ module.exports = function (webpackEnv) {
       },
       {
         loader: require.resolve("css-loader"),
-        options: cssOptions,
+        options: {
+          esModule: false,
+          ...cssOptions,
+        },
       },
       {
         // Options for PostCSS as we reference these options twice
@@ -120,8 +128,8 @@ module.exports = function (webpackEnv) {
         options: {
           // Necessary for external CSS imports to work
           // https://github.com/facebook/create-react-app/issues/2677
-          ident: "postcss",
-          plugins: () => [
+          postcssOptions: {
+            plugins: [
             require("postcss-flexbugs-fixes"),
             require("postcss-preset-env")({
               autoprefixer: {
@@ -133,7 +141,8 @@ module.exports = function (webpackEnv) {
             // so that it honors browserslist config in package.json
             // which in turn let's users customize the target behavior as per their needs.
             postcssNormalize(),
-          ],
+            ],
+          },
           sourceMap: isEnvProduction ? shouldUseSourceMap : isEnvDevelopment,
         },
       },
@@ -296,6 +305,8 @@ module.exports = function (webpackEnv) {
         os: false,
         fs: false,
         child_process: false,
+        crypto: false,
+        constants: false,
       },
       // This allows you to set a fallback for where webpack should look for modules.
       // We placed these paths second because we want `node_modules` to "win"
@@ -314,6 +325,10 @@ module.exports = function (webpackEnv) {
         .map((ext) => `.${ext}`)
         .filter((ext) => useTypeScript || !ext.includes("ts")),
       alias: {
+        "@dendronhq/common-server": path.resolve(
+          paths.appSrc,
+          "browserCommonServer.js",
+        ),
         "textextensions$": path.resolve(
           __dirname,
           "../../../node_modules/textextensions/edition-es5/index.js",
@@ -362,7 +377,10 @@ module.exports = function (webpackEnv) {
       strictExportPresence: true,
       rules: [
         // Disable require.ensure as it's not a standard language feature.
-        { parser: { requireEnsure: false } },
+        {
+          test: /\.(js|mjs|jsx|ts|tsx)$/,
+          parser: { requireEnsure: false },
+        },
         {
           // "oneOf" will traverse all following loaders until one will
           // match the requirements. When no loader matches it will fall
@@ -547,6 +565,7 @@ module.exports = function (webpackEnv) {
               // by webpacks internal loaders.
               exclude: [/\.(js|mjs|jsx|ts|tsx)$/, /\.html$/, /\.json$/],
               options: {
+                esModule: false,
                 name: "static/media/[name].[hash:8].[ext]",
               },
             },
@@ -677,7 +696,7 @@ module.exports = function (webpackEnv) {
           // The formatter is invoked directly in WebpackDevServerUtils during development
           formatter: isEnvProduction ? typescriptFormatter : undefined,
         }),
-      !disableESLintPlugin &&
+      !shouldDisableESLintPlugin &&
         new ESLintPlugin({
           // Plugin options
           extensions: ["js", "mjs", "jsx", "ts", "tsx"],
@@ -692,7 +711,6 @@ module.exports = function (webpackEnv) {
           ),
           // ESLint class options
           cwd: paths.appPath,
-          resolvePluginsRelativeTo: __dirname,
           baseConfig: {
             extends: [require.resolve("eslint-config-react-app/base")],
             rules: {

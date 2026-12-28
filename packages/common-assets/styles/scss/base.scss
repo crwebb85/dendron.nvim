@@ -1,5 +1,5 @@
-@use "typography";
-@use "variables";
+@use "support/mixins/typography" as typography;
+@use "support/variables" as variables;
 
 //
 // Base element style overrides

@@ -160,9 +160,19 @@ function build(previousFileSizes) {
           warnings: [],
         });
       } else {
-        messages = formatWebpackMessages(
-          stats.toJson({ all: false, warnings: true, errors: true })
-        );
+        const statsJson = stats.toJson({
+          all: false,
+          warnings: true,
+          errors: true,
+        });
+        messages = formatWebpackMessages({
+          errors: statsJson.errors.map((error) =>
+            typeof error === "string" ? error : error.message,
+          ),
+          warnings: statsJson.warnings.map((warning) =>
+            typeof warning === "string" ? warning : warning.message,
+          ),
+        });
       }
       if (messages.errors.length) {
         // Only keep the first error. Others are often indicative
