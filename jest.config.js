@@ -51,12 +51,14 @@ const commonConfig = {
       "<rootDir>/node_modules/ora/node_modules/chalk/source/vendor/ansi-styles/index.js",
     "^#supports-color$":
       "<rootDir>/node_modules/ora/node_modules/chalk/source/vendor/supports-color/index.js",
+    "^prompts$": "<rootDir>/node_modules/prompts",
   },
   notify: true,
   notifyMode: "always",
+  setupFilesAfterEnv: ["<rootDir>/jest.setup.js"],
   snapshotSerializers: ["jest-serializer-path"],
   testEnvironment: "node",
-  testPathIgnorePatterns: ["utils.ts"],
+  testPathIgnorePatterns: [],
   transformIgnorePatterns: [
     // These are ESM modules that need to be transpiled before Jest can run them
     `/node_modules/(?!(?:${esmModules.join("|")})/)`,
@@ -78,12 +80,8 @@ module.exports = {
   projects: [
     {
       displayName: "non-plugin-tests",
-      testMatch: [
-        "<rootDir>/packages/engine-test-utils/**/?(*.)+(spec|test).[jt]s?(x)",
-        // see https://github.com/facebook/jest/issues/7914
-        "<rootDir>/packages/engine-test-utils/**/__tests__/**/*.[jt]s?(x)",
-        "<rootDir>/packages/engine-test-utils/**/*(*.)@(spec|test).[tj]s?(x)",
-      ],
+      testRegex:
+        "/packages/engine-test-utils/src/__tests__/.*\\.(spec|test)\\.[jt]sx?$",
       ...commonConfig,
     },
   ],

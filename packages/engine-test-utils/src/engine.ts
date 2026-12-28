@@ -98,12 +98,14 @@ export type { DEngineClient, DVault, WorkspaceOpts };
  * @returns
  */
 export async function createServer(opts: WorkspaceOpts & { port?: number }) {
-  return (
+  const data = (
     await new LaunchEngineServerCommand().enrichArgs({
       wsRoot: opts.wsRoot,
       port: opts.port,
     })
   ).data;
+  (data.server as Server & { unref?: () => void }).unref?.();
+  return data;
 }
 
 /**

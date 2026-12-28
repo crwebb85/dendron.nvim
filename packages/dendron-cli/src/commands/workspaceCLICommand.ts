@@ -169,7 +169,9 @@ export class WorkspaceCLICommand extends CLICommand<
       }
       return { error: err };
     } finally {
-      opts.server?.close();
+      if (typeof opts.server?.close === "function") {
+        opts.server.close();
+      }
     }
   }
 

@@ -58,14 +58,28 @@ export class NoteStore implements INoteStore<string> {
     // vault.fsPath that comes from local overrides can be absolute paths (e.g. if scope is global).
     // need to slice the absolute portion off to correctly resolve.
     // if a relative path comes in, this will do nothing and work as intended
-    const processedVault = metadata.data.vault.fsPath.startsWith(
-      this._wsRoot.fsPath,
-    )
-      ? {
-          ...metadata.data.vault,
-          fsPath: metadata.data.vault.fsPath.slice(this._wsRoot.fsPath.length),
-        }
-      : metadata.data.vault;
+    const vaultFsPath = metadata.data.vault.fsPath;
+    const wsRootFsPath = this._wsRoot.fsPath;
+    const normalizedVaultFsPath = vaultFsPath.replace(/[\\/]+/g, "\\");
+    const normalizedWsRootFsPath = wsRootFsPath.replace(/[\\/]+/g, "\\");
+    let relativeVaultPath = normalizedVaultFsPath;
+    const wsRootLower = normalizedWsRootFsPath.toLowerCase();
+    while (
+      relativeVaultPath.toLowerCase() === wsRootLower ||
+      relativeVaultPath.toLowerCase().startsWith(`${wsRootLower}\\`) ||
+      relativeVaultPath.toLowerCase().startsWith(`${wsRootLower}/`)
+    ) {
+      relativeVaultPath = relativeVaultPath
+        .slice(normalizedWsRootFsPath.length)
+        .replace(/^[/\\]+/, "");
+    }
+    const processedVault =
+      relativeVaultPath === normalizedVaultFsPath
+        ? metadata.data.vault
+        : {
+            ...metadata.data.vault,
+            fsPath: relativeVaultPath,
+          };
 
     const uri = Utils.joinPath(
       this._wsRoot,

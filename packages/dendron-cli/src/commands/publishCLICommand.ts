@@ -277,6 +277,12 @@ export class PublishCLICommand extends CLICommand<CommandOpts, CommandOutput> {
     }
     const { error } = SiteUtils.validateConfig(publishingConfig);
     if (error) {
+      opts.serverSockets?.forEach((socket) => socket.destroy());
+      await new Promise<void>((resolve) => {
+        opts.server.close(() => {
+          resolve();
+        });
+      });
       return { error };
     }
     return { data: await cli.execute(opts) };
