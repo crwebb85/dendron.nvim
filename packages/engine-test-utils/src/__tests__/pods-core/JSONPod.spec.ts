@@ -44,7 +44,8 @@ _.map(JSON_PRESETS, (presets, name) => {
       _.map(presets, (v, k) => {
         return [k, v];
       }),
-    )("%p", async (_key, TestCase) => {
+    )("%p", async (...args: any[]) => {
+      const [_key, TestCase] = args;
       const { testFunc, ...opts } = TestCase;
       // @ts-ignore
       const pod = podsDict[name]();

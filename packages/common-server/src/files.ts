@@ -224,7 +224,10 @@ const readFileSync = fromThrowable(fs.readFileSync, (error) => {
 });
 
 export function readString(path: string) {
-  return readFileSync(path, "utf8") as Result<string, DendronError>;
+  return readFileSync(path, { encoding: "utf8" }) as Result<
+    string,
+    DendronError
+  >;
 }
 
 export function readJson(path: string) {

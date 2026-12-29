@@ -42,7 +42,7 @@
     "@dendronhq/common-server": "^0.124.0",
     "@dendronhq/engine-server": "^0.124.0",
     "@dendronhq/unified": "^0.124.0",
-    "cors": "^2.8.5",
+    "cors": "^2.8.6",
     "express": "^4.17.1",
     "express-async-handler": "^1.1.4",
     "klaw": "^3.0.0",
@@ -51,7 +51,7 @@
   },
   "devDependencies": {
     "@types/cors": "^2.8.10",
-    "@types/express": "^4.17.8",
+    "@types/express": "^4.17.25",
     "@types/morgan": "^1.9.1"
   },
   "publishConfig": {

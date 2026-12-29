@@ -42,7 +42,7 @@
   },
   "devDependencies": {
     "@types/comment-json": "^1.1.1",
-    "@types/express": "^4.17.11",
+    "@types/express": "^4.17.25",
     "@types/js-yaml": "^4.0.5",
     "@types/pino": "^6.3.0",
     "@types/spark-md5": "^3.0.2",

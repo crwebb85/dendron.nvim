@@ -27,7 +27,8 @@ describe("engine, notes/", () => {
         _.map(presets[nodeType], (v, k) => {
           return [k, v];
         })
-      )("%p", async (_key, TestCase) => {
+      )("%p", async (...args: any[]) => {
+        const [_key, TestCase] = args;
         // @ts-ignore
         const { testFunc, ...opts } = TestCase;
         await runEngineTestV5(testFunc, { ...opts, createEngine, expect });
@@ -46,7 +47,8 @@ describe("engine, notes/multi/", () => {
         _.map(presets[nodeType], (v, k) => {
           return [k, v];
         })
-      )("%p", async (_key, TestCase) => {
+      )("%p", async (...args: any[]) => {
+        const [_key, TestCase] = args;
         // TODO: remove after migrating schema work
         if (
           _key === "DOMAIN_QUERY_WITH_SCHEMA" ||
@@ -75,7 +77,8 @@ describe("engine, schemas/", () => {
           _.map(presetByNodeType, (v, k) => {
             return [k, v];
           })
-        )("%p", async (_key, TestCase) => {
+        )("%p", async (...args: any[]) => {
+          const [_key, TestCase] = args;
           // @ts-ignore
           const { testFunc, ...opts } = TestCase;
           await runEngineTestV5(testFunc, { ...opts, createEngine, expect });

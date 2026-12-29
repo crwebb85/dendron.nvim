@@ -125,7 +125,10 @@ export class AirtableExportPodV2 implements ExportPodV2<AirtableExportReturnType
   }
 
   async exportNotes(input: NoteProps[]): Promise<AirtableExportReturnType> {
-    input = this.cleanNotes(input, _.get(this._config, "filters.fname"));
+    input = this.cleanNotes(
+      input,
+      _.get(this._config, "filters.fname", [] as string[])
+    );
     const resp = await this.getPayloadForNotes(input);
     if (resp.error) {
       return {
