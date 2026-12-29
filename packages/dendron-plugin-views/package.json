@@ -14,7 +14,7 @@
     "setup": "npm run build:index && npm run build:styles",
     "start": "npm run build:index && node scripts/start.js",
     "test": "npm run test-local",
-    "test-local": "node scripts/test.js --passWithNoTests"
+    "test-local": "cross-env NODE_ENV=test node scripts/test.js --watchAll=false --passWithNoTests"
   },
   "babel": {
     "presets": [

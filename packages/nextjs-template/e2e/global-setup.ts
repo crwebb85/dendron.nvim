@@ -1,5 +1,13 @@
 import path from "path";
-import { nextBuild } from "next/dist/cli/next-build";
+import { execFile } from "child_process";
+import { fileURLToPath } from "url";
+import { promisify } from "util";
+
+const execFileAsync = promisify(execFile);
+const packageRoot = path.join(
+  path.dirname(fileURLToPath(import.meta.url)),
+  "..",
+);
 
 /**
  * The export globalSetup function will build our application by spawning a new process that runs `npm run build`.
@@ -15,14 +23,10 @@ async function globalSetup() {
     console.log(
       "Building application. To skip build, run `npm run test:skipbuild`",
     );
-    await nextBuild(
-      {
-        mangling: false,
-        experimentalDebugMemoryUsage: false,
-        experimentalBuildMode: "default",
-      },
-      path.join(__dirname, ".."),
-    );
+    await execFileAsync("npm.cmd", ["run", "build"], {
+      cwd: packageRoot,
+      env: process.env,
+    });
   }
 }
 export default globalSetup;

@@ -1,11 +1,12 @@
 import path from "path";
+import { fileURLToPath } from "url";
 import { type PlaywrightTestConfig, devices } from "@playwright/test";
 
-const testDir = path.join(__dirname, "e2e");
+const testDir = path.join(path.dirname(fileURLToPath(import.meta.url)), "e2e");
 
 const config: PlaywrightTestConfig = {
   testDir,
-  globalSetup: require.resolve(path.join(testDir, "global-setup")),
+  globalSetup: path.join(testDir, "global-setup.ts"),
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
   // Limit the number of workers on CI, use default locally

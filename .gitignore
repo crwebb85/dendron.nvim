@@ -4,6 +4,7 @@ node_modules
 /out/
 /logs/
 /build
+coverage
 local
 vendor
 dendron.code-workspace
