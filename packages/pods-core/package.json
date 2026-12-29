@@ -32,7 +32,7 @@
     "@dendronhq/common-server": "^0.124.0",
     "@dendronhq/engine-server": "^0.124.0",
     "@dendronhq/unified": "^0.124.0",
-    "@instantish/martian": "1.0.3",
+    "@tryfabric/martian": "^1.2.4",
     "@notionhq/client": "^0.1.9",
     "@octokit/graphql": "^4.6.4",
     "airtable": "^0.11.1",

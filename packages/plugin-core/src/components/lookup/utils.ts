@@ -19,7 +19,6 @@ import { vault2Path } from "@dendronhq/common-server";
 import { WorkspaceUtils } from "@dendronhq/engine-server";
 import _, { orderBy } from "lodash";
 import path from "path";
-import stringSimilarity from "string-similarity";
 import {
   type QuickPickItem,
   type TextEditor,
@@ -59,6 +58,33 @@ export const FULL_MATCH_DETAIL = "hierarchy match and current note context";
 export type VaultPickerItem = { vault: DVault; label: string } & Partial<
   Omit<QuickPickItem, "label">
 >;
+
+function compareTwoStrings(first: string, second: string): number {
+  if (first === second) {
+    return 1;
+  }
+  if (first.length < 2 || second.length < 2) {
+    return 0;
+  }
+
+  const firstBigrams = new Map<string, number>();
+  for (let index = 0; index < first.length - 1; index += 1) {
+    const bigram = first.slice(index, index + 2);
+    firstBigrams.set(bigram, (firstBigrams.get(bigram) ?? 0) + 1);
+  }
+
+  let intersection = 0;
+  for (let index = 0; index < second.length - 1; index += 1) {
+    const bigram = second.slice(index, index + 2);
+    const count = firstBigrams.get(bigram) ?? 0;
+    if (count > 0) {
+      firstBigrams.set(bigram, count - 1);
+      intersection += 1;
+    }
+  }
+
+  return (2 * intersection) / (first.length + second.length - 2);
+}
 
 function isDVaultArray(
   overrides?: VaultPickerItem[] | DVault[],
@@ -827,7 +853,7 @@ export function sortBySimilarity(candidates: NoteProps[], query: string) {
       // to have the similarity score cached and then sort using cached value.
       .map((cand) => ({
         cand,
-        similarityScore: stringSimilarity.compareTwoStrings(cand.fname, query),
+        similarityScore: compareTwoStrings(cand.fname, query),
       }))
       .sort((a, b) => b.similarityScore - a.similarityScore)
       .map((v) => v.cand)

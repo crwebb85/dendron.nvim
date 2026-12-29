@@ -4,7 +4,7 @@ import {
   ERROR_SEVERITY,
   type NoteProps,
 } from "@dendronhq/common-all";
-import { markdownToBlocks } from "@instantish/martian";
+import { markdownToBlocks } from "@tryfabric/martian";
 import type {
   Page,
   TitlePropertyValue,
@@ -76,7 +76,10 @@ export class NotionExportPod extends ExportPod<NotionExportConfig> {
   /**
    * Method to convert markdown to Notion Block
    */
-  convertMdToNotionBlock = (notes: NoteProps[], pageId: string) => {
+  convertMdToNotionBlock = (
+    notes: NoteProps[],
+    pageId: string,
+  ): any[] => {
     const notionBlock = notes.map((note) => {
       const children = markdownToBlocks(note.body);
       return {

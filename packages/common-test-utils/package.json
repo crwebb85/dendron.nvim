@@ -27,7 +27,7 @@
     "@dendronhq/common-all": "^0.124.0",
     "@dendronhq/common-server": "^0.124.0",
     "@dendronhq/pods-core": "^0.124.0",
-    "@types/sinon": "^9.0.9",
-    "sinon": "^9.2.1"
+    "@types/sinon": "^9.0.11",
+    "sinon": "^16.1.1"
   }
 }
