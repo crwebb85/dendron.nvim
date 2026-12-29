@@ -28,7 +28,7 @@
     "compile": "tsc -p tsconfig.build.json ",
     "prepublishOnly": "npm run build",
     "test": "npm run test:unit:all",
-    "test:unit:all": "cross-env LOG_LEVEL=error npm run test",
+    "test:unit:all": "cross-env LOG_LEVEL=error npx jest --config ../../jest.config.js --selectProjects non-plugin-tests --forceExit",
     "watch": "npm run compile -- --watch"
   },
   "dependencies": {

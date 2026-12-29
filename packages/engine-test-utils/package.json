@@ -20,7 +20,7 @@
     "clean": "rimraf lib && rimraf coverage && rimraf tsconfig.build.tsbuildinfo",
     "compile": "tsc -p tsconfig.build.json ",
     "coverage": "jest --coverage",
-    "test": "jest",
+    "test": "cross-env LOG_LEVEL=error npx jest --config ../../jest.config.js --selectProjects non-plugin-tests --forceExit",
     "prepublishOnly": "npm run build",
     "watch": "npm run compile -- --watch"
   },

@@ -13,7 +13,7 @@
     "setup": "npm run build:index && npm run build:styles",
     "start": "npm run build:index && node scripts/start.js",
     "test": "npm run test-local",
-    "test-local": "node scripts/test.js"
+    "test-local": "node scripts/test.js --passWithNoTests"
   },
   "babel": {
     "presets": [
@@ -69,7 +69,7 @@
       "<rootDir>/src/**/__tests__/**/*.{js,jsx,ts,tsx}",
       "<rootDir>/src/**/*.{spec,test}.{js,jsx,ts,tsx}"
     ],
-    "testRunner": "/Users/kevinlin/code/dendron/packages/dendron-plugin-views/node_modules/jest-circus/runner.js",
+    "testRunner": "<rootDir>/../../node_modules/jest-circus/runner.js",
     "transform": {
       "^.+\\.(js|jsx|mjs|cjs|ts|tsx)$": "<rootDir>/config/jest/babelTransform.js",
       "^.+\\.css$": "<rootDir>/config/jest/cssTransform.js",
