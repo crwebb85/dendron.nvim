@@ -1,10 +1,14 @@
 import fs from "fs-extra";
+import path from "path";
+import { fileURLToPath } from "url";
 import { findUpTo } from "./filesv2.js";
+
+const currentDir = path.dirname(fileURLToPath(import.meta.url));
 
 export class NodeJSUtils {
   static getVersionFromPkg(): string | undefined {
     const packageJsonPath = findUpTo({
-      base: __dirname,
+      base: currentDir,
       fname: "package.json",
       maxLvl: 5,
     });
