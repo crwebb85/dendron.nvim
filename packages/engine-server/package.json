@@ -75,7 +75,6 @@
     "@types/klaw": "^3.0.1",
     "@types/lru-cache": "^5.1.1",
     "@types/pino": "^6.3.0",
-    "@types/remark-abbr": "^1.4.0",
     "@types/spark-md5": "^3.0.2",
     "@types/sqlite3": "^3.1.8",
     "@types/through2": "^2.0.36",
