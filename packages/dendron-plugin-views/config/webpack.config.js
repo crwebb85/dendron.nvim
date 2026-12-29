@@ -11,7 +11,7 @@ const WatchMissingNodeModulesPlugin = require("react-dev-utils/WatchMissingNodeM
 const InlineChunkHtmlPlugin = require("react-dev-utils/InlineChunkHtmlPlugin");
 const TerserPlugin = require("terser-webpack-plugin");
 const MiniCssExtractPlugin = require("mini-css-extract-plugin");
-const OptimizeCSSAssetsPlugin = require("optimize-css-assets-webpack-plugin");
+const CssMinimizerPlugin = require("css-minimizer-webpack-plugin");
 const safePostCssParser = require("postcss-safe-parser");
 const InterpolateHtmlPlugin = require("react-dev-utils/InterpolateHtmlPlugin");
 const ModuleScopePlugin = require("react-dev-utils/ModuleScopePlugin");
@@ -279,10 +279,12 @@ module.exports = function (webpackEnv) {
           },
         }),
         // This is only used in production mode
-        new OptimizeCSSAssetsPlugin({
-          cssProcessorOptions: {
-            parser: safePostCssParser,
-            map: shouldUseSourceMap
+        new CssMinimizerPlugin({
+          parallel: false,
+          minimizerOptions: {
+            processorOptions: {
+              parser: safePostCssParser,
+              map: shouldUseSourceMap
               ? {
                   // `inline: false` forces the sourcemap to be output into a
                   // separate file
@@ -290,10 +292,9 @@ module.exports = function (webpackEnv) {
                   // `annotation: true` appends the sourceMappingURL to the end of
                   // the css file, helping the browser find the sourcemap
                   annotation: true,
-                }
-              : false,
-          },
-          cssProcessorPluginOptions: {
+                  }
+                : false,
+            },
             preset: ["default", { minifyFontValues: { removeQuotes: false } }],
           },
         }),
