@@ -315,7 +315,11 @@ export default function (webpackEnv) {
       // We placed these paths second because we want `node_modules` to "win"
       // if there are any conflicts. This matches Node resolution mechanism.
       // https://github.com/facebook/create-react-app/issues/253
-      modules: ["node_modules", paths.appNodeModules].concat(
+      modules: [
+        "node_modules",
+        paths.appNodeModules,
+        path.resolve(paths.appPath, "../../node_modules"),
+      ].concat(
         modules.additionalModulePaths || [],
       ),
       // These are the reasonable defaults supported by the Node ecosystem.
@@ -338,11 +342,11 @@ export default function (webpackEnv) {
         ),
         "cytoscape$": path.resolve(
           __dirname,
-          "../../../node_modules/mermaid/node_modules/cytoscape/dist/cytoscape.umd.js",
+          "../../../node_modules/cytoscape/dist/cytoscape.umd.js",
         ),
         "cytoscape/dist/cytoscape.umd.js$": path.resolve(
           __dirname,
-          "../../../node_modules/mermaid/node_modules/cytoscape/dist/cytoscape.umd.js",
+          "../../../node_modules/cytoscape/dist/cytoscape.umd.js",
         ),
         // Support React Native Web
         // https://www.smashingmagazine.com/2016/08/a-glimpse-into-the-future-with-react-native-for-web/

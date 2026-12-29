@@ -93,7 +93,7 @@
     "cytoscape": "3.19.0",
     "cytoscape-euler": "^1.2.2",
     "cytoscape-popper": "^2.0.0",
-    "mermaid": "^9.1.2",
+    "mermaid": "^13.0.0",
     "react-css-theme-switcher": "^0.3.0",
     "tippy.js": "^6.3.7",
     "web-vitals": "^1.0.1"
