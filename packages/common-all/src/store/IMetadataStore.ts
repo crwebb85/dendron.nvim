@@ -1,4 +1,4 @@
-import type { NotePropsMeta } from "../types";
-import type { IDataStore } from "./IDataStore";
+import type { NotePropsMeta } from "../types/index.js";
+import type { IDataStore } from "./IDataStore.js";
 
 export type INoteMetadataStore = IDataStore<string, NotePropsMeta>;

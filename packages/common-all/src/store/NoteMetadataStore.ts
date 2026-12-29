@@ -1,12 +1,12 @@
 import _ from "lodash";
-import { ERROR_STATUS, ERROR_SEVERITY } from "../constants";
-import { DendronError } from "../error";
-import { NoteFnameDictUtils } from "../noteDictsUtils";
-import type { NotePropsMeta, NotePropsByFnameDict, RespV3 } from "../types";
-import type { FindNoteOpts } from "../types/FindNoteOpts";
-import { cleanName, isNotUndefined } from "../utils";
-import { VaultUtils } from "../vault";
-import type { INoteMetadataStore } from "./IMetadataStore";
+import { ERROR_STATUS, ERROR_SEVERITY } from "../constants/index.js";
+import { DendronError } from "../error.js";
+import { NoteFnameDictUtils } from "../noteDictsUtils.js";
+import type { NotePropsMeta, NotePropsByFnameDict, RespV3 } from "../types/index.js";
+import type { FindNoteOpts } from "../types/FindNoteOpts.js";
+import { cleanName, isNotUndefined } from "../utils/index.js";
+import { VaultUtils } from "../vault.js";
+import type { INoteMetadataStore } from "./IMetadataStore.js";
 
 export class NoteMetadataStore implements INoteMetadataStore {
   /**

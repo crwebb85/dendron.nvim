@@ -1,6 +1,6 @@
 import _ from "lodash";
-import { config, type ConfigKey } from "./config";
-import type { Stage } from "./types";
+import { config, type ConfigKey } from "./config.js";
+import type { Stage } from "./types/index.js";
 
 let overrideStage: string | undefined;
 

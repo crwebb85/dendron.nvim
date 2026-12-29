@@ -1,5 +1,5 @@
-import { ErrorFactory } from "./error";
-import type { RespV3 } from "./types";
+import { ErrorFactory } from "./error.js";
+import type { RespV3 } from "./types/index.js";
 
 const NANOS_IN_SECOND = 1000000000;
 const NANOS_IN_MILLI_SEC = 1000000;

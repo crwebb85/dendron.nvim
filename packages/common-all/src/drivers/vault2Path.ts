@@ -1,6 +1,6 @@
 import { URI, Utils } from "vscode-uri";
-import type { DVault } from "../types/DVault";
-import { VaultUtils } from "../vault";
+import type { DVault } from "../types/DVault.js";
+import { VaultUtils } from "../vault.js";
 
 /** Returns the path to where the notes are stored inside the vault.
  *

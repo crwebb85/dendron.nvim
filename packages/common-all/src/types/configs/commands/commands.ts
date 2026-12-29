@@ -1,17 +1,17 @@
-import { type CopyNoteLinkConfig, genDefaultCopyNoteLinkConfig } from ".";
+import { type CopyNoteLinkConfig, genDefaultCopyNoteLinkConfig } from "./index.js";
 import {
   genDefaultInsertNoteIndexConfig,
   type InsertNoteIndexConfig,
-} from "./insertNoteIndex";
+} from "./insertNoteIndex.js";
 import {
   genDefaultInsertNoteLinkConfig,
   type InsertNoteLinkConfig,
-} from "./insertNoteLink";
-import { genDefaultLookupConfig, type LookupConfig } from "./lookup";
+} from "./insertNoteLink.js";
+import { genDefaultLookupConfig, type LookupConfig } from "./lookup.js";
 import {
   genDefaultRandomNoteConfig,
   type RandomNoteConfig,
-} from "./randomNote";
+} from "./randomNote.js";
 
 /**
  * Namespace for all command related configurations

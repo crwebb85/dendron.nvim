@@ -1,6 +1,6 @@
 import YAML from "js-yaml";
 import _ from "lodash";
-import type { SchemaData, SchemaTemplate } from "./types";
+import type { SchemaData, SchemaTemplate } from "./types/index.js";
 
 export type SchemaInMaking = {
   id?: string;

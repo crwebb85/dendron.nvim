@@ -1,8 +1,8 @@
 import _ from "lodash";
 import { URI, Utils } from "vscode-uri";
-import { FOLDERS } from "./constants";
-import type { DVault } from "./types/DVault";
-import { VaultUtils } from "./vault";
+import { FOLDERS } from "./constants/index.js";
+import type { DVault } from "./types/DVault.js";
+import { VaultUtils } from "./vault.js";
 
 /**
  * This version is meant to use URI instead of string paths to make it work on

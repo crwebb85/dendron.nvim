@@ -1,5 +1,5 @@
 import * as _ from "lodash";
-import { milliseconds } from "../timing";
+import { milliseconds } from "../timing.js";
 
 /**
  *  Performance timer utility class to make it easier to quickly add performance

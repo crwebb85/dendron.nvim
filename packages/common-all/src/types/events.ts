@@ -1,4 +1,4 @@
-import type { Disposable } from "./compat";
+import type { Disposable } from "./compat.js";
 import { EventEmitter as NodeEventEmitter } from "events";
 
 /**

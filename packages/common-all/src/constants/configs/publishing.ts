@@ -1,13 +1,13 @@
 import type {
   DendronConfigEntry,
   DendronConfigEntryCollection,
-} from "../../types/configs/base";
-import type { DendronPublishingConfig } from "../../types/configs/publishing/publishing";
-import type { SEOConfig, SEOImage } from "../../types/configs/publishing/seo";
+} from "../../types/configs/base.js";
+import type { DendronPublishingConfig } from "../../types/configs/publishing/publishing.js";
+import type { SEOConfig, SEOImage } from "../../types/configs/publishing/seo.js";
 import {
   type GithubConfig,
   GithubEditViewModeEnum,
-} from "../../types/configs/publishing/github";
+} from "../../types/configs/publishing/github.js";
 import {
   ENABLE_FM_TITLE,
   ENABLE_NOTE_TITLE_FOR_LINK,
@@ -16,8 +16,8 @@ import {
   ENABLE_FRONTMATTER_TAGS,
   ENABLE_HASHES_FOR_FM_TAGS,
   ENABLE_BACK_LINKS,
-} from "./global";
-import type { GiscusConfig } from "../../types";
+} from "./global.js";
+import type { GiscusConfig } from "../../types/index.js";
 
 const GITHUB_EDIT_VIEW_MODE: Record<
   GithubEditViewModeEnum,

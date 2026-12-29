@@ -6,19 +6,19 @@ import normalizePath from "normalize-path";
 import querystring from "querystring";
 import semver from "semver";
 import type { Result } from "neverthrow";
-import { DateTime, LruCache, type NotePropsMeta, VaultUtils } from "..";
-import { parse, z, schemaForType } from "../parse";
-import { COLORS_LIST } from "../colors";
+import { DateTime, LruCache, type NotePropsMeta, VaultUtils } from "../index.js";
+import { parse, z, schemaForType } from "../parse.js";
+import { COLORS_LIST } from "../colors.js";
 import SparkMD5 from "spark-md5";
 import {
   CompatUtils,
   CONFIG_TO_MINIMUM_COMPAT_MAPPING,
   ERROR_SEVERITY,
-} from "../constants";
-import { DENDRON_CONFIG } from "../constants/configs/dendronConfig";
-import { DendronError, ErrorMessages, type IDendronError } from "../error";
-import type { DHookDict, NoteChangeEntry, NoteProps } from "../types";
-import { type GithubConfig } from "../types/configs/publishing/github";
+} from "../constants/index.js";
+import { DENDRON_CONFIG } from "../constants/configs/dendronConfig.js";
+import { DendronError, ErrorMessages, type IDendronError } from "../error.js";
+import type { DHookDict, NoteChangeEntry, NoteProps } from "../types/index.js";
+import { type GithubConfig } from "../types/configs/publishing/github.js";
 import {
   type DendronPublishingConfig,
   type DuplicateNoteBehavior,
@@ -26,10 +26,10 @@ import {
   publishingSchema,
   type HierarchyConfig,
   SearchMode,
-} from "../types/configs/publishing/publishing";
-import type { TaskConfig } from "../types/configs/workspace/task";
-import { isWebUri } from "../util/regex";
-import type { DVault } from "../types/DVault";
+} from "../types/configs/publishing/publishing.js";
+import type { TaskConfig } from "../types/configs/workspace/task.js";
+import { isWebUri } from "../util/regex.js";
+import type { DVault } from "../types/DVault.js";
 import {
   type DendronConfig,
   type DendronCommandConfig,
@@ -44,7 +44,7 @@ import {
   type NonNoteFileLinkAnchorType,
   type NoteLookupConfig,
   type ScratchConfig,
-} from "../types/configs";
+} from "../types/configs/index.js";
 
 export {
   ok,
@@ -60,9 +60,9 @@ export {
   fromSafePromise,
 } from "neverthrow";
 
-export * from "./lookup";
-export * from "./publishUtils";
-export * from "./vscode-utils";
+export * from "./lookup.js";
+export * from "./publishUtils.js";
+export * from "./vscode-utils.js";
 
 /**
  * Dendron utilities

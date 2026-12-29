@@ -1,5 +1,5 @@
-import type { NoteProps, NotePropsMeta } from "./foundation";
-import type { SchemaModuleProps } from "./typesv2";
+import type { NoteProps, NotePropsMeta } from "./foundation.js";
+import type { SchemaModuleProps } from "./typesv2.js";
 
 // Types used on the store layer
 

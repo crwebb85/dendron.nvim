@@ -1,12 +1,12 @@
-import { ERROR_SEVERITY } from "../constants";
+import { ERROR_SEVERITY } from "../constants/index.js";
 import {
   DendronError,
   type DendronErrorProps,
   type IDendronError,
-} from "../error";
-import { VaultUtils } from "../vault";
-import type { DVault } from "./DVault";
-import type { NoteProps } from "./foundation";
+} from "../error.js";
+import { VaultUtils } from "../vault.js";
+import type { DVault } from "./DVault.js";
+import type { NoteProps } from "./foundation.js";
 
 /** The error codes of errors that can occur during engine init. */
 export enum EngineInitErrorType {

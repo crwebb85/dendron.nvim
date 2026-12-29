@@ -6,8 +6,8 @@ import type {
   RespV3,
   WriteNoteMetaOpts,
   WriteNoteOpts,
-} from "../types";
-import type { FindNoteOpts } from "../types/FindNoteOpts";
+} from "../types/index.js";
+import type { FindNoteOpts } from "../types/FindNoteOpts.js";
 
 /**
  * Interface responsible for interacting with NoteProps storage layer

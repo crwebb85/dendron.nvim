@@ -1,8 +1,8 @@
 import _ from "lodash";
-import { ERROR_SEVERITY, ERROR_STATUS } from "../constants";
-import { DendronError } from "../error";
-import type { RespV3, SchemaModuleProps } from "../types";
-import type { IDataStore } from "./IDataStore";
+import { ERROR_SEVERITY, ERROR_STATUS } from "../constants/index.js";
+import { DendronError } from "../error.js";
+import type { RespV3, SchemaModuleProps } from "../types/index.js";
+import type { IDataStore } from "./IDataStore.js";
 
 export class SchemaMetadataStore implements IDataStore<
   string,

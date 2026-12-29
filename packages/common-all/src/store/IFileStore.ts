@@ -1,5 +1,5 @@
 import { URI } from "vscode-uri";
-import type { RespV3 } from "../types";
+import type { RespV3 } from "../types/index.js";
 
 export type GetAllFilesOpts = {
   root: URI;

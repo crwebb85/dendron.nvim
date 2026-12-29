@@ -1,4 +1,4 @@
-import { NoteAddBehaviorEnum } from "./types";
+import { NoteAddBehaviorEnum } from "./types.js";
 
 /**
  * Namespace for configuring journal note behavior

@@ -1,6 +1,6 @@
 import _ from "lodash";
-import { DLinkUtils } from "./DLinkUtils";
-import type { DLink, NotePropsMeta } from "./types";
+import { DLinkUtils } from "./DLinkUtils.js";
+import type { DLink, NotePropsMeta } from "./types/index.js";
 
 type BackLink = Omit<DLink, "type"> & { type: "backlink" };
 export class BacklinkUtils {

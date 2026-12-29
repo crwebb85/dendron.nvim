@@ -1,9 +1,9 @@
 import { URI } from "vscode-uri";
-import type { Decoration, DendronConfig, Diagnostic } from ".";
-import type { IDendronError } from "../error";
-import type { VSRange } from "./compat";
-import type { DVault } from "./DVault";
-import type { FindNoteOpts } from "./FindNoteOpts";
+import type { Decoration, DendronConfig, Diagnostic } from "./index.js";
+import type { IDendronError } from "../error.js";
+import type { VSRange } from "./compat.js";
+import type { DVault } from "./DVault.js";
+import type { FindNoteOpts } from "./FindNoteOpts.js";
 import type {
   DNodeProps,
   DNodeType,
@@ -14,9 +14,9 @@ import type {
   Position,
   SchemaData,
   SchemaProps,
-} from "./foundation";
-import type { DHookDict } from "./hooks";
-import { DendronASTDest, ProcFlavor } from "./unified";
+} from "./foundation.js";
+import type { DHookDict } from "./hooks.js";
+import { DendronASTDest, ProcFlavor } from "./unified.js";
 
 export type OptionalExceptFor<T, TRequired extends keyof T> = Partial<T> &
   Pick<T, TRequired>;

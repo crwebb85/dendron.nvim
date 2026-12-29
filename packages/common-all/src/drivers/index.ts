@@ -1,2 +1,2 @@
-export * from "./string2Note";
-export * from "./vault2Path";
+export * from "./string2Note.js";
+export * from "./vault2Path.js";

@@ -1,11 +1,11 @@
 import _ from "lodash";
 import path from "path";
-import { FOLDERS, normalizeUnixPath } from ".";
-import { CONSTANTS } from "./constants";
-import { DendronError } from "./error";
-import type { WorkspaceFolderRaw } from "./types";
-import type { DVault } from "./types/DVault";
-import type { NonOptional } from "./utils";
+import { FOLDERS, normalizeUnixPath } from "./index.js";
+import { CONSTANTS } from "./constants/index.js";
+import { DendronError } from "./error.js";
+import type { WorkspaceFolderRaw } from "./types/index.js";
+import type { DVault } from "./types/DVault.js";
+import type { NonOptional } from "./utils/index.js";
 
 export type SelfContainedVault = Omit<DVault, "selfContained"> & {
   selfContained: true;

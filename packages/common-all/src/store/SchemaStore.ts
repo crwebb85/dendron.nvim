@@ -1,12 +1,12 @@
 import { URI, Utils } from "vscode-uri";
-import { ERROR_SEVERITY, ERROR_STATUS } from "../constants";
-import { SchemaUtils } from "../dnode";
-import { DendronError } from "../error";
-import type { RespV3, SchemaModuleProps, WriteSchemaOpts } from "../types";
-import { VaultUtils } from "../vault";
-import type { IDataStore } from "./IDataStore";
-import type { IFileStore } from "./IFileStore";
-import type { ISchemaStore } from "./ISchemaStore";
+import { ERROR_SEVERITY, ERROR_STATUS } from "../constants/index.js";
+import { SchemaUtils } from "../dnode.js";
+import { DendronError } from "../error.js";
+import type { RespV3, SchemaModuleProps, WriteSchemaOpts } from "../types/index.js";
+import { VaultUtils } from "../vault.js";
+import type { IDataStore } from "./IDataStore.js";
+import type { IFileStore } from "./IFileStore.js";
+import type { ISchemaStore } from "./ISchemaStore.js";
 
 export class SchemaStore implements ISchemaStore<string> {
   private _fileStore: IFileStore;

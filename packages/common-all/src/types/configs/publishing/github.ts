@@ -1,4 +1,4 @@
-import { z, schemaForType } from "../../../parse";
+import { z, schemaForType } from "../../../parse.js";
 
 export enum GithubEditViewModeEnum {
   tree = "tree",

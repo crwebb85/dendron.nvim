@@ -1,4 +1,4 @@
-import { ErrorFactory } from "..";
+import { ErrorFactory } from "../index.js";
 
 export type DendronWebViewEntry = {
   label: string;

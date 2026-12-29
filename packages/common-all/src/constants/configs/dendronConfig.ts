@@ -1,11 +1,11 @@
-import type { DendronConfigEntryCollection } from "../../types/configs/base";
-import type { DendronConfig } from "../../types/configs/dendronConfig";
-import { GLOBAL } from "./global";
-import { COMMANDS } from "./commands";
-import { WORKSPACE } from "./workspace";
-import { PREVIEW } from "./preview";
-import { PUBLISHING } from "./publishing";
-import { DEV } from "./dev";
+import type { DendronConfigEntryCollection } from "../../types/configs/base.js";
+import type { DendronConfig } from "../../types/configs/dendronConfig.js";
+import { GLOBAL } from "./global.js";
+import { COMMANDS } from "./commands.js";
+import { WORKSPACE } from "./workspace.js";
+import { PREVIEW } from "./preview.js";
+import { PUBLISHING } from "./publishing.js";
+import { DEV } from "./dev.js";
 
 export const DENDRON_CONFIG: DendronConfigEntryCollection<DendronConfig> = {
   version: {

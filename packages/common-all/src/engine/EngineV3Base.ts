@@ -1,10 +1,10 @@
 import _ from "lodash";
-import { BacklinkUtils } from "../BacklinkUtils";
-import { ERROR_SEVERITY, ERROR_STATUS } from "../constants";
-import type { DLogger } from "../DLogger";
-import { DNodeUtils, NoteUtils } from "../dnode";
-import { DendronCompositeError, DendronError } from "../error";
-import type { INoteStore, IQueryStore } from "../store";
+import { BacklinkUtils } from "../BacklinkUtils.js";
+import { ERROR_SEVERITY, ERROR_STATUS } from "../constants/index.js";
+import type { DLogger } from "../DLogger.js";
+import { DNodeUtils, NoteUtils } from "../dnode.js";
+import { DendronCompositeError, DendronError } from "../error.js";
+import type { INoteStore, IQueryStore } from "../store/index.js";
 import type {
   BulkGetNoteMetaResp,
   BulkGetNoteResp,
@@ -28,11 +28,11 @@ import type {
   RenameNoteResp,
   RespV3,
   WriteNoteResp,
-} from "../types";
-import type { DVault } from "../types/DVault";
-import type { FindNoteOpts } from "../types/FindNoteOpts";
-import { isNotUndefined } from "../utils";
-import { VaultUtils } from "../vault";
+} from "../types/index.js";
+import type { DVault } from "../types/DVault.js";
+import type { FindNoteOpts } from "../types/FindNoteOpts.js";
+import { isNotUndefined } from "../utils/index.js";
+import { VaultUtils } from "../vault.js";
 
 /**
  * Abstract base class that contains common logic between DendronEngineV3 and

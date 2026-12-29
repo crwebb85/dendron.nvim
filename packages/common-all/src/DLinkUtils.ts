@@ -1,5 +1,5 @@
 import _ from "lodash";
-import type { DLink, DLoc, Position } from "./types";
+import type { DLink, DLoc, Position } from "./types/index.js";
 
 export class DLinkUtils {
   static isEquivalent(linkA: DLink, linkB: DLink): boolean {

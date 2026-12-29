@@ -1,24 +1,24 @@
 import {
   type DendronCommandConfig,
   genDefaultCommandConfig,
-} from "./commands/commands";
+} from "./commands/commands.js";
 import {
   type DendronWorkspaceConfig,
   genDefaultWorkspaceConfig,
-} from "./workspace/DendronWorkspaceConfig";
+} from "./workspace/DendronWorkspaceConfig.js";
 import {
   type DendronPreviewConfig,
   genDefaultPreviewConfig,
-} from "./preview/preview";
+} from "./preview/preview.js";
 import {
   type DendronPublishingConfig,
   genDefaultPublishingConfig,
-} from "./publishing/publishing";
-import { type DendronGlobalConfig } from "./global/global";
+} from "./publishing/publishing.js";
+import { type DendronGlobalConfig } from "./global/global.js";
 import {
   type DendronDevConfig,
   genDefaultDevConfig,
-} from "./dev/DendronDevConfig";
+} from "./dev/DendronDevConfig.js";
 
 /**
  * DendronConfig

@@ -1,12 +1,12 @@
 export { URI } from "vscode-uri";
-export * from "./cache";
-export * from "./compat";
-export * from "./dateFormatUtil";
-export * from "./orderedMatchter";
-export * from "./regex";
-export * from "./responseUtil";
-export * from "./stringUtil";
-export * from "./treeUtil";
+export * from "./cache/index.js";
+export * from "./compat.js";
+export * from "./dateFormatUtil.js";
+export * from "./orderedMatchter.js";
+export * from "./regex.js";
+export * from "./responseUtil.js";
+export * from "./stringUtil.js";
+export * from "./treeUtil.js";
 
 /**
  * Defaultdict from Python

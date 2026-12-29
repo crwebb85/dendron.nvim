@@ -15,9 +15,9 @@ import type {
   RenameNoteOpts,
   SchemaModuleProps,
   WriteNoteResp,
-} from ".";
-import { ThemeTarget, ThemeType } from "./constants";
-import { DendronCompositeError, DendronError } from "./error";
+} from "./index.js";
+import { ThemeTarget, ThemeType } from "./constants/index.js";
+import { DendronCompositeError, DendronError } from "./error.js";
 import type {
   BulkWriteNotesResp,
   DeleteNoteResp,
@@ -37,9 +37,9 @@ import type {
   VSRange,
   WriteSchemaResp,
   DendronConfig,
-} from "./types";
-import type { DVault } from "./types/DVault";
-import type { FindNoteOpts } from "./types/FindNoteOpts";
+} from "./types/index.js";
+import type { DVault } from "./types/DVault.js";
+import type { FindNoteOpts } from "./types/FindNoteOpts.js";
 
 // === Types
 

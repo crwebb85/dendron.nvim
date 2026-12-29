@@ -1,10 +1,10 @@
 import matter from "gray-matter";
 import YAML from "js-yaml";
 import _ from "lodash";
-import { DNodeUtils } from "../dnode";
-import { DNodeImplicitPropsEnum } from "../types";
-import type { DVault } from "../types/DVault";
-import { genHash } from "../utils";
+import { DNodeUtils } from "../dnode.js";
+import { DNodeImplicitPropsEnum } from "../types/index.js";
+import type { DVault } from "../types/DVault.js";
+import { genHash } from "../utils/index.js";
 
 /**
  * NOTE: Temporarily duplicated from common-server/filesv2.ts to get Dendron Web

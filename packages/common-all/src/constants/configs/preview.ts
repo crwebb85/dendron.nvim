@@ -1,5 +1,5 @@
-import type { DendronConfigEntryCollection } from "../../types/configs/base";
-import type { DendronPreviewConfig } from "../../types/configs/preview/preview";
+import type { DendronConfigEntryCollection } from "../../types/configs/base.js";
+import type { DendronPreviewConfig } from "../../types/configs/preview/preview.js";
 import {
   ENABLE_FM_TITLE,
   ENABLE_NOTE_TITLE_FOR_LINK,
@@ -7,7 +7,7 @@ import {
   ENABLE_PRETTY_REFS,
   ENABLE_FRONTMATTER_TAGS,
   ENABLE_HASHES_FOR_FM_TAGS,
-} from "./global";
+} from "./global.js";
 
 export const PREVIEW: DendronConfigEntryCollection<DendronPreviewConfig> = {
   enableFMTitle: ENABLE_FM_TITLE("preview"),

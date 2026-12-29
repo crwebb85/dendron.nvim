@@ -1,6 +1,6 @@
 // ^xi5t1r2j51ot
-import { ABTest } from "./abTesting";
-import { GraphThemeEnum } from "./types/typesv2";
+import { ABTest } from "./abTesting.js";
+import { GraphThemeEnum } from "./types/typesv2.js";
 
 export const isABTest = (value: any): value is ABTest<any> => {
   return value instanceof ABTest;

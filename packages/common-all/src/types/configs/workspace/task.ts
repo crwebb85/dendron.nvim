@@ -2,10 +2,10 @@ import _ from "lodash";
 import {
   type LookupSelectionType,
   LookupSelectionTypeEnum,
-} from "../../lookup";
-import type { NoteProps, NotePropsMeta } from "../../foundation";
-import type { JournalConfig } from "./journal";
-import { NoteAddBehaviorEnum } from "./types";
+} from "../../lookup.js";
+import type { NoteProps, NotePropsMeta } from "../../foundation.js";
+import type { JournalConfig } from "./journal.js";
+import { NoteAddBehaviorEnum } from "./types.js";
 
 /**
  * Namespace for configuring scratch note behavior

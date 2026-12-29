@@ -1,4 +1,4 @@
-import type { NotePropsMeta } from "./foundation";
+import type { NotePropsMeta } from "./foundation.js";
 
 export type FileSystemCache = {
   version: number;

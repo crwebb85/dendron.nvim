@@ -1,7 +1,7 @@
 import {
   type DendronConfigEntry,
   VaultSyncModeEnum,
-} from "../../types/configs/base";
+} from "../../types/configs/base.js";
 
 export const VAULT_SYNC_MODES: Record<
   VaultSyncModeEnum,

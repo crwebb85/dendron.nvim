@@ -1,5 +1,5 @@
-import type { JournalConfig } from "./journal";
-import { NoteAddBehaviorEnum } from "./types";
+import type { JournalConfig } from "./journal.js";
+import { NoteAddBehaviorEnum } from "./types.js";
 
 /**
  * Namespace for configuring scratch note behavior

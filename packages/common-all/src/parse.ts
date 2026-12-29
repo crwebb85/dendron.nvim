@@ -1,9 +1,9 @@
 import { z } from "zod";
 import { fromZodError } from "zod-validation-error";
 import type { ZodType } from "zod";
-import { ok, err } from "./utils";
+import { ok, err } from "./utils/index.js";
 import type { Result } from "neverthrow";
-import { DendronError } from "./error";
+import { DendronError } from "./error.js";
 
 export { z };
 

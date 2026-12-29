@@ -1,7 +1,7 @@
-export * from "./frontend";
-export * from "./views";
-export * from "./lookup";
-export * from "./configs/compat";
+export * from "./frontend.js";
+export * from "./views.js";
+export * from "./lookup.js";
+export * from "./configs/compat.js";
 
 export {
   ReasonPhrases,

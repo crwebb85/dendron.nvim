@@ -1,6 +1,6 @@
 import _ from "lodash";
-import type { RespV2 } from "../types";
-import { DendronError } from "../error";
+import type { RespV2 } from "../types/index.js";
+import { DendronError } from "../error.js";
 
 /** Utility for {@link RespV2} */
 export class ResponseUtil {

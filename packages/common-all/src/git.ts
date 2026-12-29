@@ -1,9 +1,9 @@
 import _ from "lodash";
 import path from "path";
-import type { DVault, DendronConfig, NoteProps } from "./types";
-import { RESERVED_KEYS, FOLDERS } from "./constants";
-import { ConfigUtils } from "./utils";
-import { VaultUtils } from "./vault";
+import type { DVault, DendronConfig, NoteProps } from "./types/index.js";
+import { RESERVED_KEYS, FOLDERS } from "./constants/index.js";
+import { ConfigUtils } from "./utils/index.js";
+import { VaultUtils } from "./vault.js";
 
 const formatString = (opts: { txt: string; note: NoteProps }) => {
   const { txt, note } = opts;

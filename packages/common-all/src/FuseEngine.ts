@@ -1,7 +1,7 @@
 import Fuse from "fuse.js";
 import type { ListIterator, NotVoid } from "lodash";
 import _ from "lodash";
-import { ConfigUtils, DNodeUtils, SchemaUtils } from ".";
+import { ConfigUtils, DNodeUtils, SchemaUtils } from "./index.js";
 import type {
   DEngineMode,
   NoteProps,
@@ -9,10 +9,10 @@ import type {
   SchemaModuleDict,
   SchemaModuleProps,
   SchemaProps,
-} from ".";
-import type { NoteChangeEntry } from "./types";
-import type { DVault } from "./types/DVault";
-import { levenshteinDistance } from "./util/stringUtil";
+} from "./index.js";
+import type { NoteChangeEntry } from "./types/index.js";
+import type { DVault } from "./types/DVault.js";
+import { levenshteinDistance } from "./util/stringUtil.js";
 
 export type NoteIndexProps = {
   id: string;

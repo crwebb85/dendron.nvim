@@ -1,4 +1,4 @@
-import type { RemoteEndpoint } from "./RemoteEndpoint";
+import type { RemoteEndpoint } from "./RemoteEndpoint.js";
 
 export type DPermission = {
   read: string[];

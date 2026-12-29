@@ -1,11 +1,11 @@
 import _ from "lodash";
-import { z } from "../parse";
-import { DendronError } from "..";
-import { TAGS_HIERARCHY, TAGS_HIERARCHY_BASE } from "../constants";
-import type { NotePropsByIdDict, NoteProps, RespV3 } from "../types";
-import { VaultUtils } from "../vault";
-import { assertUnreachable } from "../error";
-import type { Sidebar, SidebarItem } from "../sidebar";
+import { z } from "../parse.js";
+import { DendronError } from "../index.js";
+import { TAGS_HIERARCHY, TAGS_HIERARCHY_BASE } from "../constants/index.js";
+import type { NotePropsByIdDict, NoteProps, RespV3 } from "../types/index.js";
+import { VaultUtils } from "../vault.js";
+import { assertUnreachable } from "../error.js";
+import type { Sidebar, SidebarItem } from "../sidebar.js";
 
 type TreeMenuNodeIcon = "numberOutlined" | "plusOutlined";
 

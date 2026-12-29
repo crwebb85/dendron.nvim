@@ -1,5 +1,5 @@
 import levenshtein from "fast-levenshtein";
-import { CONSTANTS } from "../constants";
+import { CONSTANTS } from "../constants/index.js";
 
 /**
  * Returns levenshtein distance between the two strings, the higher the number

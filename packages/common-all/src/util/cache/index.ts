@@ -1,2 +1,2 @@
-export * from "./cache";
-export * from "./lruCache";
+export * from "./cache.js";
+export * from "./lruCache.js";

@@ -3,13 +3,13 @@ import type {
   NotePropsByIdDict,
   DuplicateNoteBehavior,
   DNodePointer,
-} from "./types";
-import type { Option } from "./utils";
-import { PublishUtils, err, fromThrowable, Result } from "./utils";
-import { z, parse } from "./parse";
-import type { IDendronError } from "./error";
-import { DendronError, assertUnreachable } from "./error";
-import { ERROR_STATUS } from "./constants";
+} from "./types/index.js";
+import type { Option } from "./utils/index.js";
+import { PublishUtils, err, fromThrowable, Result } from "./utils/index.js";
+import { z, parse } from "./parse.js";
+import type { IDendronError } from "./error.js";
+import { DendronError, assertUnreachable } from "./error.js";
+import { ERROR_STATUS } from "./constants/index.js";
 
 export type SidebarResult<T> = Result<T, IDendronError>;
 

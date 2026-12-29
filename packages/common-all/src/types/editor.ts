@@ -1,4 +1,4 @@
-import type { VSRange } from "./compat";
+import type { VSRange } from "./compat.js";
 
 /** Lists all known decoration types. */
 export enum DECORATION_TYPES {

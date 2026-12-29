@@ -1,5 +1,5 @@
-import type { DVault } from "./DVault";
-import type { RemoteEndpoint } from "./RemoteEndpoint";
+import type { DVault } from "./DVault.js";
+import type { RemoteEndpoint } from "./RemoteEndpoint.js";
 
 export type DWorkspace = {
   name: string;

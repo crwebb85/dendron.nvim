@@ -5,10 +5,10 @@ import type {
   NoteProps,
   NoteDicts,
   NotePropsMeta,
-} from "./types";
-import type { DVault } from "./types/DVault";
-import { cleanName, isNotUndefined } from "./utils";
-import { VaultUtils } from "./vault";
+} from "./types/index.js";
+import type { DVault } from "./types/DVault.js";
+import { cleanName, isNotUndefined } from "./utils/index.js";
+import { VaultUtils } from "./vault.js";
 
 /**
  * Utilities for working with NoteDicts. The reason NoteDicts is not a class is due to needing

@@ -1,9 +1,9 @@
-import type { TopLevelDendronConfig } from "../../types/configs/dendronConfig";
+import type { TopLevelDendronConfig } from "../../types/configs/dendronConfig.js";
 import type {
   DendronConfigEntry,
   DendronConfigEntryCollection,
-} from "../../types/configs/base";
-import type { DendronGlobalConfig } from "../../types/configs/global/global";
+} from "../../types/configs/base.js";
+import type { DendronGlobalConfig } from "../../types/configs/global/global.js";
 
 export const ENABLE_MERMAID = (
   namespace: TopLevelDendronConfig,

@@ -1,12 +1,12 @@
 import { ResultAsync } from "neverthrow";
-import { DendronError } from "..";
+import { DendronError } from "../index.js";
 import type {
   NoteChangeEntry,
   NotePropsByIdDict,
   NotePropsMeta,
   SchemaModuleDict,
   SchemaModuleProps,
-} from "..";
+} from "../index.js";
 
 export type INoteQueryOpts = {
   /**

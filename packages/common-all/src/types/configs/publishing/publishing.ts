@@ -1,12 +1,12 @@
-import type { DVault } from "../../DVault";
-import type { GiscusConfig } from "./giscus";
+import type { DVault } from "../../DVault.js";
+import type { GiscusConfig } from "./giscus.js";
 import {
   type GithubConfig,
   genDefaultGithubConfig,
   githubSchema,
-} from "./github";
-import { type SEOConfig, genDefaultSEOConfig, seoSchema } from "./seo";
-import { z, schemaForType } from "../../../parse";
+} from "./github.js";
+import { type SEOConfig, genDefaultSEOConfig, seoSchema } from "./seo.js";
+import { z, schemaForType } from "../../../parse.js";
 
 export enum Theme {
   DARK = "dark",

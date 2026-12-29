@@ -1,17 +1,17 @@
 import { StatusCodes } from "http-status-codes";
 import _ from "lodash";
 import { ResultAsync } from "neverthrow";
-import { SchemaUtils } from "../dnode";
-import { DendronError } from "../error";
-import { FuseEngine } from "../FuseEngine";
+import { SchemaUtils } from "../dnode.js";
+import { DendronError } from "../error.js";
+import { FuseEngine } from "../FuseEngine.js";
 import type {
   NoteChangeEntry,
   NotePropsByIdDict,
   NotePropsMeta,
   SchemaModuleDict,
   SchemaModuleProps,
-} from "../types";
-import type { INoteQueryOpts, IQueryStore } from "./IDataQuery";
+} from "../types/index.js";
+import type { INoteQueryOpts, IQueryStore } from "./IDataQuery.js";
 
 export class FuseQueryStore implements IQueryStore {
   fuseEngine: FuseEngine;

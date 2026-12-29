@@ -1,6 +1,6 @@
 import LRU from "lru-cache";
-import type { Cache } from "./cache";
-import { DendronError } from "../../error";
+import type { Cache } from "./cache.js";
+import { DendronError } from "../../error.js";
 
 export type LruCacheOpts = {
   /** Max number of items to keep in cache. */

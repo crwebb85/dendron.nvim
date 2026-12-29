@@ -10,10 +10,10 @@ import {
   ERROR_STATUS,
   InvalidFilenameReason,
   TAGS_HIERARCHY,
-} from "./constants";
-import { DendronError } from "./error";
-import { NoteDictsUtils } from "./noteDictsUtils";
-import { Time } from "./time";
+} from "./constants/index.js";
+import { DendronError } from "./error.js";
+import { NoteDictsUtils } from "./noteDictsUtils.js";
+import { Time } from "./time.js";
 import {
   type DEngineClient,
   DNodeExplicitPropsEnum,
@@ -40,16 +40,16 @@ import {
   type SchemaProps,
   type SchemaPropsDict,
   type SchemaRaw,
-} from "./types";
-import type { DVault } from "./types/DVault";
+} from "./types/index.js";
+import type { DVault } from "./types/DVault.js";
 import {
   getSlugger,
   isNotUndefined,
   normalizeUnixPath,
   randomColor,
-} from "./utils";
-import { genUUID } from "./uuid";
-import { VaultUtils } from "./vault";
+} from "./utils/index.js";
+import { genUUID } from "./uuid.js";
+import { VaultUtils } from "./vault.js";
 
 import YAML, { JSON_SCHEMA } from "js-yaml";
 

@@ -7,7 +7,7 @@
  */
 
 import _ from "lodash";
-import { DNodeUtils, type NoteProps } from ".";
+import { DNodeUtils, type NoteProps } from "./index.js";
 
 export type NonEmptyArray<T> = [T, ...T[]];
 

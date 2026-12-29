@@ -1,4 +1,4 @@
-import type { Point, Position, VSPosition, VSRange } from "../types";
+import type { Point, Position, VSPosition, VSRange } from "../types/index.js";
 
 export type PointOffset = { line?: number; column?: number };
 

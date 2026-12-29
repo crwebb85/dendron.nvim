@@ -1,4 +1,4 @@
-import type { Disposable, RespV3 } from "../types";
+import type { Disposable, RespV3 } from "../types/index.js";
 
 /**
  * Interface responsible for interacting with data store

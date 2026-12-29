@@ -3,7 +3,7 @@ import type {
   RespV3,
   WriteSchemaOpts,
   Disposable,
-} from "../types";
+} from "../types/index.js";
 
 /**
  * Interface responsible for interacting with SchemaModuleProps storage layer

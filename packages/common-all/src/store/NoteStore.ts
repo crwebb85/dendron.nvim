@@ -1,8 +1,8 @@
 import _ from "lodash";
 import { URI, Utils } from "vscode-uri";
-import { ERROR_SEVERITY, ERROR_STATUS } from "../constants";
-import { NoteUtils } from "../dnode";
-import { DendronError } from "../error";
+import { ERROR_SEVERITY, ERROR_STATUS } from "../constants/index.js";
+import { NoteUtils } from "../dnode.js";
+import { DendronError } from "../error.js";
 import type {
   DNoteLoc,
   NoteProps,
@@ -10,13 +10,13 @@ import type {
   RespV3,
   WriteNoteMetaOpts,
   WriteNoteOpts,
-} from "../types";
-import type { FindNoteOpts } from "../types/FindNoteOpts";
-import { genHash, isNotUndefined } from "../utils";
-import { VaultUtils } from "../vault";
-import type { IDataStore } from "./IDataStore";
-import type { IFileStore } from "./IFileStore";
-import type { INoteStore } from "./INoteStore";
+} from "../types/index.js";
+import type { FindNoteOpts } from "../types/FindNoteOpts.js";
+import { genHash, isNotUndefined } from "../utils/index.js";
+import { VaultUtils } from "../vault.js";
+import type { IDataStore } from "./IDataStore.js";
+import type { IFileStore } from "./IFileStore.js";
+import type { INoteStore } from "./INoteStore.js";
 
 /**
  * Responsible for storing NoteProps non-metadata and NoteProps metadata

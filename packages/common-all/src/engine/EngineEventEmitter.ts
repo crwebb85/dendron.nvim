@@ -1,4 +1,4 @@
-import type { Disposable, Event, NoteChangeEntry } from "../types";
+import type { Disposable, Event, NoteChangeEntry } from "../types/index.js";
 
 /**
  * Interface providing events signaling changes that have been made to engine

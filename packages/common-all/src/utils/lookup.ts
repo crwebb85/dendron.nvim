@@ -6,7 +6,7 @@ import {
   type NotePropsByIdDict,
   NoteUtils,
   type ReducedDEngine,
-} from "..";
+} from "../index.js";
 
 const PAGINATE_LIMIT = 50;
 

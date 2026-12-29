@@ -1,18 +1,18 @@
 import type {
   DendronConfigEntry,
   DendronConfigEntryCollection,
-} from "../../types/configs/base";
-import { NoteAddBehaviorEnum } from "../../types/configs/workspace/types";
+} from "../../types/configs/base.js";
+import { NoteAddBehaviorEnum } from "../../types/configs/workspace/types.js";
 import type {
   // dayOfWeekNumber,
   JournalConfig,
-} from "../../types/configs/workspace/journal";
-import type { TaskConfig } from "../../types/configs/workspace/task";
-import type { DendronWorkspaceConfig } from "../../types/configs/workspace/DendronWorkspaceConfig";
-import type { DendronGraphConfig } from "../../types/configs/workspace/graph";
-import type { ScratchConfig } from "../../types/configs/workspace/scratch";
-import { VAULT_SYNC_MODES } from "./base";
-import { SELECTION_MODES } from "./commands";
+} from "../../types/configs/workspace/journal.js";
+import type { TaskConfig } from "../../types/configs/workspace/task.js";
+import type { DendronWorkspaceConfig } from "../../types/configs/workspace/DendronWorkspaceConfig.js";
+import type { DendronGraphConfig } from "../../types/configs/workspace/graph.js";
+import type { ScratchConfig } from "../../types/configs/workspace/scratch.js";
+import { VAULT_SYNC_MODES } from "./base.js";
+import { SELECTION_MODES } from "./commands.js";
 
 const ADD_BEHAVIOR: Record<NoteAddBehaviorEnum, DendronConfigEntry<string>> = {
   [NoteAddBehaviorEnum.childOfDomain]: {
