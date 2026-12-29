@@ -18,19 +18,19 @@ import {
   SelectionExtractBtn,
   TaskBtn,
   VaultSelectButton,
-} from "../../../../../src/components/lookup/buttons";
-import type { ILookupViewModel } from "../../../../../src/components/lookup/LookupViewModel";
-import { LookupV3QuickPickView } from "../../../../../src/components/views/LookupV3QuickPickView";
-import { TwoWayBinding } from "../../../../utils/TwoWayBinding";
+} from "../../../../../src/components/lookup/buttons.js";
+import type { ILookupViewModel } from "../../../../../src/components/lookup/LookupViewModel.js";
+import { LookupV3QuickPickView } from "../../../../../src/components/views/LookupV3QuickPickView.js";
+import { TwoWayBinding } from "../../../../utils/TwoWayBinding.js";
 import {
   type ButtonType,
   DendronBtn,
-} from "../../../../components/lookup/ButtonTypes";
+} from "../../../../components/lookup/ButtonTypes.js";
 import {
   type DendronQuickPickerV2,
   VaultSelectionMode,
-} from "../../../../components/lookup/types";
-import { expect } from "../../../testUtilsv2";
+} from "../../../../components/lookup/types.js";
+import { expect } from "../../../testUtilsv2.js";
 
 const isButtonPressed = function (type: ButtonType, buttons: DendronBtn[]) {
   const button = _.find(buttons, (value) => value.type === type)!;

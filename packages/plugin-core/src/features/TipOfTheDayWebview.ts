@@ -4,7 +4,7 @@ import * as vscode from "vscode";
 import {
   DisplayLocation,
   type IFeatureShowcaseMessage,
-} from "../showcase/IFeatureShowcaseMessage";
+} from "../showcase/IFeatureShowcaseMessage.js";
 
 /**
  * Side Panel webview that shows the tip of the day

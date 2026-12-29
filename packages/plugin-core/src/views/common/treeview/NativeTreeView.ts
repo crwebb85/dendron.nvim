@@ -7,10 +7,10 @@ import {
 import _ from "lodash";
 import { injectable } from "tsyringe";
 import { Disposable, type TextEditor, type TreeView, window } from "vscode";
-import { EngineNoteProvider } from "./EngineNoteProvider";
-import { TreeNote } from "./TreeNote";
+import { EngineNoteProvider } from "./EngineNoteProvider.js";
+import { TreeNote } from "./TreeNote.js";
 import * as vscode from "vscode";
-import { WSUtilsWeb } from "../../../web/utils/WSUtils";
+import { WSUtilsWeb } from "../../../web/utils/WSUtils.js";
 /**
  * Class managing the vscode native version of the Dendron tree view - this is
  * the side panel UI that gives a tree view of the Dendron note hierarchy

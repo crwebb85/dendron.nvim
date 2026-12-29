@@ -9,9 +9,9 @@ import {
   type RenderNoteResp,
 } from "@dendronhq/common-all";
 import { NodeJSUtils } from "@dendronhq/common-server";
-import { getLogger } from "../../core";
-import { MemoryStore } from "../../store/memoryStore";
-import { getWSEngine } from "../../utils";
+import { getLogger } from "../../core.js";
+import { MemoryStore } from "../../store/memoryStore.js";
+import { getWSEngine } from "../../utils.js";
 
 export class NoteController {
   static singleton?: NoteController;

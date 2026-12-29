@@ -18,19 +18,19 @@ import {
   type FileSystemWatcher,
   type WorkspaceConfiguration,
 } from "vscode";
-import type { ILookupControllerV3Factory } from "../components/lookup/LookupControllerV3Interface";
+import type { ILookupControllerV3Factory } from "../components/lookup/LookupControllerV3Interface.js";
 import type {
   INoteLookupProviderFactory,
   ISchemaLookupProviderFactory,
-} from "../components/lookup/LookupProviderV3Interface";
-import type { IDendronExtension } from "../dendronExtensionInterface";
-import { FileWatcher } from "../fileWatcher";
-import { EngineAPIService } from "../services/EngineAPIService";
-import type { IEngineAPIService } from "../services/EngineAPIServiceInterface";
-import type { NoteTraitService } from "../services/NoteTraitService";
-import type { ISchemaSyncService } from "../services/SchemaSyncServiceInterface";
-import { WSUtilsV2 } from "../WSUtilsV2";
-import type { IWSUtilsV2 } from "../WSUtilsV2Interface";
+} from "../components/lookup/LookupProviderV3Interface.js";
+import type { IDendronExtension } from "../dendronExtensionInterface.js";
+import { FileWatcher } from "../fileWatcher.js";
+import { EngineAPIService } from "../services/EngineAPIService.js";
+import type { IEngineAPIService } from "../services/EngineAPIServiceInterface.js";
+import type { NoteTraitService } from "../services/NoteTraitService.js";
+import type { ISchemaSyncService } from "../services/SchemaSyncServiceInterface.js";
+import { WSUtilsV2 } from "../WSUtilsV2.js";
+import type { IWSUtilsV2 } from "../WSUtilsV2Interface.js";
 
 /**
  * Mock version of IDendronExtension for testing purposes. If you require additional

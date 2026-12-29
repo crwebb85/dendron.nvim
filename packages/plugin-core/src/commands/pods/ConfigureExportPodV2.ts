@@ -1,10 +1,10 @@
 import { ConfigFileUtils, PodUtils } from "@dendronhq/pods-core";
 import { Uri } from "vscode";
-import { PodUIControls } from "../../components/pods/PodControls";
-import { DENDRON_COMMANDS } from "../../constants";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { VSCodeUtils } from "../../vsCodeUtils";
-import { BasicCommand } from "../base";
+import { PodUIControls } from "../../components/pods/PodControls.js";
+import { DENDRON_COMMANDS } from "../../constants.js";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
+import { BasicCommand } from "../base.js";
 
 type CommandOutput = void;
 

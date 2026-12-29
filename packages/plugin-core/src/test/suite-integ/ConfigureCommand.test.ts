@@ -1,9 +1,9 @@
 import path from "path";
-import { ConfigureCommand } from "../../commands/ConfigureCommand";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { VSCodeUtils } from "../../vsCodeUtils";
-import { expect } from "../testUtilsv2";
-import { describeMultiWS, describeSingleWS } from "../testUtilsV3";
+import { ConfigureCommand } from "../../commands/ConfigureCommand.js";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
+import { expect } from "../testUtilsv2.js";
+import { describeMultiWS, describeSingleWS } from "../testUtilsV3.js";
 import { before } from "mocha";
 
 suite("ConfigureCommand", function () {

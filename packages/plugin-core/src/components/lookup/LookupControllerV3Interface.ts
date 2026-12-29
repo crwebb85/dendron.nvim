@@ -1,8 +1,8 @@
 import type { DNodeType } from "@dendronhq/common-all";
 import { CancellationTokenSource } from "vscode";
-import { DendronBtn } from "./ButtonTypes";
-import type { ILookupProviderV3 } from "./LookupProviderV3Interface";
-import type { DendronQuickPickerV2 } from "./types";
+import { DendronBtn } from "./ButtonTypes.js";
+import type { ILookupProviderV3 } from "./LookupProviderV3Interface.js";
+import type { DendronQuickPickerV2 } from "./types.js";
 
 export type CreateQuickPickOpts = {
   title?: string;

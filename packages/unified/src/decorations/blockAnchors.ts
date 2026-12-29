@@ -1,6 +1,6 @@
 import { position2VSCodeRange } from "@dendronhq/common-all";
-import type { BlockAnchor } from "../types";
-import { type Decoration, DECORATION_TYPES, type Decorator } from "./utils";
+import type { BlockAnchor } from "../types.js";
+import { type Decoration, DECORATION_TYPES, type Decorator } from "./utils.js";
 
 export type DecorationBlockAnchor = Decoration & {
   type: DECORATION_TYPES.blockAnchor;

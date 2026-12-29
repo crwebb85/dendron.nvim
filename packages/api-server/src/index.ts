@@ -1,10 +1,10 @@
 import type { LogLvl } from "@dendronhq/common-server";
 import express from "express";
 import { Socket } from "net";
-import { configureLogger, getLogger } from "./core";
-import { appModule } from "./Server";
+import { configureLogger, getLogger } from "./core.js";
+import { appModule } from "./Server.js";
 
-export { ServerUtils, SubProcessExitType } from "./utils";
+export { ServerUtils, SubProcessExitType } from "./utils.js";
 export { express, launchv2 };
 
 type LaunchOpts = {

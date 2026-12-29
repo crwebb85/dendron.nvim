@@ -3,8 +3,8 @@ import Unified, { type Transformer } from "unified";
 import type { Node, Position } from "unist";
 import visit from "unist-util-visit";
 import type { VFile } from "vfile";
-import { DendronASTTypes } from "../types";
-import { RemarkUtils } from "./utils";
+import { DendronASTTypes } from "../types.js";
+import { RemarkUtils } from "./utils.js";
 
 /**
  * Options for the backlinks hover transformer. If using

@@ -1,7 +1,7 @@
 import { Uri, window, workspace } from "vscode";
-import { DENDRON_COMMANDS } from "../constants";
-import { Logger } from "../logger";
-import { BasicCommand } from "./base";
+import { DENDRON_COMMANDS } from "../constants.js";
+import { Logger } from "../logger.js";
+import { BasicCommand } from "./base.js";
 
 const L = Logger;
 

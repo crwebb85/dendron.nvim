@@ -14,10 +14,10 @@ import {
   DendronASTTypes,
   type WikiLinkDataV4,
   type WikiLinkNoteV4,
-} from "../types";
-import { MDUtilsV5, ProcMode } from "../utilsv5";
-import type { Eat } from "./types";
-import { addError, getNoteOrError, LinkUtils } from "./utils";
+} from "../types.js";
+import { MDUtilsV5, ProcMode } from "../utilsv5.js";
+import type { Eat } from "./types.js";
+import { addError, getNoteOrError, LinkUtils } from "./utils.js";
 
 export const LINK_REGEX = /^\[\[([^\]\n]+)\]\]/;
 /**

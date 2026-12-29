@@ -6,13 +6,13 @@ import { beforeEach, describe } from "mocha";
 import path from "path";
 import { container } from "tsyringe";
 import { Uri } from "vscode";
-import { DeleteCommand } from "../../commands/DeleteCommand";
-import { RenameNoteV2aCommand } from "../../commands/RenameNoteV2a";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { EngineNoteProvider } from "../../views/common/treeview/EngineNoteProvider";
-import { VSCodeUtils } from "../../vsCodeUtils";
-import { expect } from "../testUtilsv2";
-import { describeMultiWS } from "../testUtilsV3";
+import { DeleteCommand } from "../../commands/DeleteCommand.js";
+import { RenameNoteV2aCommand } from "../../commands/RenameNoteV2a.js";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { EngineNoteProvider } from "../../views/common/treeview/EngineNoteProvider.js";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
+import { expect } from "../testUtilsv2.js";
+import { describeMultiWS } from "../testUtilsV3.js";
 
 function getNoteUri(opts: { note: NotePropsMeta; wsRoot: string }) {
   const { note, wsRoot } = opts;

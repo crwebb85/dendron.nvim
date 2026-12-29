@@ -5,7 +5,7 @@ import path from "path";
 import type {
   OnWorkspaceCreationOpts,
   WorkspaceInitializer,
-} from "./workspaceInitializer";
+} from "./workspaceInitializer.js";
 
 /**
  * Blank Workspace Initializer. Creates the barebones requirements for a functioning workspace

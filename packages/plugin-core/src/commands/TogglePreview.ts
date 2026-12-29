@@ -2,15 +2,15 @@ import { type NoteProps, NoteUtils } from "@dendronhq/common-all";
 import * as fs from "fs-extra";
 import _ from "lodash";
 import * as path from "path";
-import { type PreviewProxy } from "../components/views/PreviewProxy";
-import { DENDRON_COMMANDS } from "../constants";
-import { ExtensionProvider } from "../ExtensionProvider";
-import { VSCodeUtils } from "../vsCodeUtils";
-import { InputArgCommand } from "./base";
+import { type PreviewProxy } from "../components/views/PreviewProxy.js";
+import { DENDRON_COMMANDS } from "../constants.js";
+import { ExtensionProvider } from "../ExtensionProvider.js";
+import { VSCodeUtils } from "../vsCodeUtils.js";
+import { InputArgCommand } from "./base.js";
 import type {
   TogglePreviewCommandOpts,
   TogglePreviewCommandOutput,
-} from "./ShowPreviewInterface";
+} from "./ShowPreviewInterface.js";
 
 /**
  * Command to show the preview. If the desire is to programmatically show the

@@ -1,12 +1,12 @@
 import { WorkspaceType } from "@dendronhq/common-all";
 import { ENGINE_HOOKS } from "@dendronhq/engine-test-utils";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { expect } from "../testUtilsv2";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { expect } from "../testUtilsv2.js";
 import {
   describeMultiWS,
   runSuiteButSkipForWindows,
   setupBeforeAfter,
-} from "../testUtilsV3";
+} from "../testUtilsV3.js";
 
 runSuiteButSkipForWindows()(
   "GIVEN testing code setupLegacyWorkspaceMulti",

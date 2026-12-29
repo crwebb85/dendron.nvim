@@ -1,4 +1,4 @@
-import type { DendronQuickPickerV2 } from "./types";
+import type { DendronQuickPickerV2 } from "./types.js";
 import { type CancellationToken, CancellationTokenSource } from "vscode";
 import {
   type DNodePropsQuickInputV2,

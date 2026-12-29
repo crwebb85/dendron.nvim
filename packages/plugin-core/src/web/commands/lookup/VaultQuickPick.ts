@@ -4,8 +4,8 @@ import {
   VaultUtils,
 } from "@dendronhq/common-all";
 import _ from "lodash";
-import { VaultSelectionMode } from "../../../components/lookup/types";
-import type { VaultPickerItem } from "../../../components/lookup/utils";
+import { VaultSelectionMode } from "../../../components/lookup/types.js";
+import type { VaultPickerItem } from "../../../components/lookup/utils.js";
 import * as vscode from "vscode";
 
 export class VaultQuickPick {

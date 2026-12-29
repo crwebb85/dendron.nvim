@@ -5,13 +5,13 @@ import {
   PublishPod,
   type PublishPodConfig,
   type PublishPodPlantOpts,
-} from "../basev3";
+} from "../basev3.js";
 import type { JSONSchemaType } from "ajv";
 import {
   type GithubIssueUtilMethods,
   PodUtils,
   type ShowMessageTypes,
-} from "../utils";
+} from "../utils.js";
 import { graphql } from "@octokit/graphql";
 import _ from "lodash";
 import {

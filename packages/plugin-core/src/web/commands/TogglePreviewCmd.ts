@@ -1,10 +1,10 @@
 import * as _ from "lodash";
 import { inject, injectable } from "tsyringe";
 import * as vscode from "vscode";
-import type { TogglePreviewCommandOpts } from "../../commands/ShowPreviewInterface";
-import { type PreviewProxy } from "../../components/views/PreviewProxy";
-import { DENDRON_COMMANDS } from "../../constants";
-import { WSUtilsWeb } from "../utils/WSUtils";
+import type { TogglePreviewCommandOpts } from "../../commands/ShowPreviewInterface.js";
+import { type PreviewProxy } from "../../components/views/PreviewProxy.js";
+import { DENDRON_COMMANDS } from "../../constants.js";
+import { WSUtilsWeb } from "../utils/WSUtils.js";
 
 /**
  * Command to show the preview. If the desire is to programmatically show the

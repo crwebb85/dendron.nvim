@@ -17,7 +17,7 @@ import {
   type ExportPodV2,
   type NotionV2PodConfig,
   type RunnableNotionV2PodConfig,
-} from "../../..";
+} from "../../../index.js";
 
 export type NotionExportReturnType = RespV2<{
   created?: NotionFields[];

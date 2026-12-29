@@ -16,8 +16,8 @@ import {
   window,
   workspace,
 } from "vscode";
-import { CONFIG, DENDRON_CHANNEL_NAME } from "./constants";
-import { FileItem } from "./external/fileutils/FileItem";
+import { CONFIG, DENDRON_CHANNEL_NAME } from "./constants.js";
+import { FileItem } from "./external/fileutils/FileItem.js";
 
 export type TraceLevel = "debug" | "info" | "warn" | "error" | "fatal";
 const levels = ["debug", "info", "warn", "error", "fatal"];

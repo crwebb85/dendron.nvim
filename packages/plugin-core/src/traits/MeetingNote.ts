@@ -5,8 +5,8 @@ import type {
   onWillCreateProps,
   SetNameModifierResp,
 } from "@dendronhq/common-all";
-import { DendronClientUtilsV2 } from "../clientUtils";
-import type { IDendronExtension } from "../dendronExtensionInterface";
+import { DendronClientUtilsV2 } from "../clientUtils.js";
+import type { IDendronExtension } from "../dendronExtensionInterface.js";
 
 export class MeetingNote implements NoteTrait {
   id: string = "meetingNote";

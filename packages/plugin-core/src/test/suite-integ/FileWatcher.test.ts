@@ -7,9 +7,9 @@ import {
 import { describe } from "mocha";
 import path from "path";
 import * as vscode from "vscode";
-import { FileWatcher } from "../../fileWatcher";
-import { expect } from "../testUtilsv2";
-import { runLegacyMultiWorkspaceTest, setupBeforeAfter } from "../testUtilsV3";
+import { FileWatcher } from "../../fileWatcher.js";
+import { expect } from "../testUtilsv2.js";
+import { runLegacyMultiWorkspaceTest, setupBeforeAfter } from "../testUtilsV3.js";
 
 suite("GIVEN FileWatcher", function () {
   let watcher: FileWatcher;

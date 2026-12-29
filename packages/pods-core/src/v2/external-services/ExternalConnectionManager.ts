@@ -6,7 +6,7 @@ import {
   ConfigFileUtils,
   GoogleDocsConnection,
   NotionConnection,
-} from "../..";
+} from "../../index.js";
 
 /**
  * A connection to an external service

@@ -1,6 +1,6 @@
 import _ from "lodash";
 import type { Node as UnistNode } from "unist";
-import { checkString } from ".";
+import { checkString } from "./index.js";
 
 export class TestUnifiedUtils {
   /**

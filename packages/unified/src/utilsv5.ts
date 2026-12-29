@@ -33,20 +33,20 @@ import frontmatterPlugin from "remark-frontmatter";
 import remarkParse from "remark-parse";
 import remark2rehype from "remark-rehype";
 // import rehypeWrap from "rehype-wrap";
-import { wrap } from "./rehype/wrap";
+import { wrap } from "./rehype/wrap.js";
 import type { Processor } from "unified";
-import { hierarchies } from "./remark";
-import { backlinks } from "./remark/backlinks";
-import { type BacklinkOpts, backlinksHover } from "./remark/backlinksHover";
-import { blockAnchors } from "./remark/blockAnchors";
-import { dendronHoverPreview } from "./remark/dendronPreview";
-import { dendronPub, type DendronPubOpts } from "./remark/dendronPub";
-import { extendedImage } from "./remark/extendedImage";
-import { hashtags } from "./remark/hashtag";
-import { noteRefsV2 } from "./remark/noteRefsV2";
-import { userTags } from "./remark/userTags";
-import { wikiLinks, type WikiLinksOpts } from "./remark/wikiLinks";
-import { DendronASTDest, type UnistNode } from "./types";
+import { hierarchies } from "./remark/index.js";
+import { backlinks } from "./remark/backlinks.js";
+import { type BacklinkOpts, backlinksHover } from "./remark/backlinksHover.js";
+import { blockAnchors } from "./remark/blockAnchors.js";
+import { dendronHoverPreview } from "./remark/dendronPreview.js";
+import { dendronPub, type DendronPubOpts } from "./remark/dendronPub.js";
+import { extendedImage } from "./remark/extendedImage.js";
+import { hashtags } from "./remark/hashtag.js";
+import { noteRefsV2 } from "./remark/noteRefsV2.js";
+import { userTags } from "./remark/userTags.js";
+import { wikiLinks, type WikiLinksOpts } from "./remark/wikiLinks.js";
+import { DendronASTDest, type UnistNode } from "./types.js";
 import path from "path";
 import type { Parent } from "unist";
 
@@ -272,7 +272,7 @@ export class MDUtilsV5 {
       .use(remarkParse)
       .use(frontmatterPlugin, ["yaml"])
       .use(abbrPlugin)
-      .use({ settings: { listItemIndent: "one", fences: true, bullet: "-" } })
+      .use({ settings: { listItemIndent: "1", fences: true, bullet: "-" } })
       .use(noteRefsV2)
       .use(blockAnchors)
       .use(hashtags)

@@ -7,7 +7,7 @@ import {
   type VSRange,
 } from "@dendronhq/common-all";
 import _ from "lodash";
-import { type Decoration, DECORATION_TYPES } from "./utils";
+import { type Decoration, DECORATION_TYPES } from "./utils.js";
 
 export type DecorationTaskNote = Decoration & {
   type: DECORATION_TYPES.taskNote;

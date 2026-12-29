@@ -1,11 +1,11 @@
 import { ENGINE_HOOKS } from "@dendronhq/engine-test-utils";
 import { before, describe } from "mocha";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { SchemaSyncService } from "../../services/SchemaSyncService";
-import { expect } from "../testUtilsv2";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { SchemaSyncService } from "../../services/SchemaSyncService.js";
+import { expect } from "../testUtilsv2.js";
 
 import * as vscode from "vscode";
-import { describeMultiWS } from "../testUtilsV3";
+import { describeMultiWS } from "../testUtilsV3.js";
 
 suite("WHEN syncing schema", function () {
   let schemaSyncService: SchemaSyncService | undefined;

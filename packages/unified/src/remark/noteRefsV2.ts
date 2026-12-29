@@ -23,21 +23,21 @@ import type { Heading } from "mdast";
 import u from "unist-builder";
 import Unified, { type Plugin, type Processor } from "unified";
 import type { Data, Node, Parent } from "unist";
-import { MdastUtils } from "..";
-import { RemarkUtils } from "../remark";
-import { SiteUtils } from "../SiteUtils";
-import type { Eat } from "./types";
+import { MdastUtils } from "../index.js";
+import { RemarkUtils } from "../remark/index.js";
+import { SiteUtils } from "../SiteUtils.js";
+import type { Eat } from "./types.js";
 import {
   DendronASTDest,
   type DendronASTNode,
   DendronASTTypes,
   type NoteRefNoteRawV4,
   type NoteRefNoteV4,
-} from "../types";
-import type { ParentWithIndex } from "../utils";
-import { getRefId, MDUtilsV5, ProcMode } from "../utilsv5";
-import { LinkUtils } from "./utils";
-import type { WikiLinksOpts } from "./wikiLinks";
+} from "../types.js";
+import type { ParentWithIndex } from "../utils.js";
+import { getRefId, MDUtilsV5, ProcMode } from "../utilsv5.js";
+import { LinkUtils } from "./utils.js";
+import type { WikiLinksOpts } from "./wikiLinks.js";
 
 const LINK_REGEX = /^!\[\[(.+?)\]\]/;
 

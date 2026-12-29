@@ -5,7 +5,7 @@ import { execa } from "execa";
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
-import { SiteUtils } from "../topics/site";
+import { SiteUtils } from "../topics/site.js";
 
 type Commits = {
   commits: CommitEntry[];

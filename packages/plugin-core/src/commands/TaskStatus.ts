@@ -5,13 +5,13 @@ import {
   TaskNoteUtils,
   VaultUtils,
 } from "@dendronhq/common-all";
-import { DENDRON_COMMANDS } from "../constants";
-import { BasicCommand } from "./base";
-import { VSCodeUtils, MessageSeverity } from "../vsCodeUtils";
-import type { IDendronExtension } from "../dendronExtensionInterface";
+import { DENDRON_COMMANDS } from "../constants.js";
+import { BasicCommand } from "./base.js";
+import { VSCodeUtils, MessageSeverity } from "../vsCodeUtils.js";
+import type { IDendronExtension } from "../dendronExtensionInterface.js";
 import type { QuickPickItem } from "vscode";
-import { EditorUtils } from "../utils/EditorUtils";
-import { delayedUpdateDecorations } from "../features/windowDecorations";
+import { EditorUtils } from "../utils/EditorUtils.js";
+import { delayedUpdateDecorations } from "../features/windowDecorations.js";
 
 type CommandInput = {
   setStatus?: string;

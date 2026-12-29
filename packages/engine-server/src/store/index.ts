@@ -1,1 +1,1 @@
-export * from "./NodeJSFileStore";
+export * from "./NodeJSFileStore.js";

@@ -1,12 +1,12 @@
 import fs from "fs-extra";
 import path from "path";
 import { window, workspace } from "vscode";
-import { DENDRON_COMMANDS } from "../constants";
-import { ExtensionProvider } from "../ExtensionProvider";
-import { Logger } from "../logger";
-import { clipboard } from "../utils";
-import { DendronExtension } from "../workspace";
-import { BasicCommand } from "./base";
+import { DENDRON_COMMANDS } from "../constants.js";
+import { ExtensionProvider } from "../ExtensionProvider.js";
+import { Logger } from "../logger.js";
+import { clipboard } from "../utils.js";
+import { DendronExtension } from "../workspace.js";
+import { BasicCommand } from "./base.js";
 
 const L = Logger;
 

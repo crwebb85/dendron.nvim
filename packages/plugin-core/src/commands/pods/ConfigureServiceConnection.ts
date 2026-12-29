@@ -1,11 +1,11 @@
 import { ExternalConnectionManager } from "@dendronhq/pods-core";
 import path from "path";
 import { type QuickPickItem, Uri, window } from "vscode";
-import { PodUIControls } from "../../components/pods/PodControls";
-import { DENDRON_COMMANDS } from "../../constants";
-import type { IDendronExtension } from "../../dendronExtensionInterface";
-import { VSCodeUtils } from "../../vsCodeUtils";
-import { BasicCommand } from "../base";
+import { PodUIControls } from "../../components/pods/PodControls.js";
+import { DENDRON_COMMANDS } from "../../constants.js";
+import type { IDendronExtension } from "../../dendronExtensionInterface.js";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
+import { BasicCommand } from "../base.js";
 
 type CommandOutput = void;
 

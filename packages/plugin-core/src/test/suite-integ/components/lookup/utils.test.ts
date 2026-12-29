@@ -5,9 +5,9 @@ import {
   type NoteProps,
   type TransformedQueryString,
 } from "@dendronhq/common-all";
-import { filterPickerResults } from "../../../../components/lookup/utils";
+import { filterPickerResults } from "../../../../components/lookup/utils.js";
 import { describe, it, beforeEach } from "mocha";
-import { expect } from "../../../testUtilsv2";
+import { expect } from "../../../testUtilsv2.js";
 
 let pickerValue: string;
 describe(`filterPickerResults`, () => {

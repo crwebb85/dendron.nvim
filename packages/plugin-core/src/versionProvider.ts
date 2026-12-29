@@ -1,7 +1,7 @@
-import { VSCodeUtils } from "./vsCodeUtils";
+import { VSCodeUtils } from "./vsCodeUtils.js";
 import { NodeJSUtils } from "@dendronhq/common-server";
 import vscode from "vscode";
-import { extensionQualifiedId } from "./constants";
+import { extensionQualifiedId } from "./constants.js";
 import _ from "lodash";
 
 /**

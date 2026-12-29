@@ -5,14 +5,14 @@ import {
   useDispatch,
   useSelector,
 } from "react-redux";
-import { engineSliceUtils } from ".";
+import { engineSliceUtils } from "./index.js";
 import {
   type EngineState,
   type InitNoteOpts,
   initNotes,
   syncConfig,
-} from "./slice";
-import { type AppDispatch, type RootState } from "./store";
+} from "./slice.js";
+import { type AppDispatch, type RootState } from "./store.js";
 
 export const useEngineAppDispatch = () => useDispatch<AppDispatch>();
 export const useEngineAppSelector: TypedUseSelectorHook<RootState> =

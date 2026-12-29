@@ -5,7 +5,7 @@ import {
   NOTE_PRESETS_V4,
 } from "@dendronhq/common-test-utils";
 import _ from "lodash";
-import { setupBasic, setupEmpty } from "./utils";
+import { setupBasic, setupEmpty } from "./utils.js";
 
 const SCHEMAS = {
   STAR_QUERY: new TestPresetEntryV4(

@@ -1,6 +1,7 @@
 {
   "name": "@dendronhq/common-server",
   "version": "0.124.0",
+  "type": "module",
   "description": "common-server",
   "repository": {
     "type": "git",

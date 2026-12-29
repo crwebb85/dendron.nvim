@@ -6,7 +6,7 @@ import type {
   NoteQuickInput,
 } from "@dendronhq/common-all";
 import { type QuickPick, type TextEditor, Uri } from "vscode";
-import { DendronBtn } from "./ButtonTypes";
+import { DendronBtn } from "./ButtonTypes.js";
 
 export type FilterQuickPickFunction = (
   items: NoteQuickInput[],

@@ -12,24 +12,24 @@ import { describe, before, beforeEach, afterEach } from "mocha";
 import sinon from "sinon";
 import path from "path";
 import * as vscode from "vscode";
-import { WorkspaceWatcher } from "../../WorkspaceWatcher";
-import { WindowWatcher } from "../../windowWatcher";
-import { expect } from "../testUtilsv2";
+import { WorkspaceWatcher } from "../../WorkspaceWatcher.js";
+import { WindowWatcher } from "../../windowWatcher.js";
+import { expect } from "../testUtilsv2.js";
 import {
   describeMultiWS,
   describeSingleWS,
   runSuiteButSkipForWindows,
-} from "../testUtilsV3";
+} from "../testUtilsV3.js";
 import { ENGINE_HOOKS } from "@dendronhq/engine-test-utils";
 import { Position } from "vscode";
 import * as _ from "lodash";
-import { WSUtils } from "../../WSUtils";
-import { WSUtilsV2 } from "../../WSUtilsV2";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { IDendronExtension } from "../../dendronExtensionInterface";
-import { VSCodeUtils } from "../../vsCodeUtils";
-import { MockPreviewProxy } from "../MockPreviewProxy";
-import { PluginSchemaUtils } from "../../pluginSchemaUtils";
+import { WSUtils } from "../../WSUtils.js";
+import { WSUtilsV2 } from "../../WSUtilsV2.js";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { IDendronExtension } from "../../dendronExtensionInterface.js";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
+import { MockPreviewProxy } from "../MockPreviewProxy.js";
+import { PluginSchemaUtils } from "../../pluginSchemaUtils.js";
 
 const setupBasic = async (opts: WorkspaceOpts) => {
   const { wsRoot, vaults } = opts;

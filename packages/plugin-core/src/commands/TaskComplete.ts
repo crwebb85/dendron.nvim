@@ -1,10 +1,10 @@
 import { ConfigUtils } from "@dendronhq/common-all";
-import { DENDRON_COMMANDS } from "../constants";
-import { BasicCommand } from "./base";
-import { VSCodeUtils, MessageSeverity } from "../vsCodeUtils";
-import type { IDendronExtension } from "../dendronExtensionInterface";
-import { TaskStatusCommand } from "./TaskStatus";
-import { ConfigureCommand } from "./ConfigureCommand";
+import { DENDRON_COMMANDS } from "../constants.js";
+import { BasicCommand } from "./base.js";
+import { VSCodeUtils, MessageSeverity } from "../vsCodeUtils.js";
+import type { IDendronExtension } from "../dendronExtensionInterface.js";
+import { TaskStatusCommand } from "./TaskStatus.js";
+import { ConfigureCommand } from "./ConfigureCommand.js";
 
 type CommandOpts = {};
 

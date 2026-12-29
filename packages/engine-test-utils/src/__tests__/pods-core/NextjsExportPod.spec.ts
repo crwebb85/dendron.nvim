@@ -12,15 +12,15 @@ import { tmpDir } from "@dendronhq/common-server";
 import { NoteTestUtilsV4 } from "@dendronhq/common-test-utils";
 import { type NextjsExportConfig, NextjsExportPod } from "@dendronhq/pods-core";
 import path from "path";
-import { TestConfigUtils } from "../../config";
-import { runEngineTestV5 } from "../../engine";
-import { ENGINE_HOOKS, ENGINE_HOOKS_MULTI } from "../../presets";
+import { TestConfigUtils } from "../../config.js";
+import { runEngineTestV5 } from "../../engine.js";
+import { ENGINE_HOOKS, ENGINE_HOOKS_MULTI } from "../../presets/index.js";
 import {
   checkDir,
   checkFile,
   checkNotInDir,
   TestUnifiedUtils,
-} from "../../utils";
+} from "../../utils/index.js";
 import fs from "fs-extra";
 import _ from "lodash";
 

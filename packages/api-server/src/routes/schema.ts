@@ -6,7 +6,7 @@ import type {
 } from "@dendronhq/common-all";
 import { type Request, type Response, Router } from "express";
 import asyncHandler from "express-async-handler";
-import { SchemaController } from "../modules/schemas";
+import { SchemaController } from "../modules/schemas/index.js";
 
 const router = Router();
 

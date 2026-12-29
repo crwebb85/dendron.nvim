@@ -7,17 +7,17 @@ import {
   NoteTestUtilsV4,
   type PreSetupHookFunction,
 } from "@dendronhq/common-test-utils";
-import { VSCodeUtils } from "../../vsCodeUtils";
-import { runLegacyMultiWorkspaceTest, setupBeforeAfter } from "../testUtilsV3";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
+import { runLegacyMultiWorkspaceTest, setupBeforeAfter } from "../testUtilsV3.js";
 import { describe, beforeEach, afterEach } from "mocha";
 import vscode from "vscode";
-import { expect } from "../testUtilsv2";
-import { MoveHeaderCommand } from "../../commands/MoveHeader";
+import { expect } from "../testUtilsv2.js";
+import { MoveHeaderCommand } from "../../commands/MoveHeader.js";
 import _ from "lodash";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { NotePickerUtils } from "../../components/lookup/NotePickerUtils";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { NotePickerUtils } from "../../components/lookup/NotePickerUtils.js";
 import sinon from "sinon";
-import { WSUtilsV2 } from "../../WSUtilsV2";
+import { WSUtilsV2 } from "../../WSUtilsV2.js";
 
 suite("MoveHeader", function () {
   const ctx = setupBeforeAfter(this);

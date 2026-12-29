@@ -14,24 +14,24 @@ import _ from "lodash";
 import _md from "markdown-it";
 import path from "path";
 import { Disposable, ProgressLocation, Uri, ViewColumn, window } from "vscode";
-import { MultiSelectBtn } from "../components/lookup/buttons";
-import type { LookupControllerV3CreateOpts } from "../components/lookup/LookupControllerV3Interface";
+import { MultiSelectBtn } from "../components/lookup/buttons.js";
+import type { LookupControllerV3CreateOpts } from "../components/lookup/LookupControllerV3Interface.js";
 import {
   type OldNewLocation,
   ProviderAcceptHooks,
-} from "../components/lookup/utils";
-import { NoteLookupProviderUtils } from "../components/lookup/NoteLookupProviderUtils";
-import { DendronContext, DENDRON_COMMANDS } from "../constants";
-import { FileItem } from "../external/fileutils/FileItem";
-import { UNKNOWN_ERROR_MSG } from "../logger";
-import { VSCodeUtils } from "../vsCodeUtils";
-import { ProceedCancel, QuickPickUtil } from "../utils/quickPick";
-import { BasicCommand } from "./base";
-import { ExtensionProvider } from "../ExtensionProvider";
-import type { NoteLookupProviderSuccessResp } from "../components/lookup/LookupProviderV3Interface";
-import type { IDendronExtension } from "../dendronExtensionInterface";
-import { AutoCompletableRegistrar } from "../utils/registers/AutoCompletableRegistrar";
-import { AutoCompleter } from "../utils/autoCompleter";
+} from "../components/lookup/utils.js";
+import { NoteLookupProviderUtils } from "../components/lookup/NoteLookupProviderUtils.js";
+import { DendronContext, DENDRON_COMMANDS } from "../constants.js";
+import { FileItem } from "../external/fileutils/FileItem.js";
+import { UNKNOWN_ERROR_MSG } from "../logger.js";
+import { VSCodeUtils } from "../vsCodeUtils.js";
+import { ProceedCancel, QuickPickUtil } from "../utils/quickPick.js";
+import { BasicCommand } from "./base.js";
+import { ExtensionProvider } from "../ExtensionProvider.js";
+import type { NoteLookupProviderSuccessResp } from "../components/lookup/LookupProviderV3Interface.js";
+import type { IDendronExtension } from "../dendronExtensionInterface.js";
+import { AutoCompletableRegistrar } from "../utils/registers/AutoCompletableRegistrar.js";
+import { AutoCompleter } from "../utils/autoCompleter.js";
 
 type CommandInput = any;
 

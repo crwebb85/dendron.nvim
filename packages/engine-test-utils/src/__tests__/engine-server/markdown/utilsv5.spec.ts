@@ -6,10 +6,10 @@ import {
   ProcFlavor,
 } from "@dendronhq/unified";
 import path from "path";
-import { createEngineFromServer, runEngineTestV5 } from "../../../engine";
-import { ENGINE_HOOKS } from "../../../presets";
-import { checkString } from "../../../utils";
-import { cleanVerifyOpts, createProcCompileTests } from "./utils";
+import { createEngineFromServer, runEngineTestV5 } from "../../../engine.js";
+import { ENGINE_HOOKS } from "../../../presets/index.js";
+import { checkString } from "../../../utils/index.js";
+import { cleanVerifyOpts, createProcCompileTests } from "./utils.js";
 
 const getOpts = (opts: any) => {
   const _copts = opts.extra as { proc: Processor; dest: DendronASTDest };

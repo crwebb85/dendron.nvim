@@ -4,12 +4,12 @@ import fs from "fs-extra";
 import { afterEach, before, beforeEach, test } from "mocha";
 import path from "path";
 import vscode from "vscode";
-import { TogglePreviewCommand } from "../../commands/TogglePreview";
-import { PreviewPanelFactory } from "../../components/views/PreviewViewFactory";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { VSCodeUtils } from "../../vsCodeUtils";
-import { expect } from "../testUtilsv2";
-import { describeSingleWS } from "../testUtilsV3";
+import { TogglePreviewCommand } from "../../commands/TogglePreview.js";
+import { PreviewPanelFactory } from "../../components/views/PreviewViewFactory.js";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
+import { expect } from "../testUtilsv2.js";
+import { describeSingleWS } from "../testUtilsV3.js";
 
 suite("GIVEN TogglePreview", function () {
   let cmd: TogglePreviewCommand;

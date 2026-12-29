@@ -9,12 +9,12 @@ import {
   type RespV2,
 } from "@dendronhq/common-all";
 import path from "path";
-import { ExtensionProvider } from "../ExtensionProvider";
-import { UserDefinedTraitV1 } from "../traits/UserDefinedTraitV1";
-import { CommandRegistrar } from "./CommandRegistrar";
-import type { NoteTraitService } from "./NoteTraitService";
+import { ExtensionProvider } from "../ExtensionProvider.js";
+import { UserDefinedTraitV1 } from "../traits/UserDefinedTraitV1.js";
+import { CommandRegistrar } from "./CommandRegistrar.js";
+import type { NoteTraitService } from "./NoteTraitService.js";
 import fs from "fs-extra";
-import { Logger } from "../logger";
+import { Logger } from "../logger.js";
 import * as vscode from "vscode";
 import _ from "lodash";
 

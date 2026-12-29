@@ -2,9 +2,9 @@ import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
 import { type OpenDialogOptions, window } from "vscode";
-import { DENDRON_COMMANDS } from "../constants";
-import { VSCodeUtils } from "../vsCodeUtils";
-import { BasicCommand } from "./base";
+import { DENDRON_COMMANDS } from "../constants.js";
+import { VSCodeUtils } from "../vsCodeUtils.js";
+import { BasicCommand } from "./base.js";
 import { CONSTANTS, WorkspaceType } from "@dendronhq/common-all";
 import { WorkspaceUtils } from "@dendronhq/engine-server";
 

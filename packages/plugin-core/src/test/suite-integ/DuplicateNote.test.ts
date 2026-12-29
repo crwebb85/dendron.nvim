@@ -2,12 +2,12 @@ import { ENGINE_HOOKS } from "@dendronhq/engine-test-utils";
 import path from "path";
 import fs from "fs-extra";
 import * as vscode from "vscode";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { VSCodeUtils } from "../../vsCodeUtils";
-import { describeSingleWS } from "../testUtilsV3";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
+import { describeSingleWS } from "../testUtilsV3.js";
 import { tmpDir } from "@dendronhq/common-server";
-import { expect } from "../testUtilsv2";
-import { DoctorUtils } from "../../components/doctor/utils";
+import { expect } from "../testUtilsv2.js";
+import { DoctorUtils } from "../../components/doctor/utils.js";
 import { VaultUtils } from "@dendronhq/common-all";
 import { NoteTestUtilsV4 } from "@dendronhq/common-test-utils";
 

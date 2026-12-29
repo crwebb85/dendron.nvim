@@ -1,6 +1,6 @@
 import assert from "assert";
-import { getVaults } from "../../../injection-providers/getVaults";
-import { WorkspaceHelpers } from "../../helpers/WorkspaceHelpers";
+import { getVaults } from "../../../injection-providers/getVaults.js";
+import { WorkspaceHelpers } from "../../helpers/WorkspaceHelpers.js";
 
 suite("GIVEN a workspace folder", () => {
   test("WHEN there's a single legacy (non self-contained) vault THEN the vault is returned correctly", async () => {

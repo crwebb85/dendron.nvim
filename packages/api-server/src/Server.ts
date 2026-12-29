@@ -11,14 +11,14 @@ import fs from "fs-extra";
 import morgan from "morgan";
 import path from "path";
 import querystring from "querystring";
-import { getLogger } from "./core";
-import { GoogleAuthController } from "./modules/oauth";
-import { baseRouter } from "./routes";
+import { getLogger } from "./core.js";
+import { GoogleAuthController } from "./modules/oauth.js";
+import { baseRouter } from "./routes/index.js";
 import {
   oauthRouter,
   OauthService,
   registerOauthHandler,
-} from "./routes/oauth";
+} from "./routes/oauth.js";
 
 export function appModule({
   logPath,

@@ -1,4 +1,4 @@
-import type { IDendronExtension } from "./dendronExtensionInterface";
+import type { IDendronExtension } from "./dendronExtensionInterface.js";
 import vscode, { Position, Selection, type TextEditor } from "vscode";
 import path from "path";
 import {
@@ -12,10 +12,10 @@ import {
   VaultUtils,
 } from "@dendronhq/common-all";
 import _ from "lodash";
-import type { IWSUtilsV2 } from "./WSUtilsV2Interface";
-import { Logger } from "./logger";
-import { VSCodeUtils } from "./vsCodeUtils";
-import { ExtensionProvider } from "./ExtensionProvider";
+import type { IWSUtilsV2 } from "./WSUtilsV2Interface.js";
+import { Logger } from "./logger.js";
+import { VSCodeUtils } from "./vsCodeUtils.js";
+import { ExtensionProvider } from "./ExtensionProvider.js";
 import { isInsidePath, vault2Path } from "@dendronhq/common-server";
 import { WorkspaceUtils } from "@dendronhq/engine-server";
 import { AnchorUtils } from "@dendronhq/unified";

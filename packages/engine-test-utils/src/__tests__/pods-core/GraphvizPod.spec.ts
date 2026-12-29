@@ -7,8 +7,8 @@ import {
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
-import { runEngineTestV5, type WorkspaceOpts } from "../../engine";
-import { checkNotInString, checkString } from "../../utils";
+import { runEngineTestV5, type WorkspaceOpts } from "../../engine.js";
+import { checkNotInString, checkString } from "../../utils/index.js";
 
 const setupBasic = async (opts: WorkspaceOpts) => {
   const { wsRoot, vaults } = opts;

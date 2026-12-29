@@ -15,9 +15,9 @@ import {
   ExportPod,
   type ExportPodPlantOpts,
   type ExportPodConfig,
-} from "../basev3";
+} from "../basev3.js";
 import type { JSONSchemaType } from "ajv";
-import { type NotionUtilMethods, PodUtils } from "../utils";
+import { type NotionUtilMethods, PodUtils } from "../utils.js";
 import { RateLimiter } from "limiter";
 
 const ID = "dendron.notion";

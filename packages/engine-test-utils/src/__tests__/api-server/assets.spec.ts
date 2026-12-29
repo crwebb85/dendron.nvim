@@ -9,9 +9,9 @@ import {
 } from "@dendronhq/common-all";
 import { tmpDir, vault2Path } from "@dendronhq/common-server";
 import path from "path";
-import { createServer, runEngineTestV5 } from "../../engine";
-import { ENGINE_HOOKS } from "../../presets";
-import { checkFile, checkString } from "../../utils";
+import { createServer, runEngineTestV5 } from "../../engine.js";
+import { ENGINE_HOOKS } from "../../presets/index.js";
+import { checkFile, checkString } from "../../utils/index.js";
 
 async function initRemoteWorkspace({
   wsRoot,

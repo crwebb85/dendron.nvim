@@ -2,7 +2,7 @@ import type { JSONSchemaType } from "ajv";
 import {
   ExternalService,
   type ExternalTarget,
-} from "./ExternalConnectionManager";
+} from "./ExternalConnectionManager.js";
 
 /**
  * Represents a unique service connection to Notion.

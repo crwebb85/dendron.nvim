@@ -20,17 +20,17 @@ import {
 import path from "path";
 import * as vscode from "vscode";
 import type { QuickPick, QuickPickItem } from "vscode";
-import { DendronContext } from "../../constants";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { KeybindingUtils } from "../../KeybindingUtils";
-import { AutoCompleter } from "../../utils/autoCompleter";
-import { launchGoogleOAuthFlow } from "../../utils/pods";
-import { AutoCompletableRegistrar } from "../../utils/registers/AutoCompletableRegistrar";
-import { VSCodeUtils } from "../../vsCodeUtils";
-import { MultiSelectBtn, Selection2ItemsBtn } from "../lookup/buttons";
-import type { LookupControllerV3CreateOpts } from "../lookup/LookupControllerV3Interface";
-import type { NoteLookupProviderSuccessResp } from "../lookup/LookupProviderV3Interface";
-import { NoteLookupProviderUtils } from "../lookup/NoteLookupProviderUtils";
+import { DendronContext } from "../../constants.js";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { KeybindingUtils } from "../../KeybindingUtils.js";
+import { AutoCompleter } from "../../utils/autoCompleter.js";
+import { launchGoogleOAuthFlow } from "../../utils/pods.js";
+import { AutoCompletableRegistrar } from "../../utils/registers/AutoCompletableRegistrar.js";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
+import { MultiSelectBtn, Selection2ItemsBtn } from "../lookup/buttons.js";
+import type { LookupControllerV3CreateOpts } from "../lookup/LookupControllerV3Interface.js";
+import type { NoteLookupProviderSuccessResp } from "../lookup/LookupProviderV3Interface.js";
+import { NoteLookupProviderUtils } from "../lookup/NoteLookupProviderUtils.js";
 
 /**
  * Contains VSCode UI controls for common Pod UI operations

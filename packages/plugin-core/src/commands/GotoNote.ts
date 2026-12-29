@@ -19,22 +19,22 @@ import {
 import _ from "lodash";
 import path from "path";
 import { Position, Selection, Uri, window } from "vscode";
-import { VaultSelectionMode } from "../components/lookup/types";
-import { PickerUtilsV2 } from "../components/lookup/utils";
-import { DENDRON_COMMANDS } from "../constants";
-import type { IDendronExtension } from "../dendronExtensionInterface";
-import { EditorUtils } from "../utils/EditorUtils";
-import { PluginFileUtils } from "../utils/files";
-import { VSCodeUtils } from "../vsCodeUtils";
-import { WSUtilsV2 } from "../WSUtilsV2";
-import type { IWSUtilsV2 } from "../WSUtilsV2Interface";
-import { BasicCommand } from "./base";
+import { VaultSelectionMode } from "../components/lookup/types.js";
+import { PickerUtilsV2 } from "../components/lookup/utils.js";
+import { DENDRON_COMMANDS } from "../constants.js";
+import type { IDendronExtension } from "../dendronExtensionInterface.js";
+import { EditorUtils } from "../utils/EditorUtils.js";
+import { PluginFileUtils } from "../utils/files.js";
+import { VSCodeUtils } from "../vsCodeUtils.js";
+import { WSUtilsV2 } from "../WSUtilsV2.js";
+import type { IWSUtilsV2 } from "../WSUtilsV2Interface.js";
+import { BasicCommand } from "./base.js";
 import {
   GotoFileType,
   type GoToNoteCommandOpts,
   type GoToNoteCommandOutput,
   TargetKind,
-} from "./GoToNoteInterface";
+} from "./GoToNoteInterface.js";
 
 export const findAnchorPos = (opts: {
   anchor: DNoteAnchorBasic;

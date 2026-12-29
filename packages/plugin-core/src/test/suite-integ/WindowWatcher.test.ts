@@ -7,19 +7,19 @@ import { NoteTestUtilsV4 } from "@dendronhq/common-test-utils";
 import { describe } from "mocha";
 import path from "path";
 import * as vscode from "vscode";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { VSCodeUtils } from "../../vsCodeUtils";
-import { WindowWatcher } from "../../windowWatcher";
-import { WorkspaceWatcher } from "../../WorkspaceWatcher";
-import { WSUtils } from "../../WSUtils";
-import { MockDendronExtension } from "../MockDendronExtension";
-import { MockPreviewProxy } from "../MockPreviewProxy";
-import { expect } from "../testUtilsv2";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
+import { WindowWatcher } from "../../windowWatcher.js";
+import { WorkspaceWatcher } from "../../WorkspaceWatcher.js";
+import { WSUtils } from "../../WSUtils.js";
+import { MockDendronExtension } from "../MockDendronExtension.js";
+import { MockPreviewProxy } from "../MockPreviewProxy.js";
+import { expect } from "../testUtilsv2.js";
 import {
   describeSingleWS,
   runLegacyMultiWorkspaceTest,
   setupBeforeAfter,
-} from "../testUtilsV3";
+} from "../testUtilsV3.js";
 
 const setupBasic = async (opts: WorkspaceOpts) => {
   const { wsRoot, vaults } = opts;

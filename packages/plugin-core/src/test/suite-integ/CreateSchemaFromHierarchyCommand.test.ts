@@ -4,15 +4,15 @@ import {
   type SchemaCandidate,
   SchemaCreator,
   UserQueries,
-} from "../../commands/CreateSchemaFromHierarchyCommand";
+} from "../../commands/CreateSchemaFromHierarchyCommand.js";
 import { TestNoteFactory } from "@dendronhq/common-test-utils";
 import { ENGINE_HOOKS } from "@dendronhq/engine-test-utils";
 import sinon from "sinon";
 import { beforeEach, describe, it } from "mocha";
-import { VSCodeUtils } from "../../vsCodeUtils";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
 import type { DVault } from "@dendronhq/common-all";
-import { expect } from "../testUtilsv2";
-import { runLegacyMultiWorkspaceTest, setupBeforeAfter } from "../testUtilsV3";
+import { expect } from "../testUtilsv2.js";
+import { runLegacyMultiWorkspaceTest, setupBeforeAfter } from "../testUtilsV3.js";
 import vscode from "vscode";
 
 const TEST_HIERARCHY_LVL = new HierarchyLevel(1, [

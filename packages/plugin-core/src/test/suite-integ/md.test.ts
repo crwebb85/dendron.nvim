@@ -1,10 +1,10 @@
 import { NoteTestUtilsV4 } from "@dendronhq/common-test-utils";
 import * as vscode from "vscode";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { getReferenceAtPosition } from "../../utils/md";
-import { WSUtils } from "../../WSUtils";
-import { expect } from "../testUtilsv2";
-import { describeMultiWS, setupBeforeAfter } from "../testUtilsV3";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { getReferenceAtPosition } from "../../utils/md.js";
+import { WSUtils } from "../../WSUtils.js";
+import { expect } from "../testUtilsv2.js";
+import { describeMultiWS, setupBeforeAfter } from "../testUtilsV3.js";
 
 suite("WHEN getReferenceAtPosition", function () {
   const ctx = setupBeforeAfter(this);

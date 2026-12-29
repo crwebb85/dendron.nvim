@@ -16,7 +16,7 @@ import {
   type PayloadAction,
 } from "@reduxjs/toolkit";
 import _ from "lodash";
-import { type EngineSliceState, LoadingStatus } from "../../types";
+import { type EngineSliceState, LoadingStatus } from "../../types.js";
 // @ts-ignore
 import internal from "@reduxjs/toolkit/node_modules/immer/dist/internal";
 

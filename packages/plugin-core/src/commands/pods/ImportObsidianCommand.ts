@@ -5,10 +5,10 @@ import {
   podClassEntryToPodItemV4,
 } from "@dendronhq/pods-core";
 import vscode from "vscode";
-import { PickerUtilsV2 } from "../../components/lookup/utils";
-import { DENDRON_COMMANDS } from "../../constants";
-import type { PodQuickPickItemV4 } from "../../utils/pods";
-import { type CommandOpts, ImportPodCommand } from "../ImportPod";
+import { PickerUtilsV2 } from "../../components/lookup/utils.js";
+import { DENDRON_COMMANDS } from "../../constants.js";
+import type { PodQuickPickItemV4 } from "../../utils/pods.js";
+import { type CommandOpts, ImportPodCommand } from "../ImportPod.js";
 
 /**
  * Convenience command that uses the same flow as {@link ImportPodCommand} for

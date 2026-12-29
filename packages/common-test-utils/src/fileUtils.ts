@@ -3,7 +3,7 @@ import { type DirResult, tmp, vault2Path } from "@dendronhq/common-server";
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
-import { AssertUtils } from "./utils";
+import { AssertUtils } from "./utils.js";
 export type { DirResult };
 
 tmp.setGracefulCleanup();

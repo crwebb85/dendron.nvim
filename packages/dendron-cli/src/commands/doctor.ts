@@ -3,13 +3,13 @@ import { DoctorService, DoctorActionsEnum } from "@dendronhq/engine-server";
 // @ts-ignore
 import _ from "lodash";
 import yargs from "yargs";
-import { CLICommand, type CommandCommonProps } from "./base";
+import { CLICommand, type CommandCommonProps } from "./base.js";
 import {
   setupEngine,
   setupEngineArgs,
   type SetupEngineCLIOpts,
   type SetupEngineOpts,
-} from "./utils";
+} from "./utils.js";
 
 type CommandCLIOpts = {
   action: DoctorActionsEnum;

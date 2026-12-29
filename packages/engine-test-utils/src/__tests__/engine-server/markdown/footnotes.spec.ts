@@ -5,9 +5,9 @@ import {
   TestPresetEntryV4,
 } from "@dendronhq/common-test-utils";
 import { DendronASTDest } from "@dendronhq/unified";
-import { runEngineTestV5 } from "../../../engine";
-import { ENGINE_HOOKS } from "../../../presets";
-import { createProcForTest, createProcTests } from "./utils";
+import { runEngineTestV5 } from "../../../engine.js";
+import { ENGINE_HOOKS } from "../../../presets/index.js";
+import { createProcForTest, createProcTests } from "./utils.js";
 
 describe("footnotes", () => {
   const BASIC = createProcTests({

@@ -3,8 +3,8 @@ import {
   type VaultCLICommandOpts,
   VaultCommands,
 } from "@dendronhq/dendron-cli";
-import { createEngineFromServer, runEngineTestV5 } from "../../../engine";
-import { checkVaults } from "../../../utils";
+import { createEngineFromServer, runEngineTestV5 } from "../../../engine.js";
+import { checkVaults } from "../../../utils/index.js";
 
 const runCmd = (opts: Omit<VaultCLICommandOpts, "port" | "server">) => {
   const cmd = new VaultCLICommand();

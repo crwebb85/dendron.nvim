@@ -12,22 +12,22 @@ import {
 import type { HistoryEvent } from "@dendronhq/engine-server";
 import path from "path";
 import * as vscode from "vscode";
-import type { IDendronExtension } from "../dendronExtensionInterface";
-import type { LookupControllerV3CreateOpts } from "../components/lookup/LookupControllerV3";
-import { PickerUtilsV2 } from "../components/lookup/utils";
-import { MessageSeverity, VSCodeUtils } from "../vsCodeUtils";
-import { BaseCommand } from "./base";
-import { GotoNoteCommand } from "./GotoNote";
-import { ExtensionProvider } from "../ExtensionProvider";
-import { VaultSelectionModeConfigUtils } from "../components/lookup/vaultSelectionModeConfigUtils";
-import { NoteLookupProviderUtils } from "../components/lookup/NoteLookupProviderUtils";
+import type { IDendronExtension } from "../dendronExtensionInterface.js";
+import type { LookupControllerV3CreateOpts } from "../components/lookup/LookupControllerV3.js";
+import { PickerUtilsV2 } from "../components/lookup/utils.js";
+import { MessageSeverity, VSCodeUtils } from "../vsCodeUtils.js";
+import { BaseCommand } from "./base.js";
+import { GotoNoteCommand } from "./GotoNote.js";
+import { ExtensionProvider } from "../ExtensionProvider.js";
+import { VaultSelectionModeConfigUtils } from "../components/lookup/vaultSelectionModeConfigUtils.js";
+import { NoteLookupProviderUtils } from "../components/lookup/NoteLookupProviderUtils.js";
 import { TemplateUtils } from "@dendronhq/common-server";
-import { TraitUtils } from "../traits/TraitUtils";
+import { TraitUtils } from "../traits/TraitUtils.js";
 import _ from "lodash";
 import { Disposable } from "vscode";
-import { DendronContext } from "../constants";
-import { AutoCompleter } from "../utils/autoCompleter";
-import { AutoCompletableRegistrar } from "../utils/registers/AutoCompletableRegistrar";
+import { DendronContext } from "../constants.js";
+import { AutoCompleter } from "../utils/autoCompleter.js";
+import { AutoCompletableRegistrar } from "../utils/registers/AutoCompletableRegistrar.js";
 
 export type CommandOpts = {
   fname: string;

@@ -1,12 +1,12 @@
-const fs = require("fs-extra");
-const path = require("path");
-const _ = require("lodash");
+import fs from "fs-extra";
+import path from "path";
+import _ from "lodash";
 
-const less = require("less");
-const NpmImportPlugin = require("less-plugin-npm-import");
-const postcss = require("postcss");
-const autoprefixer = require("autoprefixer");
-const csso = require("csso");
+import less from "less";
+import NpmImportPlugin from "less-plugin-npm-import";
+import postcss from "postcss";
+import autoprefixer from "autoprefixer";
+import * as csso from "csso";
 
 const filesToThemeMap = (root) => {
   console.log(`reading ${root}`);

@@ -17,8 +17,8 @@ import {
   type NoteProps,
   ProcFlavor,
 } from "@dendronhq/common-all";
-import { runEngineTestV5 } from "../../../engine";
-import { ENGINE_HOOKS } from "../../../presets";
+import { runEngineTestV5 } from "../../../engine.js";
+import { ENGINE_HOOKS } from "../../../presets/index.js";
 import {
   checkNotInVFile,
   checkVFile,
@@ -26,10 +26,10 @@ import {
   createProcForTest,
   createProcTests,
   type ProcTests,
-} from "./utils";
-import { TestConfigUtils } from "../../..";
-import { TestUnifiedUtils } from "../../../utils";
-import { getOpts, runTestCases } from "./v5/utils";
+} from "./utils.js";
+import { TestConfigUtils } from "../../../index.js";
+import { TestUnifiedUtils } from "../../../utils/index.js";
+import { getOpts, runTestCases } from "./v5/utils.js";
 import { DConfig } from "@dendronhq/common-server";
 
 const { getDescendantNode } = TestUnifiedUtils;

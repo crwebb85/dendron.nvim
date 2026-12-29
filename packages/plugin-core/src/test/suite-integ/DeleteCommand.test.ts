@@ -1,10 +1,10 @@
 import { ENGINE_HOOKS } from "@dendronhq/engine-test-utils";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { describeSingleWS } from "../testUtilsV3";
-import { WSUtilsV2 } from "../../WSUtilsV2";
-import { DeleteCommand } from "../../commands/DeleteCommand";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { describeSingleWS } from "../testUtilsV3.js";
+import { WSUtilsV2 } from "../../WSUtilsV2.js";
+import { DeleteCommand } from "../../commands/DeleteCommand.js";
 import sinon from "sinon";
-import { expect } from "../testUtilsv2";
+import { expect } from "../testUtilsv2.js";
 import { VaultUtils } from "@dendronhq/common-all";
 import * as vscode from "vscode";
 import { Utils } from "vscode-uri";

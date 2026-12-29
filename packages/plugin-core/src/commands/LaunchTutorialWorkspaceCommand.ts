@@ -4,10 +4,10 @@ import path from "path";
 import {
   DENDRON_COMMANDS,
   LaunchTutorialCommandInvocationPoint,
-} from "../constants";
-import { TutorialInitializer } from "../workspace/tutorialInitializer";
-import { BasicCommand } from "./base";
-import { SetupWorkspaceCommand } from "./SetupWorkspace";
+} from "../constants.js";
+import { TutorialInitializer } from "../workspace/tutorialInitializer.js";
+import { BasicCommand } from "./base.js";
+import { SetupWorkspaceCommand } from "./SetupWorkspace.js";
 
 type CommandInput = {
   invocationPoint: LaunchTutorialCommandInvocationPoint;

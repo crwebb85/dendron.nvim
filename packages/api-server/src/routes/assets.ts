@@ -5,8 +5,8 @@ import type {
 import { ExpressUtils } from "@dendronhq/common-server";
 import { type Request, type Response, Router } from "express";
 import asyncHandler from "express-async-handler";
-import { getLogger } from "../core";
-import { AssetsController } from "../modules/assets";
+import { getLogger } from "../core.js";
+import { AssetsController } from "../modules/assets.js";
 
 // Init router and path
 const router = Router();

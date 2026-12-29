@@ -8,15 +8,15 @@ import { after, afterEach, beforeEach, describe } from "mocha";
 import sinon from "sinon";
 import type { SinonSpy, SinonStub } from "sinon";
 import * as vscode from "vscode";
-import { GLOBAL_STATE } from "../../constants";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { StateService } from "../../services/stateService";
-import { SurveyUtils } from "../../survey";
-import { StartupPrompts } from "../../utils/StartupPrompts";
-import { VSCodeUtils } from "../../vsCodeUtils";
-import { TutorialInitializer } from "../../workspace/tutorialInitializer";
-import { expect, resetCodeWorkspace } from "../testUtilsv2";
-import { describeMultiWS } from "../testUtilsV3";
+import { GLOBAL_STATE } from "../../constants.js";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { StateService } from "../../services/stateService.js";
+import { SurveyUtils } from "../../survey.js";
+import { StartupPrompts } from "../../utils/StartupPrompts.js";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
+import { TutorialInitializer } from "../../workspace/tutorialInitializer.js";
+import { expect, resetCodeWorkspace } from "../testUtilsv2.js";
+import { describeMultiWS } from "../testUtilsV3.js";
 
 suite("SurveyUtils", function () {
   describe("showInitialSurvey", () => {

@@ -5,8 +5,8 @@ import {
   JSONPublishPod,
 } from "@dendronhq/pods-core";
 import _ from "lodash";
-import { runEngineTestV5 } from "../../engine";
-import { ENGINE_HOOKS, PODS_CORE } from "../../presets";
+import { runEngineTestV5 } from "../../engine.js";
+import { ENGINE_HOOKS, PODS_CORE } from "../../presets/index.js";
 
 const podsDict = {
   IMPORT: () => new JSONImportPod(),

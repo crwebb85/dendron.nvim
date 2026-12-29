@@ -1,9 +1,9 @@
 import { PodExportScope } from "@dendronhq/pods-core";
 import { describe } from "mocha";
-import { JSONExportPodCommand } from "../../../../commands/pods/JSONExportPodCommand";
-import { ExtensionProvider } from "../../../../ExtensionProvider";
-import { expect } from "../../../testUtilsv2";
-import { describeSingleWS } from "../../../testUtilsV3";
+import { JSONExportPodCommand } from "../../../../commands/pods/JSONExportPodCommand.js";
+import { ExtensionProvider } from "../../../../ExtensionProvider.js";
+import { expect } from "../../../testUtilsv2.js";
+import { describeSingleWS } from "../../../testUtilsV3.js";
 
 suite("JSONExportPodCommand", function () {
   describe("GIVEN a JSONExportPodCommand is ran with Vault scope", () => {

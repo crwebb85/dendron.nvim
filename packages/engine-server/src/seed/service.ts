@@ -14,9 +14,9 @@ import { DConfig, writeYAML } from "@dendronhq/common-server";
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
-import { WorkspaceService, WorkspaceUtils } from "../workspace";
-import { SeedRegistry } from "./registry";
-import { SeedUtils } from "./utils";
+import { WorkspaceService, WorkspaceUtils } from "../workspace/index.js";
+import { SeedRegistry } from "./registry.js";
+import { SeedUtils } from "./utils.js";
 import { simpleGit } from "simple-git";
 
 export enum SeedInitMode {

@@ -6,17 +6,17 @@ import {
   VaultUtils,
 } from "@dendronhq/common-all";
 import { type DLogger, vault2Path } from "@dendronhq/common-server";
-import { Logger } from "../logger";
+import { Logger } from "../logger.js";
 import _ from "lodash";
 import vscode from "vscode";
-import { RenameNoteV2aCommand } from "../commands/RenameNoteV2a";
-import { ExtensionProvider } from "../ExtensionProvider";
+import { RenameNoteV2aCommand } from "../commands/RenameNoteV2a.js";
+import { ExtensionProvider } from "../ExtensionProvider.js";
 import {
   getReferenceAtPosition,
   type getReferenceAtPositionResp,
-} from "../utils/md";
-import { VSCodeUtils } from "../vsCodeUtils";
-import { WSUtils } from "../WSUtils";
+} from "../utils/md.js";
+import { VSCodeUtils } from "../vsCodeUtils.js";
+import { WSUtils } from "../WSUtils.js";
 
 export default class RenameProvider implements vscode.RenameProvider {
   private _targetNote: NoteProps | undefined;

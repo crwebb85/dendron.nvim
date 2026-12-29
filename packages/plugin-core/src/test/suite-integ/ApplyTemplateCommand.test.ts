@@ -2,11 +2,11 @@ import type { NoteProps } from "@dendronhq/common-all";
 import { AssertUtils, NoteTestUtilsV4 } from "@dendronhq/common-test-utils";
 import { ENGINE_HOOKS } from "@dendronhq/engine-test-utils";
 import sinon from "sinon";
-import { ApplyTemplateCommand } from "../../commands/ApplyTemplateCommand";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { WSUtilsV2 } from "../../WSUtilsV2";
-import { expect } from "../testUtilsv2";
-import { describeMultiWS, describeSingleWS } from "../testUtilsV3";
+import { ApplyTemplateCommand } from "../../commands/ApplyTemplateCommand.js";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { WSUtilsV2 } from "../../WSUtilsV2.js";
+import { expect } from "../testUtilsv2.js";
+import { describeMultiWS, describeSingleWS } from "../testUtilsV3.js";
 
 // these tests can run longer than the default 2s timeout;
 const timeout = 5e3;

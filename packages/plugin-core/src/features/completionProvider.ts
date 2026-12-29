@@ -42,11 +42,11 @@ import {
   type TextDocument,
   TextEdit,
 } from "vscode";
-import { ExtensionProvider } from "../ExtensionProvider";
-import { Logger } from "../logger";
-import { VSCodeUtils } from "../vsCodeUtils";
-import { DendronExtension } from "../workspace";
-import { WSUtils } from "../WSUtils";
+import { ExtensionProvider } from "../ExtensionProvider.js";
+import { Logger } from "../logger.js";
+import { VSCodeUtils } from "../vsCodeUtils.js";
+import { DendronExtension } from "../workspace.js";
+import { WSUtils } from "../WSUtils.js";
 
 function padWithZero(n: number): string {
   if (n > 99) return String(n);

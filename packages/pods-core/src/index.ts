@@ -3,45 +3,45 @@ import {
   JSONExportPod,
   JSONImportPod,
   JSONPublishPod,
-} from "./builtin";
-import { AirtableExportPod, AirtablePublishPod } from "./builtin/AirtablePod";
-import { GDocImportPod } from "./builtin/GDocPod";
+} from "./builtin/index.js";
+import { AirtableExportPod, AirtablePublishPod } from "./builtin/AirtablePod.js";
+import { GDocImportPod } from "./builtin/GDocPod.js";
 import {
   GithubIssueImportPod,
   GithubIssuePublishPod,
-} from "./builtin/GithubIssuePod";
-import { GraphvizExportPod } from "./builtin/GraphvizPod";
-import { HTMLPublishPod } from "./builtin/HTMLPod";
+} from "./builtin/GithubIssuePod.js";
+import { GraphvizExportPod } from "./builtin/GraphvizPod.js";
+import { HTMLPublishPod } from "./builtin/HTMLPod.js";
 import {
   MarkdownExportPod,
   MarkdownImportPod,
   MarkdownPublishPod,
-} from "./builtin/MarkdownPod";
-import { NextjsExportPod } from "./builtin/NextjsExportPod";
-import type { PodClassEntryV4 } from "./types";
-import { NotionExportPod } from "./builtin/NotionPod";
+} from "./builtin/MarkdownPod.js";
+import { NextjsExportPod } from "./builtin/NextjsExportPod.js";
+import type { PodClassEntryV4 } from "./types.js";
+import { NotionExportPod } from "./builtin/NotionPod.js";
 import type { JSONSchemaType } from "ajv";
-import { OrbitImportPod } from "./builtin/OrbitPod";
+import { OrbitImportPod } from "./builtin/OrbitPod.js";
 import type {
   Page,
   TitlePropertyValue,
 } from "@notionhq/client/build/src/api-types";
 import { Client } from "@notionhq/client";
 
-export * from "./basev3";
-export * from "./builtin";
-export * from "./types";
-export * from "./utils";
+export * from "./basev3.js";
+export * from "./builtin/index.js";
+export * from "./types.js";
+export * from "./utils.js";
 
 // TODO: export via own module
-export * from "./v2/external-services/ExternalConnectionManager";
-export * from "./v2/external-services/AirtableConnection";
-export * from "./v2/external-services/GoogleDocsConnection";
-export * from "./v2/external-services/NotionConnection";
-export * from "./v2/PodConfigManager";
-export * from "./v2/ExportPodBase";
-export * from "./v2/ConfigFileUtils";
-export * from "./v2";
+export * from "./v2/external-services/ExternalConnectionManager.js";
+export * from "./v2/external-services/AirtableConnection.js";
+export * from "./v2/external-services/GoogleDocsConnection.js";
+export * from "./v2/external-services/NotionConnection.js";
+export * from "./v2/PodConfigManager.js";
+export * from "./v2/ExportPodBase.js";
+export * from "./v2/ConfigFileUtils.js";
+export * from "./v2/index.js";
 
 export function getAllExportPods(): PodClassEntryV4[] {
   return [

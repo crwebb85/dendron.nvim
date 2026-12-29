@@ -1,5 +1,5 @@
 import type { JSONSchemaType } from "ajv";
-import type { ExportPodConfigurationV2 } from "./PodV2Types";
+import type { ExportPodConfigurationV2 } from "./PodV2Types.js";
 
 /**
  * Complete Pod Config for JSON Export V2

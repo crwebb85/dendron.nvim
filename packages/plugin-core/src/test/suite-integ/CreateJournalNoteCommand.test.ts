@@ -1,8 +1,8 @@
 import { ENGINE_HOOKS } from "@dendronhq/engine-test-utils";
-import { CreateJournalNoteCommand } from "../../commands/CreateJournalNoteCommand";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { expect, getNoteFromTextEditor } from "../testUtilsv2";
-import { describeMultiWS } from "../testUtilsV3";
+import { CreateJournalNoteCommand } from "../../commands/CreateJournalNoteCommand.js";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { expect, getNoteFromTextEditor } from "../testUtilsv2.js";
+import { describeMultiWS } from "../testUtilsV3.js";
 
 suite("CreateJournalNoteCommand", function () {
   describeMultiWS(

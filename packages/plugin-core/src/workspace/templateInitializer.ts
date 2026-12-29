@@ -1,8 +1,8 @@
-import { BlankInitializer } from "./blankInitializer";
+import { BlankInitializer } from "./blankInitializer.js";
 import type {
   OnWorkspaceCreationOpts,
   WorkspaceInitializer,
-} from "./workspaceInitializer";
+} from "./workspaceInitializer.js";
 
 /**
  * Template Workspace Initializer - add the templates seed to the workspace:

@@ -2,10 +2,10 @@ import { createLogger } from "@dendronhq/common-server";
 import type { CodeConfigChanges } from "@dendronhq/engine-server";
 import _ from "lodash";
 import { type Extension, extensions, window } from "vscode";
-import { DENDRON_COMMANDS } from "../constants";
-import { WorkspaceConfig } from "../settings";
-import { DendronExtension } from "../workspace";
-import { BasicCommand } from "./base";
+import { DENDRON_COMMANDS } from "../constants.js";
+import { WorkspaceConfig } from "../settings.js";
+import { DendronExtension } from "../workspace.js";
+import { BasicCommand } from "./base.js";
 
 const L = createLogger("UpgradeSettingsCommand");
 

@@ -2,13 +2,13 @@ import type { NoteTrait, OnCreateContext } from "@dendronhq/common-all";
 import { beforeEach, afterEach, describe } from "mocha";
 import sinon from "sinon";
 import vscode from "vscode";
-import { ExtensionProvider } from "../../../../ExtensionProvider";
-import { CommandRegistrar } from "../../../../services/CommandRegistrar";
-import { NoteTraitManager } from "../../../../services/NoteTraitManager";
-import { MockDendronExtension } from "../../../MockDendronExtension";
-import { expect } from "../../../testUtilsv2";
-import { describeSingleWS } from "../../../testUtilsV3";
-import { UserDefinedTraitV1 } from "../../../../traits/UserDefinedTraitV1";
+import { ExtensionProvider } from "../../../../ExtensionProvider.js";
+import { CommandRegistrar } from "../../../../services/CommandRegistrar.js";
+import { NoteTraitManager } from "../../../../services/NoteTraitManager.js";
+import { MockDendronExtension } from "../../../MockDendronExtension.js";
+import { expect } from "../../../testUtilsv2.js";
+import { describeSingleWS } from "../../../testUtilsV3.js";
+import { UserDefinedTraitV1 } from "../../../../traits/UserDefinedTraitV1.js";
 import * as path from "path";
 
 //TODO: Expand coverage once other methods of NoteTraitManager are implemented

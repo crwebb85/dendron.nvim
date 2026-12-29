@@ -23,14 +23,14 @@ import {
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
-import type { PreSetupHookFunctionV4 } from "./types";
-import { AssertUtils } from "./utils";
-export * from "./fileUtils";
-export * from "./noteUtils";
-export * from "./presets";
-export * from "./types";
-export * from "./utils";
-export * from "./utilsv2";
+import type { PreSetupHookFunctionV4 } from "./types.js";
+import { AssertUtils } from "./utils.js";
+export * from "./fileUtils.js";
+export * from "./noteUtils.js";
+export * from "./presets/index.js";
+export * from "./types.js";
+export * from "./utils.js";
+export * from "./utilsv2.js";
 
 export function filterDotFiles(filenames: string[]) {
   return filenames.filter((filename) => !/(^|\/)\.[^\/\.]/g.test(filename));

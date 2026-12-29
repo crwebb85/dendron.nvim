@@ -1,8 +1,8 @@
 import { tmpDir } from "@dendronhq/common-server";
 import sinon from "sinon";
 import * as vscode from "vscode";
-import { VSCodeUtils } from "../../vsCodeUtils";
-import { DendronExtension } from "../../workspace";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
+import { DendronExtension } from "../../workspace.js";
 
 export class VSCodeTestUtils {
   static mockUserConfigDir() {

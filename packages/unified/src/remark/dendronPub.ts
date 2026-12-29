@@ -22,7 +22,7 @@ import type { Node, Parent } from "unist";
 import u from "unist-builder";
 import visitParents from "unist-util-visit-parents";
 import type { VFile } from "vfile";
-import { SiteUtils } from "../SiteUtils";
+import { SiteUtils } from "../SiteUtils.js";
 import {
   type BlockAnchor,
   DendronASTDest,
@@ -34,22 +34,22 @@ import {
   type UserTag,
   VaultMissingBehavior,
   type WikiLinkNoteV4,
-} from "../types";
+} from "../types.js";
 import {
   MDUtilsV5,
   type ProcDataFullOptsV5,
   ProcMode,
   type ProcOptsV5,
-} from "../utilsv5";
-import { blockAnchor2html } from "./blockAnchors";
-import { extendedImage2html } from "./extendedImage";
-import { convertNoteRefToHAST, type NoteRefsOptsV2 } from "./noteRefsV2";
+} from "../utilsv5.js";
+import { blockAnchor2html } from "./blockAnchors.js";
+import { extendedImage2html } from "./extendedImage.js";
+import { convertNoteRefToHAST, type NoteRefsOptsV2 } from "./noteRefsV2.js";
 import {
   addError,
   hashTag2WikiLinkNoteV4,
   RemarkUtils,
   userTag2WikiLinkNoteV4,
-} from "./utils";
+} from "./utils.js";
 
 type PluginOpts = NoteRefsOptsV2 & {
   assetsPrefix?: string;

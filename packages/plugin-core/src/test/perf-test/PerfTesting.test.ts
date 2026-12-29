@@ -10,14 +10,14 @@ import { Git } from "@dendronhq/engine-server";
 import { after, describe } from "mocha";
 import os from "os";
 import { performance } from "perf_hooks";
-import { MoveNoteCommand } from "../../commands/MoveNoteCommand";
-import { NoteLookupCommand } from "../../commands/NoteLookupCommand";
-import { RefactorHierarchyCommandV2 } from "../../commands/RefactorHierarchyV2";
-import { ReloadIndexCommand } from "../../commands/ReloadIndex";
-import { RenameNoteCommand } from "../../commands/RenameNoteCommand";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { expect } from "../testUtilsv2";
-import { describeSingleWS } from "../testUtilsV3";
+import { MoveNoteCommand } from "../../commands/MoveNoteCommand.js";
+import { NoteLookupCommand } from "../../commands/NoteLookupCommand.js";
+import { RefactorHierarchyCommandV2 } from "../../commands/RefactorHierarchyV2.js";
+import { ReloadIndexCommand } from "../../commands/ReloadIndex.js";
+import { RenameNoteCommand } from "../../commands/RenameNoteCommand.js";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { expect } from "../testUtilsv2.js";
+import { describeSingleWS } from "../testUtilsV3.js";
 
 let perflogs: { [key: string]: number } = {};
 

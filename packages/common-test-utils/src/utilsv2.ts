@@ -10,8 +10,8 @@ import type {
   GenTestResults,
   RunEngineTestFunctionV4,
   SetupTestFunctionV4,
-} from ".";
-import type { PostSetupHookFunction, PreSetupHookFunction } from "./types";
+} from "./index.js";
+import type { PostSetupHookFunction, PreSetupHookFunction } from "./types.js";
 
 type EngineOverride = {
   [P in keyof DEngineClient]: (opts: WorkspaceOpts) => DEngineClient[P];

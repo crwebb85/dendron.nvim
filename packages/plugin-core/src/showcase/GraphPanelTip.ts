@@ -3,7 +3,7 @@ import * as vscode from "vscode";
 import {
   DisplayLocation,
   type IFeatureShowcaseMessage,
-} from "./IFeatureShowcaseMessage";
+} from "./IFeatureShowcaseMessage.js";
 import { DendronTreeViewKey } from "@dendronhq/common-all";
 
 export class GraphPanelTip implements IFeatureShowcaseMessage {

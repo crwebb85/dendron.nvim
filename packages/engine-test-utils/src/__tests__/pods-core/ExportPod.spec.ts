@@ -7,8 +7,8 @@ import {
   PodUtils,
 } from "@dendronhq/pods-core";
 import _ from "lodash";
-import { runEngineTestV5 } from "../../engine";
-import { ENGINE_HOOKS_MULTI } from "../../presets";
+import { runEngineTestV5 } from "../../engine.js";
+import { ENGINE_HOOKS_MULTI } from "../../presets/index.js";
 
 class DummyExportPod extends ExportPod {
   get config(): JSONSchemaType<ExportPodConfig> {

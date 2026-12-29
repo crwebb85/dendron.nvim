@@ -1,11 +1,11 @@
 import { DConfig, LocalConfigScope } from "@dendronhq/common-server";
 import { TestEngineUtils } from "@dendronhq/engine-test-utils";
 import { describe, beforeEach, afterEach } from "mocha";
-import { ConfigureLocalOverride } from "../../commands/ConfigureLocalOverride";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { VSCodeUtils } from "../../vsCodeUtils";
-import { expect } from "../testUtilsv2";
-import { describeSingleWS } from "../testUtilsV3";
+import { ConfigureLocalOverride } from "../../commands/ConfigureLocalOverride.js";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
+import { expect } from "../testUtilsv2.js";
+import { describeSingleWS } from "../testUtilsV3.js";
 import type { SinonStub } from "sinon";
 
 suite("ConfigureLocalOverrideCommand", function () {

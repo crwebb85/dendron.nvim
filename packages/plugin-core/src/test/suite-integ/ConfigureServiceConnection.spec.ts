@@ -4,13 +4,13 @@ import { ExternalService, PodUtils } from "@dendronhq/pods-core";
 import { ensureDirSync } from "fs-extra";
 import path from "path";
 import sinon from "sinon";
-import { VSCodeUtils } from "../../vsCodeUtils";
-import { expect } from "../testUtilsv2";
-import { describeMultiWS, setupBeforeAfter } from "../testUtilsV3";
-import { PodUIControls } from "../../components/pods/PodControls";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
+import { expect } from "../testUtilsv2.js";
+import { describeMultiWS, setupBeforeAfter } from "../testUtilsV3.js";
+import { PodUIControls } from "../../components/pods/PodControls.js";
 import * as vscode from "vscode";
-import { ConfigureServiceConnection } from "../../commands/pods/ConfigureServiceConnection";
-import { ExtensionProvider } from "../../ExtensionProvider";
+import { ConfigureServiceConnection } from "../../commands/pods/ConfigureServiceConnection.js";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
 import { describe } from "mocha";
 
 suite("ConfigureServiceConnection", function () {

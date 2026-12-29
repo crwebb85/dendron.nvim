@@ -4,12 +4,12 @@ import { window } from "vscode";
 import {
   MigrateSelfContainedVaultCommand,
   MigrateVaultContinueOption,
-} from "../../commands/MigrateSelfContainedVault";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { VSCodeUtils } from "../../vsCodeUtils";
-import { describeMultiWS, describeSingleWS } from "../testUtilsV3";
+} from "../../commands/MigrateSelfContainedVault.js";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
+import { describeMultiWS, describeSingleWS } from "../testUtilsV3.js";
 import { suite, test, before, after } from "mocha";
-import { expect } from "../testUtilsv2";
+import { expect } from "../testUtilsv2.js";
 import {
   ConfigUtils,
   CONSTANTS,

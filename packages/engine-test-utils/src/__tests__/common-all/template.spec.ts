@@ -2,8 +2,8 @@ import type { NoteProps } from "@dendronhq/common-all";
 import { TemplateUtils } from "@dendronhq/common-server";
 import { AssertUtils, TestNoteFactory } from "@dendronhq/common-test-utils";
 import sinon from "sinon";
-import { runEngineTestV5 } from "../../engine";
-import { ENGINE_HOOKS } from "../../presets";
+import { runEngineTestV5 } from "../../engine.js";
+import { ENGINE_HOOKS } from "../../presets/index.js";
 
 async function expectStringMatch(note: NoteProps, matchTxt: string) {
   expect(

@@ -1,6 +1,6 @@
 // import { DNodeUtilsV2 } from "@dendronhq/common-all";
 // import fs from "fs-extra";
-// import { DendronEngineClient } from "../engineClient";
+// import { DendronEngineClient } from "../engineClient.js";
 
 // export function getDurationMilliseconds(start: [number, number]) {
 //   const [secs, nanosecs] = process.hrtime(start);

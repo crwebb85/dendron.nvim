@@ -1,2 +1,2 @@
-export * from "./service";
-export * from "./backupServiceInterface";
+export * from "./service.js";
+export * from "./backupServiceInterface.js";

@@ -9,7 +9,7 @@ import axios from "axios";
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
-import { MemoryStore } from "../store/memoryStore";
+import { MemoryStore } from "../store/memoryStore.js";
 
 export interface TokenMethods {
   getToken: (opts: GetTokenOpts) => Promise<RespV2<any> | GetTokenPayload>;

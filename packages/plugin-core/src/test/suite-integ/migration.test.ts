@@ -8,12 +8,12 @@ import {
 import { ENGINE_HOOKS } from "@dendronhq/engine-test-utils";
 import _ from "lodash";
 import { describe, test } from "mocha";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { Logger } from "../../logger";
-import { StartupUtils } from "../../utils/StartupUtils";
-import { _activate } from "../../_extension";
-import { expect } from "../testUtilsv2";
-import { describeMultiWS } from "../testUtilsV3";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { Logger } from "../../logger.js";
+import { StartupUtils } from "../../utils/StartupUtils.js";
+import { _activate } from "../../_extension.js";
+import { expect } from "../testUtilsv2.js";
+import { describeMultiWS } from "../testUtilsV3.js";
 
 suite("MigrationService", function () {
   async function ranMigration(

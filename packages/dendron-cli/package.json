@@ -1,6 +1,7 @@
 {
   "name": "@dendronhq/dendron-cli",
   "version": "0.124.0",
+  "type": "module",
   "description": "dendron-cli",
   "keywords": [
     ""

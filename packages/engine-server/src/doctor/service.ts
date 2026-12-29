@@ -30,7 +30,7 @@ import throttle from "@jcoreio/async-throttle";
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
-import { DEPRECATED_PATHS, Git, WorkspaceService } from "..";
+import { DEPRECATED_PATHS, Git, WorkspaceService } from "../index.js";
 import {
   ProcMode,
   MDUtilsV5,

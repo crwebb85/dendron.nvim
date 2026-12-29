@@ -33,10 +33,10 @@ import vscode, {
   type TextEditorEdit,
   ViewColumn,
 } from "vscode";
-import { TargetKind } from "../commands/GoToNoteInterface";
-import { ExtensionProvider } from "../ExtensionProvider";
-import { VSCodeUtils } from "../vsCodeUtils";
-import { getReferenceAtPosition } from "./md";
+import { TargetKind } from "../commands/GoToNoteInterface.js";
+import { ExtensionProvider } from "../ExtensionProvider.js";
+import { VSCodeUtils } from "../vsCodeUtils.js";
+import { getReferenceAtPosition } from "./md.js";
 
 export type ProcessSelectionOpts = {
   qs?: string;

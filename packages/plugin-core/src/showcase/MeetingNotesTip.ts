@@ -4,7 +4,7 @@ import * as vscode from "vscode";
 import {
   DisplayLocation,
   type IFeatureShowcaseMessage,
-} from "./IFeatureShowcaseMessage";
+} from "./IFeatureShowcaseMessage.js";
 
 export class MeetingNotesTip implements IFeatureShowcaseMessage {
   shouldShow(_displayLocation: DisplayLocation): boolean {

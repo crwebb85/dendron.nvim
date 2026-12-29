@@ -1,14 +1,14 @@
 import { PodExportScope } from "@dendronhq/pods-core";
 import { describe } from "mocha";
 import * as vscode from "vscode";
-import { expect } from "../../../testUtilsv2";
-import { describeSingleWS } from "../../../testUtilsV3";
+import { expect } from "../../../testUtilsv2.js";
+import { describeSingleWS } from "../../../testUtilsV3.js";
 import { DendronError, ErrorFactory } from "@dendronhq/common-all";
-import { GoogleDocsExportPodCommand } from "../../../../commands/pods/GoogleDocsExportPodCommand";
+import { GoogleDocsExportPodCommand } from "../../../../commands/pods/GoogleDocsExportPodCommand.js";
 import { vault2Path } from "@dendronhq/common-server";
 import path from "path";
-import { ExtensionProvider } from "../../../../ExtensionProvider";
-import { VSCodeUtils } from "../../../../vsCodeUtils";
+import { ExtensionProvider } from "../../../../ExtensionProvider.js";
+import { VSCodeUtils } from "../../../../vsCodeUtils.js";
 
 suite("GoogleDocsExportPodCommand", function () {
   describe("GIVEN a GoogleDocsExportPodCommand is ran with Note scope", () => {

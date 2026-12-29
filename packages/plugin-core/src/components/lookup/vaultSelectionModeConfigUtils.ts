@@ -1,6 +1,6 @@
-import { VaultSelectionMode } from "./types";
+import { VaultSelectionMode } from "./types.js";
 import { ConfigUtils } from "@dendronhq/common-all";
-import { ExtensionProvider } from "../../ExtensionProvider";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
 
 /**
  * Class responsible for proxying interaction with vault

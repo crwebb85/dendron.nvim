@@ -26,25 +26,25 @@ import {
   ViewColumn,
   window,
 } from "vscode";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { Logger } from "../../logger";
-import { VSCodeUtils } from "../../vsCodeUtils";
-import { DendronBtn, getButtonCategory } from "./ButtonTypes";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { Logger } from "../../logger.js";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
+import { DendronBtn, getButtonCategory } from "./ButtonTypes.js";
 import {
   CREATE_NEW_DETAIL_LIST,
   CREATE_NEW_LABEL,
   CREATE_NEW_NOTE_DETAIL,
   CREATE_NEW_NOTE_WITH_TEMPLATE_DETAIL,
   MORE_RESULTS_LABEL,
-} from "./constants";
-import type { CreateQuickPickOpts } from "./LookupControllerV3Interface";
-import type { OnAcceptHook } from "./LookupProviderV3Interface";
-import { TabUtils } from "./TabUtils";
+} from "./constants.js";
+import type { CreateQuickPickOpts } from "./LookupControllerV3Interface.js";
+import type { OnAcceptHook } from "./LookupProviderV3Interface.js";
+import { TabUtils } from "./TabUtils.js";
 import {
   type DendronQuickPickerV2,
   DendronQuickPickState,
   VaultSelectionMode,
-} from "./types";
+} from "./types.js";
 
 export const UPDATET_SOURCE = {
   UPDATE_PICKER_FILTER: "UPDATE_PICKER_FILTER",

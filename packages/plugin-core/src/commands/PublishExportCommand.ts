@@ -2,10 +2,10 @@ import { DENDRON_EMOJIS } from "@dendronhq/common-all";
 import { NextjsExportPodUtils, PublishTarget } from "@dendronhq/pods-core";
 import _ from "lodash";
 import { window } from "vscode";
-import { DENDRON_COMMANDS } from "../constants";
-import { NextJSPublishUtils } from "../utils/site";
-import { VSCodeUtils } from "../vsCodeUtils";
-import { BasicCommand } from "./base";
+import { DENDRON_COMMANDS } from "../constants.js";
+import { NextJSPublishUtils } from "../utils/site.js";
+import { VSCodeUtils } from "../vsCodeUtils.js";
+import { BasicCommand } from "./base.js";
 
 type CommandOpts = void;
 

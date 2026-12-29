@@ -1,1 +1,1 @@
-export * from "./schemaParser";
+export * from "./schemaParser.js";

@@ -4,7 +4,7 @@ import * as vscode from "vscode";
 import {
   DisplayLocation,
   type IFeatureShowcaseMessage,
-} from "./IFeatureShowcaseMessage";
+} from "./IFeatureShowcaseMessage.js";
 
 /**
  * Class to showcase certain features of Dendron as a toast message

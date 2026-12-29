@@ -1,6 +1,6 @@
 import open from "open";
 import { DendronError, ERROR_STATUS } from "@dendronhq/common-all";
-import { Logger } from "../logger";
+import { Logger } from "../logger.js";
 import _ from "lodash";
 
 export class PluginFileUtils {

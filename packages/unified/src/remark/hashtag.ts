@@ -5,10 +5,10 @@ import {
 } from "@dendronhq/common-all";
 import type { Element } from "hast";
 import Unified, { type Plugin } from "unified";
-import { SiteUtils } from "../SiteUtils";
-import { DendronASTDest, DendronASTTypes, type HashTag } from "../types";
-import { MDUtilsV5 } from "../utilsv5";
-import type { Eat } from "./types";
+import { SiteUtils } from "../SiteUtils.js";
+import { DendronASTDest, DendronASTTypes, type HashTag } from "../types.js";
+import { MDUtilsV5 } from "../utilsv5.js";
+import type { Eat } from "./types.js";
 
 /** All sorts of punctuation marks and quotation marks from different languages. Please add any that may be missing.
  *

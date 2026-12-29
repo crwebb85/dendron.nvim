@@ -10,15 +10,15 @@ import {
 import { FileExtensionUtils, findNonNoteFile } from "@dendronhq/common-server";
 import path from "path";
 import * as vscode from "vscode";
-import type { IDendronExtension } from "../../dendronExtensionInterface";
-import { Logger } from "../../logger";
-import { QuickPickUtil } from "../../utils/quickPick";
-import { VSCodeUtils } from "../../vsCodeUtils";
+import type { IDendronExtension } from "../../dendronExtensionInterface.js";
+import { Logger } from "../../logger.js";
+import { QuickPickUtil } from "../../utils/quickPick.js";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
 import { AnchorUtils } from "@dendronhq/unified";
 import _ from "lodash";
-import { PluginFileUtils } from "../../utils/files";
-import { GotoNoteCommand } from "../../commands/GotoNote";
-import { type IPreviewLinkHandler, LinkType } from "./IPreviewLinkHandler";
+import { PluginFileUtils } from "../../utils/files.js";
+import { GotoNoteCommand } from "../../commands/GotoNote.js";
+import { type IPreviewLinkHandler, LinkType } from "./IPreviewLinkHandler.js";
 
 /**
  * Default implementation for handling link clicks in preview

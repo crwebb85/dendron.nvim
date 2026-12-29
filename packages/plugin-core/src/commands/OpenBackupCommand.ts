@@ -1,9 +1,9 @@
 import { BackupService, type IBackupService } from "@dendronhq/common-server";
 import { type QuickPickItem, Uri, window, workspace } from "vscode";
-import { VSCodeUtils } from "../vsCodeUtils";
-import { DENDRON_COMMANDS } from "../constants";
-import type { IDendronExtension } from "../dendronExtensionInterface";
-import { BasicCommand } from "./base";
+import { VSCodeUtils } from "../vsCodeUtils.js";
+import { DENDRON_COMMANDS } from "../constants.js";
+import type { IDendronExtension } from "../dendronExtensionInterface.js";
+import { BasicCommand } from "./base.js";
 import path from "path";
 
 type OpenBackupCommandOpts = {};

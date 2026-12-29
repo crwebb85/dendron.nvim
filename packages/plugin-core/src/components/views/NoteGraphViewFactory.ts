@@ -18,13 +18,13 @@ import _ from "lodash";
 import path from "path";
 import * as vscode from "vscode";
 import { Disposable, type TextEditor, ViewColumn, window } from "vscode";
-import { GotoNoteCommand } from "../../commands/GotoNote";
-import { Logger } from "../../logger";
-import { GraphStyleService } from "../../styles";
-import { WebViewUtils } from "../../views/utils";
-import { VSCodeUtils } from "../../vsCodeUtils";
-import { DendronExtension } from "../../workspace";
-import { ConfigureGraphStylesCommand } from "../../commands/ConfigureGraphStyles";
+import { GotoNoteCommand } from "../../commands/GotoNote.js";
+import { Logger } from "../../logger.js";
+import { GraphStyleService } from "../../styles.js";
+import { WebViewUtils } from "../../views/utils.js";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
+import { DendronExtension } from "../../workspace.js";
+import { ConfigureGraphStylesCommand } from "../../commands/ConfigureGraphStyles.js";
 
 export class NoteGraphPanelFactory {
   private static _panel: vscode.WebviewPanel | undefined = undefined;

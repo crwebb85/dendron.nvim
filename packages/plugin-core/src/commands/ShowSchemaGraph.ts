@@ -3,10 +3,10 @@ import {
   getWebEditorViewEntry,
 } from "@dendronhq/common-all";
 import vscode from "vscode";
-import { DENDRON_COMMANDS } from "../constants";
-import { ExtensionProvider } from "../ExtensionProvider";
-import { WebViewUtils } from "../views/utils";
-import { BasicCommand } from "./base";
+import { DENDRON_COMMANDS } from "../constants.js";
+import { ExtensionProvider } from "../ExtensionProvider.js";
+import { WebViewUtils } from "../views/utils.js";
+import { BasicCommand } from "./base.js";
 
 type CommandOpts = {};
 

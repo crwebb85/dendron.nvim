@@ -1,3 +1,3 @@
-export * from "./registry";
-export * from "./utils";
-export * from "./service";
+export * from "./registry.js";
+export * from "./utils.js";
+export * from "./service.js";

@@ -8,13 +8,13 @@ import _ from "lodash";
 import { afterEach, beforeEach } from "mocha";
 import sinon from "sinon";
 import vscode, { type TextEditor } from "vscode";
-import { ConvertLinkCommand } from "../../commands/ConvertLink";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { getReferenceAtPosition } from "../../utils/md";
-import { VSCodeUtils } from "../../vsCodeUtils";
-import { WSUtils } from "../../WSUtils";
-import { expect } from "../testUtilsv2";
-import { describeMultiWS } from "../testUtilsV3";
+import { ConvertLinkCommand } from "../../commands/ConvertLink.js";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { getReferenceAtPosition } from "../../utils/md.js";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
+import { WSUtils } from "../../WSUtils.js";
+import { expect } from "../testUtilsv2.js";
+import { describeMultiWS } from "../testUtilsV3.js";
 
 const getReference = async ({
   editor,

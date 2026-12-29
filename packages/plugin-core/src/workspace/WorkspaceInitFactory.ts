@@ -2,10 +2,10 @@ import {
   MetadataService,
   WorkspaceActivationContext,
 } from "@dendronhq/engine-server";
-import { BlankInitializer } from "./blankInitializer";
-import { SeedBrowserInitializer } from "./seedBrowserInitializer";
-import { TutorialInitializer } from "./tutorialInitializer";
-import type { WorkspaceInitializer } from "./workspaceInitializer";
+import { BlankInitializer } from "./blankInitializer.js";
+import { SeedBrowserInitializer } from "./seedBrowserInitializer.js";
+import { TutorialInitializer } from "./tutorialInitializer.js";
+import type { WorkspaceInitializer } from "./workspaceInitializer.js";
 
 /**
  * Factory class for creating WorkspaceInitializer types

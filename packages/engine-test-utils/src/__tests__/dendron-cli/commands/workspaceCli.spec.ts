@@ -7,9 +7,9 @@ import {
 import { getCachePath } from "@dendronhq/engine-server";
 import fs from "fs-extra";
 import path from "path";
-import { GitTestUtils, setupWS } from "../../..";
-import { createEngineFromServer, runEngineTestV5 } from "../../../engine";
-import { checkFile } from "../../../utils";
+import { GitTestUtils, setupWS } from "../../../index.js";
+import { createEngineFromServer, runEngineTestV5 } from "../../../engine.js";
+import { checkFile } from "../../../utils/index.js";
 
 const runCmd = (opts: Omit<WorkspaceCLICommandOpts, "port" | "server">) => {
   const cmd = new WorkspaceCLICommand();

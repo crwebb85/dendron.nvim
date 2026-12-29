@@ -24,46 +24,46 @@ import _ from "lodash";
 import path from "path";
 import * as vscode from "vscode";
 import { Uri } from "vscode";
-import { LookupControllerV3Factory } from "./components/lookup/LookupControllerV3Factory";
-import type { ILookupControllerV3Factory } from "./components/lookup/LookupControllerV3Interface";
+import { LookupControllerV3Factory } from "./components/lookup/LookupControllerV3Factory.js";
+import type { ILookupControllerV3Factory } from "./components/lookup/LookupControllerV3Interface.js";
 import {
   NoteLookupProviderFactory,
   SchemaLookupProviderFactory,
-} from "./components/lookup/LookupProviderV3Factory";
+} from "./components/lookup/LookupProviderV3Factory.js";
 import type {
   INoteLookupProviderFactory,
   ISchemaLookupProviderFactory,
-} from "./components/lookup/LookupProviderV3Interface";
-import { PreviewPanelFactory } from "./components/views/PreviewViewFactory";
-import { DENDRON_COMMANDS, GLOBAL_STATE } from "./constants";
+} from "./components/lookup/LookupProviderV3Interface.js";
+import { PreviewPanelFactory } from "./components/views/PreviewViewFactory.js";
+import { DENDRON_COMMANDS, GLOBAL_STATE } from "./constants.js";
 import type {
   DendronWorkspaceSettings,
   IDendronExtension,
-} from "./dendronExtensionInterface";
-import { ExtensionProvider } from "./ExtensionProvider";
-import { Backlink } from "./features/Backlink";
-import BacklinksTreeDataProvider from "./features/BacklinksTreeDataProvider";
-import TipOfTheDayWebview from "./features/TipOfTheDayWebview";
-import { FileWatcher } from "./fileWatcher";
-import { Logger } from "./logger";
-import { CommandRegistrar } from "./services/CommandRegistrar";
-import { EngineAPIService } from "./services/EngineAPIService";
-import { NoteTraitManager } from "./services/NoteTraitManager";
-import type { NoteTraitService } from "./services/NoteTraitService";
-import { SchemaSyncService } from "./services/SchemaSyncService";
-import type { ISchemaSyncService } from "./services/SchemaSyncServiceInterface";
-import { ALL_FEATURE_SHOWCASES } from "./showcase/AllFeatureShowcases";
-import { DisplayLocation } from "./showcase/IFeatureShowcaseMessage";
-import { DisposableStore } from "./utils";
-import { VersionProvider } from "./versionProvider";
-import { CalendarView } from "./views/CalendarView";
-import { GraphPanel } from "./views/GraphPanel";
-import { SampleView } from "./views/SampleView";
-import { VSCodeUtils } from "./vsCodeUtils";
-import { WindowWatcher } from "./windowWatcher";
-import { WorkspaceWatcher } from "./WorkspaceWatcher";
-import { WSUtilsV2 } from "./WSUtilsV2";
-import type { IWSUtilsV2 } from "./WSUtilsV2Interface";
+} from "./dendronExtensionInterface.js";
+import { ExtensionProvider } from "./ExtensionProvider.js";
+import { Backlink } from "./features/Backlink.js";
+import BacklinksTreeDataProvider from "./features/BacklinksTreeDataProvider.js";
+import TipOfTheDayWebview from "./features/TipOfTheDayWebview.js";
+import { FileWatcher } from "./fileWatcher.js";
+import { Logger } from "./logger.js";
+import { CommandRegistrar } from "./services/CommandRegistrar.js";
+import { EngineAPIService } from "./services/EngineAPIService.js";
+import { NoteTraitManager } from "./services/NoteTraitManager.js";
+import type { NoteTraitService } from "./services/NoteTraitService.js";
+import { SchemaSyncService } from "./services/SchemaSyncService.js";
+import type { ISchemaSyncService } from "./services/SchemaSyncServiceInterface.js";
+import { ALL_FEATURE_SHOWCASES } from "./showcase/AllFeatureShowcases.js";
+import { DisplayLocation } from "./showcase/IFeatureShowcaseMessage.js";
+import { DisposableStore } from "./utils.js";
+import { VersionProvider } from "./versionProvider.js";
+import { CalendarView } from "./views/CalendarView.js";
+import { GraphPanel } from "./views/GraphPanel.js";
+import { SampleView } from "./views/SampleView.js";
+import { VSCodeUtils } from "./vsCodeUtils.js";
+import { WindowWatcher } from "./windowWatcher.js";
+import { WorkspaceWatcher } from "./WorkspaceWatcher.js";
+import { WSUtilsV2 } from "./WSUtilsV2.js";
+import type { IWSUtilsV2 } from "./WSUtilsV2Interface.js";
 
 let _DendronWorkspace: DendronExtension | null;
 

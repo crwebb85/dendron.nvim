@@ -1,5 +1,5 @@
 import * as vscode from "vscode";
-import { ExtensionProvider } from "../ExtensionProvider";
+import { ExtensionProvider } from "../ExtensionProvider.js";
 
 export class TraitUtils {
   /**

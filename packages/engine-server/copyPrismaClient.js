@@ -1,6 +1,9 @@
-const fs = require("fs-extra");
-const path = require("path");
-const os = require("os");
+import fs from "fs-extra";
+import os from "os";
+import path from "path";
+import { fileURLToPath } from "url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 function main() {
 	// copy client
@@ -19,7 +22,7 @@ function main() {
 	fs.copy(shimPathSrc, shimPathDst, { overwrite: true });
 
 	// copy zip dep
-	const tgt = "adm-zip.js"
+	const tgt = "adm-zip.js";
 	shimPathSrc = path.join(__dirname, "src", "drivers", tgt);
 	shimPathDst = path.join(__dirname, "lib", "drivers", tgt);
 	fs.copy(shimPathSrc, shimPathDst, { overwrite: true });

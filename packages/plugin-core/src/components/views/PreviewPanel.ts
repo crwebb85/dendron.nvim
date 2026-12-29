@@ -25,14 +25,14 @@ import {
 } from "@dendronhq/unified";
 import _ from "lodash";
 import * as vscode from "vscode";
-import type { IDendronExtension } from "../../dendronExtensionInterface";
-import { Logger } from "../../logger";
-import type { ITextDocumentService } from "../../services/ITextDocumentService";
-import { WebViewUtils } from "../../views/utils";
-import { VSCodeUtils } from "../../vsCodeUtils";
-import { WSUtilsV2 } from "../../WSUtilsV2";
-import type { IPreviewLinkHandler } from "./IPreviewLinkHandler";
-import type { PreviewProxy } from "./PreviewProxy";
+import type { IDendronExtension } from "../../dendronExtensionInterface.js";
+import { Logger } from "../../logger.js";
+import type { ITextDocumentService } from "../../services/ITextDocumentService.js";
+import { WebViewUtils } from "../../views/utils.js";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
+import { WSUtilsV2 } from "../../WSUtilsV2.js";
+import type { IPreviewLinkHandler } from "./IPreviewLinkHandler.js";
+import type { PreviewProxy } from "./PreviewProxy.js";
 
 /**
  * This is the default implementation of PreviewProxy. It contains a singleton

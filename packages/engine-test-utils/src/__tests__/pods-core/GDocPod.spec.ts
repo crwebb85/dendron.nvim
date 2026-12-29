@@ -1,11 +1,11 @@
-import { ENGINE_HOOKS } from "../../presets";
-import { runEngineTestV5 } from "../../engine";
+import { ENGINE_HOOKS } from "../../presets/index.js";
+import { runEngineTestV5 } from "../../engine.js";
 import { GDocImportPod, PodUtils, PROMPT } from "@dendronhq/pods-core";
 import { Time, VaultUtils } from "@dendronhq/common-all";
-import { response, comments, existingNote } from "../../utils/GDocMockResult";
+import { response, comments, existingNote } from "../../utils/GDocMockResult.js";
 import axios from "axios";
 import sinon from "sinon";
-import { window } from "../../__mocks__/vscode";
+import { window } from "../../__mocks__/vscode.js";
 
 jest.mock("axios");
 

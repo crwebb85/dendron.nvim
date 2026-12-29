@@ -21,11 +21,11 @@ import {
   type VFile,
 } from "@dendronhq/unified";
 import _ from "lodash";
-import { TestConfigUtils } from "../../../config";
-import { runEngineTestV5, testWithEngine } from "../../../engine";
-import { ENGINE_HOOKS } from "../../../presets";
-import { checkString, TestUnifiedUtils } from "../../../utils";
-import { checkNotInVFile, checkVFile } from "./utils";
+import { TestConfigUtils } from "../../../config.js";
+import { runEngineTestV5, testWithEngine } from "../../../engine.js";
+import { ENGINE_HOOKS } from "../../../presets/index.js";
+import { checkString, TestUnifiedUtils } from "../../../utils/index.js";
+import { checkNotInVFile, checkVFile } from "./utils.js";
 
 function proc({
   noteToRender,

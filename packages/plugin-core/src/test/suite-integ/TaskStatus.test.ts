@@ -1,16 +1,16 @@
 import _ from "lodash";
 import sinon from "sinon";
-import { expect, LocationTestUtils } from "../testUtilsv2";
-import { describeMultiWS, describeSingleWS } from "../testUtilsV3";
+import { expect, LocationTestUtils } from "../testUtilsv2.js";
+import { describeMultiWS, describeSingleWS } from "../testUtilsV3.js";
 import { before, after, describe } from "mocha";
 import type { NoteProps } from "@dendronhq/common-all";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { VSCodeUtils } from "../../vsCodeUtils";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
 import {
   NoteTestUtilsV4,
   type SinonStubbedFn,
 } from "@dendronhq/common-test-utils";
-import { TaskStatusCommand } from "../../commands/TaskStatus";
+import { TaskStatusCommand } from "../../commands/TaskStatus.js";
 
 suite("GIVEN TaskStatus", function () {
   this.timeout(5e3);

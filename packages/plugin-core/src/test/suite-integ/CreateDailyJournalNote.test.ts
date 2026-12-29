@@ -5,12 +5,12 @@ import { ENGINE_HOOKS } from "@dendronhq/engine-test-utils";
 import _ from "lodash";
 import { beforeEach } from "mocha";
 import sinon from "sinon";
-import { CreateDailyJournalCommand } from "../../commands/CreateDailyJournal";
-import { PickerUtilsV2 } from "../../components/lookup/utils";
-import { CONFIG } from "../../constants";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { expect, getNoteFromTextEditor } from "../testUtilsv2";
-import { describeMultiWS, EditorUtils } from "../testUtilsV3";
+import { CreateDailyJournalCommand } from "../../commands/CreateDailyJournal.js";
+import { PickerUtilsV2 } from "../../components/lookup/utils.js";
+import { CONFIG } from "../../constants.js";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { expect, getNoteFromTextEditor } from "../testUtilsv2.js";
+import { describeMultiWS, EditorUtils } from "../testUtilsV3.js";
 
 const stubVaultPick = (vaults: DVault[]) => {
   const vault = _.find(vaults, { fsPath: vaults[2].fsPath });

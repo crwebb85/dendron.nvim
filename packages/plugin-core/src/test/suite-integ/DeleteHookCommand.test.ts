@@ -5,11 +5,11 @@ import { ENGINE_HOOKS } from "@dendronhq/engine-test-utils";
 import fs from "fs-extra";
 import { describe } from "mocha";
 import path from "path";
-import { CreateHookCommand } from "../../commands/CreateHookCommand";
-import { DeleteHookCommand } from "../../commands/DeleteHookCommand";
-import { DENDRON_COMMANDS } from "../../constants";
-import { expect } from "../testUtilsv2";
-import { runLegacyMultiWorkspaceTest, setupBeforeAfter } from "../testUtilsV3";
+import { CreateHookCommand } from "../../commands/CreateHookCommand.js";
+import { DeleteHookCommand } from "../../commands/DeleteHookCommand.js";
+import { DENDRON_COMMANDS } from "../../constants.js";
+import { expect } from "../testUtilsv2.js";
+import { runLegacyMultiWorkspaceTest, setupBeforeAfter } from "../testUtilsV3.js";
 
 suite(DENDRON_COMMANDS.DELETE_HOOK.key, function () {
   const ctx = setupBeforeAfter(this);

@@ -1,11 +1,11 @@
 import { genUUID, type NoteTrait } from "@dendronhq/common-all";
 import { afterEach, describe } from "mocha";
 import vscode from "vscode";
-import { ExtensionProvider } from "../../../../ExtensionProvider";
-import { CommandRegistrar } from "../../../../services/CommandRegistrar";
-import { MockDendronExtension } from "../../../MockDendronExtension";
-import { expect } from "../../../testUtilsv2";
-import { describeSingleWS } from "../../../testUtilsV3";
+import { ExtensionProvider } from "../../../../ExtensionProvider.js";
+import { CommandRegistrar } from "../../../../services/CommandRegistrar.js";
+import { MockDendronExtension } from "../../../MockDendronExtension.js";
+import { expect } from "../../../testUtilsv2.js";
+import { describeSingleWS } from "../../../testUtilsV3.js";
 
 suite("CommandRegistrar tests", () => {
   describe(`GIVEN a Command Registrar`, () => {

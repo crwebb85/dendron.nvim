@@ -18,17 +18,17 @@ import {
   type TextDocument,
 } from "vscode";
 import { CancellationToken } from "vscode-jsonrpc";
-import { CopyNoteRefCommand } from "../commands/CopyNoteRef";
-import { DoctorCommand } from "../commands/Doctor";
-import { GotoNoteCommand } from "../commands/GotoNote";
-import { NoteLookupCommand } from "../commands/NoteLookupCommand";
-import { PasteLinkCommand } from "../commands/PasteLink";
-import { RenameHeaderCommand } from "../commands/RenameHeader";
-import { ExtensionProvider } from "../ExtensionProvider";
-import { EditorUtils } from "../utils/EditorUtils";
-import { VSCodeUtils } from "../vsCodeUtils";
-import { DendronExtension } from "../workspace";
-import { WSUtilsV2 } from "../WSUtilsV2";
+import { CopyNoteRefCommand } from "../commands/CopyNoteRef.js";
+import { DoctorCommand } from "../commands/Doctor.js";
+import { GotoNoteCommand } from "../commands/GotoNote.js";
+import { NoteLookupCommand } from "../commands/NoteLookupCommand.js";
+import { PasteLinkCommand } from "../commands/PasteLink.js";
+import { RenameHeaderCommand } from "../commands/RenameHeader.js";
+import { ExtensionProvider } from "../ExtensionProvider.js";
+import { EditorUtils } from "../utils/EditorUtils.js";
+import { VSCodeUtils } from "../vsCodeUtils.js";
+import { DendronExtension } from "../workspace.js";
+import { WSUtilsV2 } from "../WSUtilsV2.js";
 
 function activate(context: ExtensionContext) {
   context.subscriptions.push(

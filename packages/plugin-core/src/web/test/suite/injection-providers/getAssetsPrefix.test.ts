@@ -1,6 +1,6 @@
 import assert from "assert";
-import { getAssetsPrefix } from "../../../injection-providers/getAssetsPrefix";
-import { WorkspaceHelpers } from "../../helpers/WorkspaceHelpers";
+import { getAssetsPrefix } from "../../../injection-providers/getAssetsPrefix.js";
+import { WorkspaceHelpers } from "../../helpers/WorkspaceHelpers.js";
 
 suite("GIVEN a workspace folder", () => {
   test("WHEN assetsPrefix is present in dendron.yml THEN return correct value", async () => {

@@ -1,9 +1,9 @@
 import { TreeViewItemLabelTypeEnum } from "@dendronhq/common-all";
 import assert from "assert";
 import { container } from "tsyringe";
-import { DendronEngineV3Web } from "../../../../engine/DendronEngineV3Web";
-import { EngineNoteProvider } from "../../../../../views/common/treeview/EngineNoteProvider";
-import { setupTestEngineContainer } from "../../../helpers/setupTestEngineContainer";
+import { DendronEngineV3Web } from "../../../../engine/DendronEngineV3Web.js";
+import { EngineNoteProvider } from "../../../../../views/common/treeview/EngineNoteProvider.js";
+import { setupTestEngineContainer } from "../../../helpers/setupTestEngineContainer.js";
 
 async function initializeEngineNoteProviderTest() {
   await setupTestEngineContainer();

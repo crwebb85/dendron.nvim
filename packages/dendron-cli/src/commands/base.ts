@@ -8,7 +8,7 @@ import { createLogger, DConfig } from "@dendronhq/common-server";
 import { MIGRATION_ENTRIES, WorkspaceUtils } from "@dendronhq/engine-server";
 import _ from "lodash";
 import yargs from "yargs";
-import { CLIUtils } from "../utils/cli";
+import { CLIUtils } from "../utils/cli.js";
 
 type BaseCommandOpts = { quiet?: boolean; dev?: boolean };
 

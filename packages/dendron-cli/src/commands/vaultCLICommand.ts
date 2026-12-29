@@ -6,8 +6,8 @@ import {
   type VaultRemoteSource,
 } from "@dendronhq/common-all";
 import yargs from "yargs";
-import { CLICommand, type CommandCommonProps } from "./base";
-import { setupEngine, setupEngineArgs, type SetupEngineResp } from "./utils";
+import { CLICommand, type CommandCommonProps } from "./base.js";
+import { setupEngine, setupEngineArgs, type SetupEngineResp } from "./utils.js";
 import { DConfig } from "@dendronhq/common-server";
 
 type CommandCLIOpts = {

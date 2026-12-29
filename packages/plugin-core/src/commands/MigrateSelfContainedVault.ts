@@ -2,11 +2,11 @@ import { DendronError, type DVault, VaultUtils } from "@dendronhq/common-all";
 import { WorkspaceService } from "@dendronhq/engine-server";
 import _ from "lodash";
 import * as vscode from "vscode";
-import { DENDRON_COMMANDS } from "../constants";
-import type { IDendronExtension } from "../dendronExtensionInterface";
-import { ExtensionProvider } from "../ExtensionProvider";
-import { VSCodeUtils } from "../vsCodeUtils";
-import { BasicCommand } from "./base";
+import { DENDRON_COMMANDS } from "../constants.js";
+import type { IDendronExtension } from "../dendronExtensionInterface.js";
+import { ExtensionProvider } from "../ExtensionProvider.js";
+import { VSCodeUtils } from "../vsCodeUtils.js";
+import { BasicCommand } from "./base.js";
 
 type CommandOpts = {
   /** Which vault to migrate? */

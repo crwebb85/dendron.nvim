@@ -1,4 +1,4 @@
-import { NodeTestUtilsV2 } from "..";
+import { NodeTestUtilsV2 } from "../index.js";
 
 export class NotePresetsUtils {
   static async createBasic({

@@ -1,7 +1,7 @@
 import { commands, Location, Position, Selection } from "vscode";
-import { DENDRON_COMMANDS } from "../constants";
-import { VSCodeUtils } from "../vsCodeUtils";
-import { BasicCommand } from "./base";
+import { DENDRON_COMMANDS } from "../constants.js";
+import { VSCodeUtils } from "../vsCodeUtils.js";
+import { BasicCommand } from "./base.js";
 
 type CommandOpts = {
   location: Location;

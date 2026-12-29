@@ -17,8 +17,8 @@ import {
 } from "@dendronhq/common-all";
 import _ from "lodash";
 import path from "path";
-import { file2Schema, vault2Path } from "./filesv2";
-import { createLogger, type DLogger } from "./logger";
+import { file2Schema, vault2Path } from "./filesv2.js";
+import { createLogger, type DLogger } from "./logger.js";
 import Ajv from "ajv";
 import AjvErrors from "ajv-errors";
 

@@ -7,13 +7,13 @@ import {
 import fs from "fs-extra";
 import { afterEach, beforeEach, describe } from "mocha";
 import path from "path";
-import { RefactorHierarchyCommandV2 } from "../../commands/RefactorHierarchyV2";
-import { expect } from "../testUtilsv2";
-import { runLegacyMultiWorkspaceTest, setupBeforeAfter } from "../testUtilsV3";
+import { RefactorHierarchyCommandV2 } from "../../commands/RefactorHierarchyV2.js";
+import { expect } from "../testUtilsv2.js";
+import { runLegacyMultiWorkspaceTest, setupBeforeAfter } from "../testUtilsV3.js";
 import sinon from "sinon";
 import type { DNodeProps, DVault } from "@dendronhq/common-all";
-import type { NoteLookupProviderSuccessResp } from "../../components/lookup/LookupProviderV3Interface";
-import { ExtensionProvider } from "../../ExtensionProvider";
+import type { NoteLookupProviderSuccessResp } from "../../components/lookup/LookupProviderV3Interface.js";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
 
 suite("RefactorHierarchy", function () {
   const ctx = setupBeforeAfter(this, {

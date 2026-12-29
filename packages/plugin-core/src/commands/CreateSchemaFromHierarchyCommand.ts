@@ -14,12 +14,12 @@ import _ from "lodash";
 import path from "path";
 import * as vscode from "vscode";
 import { Uri } from "vscode";
-import { DENDRON_COMMANDS } from "../constants";
-import { ExtensionProvider } from "../ExtensionProvider";
-import { PluginSchemaUtils } from "../pluginSchemaUtils";
-import { PluginVaultUtils } from "../pluginVaultUtils";
-import { VSCodeUtils } from "../vsCodeUtils";
-import { BasicCommand } from "./base";
+import { DENDRON_COMMANDS } from "../constants.js";
+import { ExtensionProvider } from "../ExtensionProvider.js";
+import { PluginSchemaUtils } from "../pluginSchemaUtils.js";
+import { PluginVaultUtils } from "../pluginVaultUtils.js";
+import { VSCodeUtils } from "../vsCodeUtils.js";
+import { BasicCommand } from "./base.js";
 
 type CommandOpts = {
   candidates?: readonly SchemaCandidate[];

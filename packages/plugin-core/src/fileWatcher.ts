@@ -17,8 +17,8 @@ import {
 import _ from "lodash";
 import path from "path";
 import * as vscode from "vscode";
-import { ExtensionProvider } from "./ExtensionProvider";
-import { Logger } from "./logger";
+import { ExtensionProvider } from "./ExtensionProvider.js";
+import { Logger } from "./logger.js";
 
 export class FileWatcher {
   public watchers: { vault: DVault; watcher: FileWatcherAdapter }[];

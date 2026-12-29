@@ -7,11 +7,11 @@ import { describe } from "mocha";
 import path from "path";
 import sinon from "sinon";
 import * as vscode from "vscode";
-import { CreateHookCommand } from "../../commands/CreateHookCommand";
-import { DENDRON_COMMANDS } from "../../constants";
-import { VSCodeUtils } from "../../vsCodeUtils";
-import { expect } from "../testUtilsv2";
-import { runLegacyMultiWorkspaceTest, setupBeforeAfter } from "../testUtilsV3";
+import { CreateHookCommand } from "../../commands/CreateHookCommand.js";
+import { DENDRON_COMMANDS } from "../../constants.js";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
+import { expect } from "../testUtilsv2.js";
+import { runLegacyMultiWorkspaceTest, setupBeforeAfter } from "../testUtilsV3.js";
 
 suite(DENDRON_COMMANDS.CREATE_HOOK.key, function () {
   const ctx: vscode.ExtensionContext = setupBeforeAfter(this);

@@ -12,15 +12,15 @@ import _ from "lodash";
 import path from "path";
 import sinon from "sinon";
 import * as vscode from "vscode";
-import { DoctorCommand, PluginDoctorActionsEnum } from "../../commands/Doctor";
-import { ReloadIndexCommand } from "../../commands/ReloadIndex";
-import { PodUIControls } from "../../components/pods/PodControls";
-import { INCOMPATIBLE_EXTENSIONS } from "../../constants";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { VSCodeUtils } from "../../vsCodeUtils";
-import { WSUtils } from "../../WSUtils";
-import { expect } from "../testUtilsv2";
-import { describeMultiWS, describeSingleWS } from "../testUtilsV3";
+import { DoctorCommand, PluginDoctorActionsEnum } from "../../commands/Doctor.js";
+import { ReloadIndexCommand } from "../../commands/ReloadIndex.js";
+import { PodUIControls } from "../../components/pods/PodControls.js";
+import { INCOMPATIBLE_EXTENSIONS } from "../../constants.js";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
+import { WSUtils } from "../../WSUtils.js";
+import { expect } from "../testUtilsv2.js";
+import { describeMultiWS, describeSingleWS } from "../testUtilsV3.js";
 import { describe } from "mocha";
 
 suite("DoctorCommandTest", function () {

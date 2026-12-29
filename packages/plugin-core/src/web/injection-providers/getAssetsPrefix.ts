@@ -1,6 +1,6 @@
 import { ConfigUtils } from "@dendronhq/common-all";
 import { Uri } from "vscode";
-import { getWorkspaceConfig } from "./getWorkspaceConfig";
+import { getWorkspaceConfig } from "./getWorkspaceConfig.js";
 
 /**
  * Get the assetsPrefix from publishing config

@@ -3,14 +3,14 @@ import {
   LookupNoteTypeEnum,
   NoteAddBehaviorEnum,
 } from "@dendronhq/common-all";
-import { DENDRON_COMMANDS } from "../constants";
-import { Logger } from "../logger";
-import { BasicCommand } from "./base";
+import { DENDRON_COMMANDS } from "../constants.js";
+import { Logger } from "../logger.js";
+import { BasicCommand } from "./base.js";
 import {
   type CommandOutput as NoteLookupOutput,
   NoteLookupCommand,
-} from "./NoteLookupCommand";
-import { ExtensionProvider } from "../ExtensionProvider";
+} from "./NoteLookupCommand.js";
+import { ExtensionProvider } from "../ExtensionProvider.js";
 
 type CommandOpts = {};
 

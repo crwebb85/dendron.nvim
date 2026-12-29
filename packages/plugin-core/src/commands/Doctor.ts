@@ -33,21 +33,21 @@ import {
   ChangeScopeBtn,
   DoctorBtn,
   type IDoctorQuickInputButton,
-} from "../components/doctor/buttons";
-import type { DoctorScopeType } from "../components/doctor/types";
+} from "../components/doctor/buttons.js";
+import type { DoctorScopeType } from "../components/doctor/types.js";
 import {
   INCOMPATIBLE_EXTENSIONS,
   DENDRON_COMMANDS,
   KNOWN_KEYBINDING_CONFLICTS,
-} from "../constants";
-import { delayedUpdateDecorations } from "../features/windowDecorations";
-import { VSCodeUtils } from "../vsCodeUtils";
-import { BasicCommand } from "./base";
-import { ReloadIndexCommand } from "./ReloadIndex";
-import type { IDendronExtension } from "../dendronExtensionInterface";
-import { KeybindingUtils } from "../KeybindingUtils";
-import { QuickPickHierarchySelector } from "../components/lookup/HierarchySelector";
-import { PodUIControls } from "../components/pods/PodControls";
+} from "../constants.js";
+import { delayedUpdateDecorations } from "../features/windowDecorations.js";
+import { VSCodeUtils } from "../vsCodeUtils.js";
+import { BasicCommand } from "./base.js";
+import { ReloadIndexCommand } from "./ReloadIndex.js";
+import type { IDendronExtension } from "../dendronExtensionInterface.js";
+import { KeybindingUtils } from "../KeybindingUtils.js";
+import { QuickPickHierarchySelector } from "../components/lookup/HierarchySelector.js";
+import { PodUIControls } from "../components/pods/PodControls.js";
 import { RemarkUtils } from "@dendronhq/unified";
 import { DConfig } from "@dendronhq/common-server";
 

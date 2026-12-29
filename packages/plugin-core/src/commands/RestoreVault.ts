@@ -3,11 +3,11 @@ import { SnapshotImportPod } from "@dendronhq/pods-core";
 import fs, { readdirSync } from "fs-extra";
 import path from "path";
 import { window } from "vscode";
-import { DENDRON_COMMANDS } from "../constants";
-import { WSUtils } from "../WSUtils";
-import { VSCodeUtils } from "../vsCodeUtils";
-import { BaseCommand } from "./base";
-import { ExtensionProvider } from "../ExtensionProvider";
+import { DENDRON_COMMANDS } from "../constants.js";
+import { WSUtils } from "../WSUtils.js";
+import { VSCodeUtils } from "../vsCodeUtils.js";
+import { BaseCommand } from "./base.js";
+import { ExtensionProvider } from "../ExtensionProvider.js";
 
 type CommandOpts = { src: string };
 

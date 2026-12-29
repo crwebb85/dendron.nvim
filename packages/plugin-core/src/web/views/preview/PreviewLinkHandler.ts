@@ -15,10 +15,10 @@ import _ from "lodash";
 import {
   type IPreviewLinkHandler,
   LinkType,
-} from "../../../components/views/IPreviewLinkHandler";
+} from "../../../components/views/IPreviewLinkHandler.js";
 import { inject, injectable } from "tsyringe";
 import { Utils } from "vscode-uri";
-import { openNote } from "../../utils/openNote";
+import { openNote } from "../../utils/openNote.js";
 
 /**
  * Web extension implementation for handling link clicks in preview

@@ -1,5 +1,5 @@
 import type { RespV3 } from "@dendronhq/common-all";
-import { BackupKeyEnum } from ".";
+import { BackupKeyEnum } from "./index.js";
 
 export interface IBackupService {
   /**

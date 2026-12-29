@@ -13,13 +13,13 @@ import addFormats from "ajv-formats";
 import fs, { ensureDirSync, writeFileSync } from "fs-extra";
 import _ from "lodash";
 import path from "path";
-import type { PodClassEntryV4, PodItemV4 } from "./types";
+import type { PodClassEntryV4, PodItemV4 } from "./types.js";
 import { docs_v1 as docsV1 } from "googleapis";
 import download from "image-downloader";
 import axios from "axios";
 
-export * from "./builtin";
-export * from "./types";
+export * from "./builtin/index.js";
+export * from "./types.js";
 
 const ajv = new Ajv();
 addFormats(ajv);

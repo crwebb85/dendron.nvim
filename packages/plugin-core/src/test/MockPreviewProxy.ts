@@ -1,5 +1,5 @@
 import type { NoteProps } from "@dendronhq/common-all";
-import type { PreviewProxy } from "../components/views/PreviewProxy";
+import type { PreviewProxy } from "../components/views/PreviewProxy.js";
 
 /**
  * Mock Preview Proxy. This should accurately reflect state of visible and open

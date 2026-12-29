@@ -5,15 +5,15 @@ import path from "path";
 import {
   FIX_CONFIG_SELF_CONTAINED,
   ReloadIndexCommand,
-} from "../../commands/ReloadIndex";
-import { expect } from "../testUtilsv2";
-import { describeMultiWS, describeSingleWS } from "../testUtilsV3";
+} from "../../commands/ReloadIndex.js";
+import { expect } from "../testUtilsv2.js";
+import { describeMultiWS, describeSingleWS } from "../testUtilsV3.js";
 import { test, before } from "mocha";
-import { ExtensionProvider } from "../../ExtensionProvider";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
 import { VaultUtils } from "@dendronhq/common-all";
 import { type MessageItem, window } from "vscode";
 import sinon from "sinon";
-import { VSCodeUtils } from "../../vsCodeUtils";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
 import { NoteTestUtilsV4 } from "@dendronhq/common-test-utils";
 
 suite("GIVEN ReloadIndex", function () {

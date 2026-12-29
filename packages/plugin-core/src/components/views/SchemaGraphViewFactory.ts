@@ -11,10 +11,10 @@ import _ from "lodash";
 import path from "path";
 import * as vscode from "vscode";
 import { Uri, ViewColumn, window } from "vscode";
-import { Logger } from "../../logger";
-import { WebViewUtils } from "../../views/utils";
-import { VSCodeUtils } from "../../vsCodeUtils";
-import { DendronExtension } from "../../workspace";
+import { Logger } from "../../logger.js";
+import { WebViewUtils } from "../../views/utils.js";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
+import { DendronExtension } from "../../workspace.js";
 
 export class SchemaGraphViewFactory {
   private static _panel: vscode.WebviewPanel | undefined = undefined;

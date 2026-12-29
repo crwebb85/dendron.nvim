@@ -49,30 +49,30 @@ import _ from "lodash";
 import os from "os";
 import path, { basename } from "path";
 import { URI } from "vscode-uri";
-import { WorkspaceUtils } from ".";
-import { MetadataService } from "../metadata";
+import { WorkspaceUtils } from "./index.js";
+import { MetadataService } from "../metadata/index.js";
 import {
   // CONFIG_MIGRATIONS,
   // CONFIG_MIGRATIONS,
   type MigrationChangeSetStatus,
   MigrationService,
-} from "../migrations";
-import { SeedService, SeedUtils } from "../seed";
-import { Git } from "../topics/git";
-import type { WSMeta } from "../types";
+} from "../migrations/index.js";
+import { SeedService, SeedUtils } from "../seed/index.js";
+import { Git } from "../topics/git.js";
+import type { WSMeta } from "../types.js";
 import {
   EngineUtils,
   getWSMetaFilePath,
   openWSMetaFile,
   removeCache,
   writeWSMetaFile,
-} from "../utils";
-import { WorkspaceConfig } from "./vscode";
+} from "../utils/index.js";
+import { WorkspaceConfig } from "./vscode.js";
 import {
   type IWorkspaceService,
   type SyncActionResult,
   SyncActionStatus,
-} from "./workspaceServiceInterface";
+} from "./workspaceServiceInterface.js";
 import { simpleGit } from "simple-git";
 
 const DENDRON_WS_NAME = CONSTANTS.DENDRON_WS_NAME;

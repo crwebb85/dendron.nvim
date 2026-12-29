@@ -6,12 +6,12 @@ import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
 import * as vscode from "vscode";
-import { PasteFileCommand } from "../../commands/PasteFile";
-import { clipboard } from "../../utils";
-import { VSCodeUtils } from "../../vsCodeUtils";
-import { WSUtils } from "../../WSUtils";
-import { expect } from "../testUtilsv2";
-import { runLegacyMultiWorkspaceTest, setupBeforeAfter } from "../testUtilsV3";
+import { PasteFileCommand } from "../../commands/PasteFile.js";
+import { clipboard } from "../../utils.js";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
+import { WSUtils } from "../../WSUtils.js";
+import { expect } from "../testUtilsv2.js";
+import { runLegacyMultiWorkspaceTest, setupBeforeAfter } from "../testUtilsV3.js";
 
 suite("PasteFile", function () {
   const ctx: vscode.ExtensionContext = setupBeforeAfter(this, {});

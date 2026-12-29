@@ -8,11 +8,11 @@ import {
 import { SeedService } from "@dendronhq/engine-server";
 import * as vscode from "vscode";
 import { ViewColumn } from "vscode";
-import { DENDRON_COMMANDS } from "../constants";
-import { ExtensionProvider } from "../ExtensionProvider";
-import { WebViewUtils } from "../views/utils";
-import { SeedAddCommand } from "./SeedAddCommand";
-import { SeedCommandBase } from "./SeedCommandBase";
+import { DENDRON_COMMANDS } from "../constants.js";
+import { ExtensionProvider } from "../ExtensionProvider.js";
+import { WebViewUtils } from "../views/utils.js";
+import { SeedAddCommand } from "./SeedAddCommand.js";
+import { SeedCommandBase } from "./SeedCommandBase.js";
 
 type CommandOpts = {};
 

@@ -23,8 +23,8 @@ import {
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
-import { runEngineTestV5 } from "../../engine";
-import { ENGINE_HOOKS } from "../../presets";
+import { runEngineTestV5 } from "../../engine.js";
+import { ENGINE_HOOKS } from "../../presets/index.js";
 
 /**
  * ConfigFileUtils

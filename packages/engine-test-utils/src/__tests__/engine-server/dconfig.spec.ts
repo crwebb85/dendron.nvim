@@ -2,9 +2,9 @@ import { ConfigUtils, type DendronConfig } from "@dendronhq/common-all";
 import { DConfig, LocalConfigScope } from "@dendronhq/common-server";
 import _ from "lodash";
 import Sinon from "sinon";
-import { TestEngineUtils } from "../../engine";
-import { VAULTS } from "../../presets";
-import { TestWorkspaceUtils } from "../../utils/workspace";
+import { TestEngineUtils } from "../../engine.js";
+import { VAULTS } from "../../presets/index.js";
+import { TestWorkspaceUtils } from "../../utils/workspace.js";
 
 function getDefaultConfig() {
   const defaultConfig: DendronConfig = {

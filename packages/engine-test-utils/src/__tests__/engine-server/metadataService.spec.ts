@@ -1,6 +1,6 @@
 import { MetadataService } from "@dendronhq/engine-server";
 import sinon from "sinon";
-import { TestEngineUtils } from "../..";
+import { TestEngineUtils } from "../../index.js";
 
 describe("GIVEN Metadata Service", () => {
   let homeDirStub: sinon.SinonStub;

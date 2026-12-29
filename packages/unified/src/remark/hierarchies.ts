@@ -15,10 +15,10 @@ import Unified, { type Plugin } from "unified";
 import type { Node } from "unist";
 import u from "unist-builder";
 import visit from "unist-util-visit";
-import { HierarchyUtils } from "../HierarchyUtils";
-import { DendronASTDest, DendronASTTypes, type WikiLinkNoteV4 } from "../types";
-import { MDUtilsV5 } from "../utilsv5";
-import { frontmatterTag2WikiLinkNoteV4, RemarkUtils } from "./utils";
+import { HierarchyUtils } from "../HierarchyUtils.js";
+import { DendronASTDest, DendronASTTypes, type WikiLinkNoteV4 } from "../types.js";
+import { MDUtilsV5 } from "../utilsv5.js";
+import { frontmatterTag2WikiLinkNoteV4, RemarkUtils } from "./utils.js";
 
 type PluginOpts = {
   hierarchyDisplayTitle?: string;

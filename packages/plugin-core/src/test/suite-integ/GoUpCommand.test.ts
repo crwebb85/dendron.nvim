@@ -1,10 +1,10 @@
 import { ENGINE_HOOKS } from "@dendronhq/engine-test-utils";
-import { GoUpCommand } from "../../commands/GoUpCommand";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { VSCodeUtils } from "../../vsCodeUtils";
-import { WSUtils } from "../../WSUtils";
-import { expect } from "../testUtilsv2";
-import { runLegacyMultiWorkspaceTest, setupBeforeAfter } from "../testUtilsV3";
+import { GoUpCommand } from "../../commands/GoUpCommand.js";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
+import { WSUtils } from "../../WSUtils.js";
+import { expect } from "../testUtilsv2.js";
+import { runLegacyMultiWorkspaceTest, setupBeforeAfter } from "../testUtilsV3.js";
 
 suite("GoUpCommand", function () {
   const ctx = setupBeforeAfter(this, {});

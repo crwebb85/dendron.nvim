@@ -3,12 +3,12 @@ import { WorkspaceService, WorkspaceUtils } from "@dendronhq/engine-server";
 import _ from "lodash";
 import path from "path";
 import { commands, type OpenDialogOptions, Uri, window } from "vscode";
-import { PickerUtilsV2 } from "../components/lookup/utils";
-import { DENDRON_COMMANDS } from "../constants";
-import type { IDendronExtension } from "../dendronExtensionInterface";
-import { Logger } from "../logger";
-import { VSCodeUtils } from "../vsCodeUtils";
-import { BasicCommand } from "./base";
+import { PickerUtilsV2 } from "../components/lookup/utils.js";
+import { DENDRON_COMMANDS } from "../constants.js";
+import type { IDendronExtension } from "../dendronExtensionInterface.js";
+import { Logger } from "../logger.js";
+import { VSCodeUtils } from "../vsCodeUtils.js";
+import { BasicCommand } from "./base.js";
 
 type CommandOpts = {
   path: string;

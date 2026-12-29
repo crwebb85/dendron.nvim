@@ -1,11 +1,11 @@
 import assert from "assert";
 import _ from "lodash";
 import { container } from "tsyringe";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { setupLocalExtContainer } from "../../injection-providers/setupLocalExtContainer";
-import { EngineAPIService } from "../../services/EngineAPIService";
-import { NativeTreeView } from "../../views/common/treeview/NativeTreeView";
-import { describeSingleWS } from "../testUtilsV3";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { setupLocalExtContainer } from "../../injection-providers/setupLocalExtContainer.js";
+import { EngineAPIService } from "../../services/EngineAPIService.js";
+import { NativeTreeView } from "../../views/common/treeview/NativeTreeView.js";
+import { describeSingleWS } from "../testUtilsV3.js";
 
 /**
  * This test suite ensures that all objects in main (_extension.ts) can be

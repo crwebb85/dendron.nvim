@@ -3,11 +3,11 @@ import { afterEach, beforeEach, describe } from "mocha";
 import path from "path";
 import sinon from "sinon";
 import vscode from "vscode";
-import { RegisterNoteTraitCommand } from "../../../../commands/RegisterNoteTraitCommand";
-import { ExtensionProvider } from "../../../../ExtensionProvider";
-import { VSCodeUtils } from "../../../../vsCodeUtils";
-import { expect } from "../../../testUtilsv2";
-import { describeSingleWS } from "../../../testUtilsV3";
+import { RegisterNoteTraitCommand } from "../../../../commands/RegisterNoteTraitCommand.js";
+import { ExtensionProvider } from "../../../../ExtensionProvider.js";
+import { VSCodeUtils } from "../../../../vsCodeUtils.js";
+import { expect } from "../../../testUtilsv2.js";
+import { describeSingleWS } from "../../../testUtilsV3.js";
 
 suite("RegisterNoteTraitCommand tests", () => {
   describeSingleWS("GIVEN a new Note Trait", {}, () => {

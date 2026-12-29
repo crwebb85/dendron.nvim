@@ -5,13 +5,13 @@ import _ from "lodash";
 import open from "open";
 import path from "path";
 import { env, Uri, window } from "vscode";
-import { PickerUtilsV2 } from "../components/lookup/utils";
-import { DENDRON_COMMANDS } from "../constants";
-import { ExtensionProvider } from "../ExtensionProvider";
-import { getURLAt } from "../utils/md";
-import { VSCodeUtils } from "../vsCodeUtils";
-import { getExtension } from "../workspace";
-import { BasicCommand } from "./base";
+import { PickerUtilsV2 } from "../components/lookup/utils.js";
+import { DENDRON_COMMANDS } from "../constants.js";
+import { ExtensionProvider } from "../ExtensionProvider.js";
+import { getURLAt } from "../utils/md.js";
+import { VSCodeUtils } from "../vsCodeUtils.js";
+import { getExtension } from "../workspace.js";
+import { BasicCommand } from "./base.js";
 
 type CommandOpts = {};
 

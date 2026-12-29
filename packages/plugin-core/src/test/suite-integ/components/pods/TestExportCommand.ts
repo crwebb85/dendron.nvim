@@ -7,10 +7,10 @@ import {
   PodExportScope,
   type RunnablePodConfigV2,
 } from "@dendronhq/pods-core";
-import type { HierarchySelector } from "../../../../../src/components/lookup/HierarchySelector";
-import { BaseExportPodCommand } from "../../../../../src/commands/pods/BaseExportPodCommand";
-import { ExtensionProvider } from "../../../../ExtensionProvider";
-import type { IDendronExtension } from "../../../../dendronExtensionInterface";
+import type { HierarchySelector } from "../../../../../src/components/lookup/HierarchySelector.js";
+import { BaseExportPodCommand } from "../../../../../src/commands/pods/BaseExportPodCommand.js";
+import { ExtensionProvider } from "../../../../ExtensionProvider.js";
+import type { IDendronExtension } from "../../../../dendronExtensionInterface.js";
 
 /**
  * Test implementation of BaseExportPodCommand. For testing purposes only.

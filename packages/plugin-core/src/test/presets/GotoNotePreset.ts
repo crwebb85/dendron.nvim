@@ -1,10 +1,10 @@
 import { NoteTestUtilsV4, TestPresetEntry } from "@dendronhq/common-test-utils";
 import { ENGINE_HOOKS } from "@dendronhq/engine-test-utils";
-import type { IDendronExtension } from "../../dendronExtensionInterface";
-import { VSCodeUtils } from "../../vsCodeUtils";
-import { WSUtilsV2 } from "../../WSUtilsV2";
-import { getActiveEditorBasename } from "../testUtils";
-import { LocationTestUtils } from "../testUtilsv2";
+import type { IDendronExtension } from "../../dendronExtensionInterface.js";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
+import { WSUtilsV2 } from "../../WSUtilsV2.js";
+import { getActiveEditorBasename } from "../testUtils.js";
+import { LocationTestUtils } from "../testUtilsv2.js";
 import { Selection } from "vscode";
 
 const ANCHOR = new TestPresetEntry({

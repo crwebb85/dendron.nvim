@@ -10,7 +10,7 @@ import {
   MarkdownExportPodV2,
   PodV2Types,
   NotionExportPodV2,
-} from "..";
+} from "../index.js";
 
 export class ConfigFileUtils {
   static getConfigByFPath({ fPath }: { fPath: string }): any {

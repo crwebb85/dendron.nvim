@@ -7,10 +7,10 @@ import {
 } from "@dendronhq/engine-server";
 import { GitTestUtils } from "@dendronhq/engine-test-utils";
 import _ from "lodash";
-import { expect } from "../testUtilsv2";
-import { describeSingleWS } from "../testUtilsV3";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { AddAndCommit } from "../../commands/AddAndCommit";
+import { expect } from "../testUtilsv2.js";
+import { describeSingleWS } from "../testUtilsV3.js";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { AddAndCommit } from "../../commands/AddAndCommit.js";
 import { AssertUtils, NoteTestUtilsV4 } from "@dendronhq/common-test-utils";
 
 suite("GIVEN Workspace Add And Commit command is run", function () {

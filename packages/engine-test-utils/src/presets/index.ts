@@ -1,10 +1,10 @@
 import { type DVault, VaultUtils } from "@dendronhq/common-all";
 import { NoteTestUtilsV4 } from "@dendronhq/common-test-utils";
-import type { WorkspaceOpts } from "../engine";
+import type { WorkspaceOpts } from "../engine.js";
 
-export * from "./engine-server";
-export * from "./pods-core";
-export * from "./vaults";
+export * from "./engine-server/index.js";
+export * from "./pods-core/index.js";
+export * from "./vaults.js";
 
 export enum SETUP_HOOK_KEYS {
   /**

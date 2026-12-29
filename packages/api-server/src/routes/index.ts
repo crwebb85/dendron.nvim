@@ -1,9 +1,9 @@
 import { Router } from "express";
-import { assetsRouter } from "./assets";
-import { configRouter } from "./config";
-import { noteRouter } from "./note";
-import { schemaRouter } from "./schema";
-import { workspaceRouter } from "./workspace";
+import { assetsRouter } from "./assets.js";
+import { configRouter } from "./config.js";
+import { noteRouter } from "./note.js";
+import { schemaRouter } from "./schema.js";
+import { workspaceRouter } from "./workspace.js";
 
 // Init router and path
 const router = Router();

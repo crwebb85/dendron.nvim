@@ -1,7 +1,7 @@
 // import { NoteTestUtilsV4 } from "@dendronhq/common-test-utils";
 // import _ from "lodash";
-// import { TestConfigUtils } from "../../config";
-// import { runEngineTestV5 } from "../../engine";
+// import { TestConfigUtils } from "../../config.js";
+// import { runEngineTestV5 } from "../../engine.js";
 
 // async function genHierarchy(opts: {
 //   prefix?: string;

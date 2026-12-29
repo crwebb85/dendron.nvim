@@ -8,13 +8,13 @@ import {
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
-import { runEngineTestV5 } from "../../engine";
+import { runEngineTestV5 } from "../../engine.js";
 import {
   ENGINE_CONFIG_PRESETS,
   ENGINE_HOOKS,
   ENGINE_PRESETS,
   ENGINE_PRESETS_MULTI,
-} from "../../presets";
+} from "../../presets/index.js";
 
 describe("engine, schemas/", () => {
   const nodeType = "SCHEMAS";

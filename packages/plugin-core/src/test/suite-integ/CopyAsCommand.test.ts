@@ -1,14 +1,14 @@
 import { CopyAsFormat } from "@dendronhq/pods-core";
 import { describe } from "mocha";
 import sinon from "sinon";
-import { CopyAsCommand } from "../../commands/CopyAsCommand";
-import { PodUIControls } from "../../components/pods/PodControls";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { WSUtilsV2 } from "../../WSUtilsV2";
-import { describeSingleWS } from "../testUtilsV3";
-import { expect } from "../testUtilsv2";
-import { PodCommandFactory } from "../../components/pods/PodCommandFactory";
-import { VSCodeUtils } from "../../vsCodeUtils";
+import { CopyAsCommand } from "../../commands/CopyAsCommand.js";
+import { PodUIControls } from "../../components/pods/PodControls.js";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { WSUtilsV2 } from "../../WSUtilsV2.js";
+import { describeSingleWS } from "../testUtilsV3.js";
+import { expect } from "../testUtilsv2.js";
+import { PodCommandFactory } from "../../components/pods/PodCommandFactory.js";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
 import { window } from "vscode";
 
 suite("CopyAsCommand", function () {

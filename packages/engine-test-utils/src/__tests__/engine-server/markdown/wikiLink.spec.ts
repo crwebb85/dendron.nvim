@@ -12,9 +12,9 @@ import {
   type WikiLinkNoteV4,
 } from "@dendronhq/unified";
 import _ from "lodash";
-import { runEngineTestV5 } from "../../../engine";
-import { ENGINE_HOOKS } from "../../../presets";
-import { checkVFile, createProcForTest, createProcTests } from "./utils";
+import { runEngineTestV5 } from "../../../engine.js";
+import { ENGINE_HOOKS } from "../../../presets/index.js";
+import { checkVFile, createProcForTest, createProcTests } from "./utils.js";
 
 function proc() {
   return MDUtilsV5.procRemarkParseNoData(

@@ -15,16 +15,16 @@ import { after, afterEach, beforeEach, describe } from "mocha";
 import path from "path";
 import sinon from "sinon";
 import * as vscode from "vscode";
-import { PodUIControls } from "../../../../components/pods/PodControls";
-import { ExtensionProvider } from "../../../../ExtensionProvider";
-import { VSCodeUtils } from "../../../../vsCodeUtils";
-import { expect } from "../../../testUtilsv2";
+import { PodUIControls } from "../../../../components/pods/PodControls.js";
+import { ExtensionProvider } from "../../../../ExtensionProvider.js";
+import { VSCodeUtils } from "../../../../vsCodeUtils.js";
+import { expect } from "../../../testUtilsv2.js";
 import {
   describeMultiWS,
   describeSingleWS,
   waitInMilliseconds,
-} from "../../../testUtilsV3";
-import { TestExportPodCommand } from "./TestExportCommand";
+} from "../../../testUtilsV3.js";
+import { TestExportPodCommand } from "./TestExportCommand.js";
 
 const stubQuickPick = (vault: DVault) => {
   // @ts-ignore

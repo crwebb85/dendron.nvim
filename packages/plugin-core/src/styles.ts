@@ -2,7 +2,7 @@ import path from "path";
 import os from "os";
 import fs from "fs-extra";
 import { Uri } from "vscode";
-import { VSCodeUtils } from "./vsCodeUtils";
+import { VSCodeUtils } from "./vsCodeUtils.js";
 import { FOLDERS } from "@dendronhq/common-all";
 
 // TODO: If you'd like to target a specific theme, pre-pend each class with either ".theme-dark" or ".theme-light"

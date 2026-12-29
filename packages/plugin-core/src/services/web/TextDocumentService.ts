@@ -24,8 +24,8 @@ import {
   type TextDocumentChangeEvent,
 } from "vscode";
 import { Utils } from "vscode-uri";
-import { isPathInWorkspace } from "../../web/utils/isPathInWorkspace";
-import type { ITextDocumentService } from "../ITextDocumentService";
+import { isPathInWorkspace } from "../../web/utils/isPathInWorkspace.js";
+import type { ITextDocumentService } from "../ITextDocumentService.js";
 
 /**
  * This version of TextDocumentService is specific to Web Ext and has the

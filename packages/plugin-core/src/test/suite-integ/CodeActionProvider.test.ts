@@ -2,15 +2,15 @@ import { ConfigUtils, type NoteProps } from "@dendronhq/common-all";
 import { NoteTestUtilsV4 } from "@dendronhq/common-test-utils";
 import { describe } from "mocha";
 import * as vscode from "vscode";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { EditorUtils } from "../../utils/EditorUtils";
-import { WSUtils } from "../../WSUtils";
-import { expect, LocationTestUtils } from "../testUtilsv2";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { EditorUtils } from "../../utils/EditorUtils.js";
+import { WSUtils } from "../../WSUtils.js";
+import { expect, LocationTestUtils } from "../testUtilsv2.js";
 import {
   describeMultiWS,
   runLegacyMultiWorkspaceTest,
   setupBeforeAfter,
-} from "../testUtilsV3";
+} from "../testUtilsV3.js";
 
 suite("Contextual UI Tests", function () {
   const ctx = setupBeforeAfter(this, {});

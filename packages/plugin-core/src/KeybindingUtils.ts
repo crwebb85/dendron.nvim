@@ -13,15 +13,15 @@ import {
   type KeybindingConflict,
   KNOWN_KEYBINDING_CONFLICTS,
   KNOWN_CONFLICTING_EXTENSIONS,
-} from "./constants";
-import { VSCodeUtils } from "./vsCodeUtils";
+} from "./constants.js";
+import { VSCodeUtils } from "./vsCodeUtils.js";
 import * as vscode from "vscode";
 import os from "os";
 import path from "path";
 import {
   type CopyToClipboardCommandOpts,
   CopyToClipboardSourceEnum,
-} from "./commands/CopyToClipboardCommand";
+} from "./commands/CopyToClipboardCommand.js";
 
 type Keybindings = Record<string, string>;
 export class KeybindingUtils {

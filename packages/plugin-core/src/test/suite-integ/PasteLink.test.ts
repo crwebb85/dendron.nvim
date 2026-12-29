@@ -1,11 +1,11 @@
 import { ENGINE_HOOKS } from "@dendronhq/engine-test-utils";
 import sinon from "sinon";
-import { PasteLinkCommand } from "../../commands/PasteLink";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import * as utils from "../../utils";
-import { WSUtils } from "../../WSUtils";
-import { expect } from "../testUtilsv2";
-import { describeMultiWS, setupBeforeAfter } from "../testUtilsV3";
+import { PasteLinkCommand } from "../../commands/PasteLink.js";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import * as utils from "../../utils.js";
+import { WSUtils } from "../../WSUtils.js";
+import { expect } from "../testUtilsv2.js";
+import { describeMultiWS, setupBeforeAfter } from "../testUtilsV3.js";
 import type { ErrorResult, SuccessResult } from "open-graph-scraper/types";
 
 // Avoid https://minaluke.medium.com/how-to-stub-spy-a-default-exported-function-a2dc1b580a6b

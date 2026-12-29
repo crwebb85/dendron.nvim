@@ -1,6 +1,6 @@
 import assert from "assert";
-import { getSiteUrl } from "../../../injection-providers/getSiteUrl";
-import { WorkspaceHelpers } from "../../helpers/WorkspaceHelpers";
+import { getSiteUrl } from "../../../injection-providers/getSiteUrl.js";
+import { WorkspaceHelpers } from "../../helpers/WorkspaceHelpers.js";
 
 suite("GIVEN a workspace folder", () => {
   test("WHEN siteUrl is present in dendron.yml THEN return correct value", async () => {

@@ -1,10 +1,10 @@
 import { assertUnreachable } from "@dendronhq/common-all";
 import { ShowcaseEntry } from "@dendronhq/engine-server";
-import { showMeHowView } from "../views/ShowMeHowView";
+import { showMeHowView } from "../views/ShowMeHowView.js";
 import {
   DisplayLocation,
   type IFeatureShowcaseMessage,
-} from "./IFeatureShowcaseMessage";
+} from "./IFeatureShowcaseMessage.js";
 
 export class BacklinksPanelHoverTip implements IFeatureShowcaseMessage {
   shouldShow(_displayLocation: DisplayLocation): boolean {

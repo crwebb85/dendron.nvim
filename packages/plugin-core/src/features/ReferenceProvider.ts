@@ -1,10 +1,10 @@
 import { getSlugger } from "@dendronhq/common-all";
 import _ from "lodash";
 import vscode from "vscode";
-import { ExtensionProvider } from "../ExtensionProvider";
-import { EditorUtils } from "../utils/EditorUtils";
-import { findReferences, getReferenceAtPosition } from "../utils/md";
-import { WSUtilsV2 } from "../WSUtilsV2";
+import { ExtensionProvider } from "../ExtensionProvider.js";
+import { EditorUtils } from "../utils/EditorUtils.js";
+import { findReferences, getReferenceAtPosition } from "../utils/md.js";
+import { WSUtilsV2 } from "../WSUtilsV2.js";
 
 export default class ReferenceProvider implements vscode.ReferenceProvider {
   public async provideReferences(

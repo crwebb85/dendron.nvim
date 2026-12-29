@@ -16,14 +16,14 @@ import _ from "lodash";
 import _md from "markdown-it";
 import path from "path";
 import { type TextEditor, ViewColumn, window } from "vscode";
-import { DendronClientUtilsV2 } from "../clientUtils";
-import { PickerUtilsV2 } from "../components/lookup/utils";
-import { DENDRON_COMMANDS } from "../constants";
-import { ExtensionProvider } from "../ExtensionProvider";
-import { Logger } from "../logger";
-import type { IEngineAPIService } from "../services/EngineAPIServiceInterface";
-import { VSCodeUtils } from "../vsCodeUtils";
-import { InputArgCommand } from "./base";
+import { DendronClientUtilsV2 } from "../clientUtils.js";
+import { PickerUtilsV2 } from "../components/lookup/utils.js";
+import { DENDRON_COMMANDS } from "../constants.js";
+import { ExtensionProvider } from "../ExtensionProvider.js";
+import { Logger } from "../logger.js";
+import type { IEngineAPIService } from "../services/EngineAPIServiceInterface.js";
+import { VSCodeUtils } from "../vsCodeUtils.js";
+import { InputArgCommand } from "./base.js";
 
 type CommandOpts = any;
 

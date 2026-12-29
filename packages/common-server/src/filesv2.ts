@@ -24,8 +24,8 @@ import _ from "lodash";
 import path from "path";
 // @ts-ignore
 import tmp, { DirResult, dirSync } from "tmp";
-import { resolvePath } from "./files";
-import { SchemaParserV2 } from "./parser";
+import { resolvePath } from "./files.js";
+import { SchemaParserV2 } from "./parser.js";
 import textextensionslist from "textextensions";
 
 /** Dendron should ignore any of these folders when watching or searching folders.

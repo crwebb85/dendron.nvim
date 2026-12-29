@@ -18,11 +18,11 @@ import {
 import _ from "lodash";
 import path from "path";
 import yargs from "yargs";
-import { CLIUtils, SpinnerUtils } from "../utils/cli";
-import { CLICommand } from "./base";
-import { ExportPodCLICommand } from "./exportPod";
-import { PodSource } from "./pod";
-import type { SetupEngineCLIOpts } from "./utils";
+import { CLIUtils, SpinnerUtils } from "../utils/cli.js";
+import { CLICommand } from "./base.js";
+import { ExportPodCLICommand } from "./exportPod.js";
+import { PodSource } from "./pod.js";
+import type { SetupEngineCLIOpts } from "./utils.js";
 import prompts from "prompts";
 import fs from "fs-extra";
 import ora, { type Ora } from "ora";

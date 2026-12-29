@@ -38,8 +38,8 @@ import _ from "lodash";
 import os from "os";
 import path from "path";
 import sinon, { type SinonStub } from "sinon";
-import { ENGINE_HOOKS } from "./presets";
-import { GitTestUtils } from "./utils";
+import { ENGINE_HOOKS } from "./presets/index.js";
+import { GitTestUtils } from "./utils/index.js";
 
 export type ModConfigCb = (config: DendronConfig) => DendronConfig;
 

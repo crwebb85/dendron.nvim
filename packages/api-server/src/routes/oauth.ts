@@ -1,8 +1,8 @@
 import { DendronError, StatusCodes } from "@dendronhq/common-all";
 import { type Request, type Response, Router } from "express";
 import asyncHandler from "express-async-handler";
-import { getLogger } from "../core";
-import type { TokenMethods } from "../modules/oauth";
+import { getLogger } from "../core.js";
+import type { TokenMethods } from "../modules/oauth.js";
 
 export enum OauthService {
   GOOGLE = "google",

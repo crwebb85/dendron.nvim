@@ -23,12 +23,12 @@ import _ from "lodash";
 import path from "path";
 import sinon from "sinon";
 import * as vscode from "vscode";
-import { MoveNoteCommand } from "../../commands/MoveNoteCommand";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { VSCodeUtils } from "../../vsCodeUtils";
-import { WSUtils } from "../../WSUtils";
-import { expect } from "../testUtilsv2";
-import { createEngineFactory, describeMultiWS } from "../testUtilsV3";
+import { MoveNoteCommand } from "../../commands/MoveNoteCommand.js";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
+import { WSUtils } from "../../WSUtils.js";
+import { expect } from "../testUtilsv2.js";
+import { createEngineFactory, describeMultiWS } from "../testUtilsV3.js";
 
 const createEngine = createEngineFactory({
   renameNote: (opts: WorkspaceOpts) => {

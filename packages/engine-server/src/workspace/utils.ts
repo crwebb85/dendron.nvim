@@ -31,11 +31,11 @@ import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
 import { URI } from "vscode-uri";
-import { SiteUtils } from "../topics/site";
+import { SiteUtils } from "../topics/site.js";
 import {
   type SyncActionResult,
   SyncActionStatus,
-} from "./workspaceServiceInterface";
+} from "./workspaceServiceInterface.js";
 
 export class WorkspaceUtils {
   static isWorkspaceConfig(val: any): val is WorkspaceSettings {

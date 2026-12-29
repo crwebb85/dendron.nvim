@@ -1,6 +1,6 @@
-import { ENGINE_HOOKS } from "../../presets";
+import { ENGINE_HOOKS } from "../../presets/index.js";
 import { NotionExportPod } from "@dendronhq/pods-core";
-import { runEngineTestV5 } from "../../engine";
+import { runEngineTestV5 } from "../../engine.js";
 import { VaultUtils } from "@dendronhq/common-all";
 
 describe("GIVEN a Notion export pod", () => {

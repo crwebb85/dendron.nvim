@@ -8,8 +8,8 @@ import {
   createEngineFromServer,
   runEngineTestV5,
   type WorkspaceOpts,
-} from "../../../../engine";
-import type { ProcTests } from "../utils";
+} from "../../../../engine.js";
+import type { ProcTests } from "../utils.js";
 
 export const getOpts = (opts: any) => {
   const _copts = opts.extra as { proc: Processor; dest: DendronASTDest };

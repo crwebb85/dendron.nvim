@@ -3,7 +3,7 @@ import {
   NoteTestUtilsV4,
   TestPresetEntryV4,
 } from "@dendronhq/common-test-utils";
-import { ENGINE_HOOKS } from "./utils";
+import { ENGINE_HOOKS } from "./utils.js";
 
 const NOTES = {
   BASIC: new TestPresetEntryV4(

@@ -1,7 +1,7 @@
 import { LaunchEngineServerCommand } from "@dendronhq/dendron-cli";
 import { EngineUtils } from "@dendronhq/engine-server";
 import fs from "fs-extra";
-import { runEngineTestV5 } from "../../../engine";
+import { runEngineTestV5 } from "../../../engine.js";
 
 describe("GIVEN LaunchEngineServer cmd", () => {
   describe("WHEN args enriched", () => {

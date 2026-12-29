@@ -1,7 +1,7 @@
 import { position2VSCodeRange, DECORATION_TYPES } from "@dendronhq/common-all";
-import type { NoteRefNoteV4 } from "../types";
-import type { Decorator } from "./utils";
-import { type DecorationWikilink, linkedNoteType } from "./wikilinks";
+import type { NoteRefNoteV4 } from "../types.js";
+import type { Decorator } from "./utils.js";
+import { type DecorationWikilink, linkedNoteType } from "./wikilinks.js";
 
 export const decorateReference: Decorator<
   NoteRefNoteV4,

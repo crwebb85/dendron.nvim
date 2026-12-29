@@ -3,7 +3,7 @@ import {
   BackupService,
   DConfig,
 } from "@dendronhq/common-server";
-import { runEngineTestV5 } from "../..";
+import { runEngineTestV5 } from "../../index.js";
 import path from "path";
 import fs from "fs-extra";
 

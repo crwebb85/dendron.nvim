@@ -19,14 +19,14 @@ import sinon from "sinon";
 
 import * as vscode from "vscode";
 import { type ProviderResult, Uri } from "vscode";
-import { ReloadIndexCommand } from "../../commands/ReloadIndex";
-import BacklinksTreeDataProvider from "../../features/BacklinksTreeDataProvider";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { Backlink } from "../../features/Backlink";
-import { VSCodeUtils } from "../../vsCodeUtils";
-import { expect } from "../testUtilsv2";
-import { describeMultiWS, describeSingleWS } from "../testUtilsV3";
-import { MockEngineEvents } from "./MockEngineEvents";
+import { ReloadIndexCommand } from "../../commands/ReloadIndex.js";
+import BacklinksTreeDataProvider from "../../features/BacklinksTreeDataProvider.js";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { Backlink } from "../../features/Backlink.js";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
+import { expect } from "../testUtilsv2.js";
+import { describeMultiWS, describeSingleWS } from "../testUtilsV3.js";
+import { MockEngineEvents } from "./MockEngineEvents.js";
 import { DConfig } from "@dendronhq/common-server";
 
 type BacklinkWithChildren = Backlink & { children?: Backlink[] | undefined };

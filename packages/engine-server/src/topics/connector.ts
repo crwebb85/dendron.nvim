@@ -14,13 +14,13 @@ import {
 } from "@dendronhq/common-server";
 import fs, { type FSWatcher } from "fs-extra";
 import _ from "lodash";
-import { DendronEngineClient } from "../engineClient";
+import { DendronEngineClient } from "../engineClient.js";
 import {
   EngineUtils,
   getWSMetaFilePath,
   openPortFile,
   openWSMetaFile,
-} from "../utils";
+} from "../utils/index.js";
 
 export type EngineConnectorTarget = "cli" | "workspace";
 

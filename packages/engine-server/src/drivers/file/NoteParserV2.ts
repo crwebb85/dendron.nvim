@@ -30,8 +30,8 @@ import { DConfig, type DLogger, vault2Path } from "@dendronhq/common-server";
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
-import { createCacheEntry, EngineUtils } from "../../utils";
-import { NotesFileSystemCache } from "../../cache/notesFileSystemCache";
+import { createCacheEntry, EngineUtils } from "../../utils/index.js";
+import { NotesFileSystemCache } from "../../cache/notesFileSystemCache.js";
 
 // NOTE: This file has been forked in plugin-core to enable Dendron Web
 // Extension

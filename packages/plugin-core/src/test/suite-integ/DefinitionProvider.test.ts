@@ -11,19 +11,19 @@ import path from "path";
 import sinon from "sinon";
 import * as vscode from "vscode";
 import type { TextEditor } from "vscode";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import DefinitionProvider from "../../features/DefinitionProvider";
-import { PluginFileUtils } from "../../utils/files";
-import { VSCodeUtils } from "../../vsCodeUtils";
-import { WSUtils } from "../../WSUtils";
-import { GOTO_NOTE_PRESETS } from "../presets/GotoNotePreset";
-import { getActiveEditorBasename } from "../testUtils";
-import { expect, LocationTestUtils } from "../testUtilsv2";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import DefinitionProvider from "../../features/DefinitionProvider.js";
+import { PluginFileUtils } from "../../utils/files.js";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
+import { WSUtils } from "../../WSUtils.js";
+import { GOTO_NOTE_PRESETS } from "../presets/GotoNotePreset.js";
+import { getActiveEditorBasename } from "../testUtils.js";
+import { expect, LocationTestUtils } from "../testUtilsv2.js";
 import {
   describeMultiWS,
   describeSingleWS,
   stubCancellationToken,
-} from "../testUtilsV3";
+} from "../testUtilsV3.js";
 
 async function provide(editor: TextEditor) {
   const doc = editor?.document as vscode.TextDocument;

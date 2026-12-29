@@ -18,7 +18,7 @@ import {
   MDUtilsV5Web,
 } from "@dendronhq/unified";
 import { inject, injectable } from "tsyringe";
-import type { INoteRenderer } from "./INoteRenderer";
+import type { INoteRenderer } from "./INoteRenderer.js";
 
 @injectable()
 export class PluginNoteRenderer implements INoteRenderer {

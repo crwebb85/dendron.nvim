@@ -6,9 +6,9 @@ import {
 import assert from "assert";
 import sinon, { stubInterface } from "ts-sinon";
 import * as vscode from "vscode";
-import { CopyNoteURLCmd } from "../../../commands/CopyNoteURLCmd";
-import { SiteUtilsWeb } from "../../../utils/SiteUtilsWeb";
-import { WSUtilsWeb } from "../../../utils/WSUtils";
+import { CopyNoteURLCmd } from "../../../commands/CopyNoteURLCmd.js";
+import { SiteUtilsWeb } from "../../../utils/SiteUtilsWeb.js";
+import { WSUtilsWeb } from "../../../utils/WSUtils.js";
 
 require("mocha/mocha");
 

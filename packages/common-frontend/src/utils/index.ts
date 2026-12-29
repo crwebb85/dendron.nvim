@@ -1,5 +1,5 @@
 import querystring from "querystring";
 
-export * from "./vscode";
-export * from "./hooks";
+export * from "./vscode.js";
+export * from "./hooks.js";
 export { querystring };

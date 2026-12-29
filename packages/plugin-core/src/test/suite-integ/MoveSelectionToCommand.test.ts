@@ -1,11 +1,11 @@
 import { type NoteProps } from "@dendronhq/common-all";
 import { NoteTestUtilsV4 } from "@dendronhq/common-test-utils";
-import { describeMultiWS } from "../testUtilsV3";
+import { describeMultiWS } from "../testUtilsV3.js";
 import * as vscode from "vscode";
-import { MoveSelectionToCommand } from "../../commands/MoveSelectionToCommand";
-import { ExtensionProvider } from "../../ExtensionProvider";
+import { MoveSelectionToCommand } from "../../commands/MoveSelectionToCommand.js";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
 import { describe } from "mocha";
-import { expect } from "../testUtilsv2";
+import { expect } from "../testUtilsv2.js";
 
 suite("MoveSelectionToCommand", function () {
   describe("GIVEN a note and valid selection", () => {

@@ -12,12 +12,12 @@ import { DConfig } from "@dendronhq/common-server";
 import _ from "lodash";
 import path from "path";
 import { window } from "vscode";
-import { PickerUtilsV2 } from "../components/lookup/utils";
-import { ExtensionProvider } from "../ExtensionProvider";
-import { UNKNOWN_ERROR_MSG } from "../logger";
-import { MessageSeverity, VSCodeUtils } from "../vsCodeUtils";
-import { WSUtilsV2 } from "../WSUtilsV2";
-import { BasicCommand } from "./base";
+import { PickerUtilsV2 } from "../components/lookup/utils.js";
+import { ExtensionProvider } from "../ExtensionProvider.js";
+import { UNKNOWN_ERROR_MSG } from "../logger.js";
+import { MessageSeverity, VSCodeUtils } from "../vsCodeUtils.js";
+import { WSUtilsV2 } from "../WSUtilsV2.js";
+import { BasicCommand } from "./base.js";
 
 type Direction = "next" | "prev";
 type CommandOpts = { direction: Direction };

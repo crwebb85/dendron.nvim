@@ -10,13 +10,13 @@ import {
 import _ from "lodash";
 import * as vscode from "vscode";
 import { Disposable } from "vscode";
-import type { ILookupViewModel } from "../components/lookup/LookupViewModel";
-import { VaultSelectionMode } from "../components/lookup/types";
-import { DendronContext } from "../constants";
-import { ExtensionProvider } from "../ExtensionProvider";
-import { Logger } from "../logger";
-import { VSCodeUtils } from "../vsCodeUtils";
-import { WebViewUtils } from "./utils";
+import type { ILookupViewModel } from "../components/lookup/LookupViewModel.js";
+import { VaultSelectionMode } from "../components/lookup/types.js";
+import { DendronContext } from "../constants.js";
+import { ExtensionProvider } from "../ExtensionProvider.js";
+import { Logger } from "../logger.js";
+import { VSCodeUtils } from "../vsCodeUtils.js";
+import { WebViewUtils } from "./utils.js";
 
 /**
  * A view that handles the UI state for the Lookup Panel (the webview on a VS

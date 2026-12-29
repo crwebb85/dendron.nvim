@@ -8,7 +8,7 @@ import {
   testAssertsInsideCallback,
 } from "@dendronhq/common-test-utils";
 import { DendronEngineClient } from "@dendronhq/engine-server";
-import { createEngineFromServer, ENGINE_HOOKS, runEngineTestV5 } from "../..";
+import { createEngineFromServer, ENGINE_HOOKS, runEngineTestV5 } from "../../index.js";
 
 /**
  * Tests that the EngineEvents interface of the client-side DendronEngineClient signals properly

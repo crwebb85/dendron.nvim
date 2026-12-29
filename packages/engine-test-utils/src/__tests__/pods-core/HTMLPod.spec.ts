@@ -1,7 +1,7 @@
 import { VaultUtils } from "@dendronhq/common-all";
 import { HTMLPublishPod } from "@dendronhq/pods-core";
-import { runEngineTestV5 } from "../../engine";
-import { ENGINE_HOOKS } from "../../presets";
+import { runEngineTestV5 } from "../../engine.js";
+import { ENGINE_HOOKS } from "../../presets/index.js";
 
 describe("WHEN using html publish pod to publish note", () => {
   test("THEN generate correct HTML", async () => {

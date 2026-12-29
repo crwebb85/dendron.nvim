@@ -23,17 +23,17 @@ import { describe } from "mocha";
 import path from "path";
 import sinon from "sinon";
 import * as vscode from "vscode";
-import { VaultAddCommand } from "../../commands/VaultAddCommand";
-import { RemoveVaultCommand } from "../../commands/RemoveVaultCommand";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { VSCodeUtils } from "../../vsCodeUtils";
-import { DendronExtension } from "../../workspace";
-import { expect } from "../testUtilsv2";
+import { VaultAddCommand } from "../../commands/VaultAddCommand.js";
+import { RemoveVaultCommand } from "../../commands/RemoveVaultCommand.js";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
+import { DendronExtension } from "../../workspace.js";
+import { expect } from "../testUtilsv2.js";
 import {
   describeMultiWS,
   describeSingleWS,
   stubVaultInput,
-} from "../testUtilsV3";
+} from "../testUtilsV3.js";
 
 async function addWorkspaceVault({
   vaults,

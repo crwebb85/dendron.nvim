@@ -10,9 +10,9 @@ import { ensureDirSync } from "fs-extra";
 import path from "path";
 // // You can import and use all API from the 'vscode' module
 // // as well as import your extension to test it
-import { ImportPodCommand } from "../../commands/ImportPod";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { runLegacyMultiWorkspaceTest, setupBeforeAfter } from "../testUtilsV3";
+import { ImportPodCommand } from "../../commands/ImportPod.js";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { runLegacyMultiWorkspaceTest, setupBeforeAfter } from "../testUtilsV3.js";
 
 suite("ImportPod", function () {
   const ctx = setupBeforeAfter(this, {

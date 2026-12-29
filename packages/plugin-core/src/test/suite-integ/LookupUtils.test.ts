@@ -10,28 +10,28 @@ import { ENGINE_HOOKS, TestEngineUtils } from "@dendronhq/engine-test-utils";
 import { describe } from "mocha";
 import { HistoryService } from "@dendronhq/engine-server";
 import * as vscode from "vscode";
-import type { LookupControllerV3CreateOpts } from "../../components/lookup/LookupControllerV3Interface";
+import type { LookupControllerV3CreateOpts } from "../../components/lookup/LookupControllerV3Interface.js";
 import {
   CONTEXT_DETAIL,
   FULL_MATCH_DETAIL,
   HIERARCHY_MATCH_DETAIL,
   PickerUtilsV2,
-} from "../../components/lookup/utils";
-import { Logger } from "../../logger";
-import { expect } from "../testUtilsv2";
+} from "../../components/lookup/utils.js";
+import { Logger } from "../../logger.js";
+import { expect } from "../testUtilsv2.js";
 import {
   describeMultiWS,
   runLegacyMultiWorkspaceTest,
   setupBeforeAfter,
-} from "../testUtilsV3";
+} from "../testUtilsV3.js";
 import sinon from "sinon";
 import _ from "lodash";
-import { ExtensionProvider } from "../../ExtensionProvider";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
 import type {
   ILookupProviderV3,
   OnAcceptHook,
-} from "../../components/lookup/LookupProviderV3Interface";
-import { NoteLookupProviderUtils } from "../../components/lookup/NoteLookupProviderUtils";
+} from "../../components/lookup/LookupProviderV3Interface.js";
+import { NoteLookupProviderUtils } from "../../components/lookup/NoteLookupProviderUtils.js";
 
 function setupNotesForTest({
   wsRoot,

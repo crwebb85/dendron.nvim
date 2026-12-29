@@ -1,9 +1,9 @@
 import { StateValidator } from "@dendronhq/common-server";
 import { window } from "vscode";
-import { DENDRON_COMMANDS } from "../constants";
-import { ExtensionProvider } from "../ExtensionProvider";
-import { Logger } from "../logger";
-import { BasicCommand } from "./base";
+import { DENDRON_COMMANDS } from "../constants.js";
+import { ExtensionProvider } from "../ExtensionProvider.js";
+import { Logger } from "../logger.js";
+import { BasicCommand } from "./base.js";
 
 const L = Logger;
 

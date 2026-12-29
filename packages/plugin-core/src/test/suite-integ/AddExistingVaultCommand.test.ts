@@ -18,17 +18,17 @@ import { before, describe } from "mocha";
 import path from "path";
 import sinon from "sinon";
 import * as vscode from "vscode";
-import { AddExistingVaultCommand } from "../../commands/AddExistingVaultCommand";
-import { ReloadIndexCommand } from "../../commands/ReloadIndex";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { VSCodeUtils } from "../../vsCodeUtils";
-import { expect } from "../testUtilsv2";
+import { AddExistingVaultCommand } from "../../commands/AddExistingVaultCommand.js";
+import { ReloadIndexCommand } from "../../commands/ReloadIndex.js";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
+import { expect } from "../testUtilsv2.js";
 import {
   createSelfContainedVaultWithGit,
   createVaultWithGit,
   createWorkspaceWithGit,
   describeSingleWS,
-} from "../testUtilsV3";
+} from "../testUtilsV3.js";
 
 // these tests can run longer than the default 2s timeout;
 const timeout = 5e3;

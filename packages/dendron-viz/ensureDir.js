@@ -1,4 +1,4 @@
-const fs = require("fs");
+import fs from "fs";
 
 // directory to check if exists
 const dir = "lib";

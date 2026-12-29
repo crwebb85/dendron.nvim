@@ -1,4 +1,4 @@
-import type { FoundRefT } from "../utils/md";
+import type { FoundRefT } from "../utils/md.js";
 import vscode, { TreeItemCollapsibleState } from "vscode";
 
 export type BacklinkFoundRef = FoundRefT & {

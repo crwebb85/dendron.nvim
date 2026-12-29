@@ -6,10 +6,10 @@ import {
   TAGS_HIERARCHY,
 } from "@dendronhq/common-all";
 import type { FrontmatterContent } from "mdast";
-import { decorateTag, type DecorationHashTag } from "./hashTags";
-import { type Decoration, DECORATION_TYPES, type Decorator } from "./utils";
+import { decorateTag, type DecorationHashTag } from "./hashTags.js";
+import { type Decoration, DECORATION_TYPES, type Decorator } from "./utils.js";
 import _ from "lodash";
-import { getFrontmatterTags, parseFrontmatter } from "../yaml";
+import { getFrontmatterTags, parseFrontmatter } from "../yaml.js";
 
 export type DecorationTimestamp = Decoration & {
   type: DECORATION_TYPES.timestamp;

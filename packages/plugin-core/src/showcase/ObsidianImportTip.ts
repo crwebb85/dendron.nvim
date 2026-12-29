@@ -8,7 +8,7 @@ import vscode from "vscode";
 import {
   DisplayLocation,
   type IFeatureShowcaseMessage,
-} from "./IFeatureShowcaseMessage";
+} from "./IFeatureShowcaseMessage.js";
 
 export class ObsidianImportTip implements IFeatureShowcaseMessage {
   /**

@@ -2,9 +2,9 @@ import {
   ImportPod,
   type ImportPodConfig,
   type ImportPodPlantOpts,
-} from "../basev3";
+} from "../basev3.js";
 import type { JSONSchemaType } from "ajv";
-import { type ConflictHandler, PodUtils } from "../utils";
+import { type ConflictHandler, PodUtils } from "../utils.js";
 import {
   asyncLoopOneAtATime,
   cleanName,

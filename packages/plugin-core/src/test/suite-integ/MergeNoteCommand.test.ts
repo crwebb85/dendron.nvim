@@ -1,9 +1,9 @@
 import { NoteTestUtilsV4 } from "@dendronhq/common-test-utils";
 import { describe } from "mocha";
-import { MergeNoteCommand } from "../../commands/MergeNoteCommand";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { describeMultiWS } from "../testUtilsV3";
-import { expect } from "../testUtilsv2";
+import { MergeNoteCommand } from "../../commands/MergeNoteCommand.js";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { describeMultiWS } from "../testUtilsV3.js";
+import { expect } from "../testUtilsv2.js";
 
 suite("MergeNote", function () {
   describe("GIVEN a source note with no backlinks", () => {

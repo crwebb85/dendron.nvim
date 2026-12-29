@@ -20,9 +20,9 @@ import {
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
-import { runEngineTestV5 } from "../../../engine";
-import { ENGINE_HOOKS } from "../../../presets";
-import { checkString } from "../../../utils";
+import { runEngineTestV5 } from "../../../engine.js";
+import { ENGINE_HOOKS } from "../../../presets/index.js";
+import { checkString } from "../../../utils/index.js";
 
 const setupPod = async (setupOpts: {
   opts: RunEngineTestFunctionOpts;

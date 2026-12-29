@@ -4,9 +4,9 @@ import { describe } from "mocha";
 import path from "path";
 import sinon from "sinon";
 import type { SinonStub } from "sinon";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { expect, resetCodeWorkspace } from "../testUtilsv2";
-import { setupBeforeAfter } from "../testUtilsV3";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { expect, resetCodeWorkspace } from "../testUtilsv2.js";
+import { setupBeforeAfter } from "../testUtilsV3.js";
 
 suite("StartServer", function () {
   let homeDirStub: SinonStub;

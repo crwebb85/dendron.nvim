@@ -10,8 +10,8 @@ import {
 } from "@dendronhq/pods-core";
 import _ from "lodash";
 import { ProgressLocation, Uri, window } from "vscode";
-import { DENDRON_COMMANDS, Oauth2Pods } from "../constants";
-import { ExtensionProvider } from "../ExtensionProvider";
+import { DENDRON_COMMANDS, Oauth2Pods } from "../constants.js";
+import { ExtensionProvider } from "../ExtensionProvider.js";
 import {
   getGlobalState,
   launchGoogleOAuthFlow,
@@ -21,10 +21,10 @@ import {
   showPodQuickPickItemsV4,
   updateGlobalState,
   handleConflict,
-} from "../utils/pods";
-import { VSCodeUtils } from "../vsCodeUtils";
-import { BaseCommand } from "./base";
-import { ReloadIndexCommand } from "./ReloadIndex";
+} from "../utils/pods.js";
+import { VSCodeUtils } from "../vsCodeUtils.js";
+import { BaseCommand } from "./base.js";
+import { ReloadIndexCommand } from "./ReloadIndex.js";
 
 type CommandOutput = NoteProps[];
 

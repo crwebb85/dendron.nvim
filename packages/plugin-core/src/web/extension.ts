@@ -3,13 +3,13 @@ import "reflect-metadata"; // This needs to be the topmost import for tsyringe t
 import { TreeViewItemLabelTypeEnum } from "@dendronhq/common-all";
 import { container } from "tsyringe";
 import * as vscode from "vscode";
-import { NoteLookupAutoCompleteCommand } from "../commands/common/NoteLookupAutoCompleteCommand";
-import { DENDRON_COMMANDS } from "../constants";
-import { NativeTreeView } from "../views/common/treeview/NativeTreeView";
-import { CopyNoteURLCmd } from "./commands/CopyNoteURLCmd";
-import { NoteLookupCmd } from "./commands/NoteLookupCmd";
-import { TogglePreviewCmd } from "./commands/TogglePreviewCmd";
-import { setupWebExtContainer } from "./injection-providers/setupWebExtContainer";
+import { NoteLookupAutoCompleteCommand } from "../commands/common/NoteLookupAutoCompleteCommand.js";
+import { DENDRON_COMMANDS } from "../constants.js";
+import { NativeTreeView } from "../views/common/treeview/NativeTreeView.js";
+import { CopyNoteURLCmd } from "./commands/CopyNoteURLCmd.js";
+import { NoteLookupCmd } from "./commands/NoteLookupCmd.js";
+import { TogglePreviewCmd } from "./commands/TogglePreviewCmd.js";
+import { setupWebExtContainer } from "./injection-providers/setupWebExtContainer.js";
 
 /**
  * This is the entry point for the web extension variant of Dendron

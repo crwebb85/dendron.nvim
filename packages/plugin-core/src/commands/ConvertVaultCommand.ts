@@ -6,15 +6,15 @@ import {
   VaultUtils,
 } from "@dendronhq/common-all";
 import _ from "lodash";
-import { DENDRON_COMMANDS } from "../constants";
-import { BasicCommand } from "./base";
+import { DENDRON_COMMANDS } from "../constants.js";
+import { BasicCommand } from "./base.js";
 import { ProgressLocation, type QuickPickItem, window } from "vscode";
-import { VSCodeUtils } from "../vsCodeUtils";
-import { getExtension } from "../workspace";
-import { Logger } from "../logger";
-import { ReloadIndexCommand } from "./ReloadIndex";
+import { VSCodeUtils } from "../vsCodeUtils.js";
+import { getExtension } from "../workspace.js";
+import { Logger } from "../logger.js";
+import { ReloadIndexCommand } from "./ReloadIndex.js";
 import { GitUtils } from "@dendronhq/common-server";
-import type { IDendronExtension } from "../dendronExtensionInterface";
+import type { IDendronExtension } from "../dendronExtensionInterface.js";
 
 type CommandOpts = {
   type: VaultRemoteSource;

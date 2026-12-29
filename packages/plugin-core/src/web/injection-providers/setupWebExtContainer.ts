@@ -14,32 +14,32 @@ import { container, Lifecycle } from "tsyringe";
 import * as vscode from "vscode";
 import { type Event, EventEmitter, type TextDocument, workspace } from "vscode";
 import { URI } from "vscode-uri";
-import type { IPreviewLinkHandler } from "../../components/views/IPreviewLinkHandler";
-import type { PreviewProxy } from "../../components/views/PreviewProxy";
-import type { ITextDocumentService } from "../../services/ITextDocumentService";
-import { TextDocumentService } from "../../services/web/TextDocumentService";
-import type { ITreeViewConfig } from "../../views/common/treeview/ITreeViewConfig";
-import { TreeViewDummyConfig } from "../../views/common/treeview/TreeViewDummyConfig";
-import type { ILookupProvider } from "../commands/lookup/ILookupProvider";
-import { NoteLookupProvider } from "../commands/lookup/NoteLookupProvider";
-import { DendronEngineV3Web } from "../engine/DendronEngineV3Web";
-import type { INoteRenderer } from "../engine/INoteRenderer";
-import { PluginNoteRenderer } from "../engine/PluginNoteRenderer";
-import { VSCodeFileStore } from "../engine/store/VSCodeFileStore";
-import { ConsoleLogger } from "../utils/ConsoleLogger";
+import type { IPreviewLinkHandler } from "../../components/views/IPreviewLinkHandler.js";
+import type { PreviewProxy } from "../../components/views/PreviewProxy.js";
+import type { ITextDocumentService } from "../../services/ITextDocumentService.js";
+import { TextDocumentService } from "../../services/web/TextDocumentService.js";
+import type { ITreeViewConfig } from "../../views/common/treeview/ITreeViewConfig.js";
+import { TreeViewDummyConfig } from "../../views/common/treeview/TreeViewDummyConfig.js";
+import type { ILookupProvider } from "../commands/lookup/ILookupProvider.js";
+import { NoteLookupProvider } from "../commands/lookup/NoteLookupProvider.js";
+import { DendronEngineV3Web } from "../engine/DendronEngineV3Web.js";
+import type { INoteRenderer } from "../engine/INoteRenderer.js";
+import { PluginNoteRenderer } from "../engine/PluginNoteRenderer.js";
+import { VSCodeFileStore } from "../engine/store/VSCodeFileStore.js";
+import { ConsoleLogger } from "../utils/ConsoleLogger.js";
 import {
   DummyPreviewPanelConfig,
   type IPreviewPanelConfig,
-} from "../views/preview/IPreviewPanelConfig";
-import { PreviewLinkHandler } from "../views/preview/PreviewLinkHandler";
-import { PreviewPanel } from "../views/preview/PreviewPanel";
-import { getAssetsPrefix } from "./getAssetsPrefix";
-import { getEnablePrettlyLinks } from "./getEnablePrettlyLinks";
-import { getSiteIndex } from "./getSiteIndex";
-import { getSiteUrl } from "./getSiteUrl";
-import { getVaults } from "./getVaults";
-import { getWorkspaceConfig } from "./getWorkspaceConfig";
-import { getWSRoot } from "./getWSRoot";
+} from "../views/preview/IPreviewPanelConfig.js";
+import { PreviewLinkHandler } from "../views/preview/PreviewLinkHandler.js";
+import { PreviewPanel } from "../views/preview/PreviewPanel.js";
+import { getAssetsPrefix } from "./getAssetsPrefix.js";
+import { getEnablePrettlyLinks } from "./getEnablePrettlyLinks.js";
+import { getSiteIndex } from "./getSiteIndex.js";
+import { getSiteUrl } from "./getSiteUrl.js";
+import { getVaults } from "./getVaults.js";
+import { getWorkspaceConfig } from "./getWorkspaceConfig.js";
+import { getWSRoot } from "./getWSRoot.js";
 
 /**
  * This function prepares a TSyringe container suitable for the Web Extension

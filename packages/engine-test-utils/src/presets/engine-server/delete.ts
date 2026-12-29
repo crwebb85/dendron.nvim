@@ -20,7 +20,7 @@ import {
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
-import { ENGINE_HOOKS, setupBasic } from "./utils";
+import { ENGINE_HOOKS, setupBasic } from "./utils.js";
 
 const SCHEMAS = {
   BASIC: new TestPresetEntryV4(

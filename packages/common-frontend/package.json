@@ -1,6 +1,7 @@
 {
   "name": "@dendronhq/common-frontend",
   "version": "0.124.0",
+  "type": "module",
   "description": "common-frontend",
   "repository": {
     "type": "git",

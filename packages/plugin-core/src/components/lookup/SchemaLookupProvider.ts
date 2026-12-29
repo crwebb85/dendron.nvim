@@ -10,12 +10,12 @@ import { getDurationMilliseconds } from "@dendronhq/common-server";
 import { HistoryService } from "@dendronhq/engine-server";
 import _ from "lodash";
 import { CancellationTokenSource, window } from "vscode";
-import { NoteLookupCommand } from "../../commands/NoteLookupCommand";
-import type { IDendronExtension } from "../../dendronExtensionInterface";
-import { Logger } from "../../logger";
-import { NotePickerUtils } from "../lookup/NotePickerUtils";
-import { SchemaPickerUtils } from "../lookup/SchemaPickerUtils";
-import { CREATE_NEW_SCHEMA_DETAIL } from "./constants";
+import { NoteLookupCommand } from "../../commands/NoteLookupCommand.js";
+import type { IDendronExtension } from "../../dendronExtensionInterface.js";
+import { Logger } from "../../logger.js";
+import { NotePickerUtils } from "../lookup/NotePickerUtils.js";
+import { SchemaPickerUtils } from "../lookup/SchemaPickerUtils.js";
+import { CREATE_NEW_SCHEMA_DETAIL } from "./constants.js";
 import type {
   ILookupProviderOptsV3,
   ILookupProviderV3,
@@ -23,9 +23,9 @@ import type {
   OnUpdatePickerItemsOpts,
   ProvideOpts,
   SchemaLookupProviderSuccessResp,
-} from "./LookupProviderV3Interface";
-import { type DendronQuickPickerV2, DendronQuickPickState } from "./types";
-import { type OldNewLocation, PickerUtilsV2 } from "./utils";
+} from "./LookupProviderV3Interface.js";
+import { type DendronQuickPickerV2, DendronQuickPickState } from "./types.js";
+import { type OldNewLocation, PickerUtilsV2 } from "./utils.js";
 
 export class SchemaLookupProvider implements ILookupProviderV3 {
   private _extension: IDendronExtension;

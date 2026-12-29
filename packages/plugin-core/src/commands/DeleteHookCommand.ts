@@ -3,11 +3,11 @@ import { DConfig } from "@dendronhq/common-server";
 import { HookUtils } from "@dendronhq/engine-server";
 import fs from "fs-extra";
 import { window } from "vscode";
-import { DENDRON_COMMANDS } from "../constants";
-import { ExtensionProvider } from "../ExtensionProvider";
-import { VSCodeUtils } from "../vsCodeUtils";
-import { BasicCommand } from "./base";
-import { ReloadIndexCommand } from "./ReloadIndex";
+import { DENDRON_COMMANDS } from "../constants.js";
+import { ExtensionProvider } from "../ExtensionProvider.js";
+import { VSCodeUtils } from "../vsCodeUtils.js";
+import { BasicCommand } from "./base.js";
+import { ReloadIndexCommand } from "./ReloadIndex.js";
 
 type CommandOpts = { hookName: string; shouldDeleteScript: boolean };
 

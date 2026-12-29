@@ -4,9 +4,9 @@ import {
   type SnapshotExportPodResp,
 } from "@dendronhq/pods-core";
 import { window } from "vscode";
-import { DENDRON_COMMANDS } from "../constants";
-import type { IDendronExtension } from "../dendronExtensionInterface";
-import { BaseCommand } from "./base";
+import { DENDRON_COMMANDS } from "../constants.js";
+import type { IDendronExtension } from "../dendronExtensionInterface.js";
+import { BaseCommand } from "./base.js";
 
 type CommandOpts = {};
 

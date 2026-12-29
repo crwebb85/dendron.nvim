@@ -1,7 +1,7 @@
 import { window } from "vscode";
-import { DENDRON_COMMANDS } from "../constants";
-import { clipboard } from "../utils";
-import { InputArgCommand } from "./base";
+import { DENDRON_COMMANDS } from "../constants.js";
+import { clipboard } from "../utils.js";
+import { InputArgCommand } from "./base.js";
 
 export type CopyToClipboardCommandOpts = {
   text: string;

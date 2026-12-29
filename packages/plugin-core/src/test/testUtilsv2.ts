@@ -22,12 +22,12 @@ import {
   window,
   workspace,
 } from "vscode";
-import type { SetupWorkspaceOpts } from "../commands/SetupWorkspace";
-import { CONFIG } from "../constants";
-import { DendronExtension } from "../workspace";
-import { createMockConfig } from "./testUtils";
-import { _activate } from "../_extension";
-import { ExtensionProvider } from "../ExtensionProvider";
+import type { SetupWorkspaceOpts } from "../commands/SetupWorkspace.js";
+import { CONFIG } from "../constants.js";
+import { DendronExtension } from "../workspace.js";
+import { createMockConfig } from "./testUtils.js";
+import { _activate } from "../_extension.js";
+import { ExtensionProvider } from "../ExtensionProvider.js";
 
 export type SetupCodeConfigurationV2 = {
   configOverride?: { [key: string]: any };
@@ -204,4 +204,4 @@ export function cleanupVSCodeContextSubscriptions(ctx: ExtensionContext) {
   });
 }
 
-export * from "./expect";
+export * from "./expect.js";

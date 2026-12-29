@@ -9,9 +9,9 @@ import {
   type ButtonType,
   DendronBtn,
   type IDendronQuickInputButton,
-} from "../lookup/ButtonTypes";
-import type { ILookupViewModel } from "../lookup/LookupViewModel";
-import { type DendronQuickPickerV2, VaultSelectionMode } from "../lookup/types";
+} from "../lookup/ButtonTypes.js";
+import type { ILookupViewModel } from "../lookup/LookupViewModel.js";
+import { type DendronQuickPickerV2, VaultSelectionMode } from "../lookup/types.js";
 
 /**
  * A 'view' that represents the UI state of the Lookup Quick Pick. This

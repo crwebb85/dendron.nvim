@@ -1,6 +1,6 @@
-import { DENDRON_COMMANDS } from "../../constants";
-import { AutoCompletableRegistrar } from "../../utils/registers/AutoCompletableRegistrar";
-import { BasicCommand } from "../base";
+import { DENDRON_COMMANDS } from "../../constants.js";
+import { AutoCompletableRegistrar } from "../../utils/registers/AutoCompletableRegistrar.js";
+import { BasicCommand } from "../base.js";
 
 type CommandOpts = {};
 

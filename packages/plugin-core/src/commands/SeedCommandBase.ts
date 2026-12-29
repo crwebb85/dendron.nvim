@@ -5,8 +5,8 @@ import {
   WorkspaceActivationContext,
 } from "@dendronhq/engine-server";
 import { commands } from "vscode";
-import { getExtension } from "../workspace";
-import { BasicCommand } from "./base";
+import { getExtension } from "../workspace.js";
+import { BasicCommand } from "./base.js";
 
 export abstract class SeedCommandBase<
   CommandOpts,

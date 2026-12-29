@@ -6,10 +6,10 @@ import fs from "fs-extra";
 import path from "path";
 import sinon from "sinon";
 import * as vscode from "vscode";
-import { OpenLinkCommand } from "../../commands/OpenLink";
-import { WSUtils } from "../../WSUtils";
-import { expect } from "../testUtilsv2";
-import { runLegacyMultiWorkspaceTest, setupBeforeAfter } from "../testUtilsV3";
+import { OpenLinkCommand } from "../../commands/OpenLink.js";
+import { WSUtils } from "../../WSUtils.js";
+import { expect } from "../testUtilsv2.js";
+import { runLegacyMultiWorkspaceTest, setupBeforeAfter } from "../testUtilsV3.js";
 
 suite("OpenLink", function () {
   const ctx = setupBeforeAfter(this, {});

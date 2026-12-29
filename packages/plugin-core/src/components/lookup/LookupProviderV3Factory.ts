@@ -3,10 +3,10 @@ import type {
   ILookupProviderV3,
   INoteLookupProviderFactory,
   ISchemaLookupProviderFactory,
-} from "./LookupProviderV3Interface";
-import { SchemaLookupProvider } from "./SchemaLookupProvider";
-import { NoteLookupProvider } from "./NoteLookupProvider";
-import type { IDendronExtension } from "../../dendronExtensionInterface";
+} from "./LookupProviderV3Interface.js";
+import { SchemaLookupProvider } from "./SchemaLookupProvider.js";
+import { NoteLookupProvider } from "./NoteLookupProvider.js";
+import type { IDendronExtension } from "../../dendronExtensionInterface.js";
 
 export class NoteLookupProviderFactory implements INoteLookupProviderFactory {
   private extension: IDendronExtension;

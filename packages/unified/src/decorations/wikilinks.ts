@@ -13,11 +13,11 @@ import {
   VaultUtils,
 } from "@dendronhq/common-all";
 import _ from "lodash";
-import { AnchorUtils } from "../remark";
-import { isBeginBlockAnchorId, isEndBlockAnchorId } from "../remark/noteRefsV2";
-import type { WikiLinkNoteV4 } from "../types";
-import { decorateTaskNote, type DecorationTaskNote } from "./taskNotes";
-import { type Decoration, DECORATION_TYPES, type Decorator } from "./utils";
+import { AnchorUtils } from "../remark/index.js";
+import { isBeginBlockAnchorId, isEndBlockAnchorId } from "../remark/noteRefsV2.js";
+import type { WikiLinkNoteV4 } from "../types.js";
+import { decorateTaskNote, type DecorationTaskNote } from "./taskNotes.js";
+import { type Decoration, DECORATION_TYPES, type Decorator } from "./utils.js";
 
 export type DecorationWikilink = WikiLinkDecorator | NoteRefDecorator;
 

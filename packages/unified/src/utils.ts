@@ -15,8 +15,8 @@ import path from "path";
 // @ts-ignore
 // @ts-ignore
 import { Node, Parent } from "unist";
-import { RemarkUtils } from "./remark";
-import { type DendronASTNode, DendronASTTypes } from "./types";
+import { RemarkUtils } from "./remark/index.js";
+import { type DendronASTNode, DendronASTTypes } from "./types.js";
 import u from "unist-builder";
 
 import { toString } from "mdast-util-to-string";

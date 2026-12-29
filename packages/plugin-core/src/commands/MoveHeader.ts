@@ -37,25 +37,25 @@ import { Disposable, Location } from "vscode";
 import type {
   ILookupControllerV3,
   LookupControllerV3CreateOpts,
-} from "../components/lookup/LookupControllerV3Interface";
-import type { NoteLookupProviderSuccessResp } from "../components/lookup/LookupProviderV3Interface";
-import { NoteLookupProviderUtils } from "../components/lookup/NoteLookupProviderUtils";
-import { NotePickerUtils } from "../components/lookup/NotePickerUtils";
-import type { DendronQuickPickerV2 } from "../components/lookup/types";
-import { PickerUtilsV2 } from "../components/lookup/utils";
-import { DendronContext, DENDRON_COMMANDS } from "../constants";
-import { ExtensionProvider } from "../ExtensionProvider";
-import { delayedUpdateDecorations } from "../features/windowDecorations";
-import type { IEngineAPIService } from "../services/EngineAPIServiceInterface";
-import { AutoCompleter } from "../utils/autoCompleter";
+} from "../components/lookup/LookupControllerV3Interface.js";
+import type { NoteLookupProviderSuccessResp } from "../components/lookup/LookupProviderV3Interface.js";
+import { NoteLookupProviderUtils } from "../components/lookup/NoteLookupProviderUtils.js";
+import { NotePickerUtils } from "../components/lookup/NotePickerUtils.js";
+import type { DendronQuickPickerV2 } from "../components/lookup/types.js";
+import { PickerUtilsV2 } from "../components/lookup/utils.js";
+import { DendronContext, DENDRON_COMMANDS } from "../constants.js";
+import { ExtensionProvider } from "../ExtensionProvider.js";
+import { delayedUpdateDecorations } from "../features/windowDecorations.js";
+import type { IEngineAPIService } from "../services/EngineAPIServiceInterface.js";
+import { AutoCompleter } from "../utils/autoCompleter.js";
 import {
   findReferences,
   type FoundRefT,
   hasAnchorsToUpdate,
-} from "../utils/md";
-import { AutoCompletableRegistrar } from "../utils/registers/AutoCompletableRegistrar";
-import { VSCodeUtils } from "../vsCodeUtils";
-import { BasicCommand } from "./base";
+} from "../utils/md.js";
+import { AutoCompletableRegistrar } from "../utils/registers/AutoCompletableRegistrar.js";
+import { VSCodeUtils } from "../vsCodeUtils.js";
+import { BasicCommand } from "./base.js";
 
 type CommandInput =
   | {

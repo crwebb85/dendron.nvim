@@ -1,5 +1,5 @@
-import JSON from "./json";
-import MARKDOWN from "./markdown";
+import JSON from "./json.js";
+import MARKDOWN from "./markdown.js";
 
 export const PODS_CORE = {
   JSON,

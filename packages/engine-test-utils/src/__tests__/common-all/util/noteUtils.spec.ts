@@ -1,7 +1,7 @@
 import { InvalidFilenameReason, NoteUtils } from "@dendronhq/common-all";
 import { NoteTestUtilsV4 } from "@dendronhq/common-test-utils";
 import _ from "lodash";
-import { runEngineTestV5 } from "../../..";
+import { runEngineTestV5 } from "../../../index.js";
 
 const validFnames = ["foo", "bar", "foo.bar", "foo bar"];
 const invalidFnamesAndReasons = {

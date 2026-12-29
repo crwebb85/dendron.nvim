@@ -10,17 +10,17 @@ import { before, describe } from "mocha";
 import path from "path";
 import * as vscode from "vscode";
 import { MarkdownString } from "vscode";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import ReferenceHoverProvider from "../../features/ReferenceHoverProvider";
-import { VSCodeUtils } from "../../vsCodeUtils";
-import { WSUtils } from "../../WSUtils";
-import { expect, LocationTestUtils } from "../testUtilsv2";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import ReferenceHoverProvider from "../../features/ReferenceHoverProvider.js";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
+import { WSUtils } from "../../WSUtils.js";
+import { expect, LocationTestUtils } from "../testUtilsv2.js";
 import {
   describeMultiWS,
   describeSingleWS,
   runLegacyMultiWorkspaceTest,
   setupBeforeAfter,
-} from "../testUtilsV3";
+} from "../testUtilsV3.js";
 
 async function provide({
   editor,

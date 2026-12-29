@@ -3,10 +3,10 @@ import { AssertUtils } from "@dendronhq/common-test-utils";
 import { ENGINE_HOOKS } from "@dendronhq/engine-test-utils";
 import fs from "fs-extra";
 import path from "path";
-import { DiagnosticsReportCommand } from "../../commands/DiagnosticsReport";
-import { VSCodeUtils } from "../../vsCodeUtils";
-import { expect } from "../testUtilsv2";
-import { describeMultiWS } from "../testUtilsV3";
+import { DiagnosticsReportCommand } from "../../commands/DiagnosticsReport.js";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
+import { expect } from "../testUtilsv2.js";
+import { describeMultiWS } from "../testUtilsV3.js";
 
 suite("GIVEN DiagnosticsReport", function () {
   describeMultiWS(

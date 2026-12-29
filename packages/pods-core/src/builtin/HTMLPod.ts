@@ -6,8 +6,8 @@ import {
   PublishPod,
   type PublishPodConfig,
   type PublishPodPlantOpts,
-} from "../basev3";
-import { PodUtils } from "../utils";
+} from "../basev3.js";
+import { PodUtils } from "../utils.js";
 
 const ID = "dendron.html";
 

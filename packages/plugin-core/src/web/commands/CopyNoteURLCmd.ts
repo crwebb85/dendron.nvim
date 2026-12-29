@@ -1,9 +1,9 @@
 import _ from "lodash";
 import { env, window } from "vscode";
-import { WSUtilsWeb } from "../utils/WSUtils";
-import { SiteUtilsWeb } from "../utils/SiteUtilsWeb";
+import { WSUtilsWeb } from "../utils/WSUtils.js";
+import { SiteUtilsWeb } from "../utils/SiteUtilsWeb.js";
 import { injectable } from "tsyringe";
-import { DENDRON_COMMANDS } from "../../constants";
+import { DENDRON_COMMANDS } from "../../constants.js";
 
 @injectable()
 export class CopyNoteURLCmd {

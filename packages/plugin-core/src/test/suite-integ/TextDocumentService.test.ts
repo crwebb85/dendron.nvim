@@ -16,15 +16,15 @@ import { ENGINE_HOOKS } from "@dendronhq/engine-test-utils";
 import _ from "lodash";
 import { afterEach, describe } from "mocha";
 import * as vscode from "vscode";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { TextDocumentService } from "../../services/node/TextDocumentService";
-import { expect } from "../testUtilsv2";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { TextDocumentService } from "../../services/node/TextDocumentService.js";
+import { expect } from "../testUtilsv2.js";
 import {
   describeSingleWS,
   describeMultiWS,
   subscribeToEngineStateChange,
   waitInMilliseconds,
-} from "../testUtilsV3";
+} from "../testUtilsV3.js";
 
 async function openAndEdit(fname: string) {
   const engine = ExtensionProvider.getEngine();

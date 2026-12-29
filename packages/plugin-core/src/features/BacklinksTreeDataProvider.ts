@@ -27,13 +27,13 @@ import {
   Uri,
   window,
 } from "vscode";
-import { DendronContext, DENDRON_COMMANDS, ICONS } from "../constants";
-import { ExtensionProvider } from "../ExtensionProvider";
-import { Logger } from "../logger";
-import { findReferencesById, type FoundRefT, sortPaths } from "../utils/md";
-import { VSCodeUtils } from "../vsCodeUtils";
-import { WSUtilsV2 } from "../WSUtilsV2";
-import { Backlink, BacklinkTreeItemType } from "./Backlink";
+import { DendronContext, DENDRON_COMMANDS, ICONS } from "../constants.js";
+import { ExtensionProvider } from "../ExtensionProvider.js";
+import { Logger } from "../logger.js";
+import { findReferencesById, type FoundRefT, sortPaths } from "../utils/md.js";
+import { VSCodeUtils } from "../vsCodeUtils.js";
+import { WSUtilsV2 } from "../WSUtilsV2.js";
+import { Backlink, BacklinkTreeItemType } from "./Backlink.js";
 
 /**
  * Provides the data to support the backlinks tree view panel

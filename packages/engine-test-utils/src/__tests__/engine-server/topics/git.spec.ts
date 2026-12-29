@@ -1,9 +1,9 @@
 import { tmpDir } from "@dendronhq/common-server";
 import { Git } from "@dendronhq/engine-server";
-import { GitTestUtils } from "../../../utils";
+import { GitTestUtils } from "../../../utils/index.js";
 import fs from "fs-extra";
 import path from "path";
-import { testWithEngine } from "../../../engine";
+import { testWithEngine } from "../../../engine.js";
 
 describe("isRepo", () => {
   test("no repo", async () => {

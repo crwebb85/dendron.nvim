@@ -8,7 +8,7 @@ import { vault2Path } from "@dendronhq/common-server";
 import { NoteTestUtilsV4 } from "@dendronhq/common-test-utils";
 import { NodeJSFileStore } from "@dendronhq/engine-server";
 import _ from "lodash";
-import { runEngineTestV5 } from "../../../engine";
+import { runEngineTestV5 } from "../../../engine.js";
 import fs from "fs-extra";
 
 describe("GIVEN SchemaStore", () => {

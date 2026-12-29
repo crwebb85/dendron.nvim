@@ -6,7 +6,7 @@ import {
   PodUtils,
   PodV2Types,
 } from "@dendronhq/pods-core";
-import { runEngineTestV5 } from "../../..";
+import { runEngineTestV5 } from "../../../index.js";
 import fs from "fs-extra";
 import { ERROR_SEVERITY, Time } from "@dendronhq/common-all";
 import path from "path";

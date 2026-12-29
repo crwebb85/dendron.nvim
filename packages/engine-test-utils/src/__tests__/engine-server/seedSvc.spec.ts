@@ -7,9 +7,9 @@ import {
 import { DConfig, tmpDir } from "@dendronhq/common-server";
 import { SeedInitMode, SeedService, SeedUtils } from "@dendronhq/engine-server";
 import path from "path";
-import { runEngineTestV5 } from "../../engine";
-import { checkDir, checkFile, checkNotInDir, checkVaults } from "../../utils";
-import { TestSeedUtils } from "../../utils/seed";
+import { runEngineTestV5 } from "../../engine.js";
+import { checkDir, checkFile, checkNotInDir, checkVaults } from "../../utils/index.js";
+import { TestSeedUtils } from "../../utils/seed.js";
 
 const BAD_SEED_ID = () => "dendron.no-exist";
 

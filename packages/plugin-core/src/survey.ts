@@ -1,9 +1,9 @@
 import { getStage } from "@dendronhq/common-all";
 import * as vscode from "vscode";
 import _ from "lodash";
-import { Logger } from "./logger";
+import { Logger } from "./logger.js";
 import { resolve } from "path";
-import { VSCodeUtils } from "./vsCodeUtils";
+import { VSCodeUtils } from "./vsCodeUtils.js";
 import {
   InactvieUserMsgStatusEnum,
   InitialSurveyStatusEnum,

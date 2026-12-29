@@ -11,13 +11,13 @@ import { AssertUtils } from "@dendronhq/common-test-utils";
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
-import { TestConfigUtils } from "../../../config";
+import { TestConfigUtils } from "../../../config.js";
 import {
   createEngineFromServer,
   runEngineTestV5,
   testWithEngine,
-} from "../../../engine";
-import { TestHookUtils } from "../../../topics";
+} from "../../../engine.js";
+import { TestHookUtils } from "../../../topics/index.js";
 
 const execaHookPayload = `module.exports = async function({note, execa, _}) {
     const {stdout} = await execa('echo', ['hello']);

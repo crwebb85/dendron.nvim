@@ -1,1 +1,1 @@
-export * from "./getParsingDependencyDicts";
+export * from "./getParsingDependencyDicts.js";

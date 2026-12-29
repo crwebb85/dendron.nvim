@@ -19,9 +19,9 @@ import {
   TreeItemCollapsibleState,
 } from "vscode";
 import { URI } from "vscode-uri";
-import { ICONS } from "../../../constants";
-import { type ITreeViewConfig } from "./ITreeViewConfig";
-import { TreeNote } from "./TreeNote";
+import { ICONS } from "../../../constants.js";
+import { type ITreeViewConfig } from "./ITreeViewConfig.js";
+import { TreeNote } from "./TreeNote.js";
 
 /**
  * Provides engine event data to generate the views for the native Tree View

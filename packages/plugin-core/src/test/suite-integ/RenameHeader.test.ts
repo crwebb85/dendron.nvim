@@ -7,15 +7,15 @@ import * as vscode from "vscode";
 import {
   RenameHeaderCommand,
   type CommandOutput,
-} from "../../commands/RenameHeader";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { WSUtils } from "../../WSUtils";
-import { expect, LocationTestUtils } from "../testUtilsv2";
+} from "../../commands/RenameHeader.js";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { WSUtils } from "../../WSUtils.js";
+import { expect, LocationTestUtils } from "../testUtilsv2.js";
 import {
   describeMultiWS,
   runLegacyMultiWorkspaceTest,
   setupBeforeAfter,
-} from "../testUtilsV3";
+} from "../testUtilsV3.js";
 
 // TODO:
 // In a reference range (start & end)

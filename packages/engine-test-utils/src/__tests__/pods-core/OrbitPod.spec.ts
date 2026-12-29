@@ -1,8 +1,8 @@
-import { runEngineTestV5 } from "../../engine";
+import { runEngineTestV5 } from "../../engine.js";
 import axios from "axios";
 import { VaultUtils, MergeConflictOptions } from "@dendronhq/common-all";
 import { OrbitImportPod } from "@dendronhq/pods-core";
-import { ENGINE_HOOKS } from "../../presets";
+import { ENGINE_HOOKS } from "../../presets/index.js";
 
 jest.mock("axios");
 

@@ -40,8 +40,8 @@ import {
   ExportPod,
   type ExportPodConfig,
   type ExportPodPlantOpts,
-} from "../basev3";
-import { PodUtils } from "../utils";
+} from "../basev3.js";
+import { PodUtils } from "../utils.js";
 import { simpleGit } from "simple-git";
 
 const ID = "dendron.nextjs";

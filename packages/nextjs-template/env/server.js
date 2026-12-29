@@ -1,6 +1,6 @@
-const { parse } = require("@dendronhq/common-all");
-const { serverSchema } = require("./schema");
-const { env: clientEnv } = require("./client");
+import { parse } from "@dendronhq/common-all";
+import { serverSchema } from "./schema.js";
+import { env as clientEnv } from "./client.js";
 
 /**
  * This file is included in `/next.config.js` which ensures the app isn't built with invalid env vars.
@@ -12,9 +12,9 @@ if (serverEnv.isErr()) {
   throw serverEnv.error;
 }
 
-module.exports = {
+export const env = {
   env: {
     ...serverEnv.value,
     ...clientEnv,
   },
-};
+}.env;

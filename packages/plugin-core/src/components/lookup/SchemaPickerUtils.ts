@@ -4,12 +4,12 @@ import {
   SchemaUtils,
 } from "@dendronhq/common-all";
 import { getDurationMilliseconds } from "@dendronhq/common-server";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { Logger } from "../../logger";
-import { CREATE_NEW_SCHEMA_DETAIL } from "./constants";
-import { NotePickerUtils, PAGINATE_LIMIT } from "./NotePickerUtils";
-import type { DendronQuickPickerV2 } from "./types";
-import { PickerUtilsV2 } from "./utils";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { Logger } from "../../logger.js";
+import { CREATE_NEW_SCHEMA_DETAIL } from "./constants.js";
+import { NotePickerUtils, PAGINATE_LIMIT } from "./NotePickerUtils.js";
+import type { DendronQuickPickerV2 } from "./types.js";
+import { PickerUtilsV2 } from "./utils.js";
 
 export class SchemaPickerUtils {
   static async fetchPickerResultsWithCurrentValue({

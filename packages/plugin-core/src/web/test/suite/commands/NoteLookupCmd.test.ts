@@ -7,12 +7,12 @@ import assert from "assert";
 import sinon from "sinon";
 import { stubInterface } from "ts-sinon";
 import * as vscode from "vscode";
-import type { ILookupProvider } from "../../../commands/lookup/ILookupProvider";
+import type { ILookupProvider } from "../../../commands/lookup/ILookupProvider.js";
 import {
   type LookupAcceptPayload,
   LookupQuickpickFactory,
-} from "../../../commands/lookup/LookupQuickpickFactory";
-import { NoteLookupCmd } from "../../../commands/NoteLookupCmd";
+} from "../../../commands/lookup/LookupQuickpickFactory.js";
+import { NoteLookupCmd } from "../../../commands/NoteLookupCmd.js";
 
 require("mocha/mocha");
 

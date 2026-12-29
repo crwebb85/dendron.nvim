@@ -1,13 +1,13 @@
 import { DendronError, type NoteProps } from "@dendronhq/common-all";
 import { TemplateUtils } from "@dendronhq/common-server";
 import _ from "lodash";
-import { QuickPickTemplateSelector } from "../components/lookup/QuickPickTemplateSelector";
-import { DENDRON_COMMANDS } from "../constants";
-import { ExtensionProvider } from "../ExtensionProvider";
-import { Logger } from "../logger";
-import { VSCodeUtils } from "../vsCodeUtils";
-import { WSUtilsV2 } from "../WSUtilsV2";
-import { BasicCommand } from "./base";
+import { QuickPickTemplateSelector } from "../components/lookup/QuickPickTemplateSelector.js";
+import { DENDRON_COMMANDS } from "../constants.js";
+import { ExtensionProvider } from "../ExtensionProvider.js";
+import { Logger } from "../logger.js";
+import { VSCodeUtils } from "../vsCodeUtils.js";
+import { WSUtilsV2 } from "../WSUtilsV2.js";
+import { BasicCommand } from "./base.js";
 import * as vscode from "vscode";
 
 type CommandInput = CommandOpts;

@@ -10,21 +10,21 @@ import type {
   CreateQuickPickOpts,
   ILookupControllerV3,
   LookupControllerV3CreateOpts,
-} from "../components/lookup/LookupControllerV3Interface";
+} from "../components/lookup/LookupControllerV3Interface.js";
 import type {
   ILookupProviderV3,
   NoteLookupProviderSuccessResp,
-} from "../components/lookup/LookupProviderV3Interface";
-import { NoteLookupProviderUtils } from "../components/lookup/NoteLookupProviderUtils";
-import { DendronContext, DENDRON_COMMANDS } from "../constants";
-import type { IDendronExtension } from "../dendronExtensionInterface";
-import { BasicCommand, type SanityCheckResults } from "./base";
+} from "../components/lookup/LookupProviderV3Interface.js";
+import { NoteLookupProviderUtils } from "../components/lookup/NoteLookupProviderUtils.js";
+import { DendronContext, DENDRON_COMMANDS } from "../constants.js";
+import type { IDendronExtension } from "../dendronExtensionInterface.js";
+import { BasicCommand, type SanityCheckResults } from "./base.js";
 import * as vscode from "vscode";
 import _ from "lodash";
-import { VSCodeUtils } from "../vsCodeUtils";
+import { VSCodeUtils } from "../vsCodeUtils.js";
 import { LinkUtils } from "@dendronhq/unified";
-import { AutoCompleter } from "../utils/autoCompleter";
-import { AutoCompletableRegistrar } from "../utils/registers/AutoCompletableRegistrar";
+import { AutoCompleter } from "../utils/autoCompleter.js";
+import { AutoCompletableRegistrar } from "../utils/registers/AutoCompletableRegistrar.js";
 
 type CommandInput = {
   source?: string;

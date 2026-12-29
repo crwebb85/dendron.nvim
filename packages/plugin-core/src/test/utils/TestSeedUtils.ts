@@ -1,7 +1,7 @@
 import { SeedService } from "@dendronhq/engine-server";
 import sinon from "sinon";
-import { SeedAddCommand } from "../../commands/SeedAddCommand";
-import { SeedRemoveCommand } from "../../commands/SeedRemoveCommand";
+import { SeedAddCommand } from "../../commands/SeedAddCommand.js";
+import { SeedRemoveCommand } from "../../commands/SeedRemoveCommand.js";
 
 export class PluginTestSeedUtils {
   static getFakedAddCommand(svc: SeedService) {

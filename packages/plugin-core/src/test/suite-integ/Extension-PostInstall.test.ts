@@ -5,11 +5,11 @@ import { after, afterEach, beforeEach, describe } from "mocha";
 import sinon from "sinon";
 import type { SinonSpy, SinonStub } from "sinon";
 import type { ExtensionContext } from "vscode";
-import { GLOBAL_STATE } from "../../constants";
-import { KeybindingUtils } from "../../KeybindingUtils";
-import { VSCodeUtils } from "../../vsCodeUtils";
-import { expect } from "../testUtilsv2";
-import { describeMultiWS } from "../testUtilsV3";
+import { GLOBAL_STATE } from "../../constants.js";
+import { KeybindingUtils } from "../../KeybindingUtils.js";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
+import { expect } from "../testUtilsv2.js";
+import { describeMultiWS } from "../testUtilsV3.js";
 
 /**
  * This is for testing functionality that is only triggered when activating

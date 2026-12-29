@@ -3,8 +3,8 @@ import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
 import vscode, { type TextDocument, workspace } from "vscode";
-import { getExtension } from "../../../workspace";
-import type { RefT, WorkspaceCache } from "../types";
+import { getExtension } from "../../../workspace.js";
+import type { RefT, WorkspaceCache } from "../types.js";
 
 export { sortPaths };
 

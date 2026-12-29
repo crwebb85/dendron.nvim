@@ -5,8 +5,8 @@ import {
 } from "@dendronhq/common-all";
 import type { SeedSvcResp } from "@dendronhq/engine-server";
 import * as vscode from "vscode";
-import { DENDRON_COMMANDS } from "../constants";
-import { SeedCommandBase } from "./SeedCommandBase";
+import { DENDRON_COMMANDS } from "../constants.js";
+import { SeedCommandBase } from "./SeedCommandBase.js";
 
 type CommandOpts = {
   seedId: Extract<keyof typeof SEED_REGISTRY, string>;

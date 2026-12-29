@@ -2,11 +2,11 @@ import { CONSTANTS, DendronError } from "@dendronhq/common-all";
 import fs from "fs-extra";
 import path from "path";
 import * as vscode from "vscode";
-import { DENDRON_COMMANDS } from "../constants";
-import { ExtensionProvider } from "../ExtensionProvider";
-import { UserDefinedTraitV1 } from "../traits/UserDefinedTraitV1";
-import { VSCodeUtils } from "../vsCodeUtils";
-import { BasicCommand } from "./base";
+import { DENDRON_COMMANDS } from "../constants.js";
+import { ExtensionProvider } from "../ExtensionProvider.js";
+import { UserDefinedTraitV1 } from "../traits/UserDefinedTraitV1.js";
+import { VSCodeUtils } from "../vsCodeUtils.js";
+import { BasicCommand } from "./base.js";
 
 type CommandOpts = { traitId: string };
 

@@ -4,9 +4,9 @@ import type { Content, Root } from "mdast";
 import Unified, { type Plugin } from "unified";
 import type { Node } from "unist";
 import u from "unist-builder";
-import { SiteUtils } from "../SiteUtils";
-import { DendronASTDest, DendronASTTypes, type WikiLinkNoteV4 } from "../types";
-import { MDUtilsV5 } from "../utilsv5";
+import { SiteUtils } from "../SiteUtils.js";
+import { DendronASTDest, DendronASTTypes, type WikiLinkNoteV4 } from "../types.js";
+import { MDUtilsV5 } from "../utilsv5.js";
 
 // Plugin that adds backlinks at the end of each page if they exist
 const plugin: Plugin = function (this: Unified.Processor) {

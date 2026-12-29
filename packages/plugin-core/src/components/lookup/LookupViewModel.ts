@@ -2,8 +2,8 @@ import {
   LookupNoteTypeEnum,
   LookupSelectionTypeEnum,
 } from "@dendronhq/common-all";
-import { TwoWayBinding } from "../../utils/TwoWayBinding";
-import { VaultSelectionMode } from "./types";
+import { TwoWayBinding } from "../../utils/TwoWayBinding.js";
+import { VaultSelectionMode } from "./types.js";
 
 /**
  * A view model for the lookup control. Contains options for both the quick pick

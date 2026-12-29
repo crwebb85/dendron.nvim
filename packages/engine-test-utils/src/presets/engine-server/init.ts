@@ -11,8 +11,8 @@ import {
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
-import { TestConfigUtils } from "../../config";
-import { ENGINE_HOOKS, setupBasic } from "./utils";
+import { TestConfigUtils } from "../../config.js";
+import { ENGINE_HOOKS, setupBasic } from "./utils.js";
 
 const SCHEMAS = {
   BASICS: new TestPresetEntryV4(

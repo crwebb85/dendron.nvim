@@ -8,17 +8,17 @@ import {
   type UnistNode,
 } from "@dendronhq/unified";
 import _ from "lodash";
-import { TestConfigUtils } from "../../..";
-import { runEngineTestV5 } from "../../../engine";
-import { ENGINE_HOOKS } from "../../../presets";
-import { TestUnifiedUtils } from "../../../utils";
+import { TestConfigUtils } from "../../../index.js";
+import { runEngineTestV5 } from "../../../engine.js";
+import { ENGINE_HOOKS } from "../../../presets/index.js";
+import { TestUnifiedUtils } from "../../../utils/index.js";
 import {
   checkNotInVFile,
   checkVFile,
   createProcForTest,
   createProcTests,
   type ProcTests,
-} from "./utils";
+} from "./utils.js";
 
 const { getDescendantNode } = TestUnifiedUtils;
 

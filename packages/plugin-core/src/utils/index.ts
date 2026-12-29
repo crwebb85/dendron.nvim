@@ -1,2 +1,2 @@
-export * from "./EditorUtils";
-export * from "./StartupPrompts";
+export * from "./EditorUtils.js";
+export * from "./StartupPrompts.js";

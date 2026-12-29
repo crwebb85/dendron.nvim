@@ -2,9 +2,9 @@ import "reflect-metadata";
 import type { DVault, EngineEventEmitter } from "@dendronhq/common-all";
 import { container } from "tsyringe";
 import * as vscode from "vscode";
-import { EngineAPIService } from "../services/EngineAPIService";
-import { MetadataSvcTreeViewConfig } from "../views/node/treeview/MetadataSvcTreeViewConfig";
-import type { ITreeViewConfig } from "../views/common/treeview/ITreeViewConfig";
+import { EngineAPIService } from "../services/EngineAPIService.js";
+import { MetadataSvcTreeViewConfig } from "../views/node/treeview/MetadataSvcTreeViewConfig.js";
+import type { ITreeViewConfig } from "../views/common/treeview/ITreeViewConfig.js";
 
 export async function setupLocalExtContainer(opts: {
   wsRoot: string;

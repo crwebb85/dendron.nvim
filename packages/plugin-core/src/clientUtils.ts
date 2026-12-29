@@ -14,8 +14,8 @@ import {
 import _ from "lodash";
 import path from "path";
 import * as vscode from "vscode";
-import { _noteAddBehaviorEnum } from "./constants";
-import { ExtensionProvider } from "./ExtensionProvider";
+import { _noteAddBehaviorEnum } from "./constants.js";
+import { ExtensionProvider } from "./ExtensionProvider.js";
 
 type CreateFnameOverrides = {
   domain?: string;

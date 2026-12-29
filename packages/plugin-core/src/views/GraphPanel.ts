@@ -13,13 +13,13 @@ import {
 import { MetadataService, WorkspaceUtils } from "@dendronhq/engine-server";
 import _ from "lodash";
 import * as vscode from "vscode";
-import { GotoNoteCommand } from "../commands/GotoNote";
-import { DendronContext } from "../constants";
-import type { IDendronExtension } from "../dendronExtensionInterface";
-import { Logger } from "../logger";
-import { GraphStyleService } from "../styles";
-import { VSCodeUtils } from "../vsCodeUtils";
-import { WebViewUtils } from "./utils";
+import { GotoNoteCommand } from "../commands/GotoNote.js";
+import { DendronContext } from "../constants.js";
+import type { IDendronExtension } from "../dendronExtensionInterface.js";
+import { Logger } from "../logger.js";
+import { GraphStyleService } from "../styles.js";
+import { VSCodeUtils } from "../vsCodeUtils.js";
+import { WebViewUtils } from "./utils.js";
 
 export class GraphPanel implements vscode.WebviewViewProvider {
   public static readonly viewType = DendronTreeViewKey.GRAPH_PANEL;

@@ -17,14 +17,14 @@ import {
 import { SiteUtils } from "@dendronhq/engine-server";
 import fs from "fs-extra";
 import _ from "lodash";
-import { TestConfigUtils } from "../config";
+import { TestConfigUtils } from "../config.js";
 import {
   createEngineFromEngine,
   createEngineFromServer,
   createPublishingConfig,
   runEngineTestV5,
-} from "../engine";
-import { ENGINE_HOOKS, ENGINE_HOOKS_MULTI } from "../presets";
+} from "../engine.js";
+import { ENGINE_HOOKS, ENGINE_HOOKS_MULTI } from "../presets/index.js";
 
 const basicSetup = (preSetupHook?: SetupHookFunction) => ({
   createEngine: createEngineFromEngine,

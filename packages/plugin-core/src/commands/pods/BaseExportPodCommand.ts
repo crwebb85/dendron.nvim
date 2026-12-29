@@ -21,11 +21,11 @@ import {
 import _ from "lodash";
 import path from "path";
 import * as vscode from "vscode";
-import type { HierarchySelector } from "../../components/lookup/HierarchySelector";
-import { PodUIControls } from "../../components/pods/PodControls";
-import type { IDendronExtension } from "../../dendronExtensionInterface";
-import { VSCodeUtils } from "../../vsCodeUtils";
-import { BaseCommand } from "../base";
+import type { HierarchySelector } from "../../components/lookup/HierarchySelector.js";
+import { PodUIControls } from "../../components/pods/PodControls.js";
+import type { IDendronExtension } from "../../dendronExtensionInterface.js";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
+import { BaseCommand } from "../base.js";
 
 /**
  * Abstract base class for export pod commands. This class will defer input

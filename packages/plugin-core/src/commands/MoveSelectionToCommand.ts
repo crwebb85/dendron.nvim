@@ -4,19 +4,19 @@ import {
   StatisticsUtils,
 } from "@dendronhq/common-all";
 import _ from "lodash";
-import { DENDRON_COMMANDS } from "../constants";
-import type { IDendronExtension } from "../dendronExtensionInterface";
-import { VSCodeUtils } from "../vsCodeUtils";
-import { BasicCommand } from "./base";
+import { DENDRON_COMMANDS } from "../constants.js";
+import type { IDendronExtension } from "../dendronExtensionInterface.js";
+import { VSCodeUtils } from "../vsCodeUtils.js";
+import { BasicCommand } from "./base.js";
 import * as vscode from "vscode";
-import { EditorUtils } from "../utils/EditorUtils";
+import { EditorUtils } from "../utils/EditorUtils.js";
 import type {
   ILookupControllerV3,
   LookupControllerV3CreateOpts,
-} from "../components/lookup/LookupControllerV3Interface";
-import { SelectionExtractBtn } from "../components/lookup/buttons";
+} from "../components/lookup/LookupControllerV3Interface.js";
+import { SelectionExtractBtn } from "../components/lookup/buttons.js";
 import { RemarkUtils } from "@dendronhq/unified";
-import { NoteLookupCommand } from "./NoteLookupCommand";
+import { NoteLookupCommand } from "./NoteLookupCommand.js";
 
 type CommandInput = {
   initialValue?: string;

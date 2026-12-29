@@ -4,11 +4,11 @@ import * as vscode from "vscode";
 import {
   InstrumentedWrapperCommand,
   type InstrumentedWrapperCommandArgs,
-} from "../../commands/InstrumentedWrapperCommand";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { VSCodeUtils } from "../../vsCodeUtils";
-import { expect } from "../testUtilsv2";
-import { describeMultiWS } from "../testUtilsV3";
+} from "../../commands/InstrumentedWrapperCommand.js";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
+import { expect } from "../testUtilsv2.js";
+import { describeMultiWS } from "../testUtilsV3.js";
 
 suite("GIVEN a InstrumentedWrapperCommand", function () {
   describeMultiWS(

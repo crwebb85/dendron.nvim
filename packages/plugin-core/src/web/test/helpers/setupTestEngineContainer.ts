@@ -13,17 +13,17 @@ import {
   NoteUtils,
 } from "@dendronhq/common-all";
 import { container, Lifecycle } from "tsyringe";
-import type { ILookupProvider } from "../../commands/lookup/ILookupProvider";
-import { NoteLookupProvider } from "../../commands/lookup/NoteLookupProvider";
-import { DendronEngineV3Web } from "../../engine/DendronEngineV3Web";
-import { VSCodeFileStore } from "../../engine/store/VSCodeFileStore";
-import type { ITreeViewConfig } from "../../../views/common/treeview/ITreeViewConfig";
-import { TreeViewDummyConfig } from "../../../views/common/treeview/TreeViewDummyConfig";
+import type { ILookupProvider } from "../../commands/lookup/ILookupProvider.js";
+import { NoteLookupProvider } from "../../commands/lookup/NoteLookupProvider.js";
+import { DendronEngineV3Web } from "../../engine/DendronEngineV3Web.js";
+import { VSCodeFileStore } from "../../engine/store/VSCodeFileStore.js";
+import type { ITreeViewConfig } from "../../../views/common/treeview/ITreeViewConfig.js";
+import { TreeViewDummyConfig } from "../../../views/common/treeview/TreeViewDummyConfig.js";
 
 import _ from "lodash";
 import { URI } from "vscode-uri";
-import { note2File } from "../../utils/note2File";
-import { WorkspaceHelpers } from "./WorkspaceHelpers";
+import { note2File } from "../../utils/note2File.js";
+import { WorkspaceHelpers } from "./WorkspaceHelpers.js";
 
 /**
  * Prepare a test container for running a real engine against a temporary

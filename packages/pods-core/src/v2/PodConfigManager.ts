@@ -6,7 +6,7 @@ import {
   type ExportPodConfigurationV2,
   ExternalConnectionManager,
   PodV2Types,
-} from "..";
+} from "../index.js";
 
 export class PodV2ConfigManager {
   /**

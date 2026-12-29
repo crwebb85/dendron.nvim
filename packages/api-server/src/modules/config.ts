@@ -5,8 +5,8 @@ import {
   type WorkspaceRequest,
 } from "@dendronhq/common-all";
 import { DConfig } from "@dendronhq/common-server";
-import { MemoryStore } from "../store/memoryStore";
-import { getWSEngine } from "../utils";
+import { MemoryStore } from "../store/memoryStore.js";
+import { getWSEngine } from "../utils.js";
 
 export class ConfigController {
   static singleton?: ConfigController;

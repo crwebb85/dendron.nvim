@@ -1,10 +1,10 @@
 import { ConfigUtils } from "@dendronhq/common-all";
 import { DendronASTDest, ProcFlavor } from "@dendronhq/unified";
-import { TestConfigUtils } from "../../../..";
-import { ENGINE_HOOKS } from "../../../../presets";
-import { checkNotInString, checkString } from "../../../../utils";
-import { createProcCompileTests } from "../utils";
-import { getOpts, runTestCases } from "./utils";
+import { TestConfigUtils } from "../../../../index.js";
+import { ENGINE_HOOKS } from "../../../../presets/index.js";
+import { checkNotInString, checkString } from "../../../../utils/index.js";
+import { createProcCompileTests } from "../utils.js";
+import { getOpts, runTestCases } from "./utils.js";
 
 describe("GIVEN image link", () => {
   describe("WHEN assetPrefix is NOT set", () => {

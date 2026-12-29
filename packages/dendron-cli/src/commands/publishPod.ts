@@ -5,13 +5,13 @@ import {
   type PublishPodConfig,
 } from "@dendronhq/pods-core";
 import yargs from "yargs";
-import { CLICommand, type CommandCommonProps } from "./base";
-import { enrichPodArgs, type PodCLIOpts, setupPodArgs } from "./pod";
+import { CLICommand, type CommandCommonProps } from "./base.js";
+import { enrichPodArgs, type PodCLIOpts, setupPodArgs } from "./pod.js";
 import {
   setupEngineArgs,
   type SetupEngineCLIOpts,
   type SetupEngineResp,
-} from "./utils";
+} from "./utils.js";
 
 type CommandCLIOpts = {} & SetupEngineCLIOpts & PodCLIOpts;
 

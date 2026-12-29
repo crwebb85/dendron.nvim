@@ -12,8 +12,8 @@ import { TemplateUtils } from "@dendronhq/common-server";
 import { MarkdownPublishPod } from "@dendronhq/pods-core";
 import _ from "lodash";
 import yargs from "yargs";
-import { CLICommand, type CommandCommonProps } from "./base";
-import { setupEngine, setupEngineArgs, type SetupEngineResp } from "./utils";
+import { CLICommand, type CommandCommonProps } from "./base.js";
+import { setupEngine, setupEngineArgs, type SetupEngineResp } from "./utils.js";
 
 type CommandCLIOpts = {
   wsRoot: string;

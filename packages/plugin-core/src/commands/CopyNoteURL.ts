@@ -2,14 +2,14 @@ import { ConfigUtils } from "@dendronhq/common-all";
 import { WorkspaceUtils } from "@dendronhq/engine-server";
 import _ from "lodash";
 import { Selection, window } from "vscode";
-import { CONFIG, DENDRON_COMMANDS } from "../constants";
-import type { IDendronExtension } from "../dendronExtensionInterface";
-import { clipboard } from "../utils";
-import { EditorUtils } from "../utils/EditorUtils";
-import { VSCodeUtils } from "../vsCodeUtils";
-import { DendronExtension } from "../workspace";
-import { WSUtils } from "../WSUtils";
-import { BasicCommand } from "./base";
+import { CONFIG, DENDRON_COMMANDS } from "../constants.js";
+import type { IDendronExtension } from "../dendronExtensionInterface.js";
+import { clipboard } from "../utils.js";
+import { EditorUtils } from "../utils/EditorUtils.js";
+import { VSCodeUtils } from "../vsCodeUtils.js";
+import { DendronExtension } from "../workspace.js";
+import { WSUtils } from "../WSUtils.js";
+import { BasicCommand } from "./base.js";
 
 type CommandOpts = {};
 

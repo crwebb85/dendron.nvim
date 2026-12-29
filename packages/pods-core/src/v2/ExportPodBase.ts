@@ -3,7 +3,7 @@ import type {
   IProgressStep,
   IProgress,
 } from "@dendronhq/common-all";
-import type { RunnablePodConfigV2 } from "..";
+import type { RunnablePodConfigV2 } from "../index.js";
 
 /**
  * Interface for constructing ExportPodV2's.

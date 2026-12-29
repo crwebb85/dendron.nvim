@@ -8,9 +8,9 @@ import {
 import { createDisposableLogger, type DLogger } from "@dendronhq/common-server";
 import _ from "lodash";
 import semver from "semver";
-import { WorkspaceService } from "../workspace";
-import { MIGRATION_ENTRIES } from "./migrations";
-import type { MigrationChangeSetStatus, Migrations } from "./types";
+import { WorkspaceService } from "../workspace/index.js";
+import { MIGRATION_ENTRIES } from "./migrations.js";
+import type { MigrationChangeSetStatus, Migrations } from "./types.js";
 
 type ApplyMigrationRuleOpts = {
   currentVersion: string;

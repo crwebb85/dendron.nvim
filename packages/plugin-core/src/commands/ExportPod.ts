@@ -6,15 +6,15 @@ import {
   PodUtils,
 } from "@dendronhq/pods-core";
 import { Uri, window } from "vscode";
-import { DENDRON_COMMANDS } from "../constants";
-import { VSCodeUtils } from "../vsCodeUtils";
+import { DENDRON_COMMANDS } from "../constants.js";
+import { VSCodeUtils } from "../vsCodeUtils.js";
 import {
   getSelectionFromQuickpick,
   showPodQuickPickItemsV4,
   withProgressOpts,
-} from "../utils/pods";
-import { BaseCommand } from "./base";
-import type { IDendronExtension } from "../dendronExtensionInterface";
+} from "../utils/pods.js";
+import { BaseCommand } from "./base.js";
+import type { IDendronExtension } from "../dendronExtensionInterface.js";
 
 type CommandOutput = void;
 

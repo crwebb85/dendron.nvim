@@ -14,11 +14,11 @@ import {
 } from "@dendronhq/pods-core";
 import _ from "lodash";
 import * as vscode from "vscode";
-import { QuickPickHierarchySelector } from "../../components/lookup/HierarchySelector";
-import { PodUIControls } from "../../components/pods/PodControls";
-import type { IDendronExtension } from "../../dendronExtensionInterface";
-import { VSCodeUtils } from "../../vsCodeUtils";
-import { BaseExportPodCommand } from "./BaseExportPodCommand";
+import { QuickPickHierarchySelector } from "../../components/lookup/HierarchySelector.js";
+import { PodUIControls } from "../../components/pods/PodControls.js";
+import type { IDendronExtension } from "../../dendronExtensionInterface.js";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
+import { BaseExportPodCommand } from "./BaseExportPodCommand.js";
 
 /**
  * VSCode command for running the JSON Export Pod. It is not meant to be

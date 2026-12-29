@@ -22,8 +22,8 @@ import type {
   PodKind,
   GithubIssueUtilMethods,
   ConflictHandler,
-} from "./types";
-import { PodUtils } from "./utils";
+} from "./types.js";
+import { PodUtils } from "./utils.js";
 
 export enum PROMPT {
   USERPROMPT = "userPrompt",

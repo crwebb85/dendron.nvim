@@ -92,12 +92,12 @@ import {
 } from "@dendronhq/unified";
 import _ from "lodash";
 import path from "path";
-import { NotesFileSystemCache } from "./cache/notesFileSystemCache";
-import { NoteParserV2 } from "./drivers/file/NoteParserV2";
-import { SchemaParser } from "./drivers/file/schemaParser";
-import { NodeJSFileStore } from "./store";
-import { HookUtils, type RequireHookResp } from "./topics/hooks";
-import { EngineUtils } from "./utils/engineUtils";
+import { NotesFileSystemCache } from "./cache/notesFileSystemCache.js";
+import { NoteParserV2 } from "./drivers/file/NoteParserV2.js";
+import { SchemaParser } from "./drivers/file/schemaParser.js";
+import { NodeJSFileStore } from "./store/index.js";
+import { HookUtils, type RequireHookResp } from "./topics/hooks.js";
+import { EngineUtils } from "./utils/engineUtils.js";
 
 type DendronEngineOptsV3 = {
   wsRoot: string;

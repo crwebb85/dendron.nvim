@@ -22,12 +22,12 @@ import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
 import { ProgressLocation, window } from "vscode";
-import { DENDRON_COMMANDS } from "../constants";
-import { ExtensionProvider } from "../ExtensionProvider";
-import { Logger } from "../logger";
-import type { IEngineAPIService } from "../services/EngineAPIServiceInterface";
-import { MessageSeverity, VSCodeUtils } from "../vsCodeUtils";
-import { BasicCommand } from "./base";
+import { DENDRON_COMMANDS } from "../constants.js";
+import { ExtensionProvider } from "../ExtensionProvider.js";
+import { Logger } from "../logger.js";
+import type { IEngineAPIService } from "../services/EngineAPIServiceInterface.js";
+import { MessageSeverity, VSCodeUtils } from "../vsCodeUtils.js";
+import { BasicCommand } from "./base.js";
 
 enum AutoFixAction {
   CREATE_ROOT_SCHEMA = "create root schema",

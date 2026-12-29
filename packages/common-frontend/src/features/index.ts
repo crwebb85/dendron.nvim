@@ -1,11 +1,16 @@
 import { getStage } from "@dendronhq/common-all";
-import { engineSlice } from "./engine/slice";
+import { engineSlice } from "./engine/slice.js";
 import { configureStore } from "@reduxjs/toolkit";
-import { ideSlice } from "./ide/slice";
-import { createLogger } from "redux-logger";
+import { ideSlice } from "./ide/slice.js";
+import reduxLogger from "redux-logger";
+import type { createLogger as CreateLogger } from "redux-logger";
 
-export * from "./engine";
-export * from "./ide";
+const { createLogger } = reduxLogger as unknown as {
+  createLogger: typeof CreateLogger;
+};
+
+export * from "./engine/index.js";
+export * from "./ide/index.js";
 
 const engine = engineSlice.reducer;
 const ide = ideSlice.reducer;

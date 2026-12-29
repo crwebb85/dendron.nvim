@@ -6,7 +6,7 @@ import type {
 } from "@dendronhq/common-all";
 import assert from "assert";
 import _ from "lodash";
-import type { SetupHookFunction, TestResult } from "./types";
+import type { SetupHookFunction, TestResult } from "./types.js";
 
 export const toPlainObject = <R>(value: unknown): R | undefined =>
   value !== undefined ? JSON.parse(JSON.stringify(value)) : undefined;

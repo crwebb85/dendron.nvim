@@ -11,7 +11,7 @@ import {
 import {
   InstrumentedWrapperCommand,
   type InstrumentedWrapperCommandArgs,
-} from "../commands/InstrumentedWrapperCommand";
+} from "../commands/InstrumentedWrapperCommand.js";
 
 type DendronWorkspaceMenuItem = {
   fsPath: string;

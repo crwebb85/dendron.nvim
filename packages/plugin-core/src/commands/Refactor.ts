@@ -4,7 +4,7 @@ import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
 import { Uri } from "vscode";
-import { BasicCommand } from "./base";
+import { BasicCommand } from "./base.js";
 
 const L = createLogger("dendron");
 

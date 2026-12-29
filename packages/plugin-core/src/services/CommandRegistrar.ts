@@ -1,7 +1,7 @@
 import type { NoteTrait } from "@dendronhq/common-all";
 import * as vscode from "vscode";
-import { CreateNoteWithTraitCommand } from "../commands/CreateNoteWithTraitCommand";
-import type { IDendronExtension } from "../dendronExtensionInterface";
+import { CreateNoteWithTraitCommand } from "../commands/CreateNoteWithTraitCommand.js";
+import type { IDendronExtension } from "../dendronExtensionInterface.js";
 
 /**
  * Manages registration of new VS Code commands. This service is intended for

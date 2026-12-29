@@ -2,8 +2,8 @@ import { DendronError } from "@dendronhq/common-all";
 import { WorkspaceService } from "@dendronhq/engine-server";
 import _ from "lodash";
 import yargs from "yargs";
-import { CLICommand, type CommandCommonProps } from "./base";
-import { setupEngine } from "./utils";
+import { CLICommand, type CommandCommonProps } from "./base.js";
+import { setupEngine } from "./utils.js";
 
 type CommandCLIOpts = {
   wsRoot: string;

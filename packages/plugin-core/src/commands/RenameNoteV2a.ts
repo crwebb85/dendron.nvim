@@ -12,15 +12,15 @@ import {
   type OldNewLocation,
   PickerUtilsV2,
   ProviderAcceptHooks,
-} from "../components/lookup/utils";
-import { NoteLookupProviderUtils } from "../components/lookup/NoteLookupProviderUtils";
-import { DendronContext, DENDRON_COMMANDS } from "../constants";
-import { ExtensionProvider } from "../ExtensionProvider";
-import { FileItem } from "../external/fileutils/FileItem";
-import { VSCodeUtils } from "../vsCodeUtils";
-import { BaseCommand } from "./base";
-import { AutoCompleter } from "../utils/autoCompleter";
-import { AutoCompletableRegistrar } from "../utils/registers/AutoCompletableRegistrar";
+} from "../components/lookup/utils.js";
+import { NoteLookupProviderUtils } from "../components/lookup/NoteLookupProviderUtils.js";
+import { DendronContext, DENDRON_COMMANDS } from "../constants.js";
+import { ExtensionProvider } from "../ExtensionProvider.js";
+import { FileItem } from "../external/fileutils/FileItem.js";
+import { VSCodeUtils } from "../vsCodeUtils.js";
+import { BaseCommand } from "./base.js";
+import { AutoCompleter } from "../utils/autoCompleter.js";
+import { AutoCompletableRegistrar } from "../utils/registers/AutoCompletableRegistrar.js";
 
 type CommandInput = {
   move: OldNewLocation[];

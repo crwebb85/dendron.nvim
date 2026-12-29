@@ -2,11 +2,11 @@ import { GitUtils, tmpDir, vault2Path } from "@dendronhq/common-server";
 import { GitTestUtils } from "@dendronhq/engine-test-utils";
 import path from "path";
 import sinon from "sinon";
-import { CopyCodespaceURL } from "../../commands/CopyCodespaceURL";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { VSCodeUtils } from "../../vsCodeUtils";
-import { expect } from "../testUtilsv2";
-import { describeSingleWS } from "../testUtilsV3";
+import { CopyCodespaceURL } from "../../commands/CopyCodespaceURL.js";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
+import { expect } from "../testUtilsv2.js";
+import { describeSingleWS } from "../testUtilsV3.js";
 import * as vscode from "vscode";
 
 describeSingleWS(

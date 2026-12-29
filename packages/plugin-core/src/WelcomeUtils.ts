@@ -2,9 +2,9 @@ import { readMD } from "@dendronhq/common-server";
 import _ from "lodash";
 import semver from "semver";
 import * as vscode from "vscode";
-import { LaunchTutorialWorkspaceCommand } from "./commands/LaunchTutorialWorkspaceCommand";
-import { LaunchTutorialCommandInvocationPoint } from "./constants";
-import { VSCodeUtils } from "./vsCodeUtils";
+import { LaunchTutorialWorkspaceCommand } from "./commands/LaunchTutorialWorkspaceCommand.js";
+import { LaunchTutorialCommandInvocationPoint } from "./constants.js";
+import { VSCodeUtils } from "./vsCodeUtils.js";
 
 async function initWorkspace() {
   // ^z5hpzc3fdkxs

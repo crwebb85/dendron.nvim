@@ -18,7 +18,7 @@ import {
   setupEngine,
   type SetupEngineCLIOpts,
   type SetupEngineResp,
-} from "./utils";
+} from "./utils.js";
 
 export type PodCLIOpts = {
   podConfig?: URI;

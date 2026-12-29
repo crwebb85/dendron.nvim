@@ -8,13 +8,13 @@ import {
 } from "@dendronhq/pods-core";
 import * as vscode from "vscode";
 import { Uri, window } from "vscode";
-import { PickerUtilsV2 } from "../components/lookup/utils";
-import { DENDRON_COMMANDS } from "../constants";
-import { showMessage } from "../utils";
-import { VSCodeUtils } from "../vsCodeUtils";
-import { showPodQuickPickItemsV4 } from "../utils/pods";
-import { BaseCommand } from "./base";
-import type { IDendronExtension } from "../dendronExtensionInterface";
+import { PickerUtilsV2 } from "../components/lookup/utils.js";
+import { DENDRON_COMMANDS } from "../constants.js";
+import { showMessage } from "../utils.js";
+import { VSCodeUtils } from "../vsCodeUtils.js";
+import { showPodQuickPickItemsV4 } from "../utils/pods.js";
+import { BaseCommand } from "./base.js";
+import type { IDendronExtension } from "../dendronExtensionInterface.js";
 
 type CommandOpts = CommandInput & { noteByName: string; config: any };
 

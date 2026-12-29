@@ -34,8 +34,8 @@ import vscode, {
   Selection,
   type TextDocument,
 } from "vscode";
-import { ExtensionProvider } from "../ExtensionProvider";
-import { VSCodeUtils } from "../vsCodeUtils";
+import { ExtensionProvider } from "../ExtensionProvider.js";
+import { VSCodeUtils } from "../vsCodeUtils.js";
 
 export type RefT = {
   label: string;

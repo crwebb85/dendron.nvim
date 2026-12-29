@@ -1,7 +1,7 @@
 import * as vscode from "vscode";
 import { window } from "vscode";
-import { DENDRON_COMMANDS } from "../constants";
-import { BasicCommand } from "./base";
+import { DENDRON_COMMANDS } from "../constants.js";
+import { BasicCommand } from "./base.js";
 
 type CommandOutput = {};
 

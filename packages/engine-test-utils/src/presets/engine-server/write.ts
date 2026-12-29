@@ -20,7 +20,7 @@ import {
 } from "@dendronhq/engine-server";
 import _ from "lodash";
 import path from "path";
-import { setupBasic } from "./utils";
+import { setupBasic } from "./utils.js";
 
 const SCHEMAS = {
   ADD_NEW_SCHEMA: new TestPresetEntryV4(

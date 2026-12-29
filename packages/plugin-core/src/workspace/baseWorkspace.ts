@@ -9,7 +9,7 @@ import {
 } from "@dendronhq/common-all";
 import { DConfig } from "@dendronhq/common-server";
 import * as vscode from "vscode";
-import { Logger } from "../logger";
+import { Logger } from "../logger.js";
 
 export abstract class DendronBaseWorkspace implements DWorkspaceV2 {
   public wsRoot: string;

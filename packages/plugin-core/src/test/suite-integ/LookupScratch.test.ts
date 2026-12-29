@@ -7,11 +7,11 @@ import {
 import { NOTE_PRESETS_V4 } from "@dendronhq/common-test-utils";
 import { describe } from "mocha";
 import * as vscode from "vscode";
-import { NoteLookupCommand } from "../../commands/NoteLookupCommand";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { WSUtils } from "../../WSUtils";
-import { expect, getNoteFromTextEditor } from "../testUtilsv2";
-import { runLegacyMultiWorkspaceTest, setupBeforeAfter } from "../testUtilsV3";
+import { NoteLookupCommand } from "../../commands/NoteLookupCommand.js";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { WSUtils } from "../../WSUtils.js";
+import { expect, getNoteFromTextEditor } from "../testUtilsv2.js";
+import { runLegacyMultiWorkspaceTest, setupBeforeAfter } from "../testUtilsV3.js";
 
 suite("Scratch Notes", function () {
   const ctx: vscode.ExtensionContext = setupBeforeAfter(this, {});

@@ -1,10 +1,10 @@
-import { AutoCompleter } from "../../utils/autoCompleter";
+import { AutoCompleter } from "../../utils/autoCompleter.js";
 import { describe, it } from "mocha";
-import { expect } from "../expect";
-import { VSCodeUtils } from "../../vsCodeUtils";
+import { expect } from "../expect.js";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
 import { TestNoteFactory } from "@dendronhq/common-test-utils";
 import type { DNodePropsQuickInputV2 } from "@dendronhq/common-all";
-import type { DendronQuickPickerV2 } from "../../components/lookup/types";
+import type { DendronQuickPickerV2 } from "../../components/lookup/types.js";
 
 const LANGUAGE_FNAMES = [
   "languages.python.data",

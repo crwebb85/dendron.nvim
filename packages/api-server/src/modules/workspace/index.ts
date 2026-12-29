@@ -6,8 +6,8 @@ import {
   type WorkspaceSyncRequest,
 } from "@dendronhq/common-all";
 import { DendronEngineV2, DendronEngineV3 } from "@dendronhq/engine-server";
-import { getLogger } from "../../core";
-import { getWSEngine, putWS } from "../../utils";
+import { getLogger } from "../../core.js";
+import { getWSEngine, putWS } from "../../utils.js";
 import { DConfig, getDurationMilliseconds } from "@dendronhq/common-server";
 
 export class WorkspaceController {

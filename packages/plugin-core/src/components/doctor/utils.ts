@@ -9,10 +9,10 @@ import { file2Note } from "@dendronhq/common-server";
 import { DoctorActionsEnum } from "@dendronhq/engine-server";
 import path from "path";
 import * as vscode from "vscode";
-import { DoctorCommand } from "../../commands/Doctor";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { Logger } from "../../logger";
-import { MessageSeverity, VSCodeUtils } from "../../vsCodeUtils";
+import { DoctorCommand } from "../../commands/Doctor.js";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { Logger } from "../../logger.js";
+import { MessageSeverity, VSCodeUtils } from "../../vsCodeUtils.js";
 
 export class DoctorUtils {
   static async findDuplicateNoteFromDocument(document: vscode.TextDocument) {

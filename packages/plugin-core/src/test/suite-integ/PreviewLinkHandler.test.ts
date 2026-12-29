@@ -11,17 +11,17 @@ import * as vscode from "vscode";
 import {
   PreviewLinkHandler,
   ShowPreviewAssetOpener,
-} from "../../components/views/PreviewLinkHandler";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { QuickPickUtil } from "../../utils/quickPick";
-import { VSCodeUtils } from "../../vsCodeUtils";
-import { MockDendronExtension } from "../MockDendronExtension";
-import { expect } from "../testUtilsv2";
-import { describeMultiWS, setupBeforeAfter } from "../testUtilsV3";
+} from "../../components/views/PreviewLinkHandler.js";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { QuickPickUtil } from "../../utils/quickPick.js";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
+import { MockDendronExtension } from "../MockDendronExtension.js";
+import { expect } from "../testUtilsv2.js";
+import { describeMultiWS, setupBeforeAfter } from "../testUtilsV3.js";
 import fs from "fs-extra";
 import { tmpDir } from "@dendronhq/common-server";
 import _ from "lodash";
-import { LinkType } from "../../components/views/IPreviewLinkHandler";
+import { LinkType } from "../../components/views/IPreviewLinkHandler.js";
 
 suite("PreviewLinkHandler", () => {
   const ctx: vscode.ExtensionContext = setupBeforeAfter(this, {

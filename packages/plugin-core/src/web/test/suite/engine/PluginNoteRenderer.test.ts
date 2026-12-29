@@ -6,9 +6,9 @@ import type {
 } from "@dendronhq/common-all";
 import assert from "assert";
 import { container } from "tsyringe";
-import { DendronEngineV3Web } from "../../../engine/DendronEngineV3Web";
-import { PluginNoteRenderer } from "../../../engine/PluginNoteRenderer";
-import { setupTestEngineContainer } from "../../helpers/setupTestEngineContainer";
+import { DendronEngineV3Web } from "../../../engine/DendronEngineV3Web.js";
+import { PluginNoteRenderer } from "../../../engine/PluginNoteRenderer.js";
+import { setupTestEngineContainer } from "../../helpers/setupTestEngineContainer.js";
 
 async function initializeTest(): Promise<PluginNoteRenderer> {
   const pubConfig: DendronPublishingConfig = {

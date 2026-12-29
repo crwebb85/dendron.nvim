@@ -1,10 +1,10 @@
 import { DConfig, LocalConfigScope } from "@dendronhq/common-server";
 import fs from "fs-extra";
 import { Uri } from "vscode";
-import { DENDRON_COMMANDS } from "../constants";
-import { type IDendronExtension } from "../dendronExtensionInterface";
-import { MessageSeverity, VSCodeUtils } from "../vsCodeUtils";
-import { BasicCommand } from "./base";
+import { DENDRON_COMMANDS } from "../constants.js";
+import { type IDendronExtension } from "../dendronExtensionInterface.js";
+import { MessageSeverity, VSCodeUtils } from "../vsCodeUtils.js";
+import { BasicCommand } from "./base.js";
 
 type CommandOpts = {
   configScope?: LocalConfigScope;

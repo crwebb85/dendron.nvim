@@ -2,13 +2,13 @@ import { VaultUtils } from "@dendronhq/common-all";
 import { ENGINE_HOOKS } from "@dendronhq/engine-test-utils";
 import { afterEach, beforeEach, describe } from "mocha";
 import path from "path";
-import { CreateNoteWithTraitCommand } from "../../../../commands/CreateNoteWithTraitCommand";
-import { ExtensionProvider } from "../../../../ExtensionProvider";
-import { VSCodeUtils } from "../../../../vsCodeUtils";
-import { MockDendronExtension } from "../../../MockDendronExtension";
-import { expect } from "../../../testUtilsv2";
-import { describeMultiWS } from "../../../testUtilsV3";
-import { TestTrait } from "./TestTrait";
+import { CreateNoteWithTraitCommand } from "../../../../commands/CreateNoteWithTraitCommand.js";
+import { ExtensionProvider } from "../../../../ExtensionProvider.js";
+import { VSCodeUtils } from "../../../../vsCodeUtils.js";
+import { MockDendronExtension } from "../../../MockDendronExtension.js";
+import { expect } from "../../../testUtilsv2.js";
+import { describeMultiWS } from "../../../testUtilsV3.js";
+import { TestTrait } from "./TestTrait.js";
 
 suite("CreateNoteWithTraitCommand tests", () => {
   describeMultiWS(

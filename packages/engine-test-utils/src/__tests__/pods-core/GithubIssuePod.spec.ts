@@ -1,5 +1,5 @@
-import { ENGINE_HOOKS } from "../../presets";
-import { runEngineTestV5 } from "../../engine";
+import { ENGINE_HOOKS } from "../../presets/index.js";
+import { runEngineTestV5 } from "../../engine.js";
 import {
   GithubIssueImportPod,
   GithubIssuePublishPod,

@@ -6,8 +6,8 @@ import {
 import { inject, injectable } from "tsyringe";
 import * as vscode from "vscode";
 import { URI, Utils } from "vscode-uri";
-import { type ILookupProvider } from "./lookup/ILookupProvider";
-import { LookupQuickpickFactory } from "./lookup/LookupQuickpickFactory";
+import { type ILookupProvider } from "./lookup/ILookupProvider.js";
+import { LookupQuickpickFactory } from "./lookup/LookupQuickpickFactory.js";
 
 @injectable()
 export class NoteLookupCmd {

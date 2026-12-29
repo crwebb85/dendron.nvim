@@ -7,9 +7,9 @@ import {
   position2VSCodeRange,
   type ReducedDEngine,
 } from "@dendronhq/common-all";
-import type { HashTag } from "../types";
-import type { Decorator } from "./utils";
-import { type DecorationWikilink, linkedNoteType } from "./wikilinks";
+import type { HashTag } from "../types.js";
+import type { Decorator } from "./utils.js";
+import { type DecorationWikilink, linkedNoteType } from "./wikilinks.js";
 
 export type DecorationHashTag = DecorationWikilink & {
   color?: string;

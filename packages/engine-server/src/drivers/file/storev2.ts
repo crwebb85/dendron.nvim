@@ -69,13 +69,13 @@ import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
 import { URI } from "vscode-uri";
-import { NotesFileSystemCache } from "../../cache";
-import { HookUtils, type RequireHookResp } from "../../topics/hooks";
-import { InMemoryNoteCache } from "../../util/inMemoryNoteCache";
-import { EngineUtils } from "../../utils";
-import { SQLiteMetadataStore } from "../SQLiteMetadataStore";
-import { NoteParser } from "./noteParser";
-import { SchemaParser } from "./schemaParser";
+import { NotesFileSystemCache } from "../../cache/index.js";
+import { HookUtils, type RequireHookResp } from "../../topics/hooks.js";
+import { InMemoryNoteCache } from "../../util/inMemoryNoteCache.js";
+import { EngineUtils } from "../../utils/index.js";
+import { SQLiteMetadataStore } from "../SQLiteMetadataStore.js";
+import { NoteParser } from "./noteParser.js";
+import { SchemaParser } from "./schemaParser.js";
 
 export type DEngineInitSchemaResp = RespWithOptError<SchemaModuleProps[]>;
 

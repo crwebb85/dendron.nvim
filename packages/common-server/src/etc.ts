@@ -1,5 +1,5 @@
 import fs from "fs-extra";
-import { findUpTo } from "./filesv2";
+import { findUpTo } from "./filesv2.js";
 
 export class NodeJSUtils {
   static getVersionFromPkg(): string | undefined {

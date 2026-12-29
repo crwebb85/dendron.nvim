@@ -38,7 +38,7 @@ import {
   type CommandOutput,
   type CommandRunOpts,
   NoteLookupCommand,
-} from "../../commands/NoteLookupCommand";
+} from "../../commands/NoteLookupCommand.js";
 import {
   type ButtonType,
   HorizontalSplitBtn,
@@ -47,27 +47,27 @@ import {
   Selection2LinkBtn,
   SelectionExtractBtn,
   TaskBtn,
-} from "../../components/lookup/buttons";
+} from "../../components/lookup/buttons.js";
 import {
   DendronBtn,
   LookupSplitTypeEnum,
-} from "../../components/lookup/ButtonTypes";
-import { CREATE_NEW_LABEL } from "../../components/lookup/constants";
-import { NotePickerUtils } from "../../components/lookup/NotePickerUtils";
-import type { DendronQuickPickerV2 } from "../../components/lookup/types";
+} from "../../components/lookup/ButtonTypes.js";
+import { CREATE_NEW_LABEL } from "../../components/lookup/constants.js";
+import { NotePickerUtils } from "../../components/lookup/NotePickerUtils.js";
+import type { DendronQuickPickerV2 } from "../../components/lookup/types.js";
 import {
   createNoActiveItem,
   PickerUtilsV2,
-} from "../../components/lookup/utils";
-import { CONFIG } from "../../constants";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { StateService } from "../../services/stateService";
-import { clipboard } from "../../utils";
-import { VSCodeUtils } from "../../vsCodeUtils";
-import { DendronExtension } from "../../workspace";
-import { WSUtils } from "../../WSUtils";
-import { createMockQuickPick, getActiveEditorBasename } from "../testUtils";
-import { expect, resetCodeWorkspace } from "../testUtilsv2";
+} from "../../components/lookup/utils.js";
+import { CONFIG } from "../../constants.js";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { StateService } from "../../services/stateService.js";
+import { clipboard } from "../../utils.js";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
+import { DendronExtension } from "../../workspace.js";
+import { WSUtils } from "../../WSUtils.js";
+import { createMockQuickPick, getActiveEditorBasename } from "../testUtils.js";
+import { expect, resetCodeWorkspace } from "../testUtilsv2.js";
 import {
   describeMultiWS,
   describeSingleWS,
@@ -75,8 +75,8 @@ import {
   setupBeforeAfter,
   waitInMilliseconds,
   withConfig,
-} from "../testUtilsV3";
-import { WSUtilsV2 } from "../../WSUtilsV2";
+} from "../testUtilsV3.js";
+import { WSUtilsV2 } from "../../WSUtilsV2.js";
 
 const stubVaultPick = (vaults: DVault[]) => {
   const vault = _.find(vaults, { fsPath: "vault1" });

@@ -3,14 +3,14 @@ import {
   type RefactoringCommandUsedPayload,
 } from "@dendronhq/common-all";
 import _ from "lodash";
-import { DENDRON_COMMANDS } from "../constants";
-import { ExtensionProvider } from "../ExtensionProvider";
-import { VSCodeUtils } from "../vsCodeUtils";
-import { BasicCommand } from "./base";
+import { DENDRON_COMMANDS } from "../constants.js";
+import { ExtensionProvider } from "../ExtensionProvider.js";
+import { VSCodeUtils } from "../vsCodeUtils.js";
+import { BasicCommand } from "./base.js";
 import {
   RefactorHierarchyCommandV2,
   type CommandOutput as RefactorHierarchyV2CommandOutput,
-} from "./RefactorHierarchyV2";
+} from "./RefactorHierarchyV2.js";
 
 type CommandOpts = {
   match: string;

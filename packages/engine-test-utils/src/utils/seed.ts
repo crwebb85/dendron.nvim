@@ -7,7 +7,7 @@ import { tmpDir, writeYAML } from "@dendronhq/common-server";
 import { SeedCLICommand } from "@dendronhq/dendron-cli";
 import { SeedInitMode, SeedService, SeedUtils } from "@dendronhq/engine-server";
 import path from "path";
-import { GitTestUtils } from "./git";
+import { GitTestUtils } from "./git.js";
 
 export class TestSeedUtils {
   static defaultSeedId = () => {

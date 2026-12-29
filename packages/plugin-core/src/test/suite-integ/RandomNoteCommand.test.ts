@@ -2,16 +2,16 @@ import { ConfigUtils, type RandomNoteConfig } from "@dendronhq/common-all";
 import { NoteTestUtilsV4 } from "@dendronhq/common-test-utils";
 import { TestEngineUtils } from "@dendronhq/engine-test-utils";
 import * as vscode from "vscode";
-import { RandomNoteCommand } from "../../commands/RandomNote";
-import { DENDRON_COMMANDS } from "../../constants";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { VSCodeUtils } from "../../vsCodeUtils";
-import { expect } from "../testUtilsv2";
+import { RandomNoteCommand } from "../../commands/RandomNote.js";
+import { DENDRON_COMMANDS } from "../../constants.js";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
+import { expect } from "../testUtilsv2.js";
 import {
   runLegacyMultiWorkspaceTest,
   setupBeforeAfter,
   withConfig,
-} from "../testUtilsV3";
+} from "../testUtilsV3.js";
 
 // common template function for RandomNoteCommand testing
 function basicTest({

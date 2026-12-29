@@ -7,7 +7,7 @@ import {
   DendronASTTypes,
   type NoteRefNoteV4,
   type WikiLinkNoteV4,
-} from "../types";
+} from "../types.js";
 
 type PluginOpts = {
   from: DNoteLoc;

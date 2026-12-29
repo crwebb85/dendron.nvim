@@ -1,13 +1,13 @@
 import { describe, afterEach, beforeEach, test } from "mocha";
 import type { NoteProps } from "@dendronhq/common-all";
 import { NoteTestUtilsV4 } from "@dendronhq/common-test-utils";
-import { TogglePreviewLockCommand } from "../../commands/TogglePreviewLock";
-import { PreviewPanelFactory } from "../../components/views/PreviewViewFactory";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { VSCodeUtils } from "../../vsCodeUtils";
-import { PreviewPanel } from "../../components/views/PreviewPanel";
-import { expect } from "../testUtilsv2";
-import { describeSingleWS } from "../testUtilsV3";
+import { TogglePreviewLockCommand } from "../../commands/TogglePreviewLock.js";
+import { PreviewPanelFactory } from "../../components/views/PreviewViewFactory.js";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
+import { PreviewPanel } from "../../components/views/PreviewPanel.js";
+import { expect } from "../testUtilsv2.js";
+import { describeSingleWS } from "../testUtilsV3.js";
 
 suite("GIVEN TogglePreviewLock", function () {
   let previewPanel: PreviewPanel;

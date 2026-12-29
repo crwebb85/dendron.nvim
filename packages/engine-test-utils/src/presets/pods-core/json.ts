@@ -10,7 +10,7 @@ import {
 import { ImportPod, type ImportPodConfig } from "@dendronhq/pods-core";
 import fs from "fs-extra";
 import path from "path";
-import { setupBasic } from "../engine-server/utils";
+import { setupBasic } from "../engine-server/utils.js";
 
 type JSONEntry = {
   fname: string;

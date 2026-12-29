@@ -17,10 +17,10 @@ import {
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
-import { TestConfigUtils } from "../../config";
-import { createPublishingConfig, runEngineTestV5 } from "../../engine";
-import { ENGINE_HOOKS } from "../../presets";
-import { checkNotInString, checkString, TestSeedUtils } from "../../utils";
+import { TestConfigUtils } from "../../config.js";
+import { createPublishingConfig, runEngineTestV5 } from "../../engine.js";
+import { ENGINE_HOOKS } from "../../presets/index.js";
+import { checkNotInString, checkString, TestSeedUtils } from "../../utils/index.js";
 
 const setupBasic = async (opts: WorkspaceOpts) => {
   const { wsRoot, vaults } = opts;

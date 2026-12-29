@@ -4,12 +4,12 @@ import { PodUtils, PodV2Types } from "@dendronhq/pods-core";
 import { ensureDirSync } from "fs-extra";
 import path from "path";
 import sinon from "sinon";
-import { ConfigureExportPodV2 } from "../../commands/pods/ConfigureExportPodV2";
-import { VSCodeUtils } from "../../vsCodeUtils";
-import { expect } from "../testUtilsv2";
-import { describeMultiWS, setupBeforeAfter } from "../testUtilsV3";
-import { PodUIControls } from "../../components/pods/PodControls";
-import { ExtensionProvider } from "../../ExtensionProvider";
+import { ConfigureExportPodV2 } from "../../commands/pods/ConfigureExportPodV2.js";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
+import { expect } from "../testUtilsv2.js";
+import { describeMultiWS, setupBeforeAfter } from "../testUtilsV3.js";
+import { PodUIControls } from "../../components/pods/PodControls.js";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
 import { describe } from "mocha";
 
 suite("Configure ExportPod V2 ", function () {

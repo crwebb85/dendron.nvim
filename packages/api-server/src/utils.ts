@@ -9,8 +9,8 @@ import { createLogger } from "@dendronhq/common-server";
 import { type ResultPromise, execaNode } from "execa";
 import _ from "lodash";
 import path from "path";
-import { launchv2 } from ".";
-import { MemoryStore } from "./store/memoryStore";
+import { launchv2 } from "./index.js";
+import { MemoryStore } from "./store/memoryStore.js";
 
 export function getWSKey(uri: string) {
   return _.trimEnd(uri, "/").toLowerCase();

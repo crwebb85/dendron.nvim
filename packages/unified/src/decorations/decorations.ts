@@ -10,7 +10,7 @@ import {
   type NoteProps,
   offsetRange,
 } from "@dendronhq/common-all";
-import { decorateUserTag } from "./userTags";
+import { decorateUserTag } from "./userTags.js";
 import {
   DendronASTDest,
   type DendronASTNode,
@@ -20,22 +20,22 @@ import {
   type HashTag,
   type NoteRefNoteV4,
   type WikiLinkNoteV4,
-} from "../types";
-import { decorateHashTag } from "./hashTags";
-import { decorateReference } from "./references";
-import type { Decoration, DecoratorIn, DecoratorOut } from "./utils";
-import { decorateWikilink } from "./wikilinks";
-import { decorateFrontmatter } from "./frontmatter";
-import { decorateBlockAnchor } from "./blockAnchors";
-import { MDUtilsV5, ProcMode } from "../utilsv5";
+} from "../types.js";
+import { decorateHashTag } from "./hashTags.js";
+import { decorateReference } from "./references.js";
+import type { Decoration, DecoratorIn, DecoratorOut } from "./utils.js";
+import { decorateWikilink } from "./wikilinks.js";
+import { decorateFrontmatter } from "./frontmatter.js";
+import { decorateBlockAnchor } from "./blockAnchors.js";
+import { MDUtilsV5, ProcMode } from "../utilsv5.js";
 import type { FrontmatterContent } from "mdast";
 import {
   checkAndWarnBadFrontmatter,
   warnMissingFrontmatter,
-} from "./diagnostics";
+} from "./diagnostics.js";
 import _ from "lodash";
 import visit from "unist-util-visit";
-import { MdastUtils } from "..";
+import { MdastUtils } from "../index.js";
 
 /** Dispatches the correct decorator based on the type of AST node. */
 function runDecorator(

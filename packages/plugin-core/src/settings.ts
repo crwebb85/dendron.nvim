@@ -17,9 +17,9 @@ import {
   extensions,
   type WorkspaceConfiguration,
 } from "vscode";
-import { CONFIG } from "./constants";
-import { ExtensionProvider } from "./ExtensionProvider";
-import { Logger } from "./logger";
+import { CONFIG } from "./constants.js";
+import { ExtensionProvider } from "./ExtensionProvider.js";
+import { Logger } from "./logger.js";
 
 export { Snippets };
 

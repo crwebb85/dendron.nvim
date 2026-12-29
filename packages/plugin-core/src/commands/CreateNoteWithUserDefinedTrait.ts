@@ -1,10 +1,10 @@
 import { DendronError, type NoteTrait } from "@dendronhq/common-all";
 import * as vscode from "vscode";
-import { DENDRON_COMMANDS } from "../constants";
-import { ExtensionProvider } from "../ExtensionProvider";
-import { TraitUtils } from "../traits/TraitUtils";
-import { BaseCommand } from "./base";
-import { RegisterNoteTraitCommand } from "./RegisterNoteTraitCommand";
+import { DENDRON_COMMANDS } from "../constants.js";
+import { ExtensionProvider } from "../ExtensionProvider.js";
+import { TraitUtils } from "../traits/TraitUtils.js";
+import { BaseCommand } from "./base.js";
+import { RegisterNoteTraitCommand } from "./RegisterNoteTraitCommand.js";
 
 type CommandOpts = {
   trait: NoteTrait;

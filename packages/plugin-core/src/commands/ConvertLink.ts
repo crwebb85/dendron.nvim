@@ -9,20 +9,20 @@ import type { HistoryEvent } from "@dendronhq/engine-server";
 import { LinkUtils, type ParseLinkV2Resp } from "@dendronhq/unified";
 import _ from "lodash";
 import { Disposable, type QuickPickItem, Range, type TextEditor } from "vscode";
-import type { LookupControllerV3CreateOpts } from "../components/lookup/LookupControllerV3Interface";
-import type { NoteLookupProviderSuccessResp } from "../components/lookup/LookupProviderV3Interface";
-import { NoteLookupProviderUtils } from "../components/lookup/NoteLookupProviderUtils";
-import { DendronContext, DENDRON_COMMANDS } from "../constants";
-import { ExtensionProvider } from "../ExtensionProvider";
-import { AutoCompleter } from "../utils/autoCompleter";
+import type { LookupControllerV3CreateOpts } from "../components/lookup/LookupControllerV3Interface.js";
+import type { NoteLookupProviderSuccessResp } from "../components/lookup/LookupProviderV3Interface.js";
+import { NoteLookupProviderUtils } from "../components/lookup/NoteLookupProviderUtils.js";
+import { DendronContext, DENDRON_COMMANDS } from "../constants.js";
+import { ExtensionProvider } from "../ExtensionProvider.js";
+import { AutoCompleter } from "../utils/autoCompleter.js";
 import {
   getReferenceAtPosition,
   type getReferenceAtPositionResp,
-} from "../utils/md";
-import { AutoCompletableRegistrar } from "../utils/registers/AutoCompletableRegistrar";
-import { VSCodeUtils } from "../vsCodeUtils";
-import { WSUtils } from "../WSUtils";
-import { BasicCommand } from "./base";
+} from "../utils/md.js";
+import { AutoCompletableRegistrar } from "../utils/registers/AutoCompletableRegistrar.js";
+import { VSCodeUtils } from "../vsCodeUtils.js";
+import { WSUtils } from "../WSUtils.js";
+import { BasicCommand } from "./base.js";
 
 type CommandOpts = {
   range: Range;

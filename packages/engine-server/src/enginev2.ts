@@ -68,8 +68,8 @@ import {
   NodeJSUtils,
 } from "@dendronhq/common-server";
 import _ from "lodash";
-import { EngineUtils } from ".";
-import { FileStorage } from "./drivers/file/storev2";
+import { EngineUtils } from "./index.js";
+import { FileStorage } from "./drivers/file/storev2.js";
 import {
   MDUtilsV5,
   ProcFlavor,
@@ -77,7 +77,7 @@ import {
   RemarkUtils,
   getParsingDependencyDicts,
 } from "@dendronhq/unified";
-import { HookUtils } from "./topics/hooks";
+import { HookUtils } from "./topics/hooks.js";
 
 type CreateStoreFunc = (engine: DEngineClient) => DStore;
 type DendronEngineOptsV2 = {

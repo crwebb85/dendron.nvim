@@ -11,16 +11,16 @@ import {
 import { describe } from "mocha";
 import path from "path";
 import * as vscode from "vscode";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import ReferenceProvider from "../../features/ReferenceProvider";
-import { VSCodeUtils } from "../../vsCodeUtils";
-import { WSUtils } from "../../WSUtils";
-import { expect } from "../testUtilsv2";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import ReferenceProvider from "../../features/ReferenceProvider.js";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
+import { WSUtils } from "../../WSUtils.js";
+import { expect } from "../testUtilsv2.js";
 import {
   describeMultiWS,
   runLegacyMultiWorkspaceTest,
   setupBeforeAfter,
-} from "../testUtilsV3";
+} from "../testUtilsV3.js";
 
 async function provide({
   editor,

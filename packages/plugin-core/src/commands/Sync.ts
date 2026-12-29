@@ -13,11 +13,11 @@ import {
 } from "@dendronhq/engine-server";
 import _ from "lodash";
 import { ProgressLocation, window } from "vscode";
-import { DENDRON_COMMANDS } from "../constants";
-import { ExtensionProvider } from "../ExtensionProvider";
-import { Logger } from "../logger";
-import { MessageSeverity, VSCodeUtils } from "../vsCodeUtils";
-import { BasicCommand } from "./base";
+import { DENDRON_COMMANDS } from "../constants.js";
+import { ExtensionProvider } from "../ExtensionProvider.js";
+import { Logger } from "../logger.js";
+import { MessageSeverity, VSCodeUtils } from "../vsCodeUtils.js";
+import { BasicCommand } from "./base.js";
 
 export const UPDATE_SEED_CONFIG_PROMPT = "Update configuration";
 

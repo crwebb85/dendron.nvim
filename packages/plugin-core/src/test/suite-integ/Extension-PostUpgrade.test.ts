@@ -1,7 +1,7 @@
 import { beforeEach, describe, it } from "mocha";
 import semver from "semver";
 import * as vscode from "vscode";
-import { expect } from "../testUtilsv2";
+import { expect } from "../testUtilsv2.js";
 
 /**
  * This is for testing functionality that is only triggered when upgrading

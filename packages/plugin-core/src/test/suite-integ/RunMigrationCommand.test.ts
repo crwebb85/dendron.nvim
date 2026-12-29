@@ -5,11 +5,11 @@ import {
   WorkspaceType,
 } from "@dendronhq/common-all";
 import sinon from "sinon";
-import { RunMigrationCommand } from "../../commands/RunMigrationCommand";
-import { expect } from "../testUtilsv2";
-import { describeMultiWS, runTestButSkipForWindows } from "../testUtilsV3";
+import { RunMigrationCommand } from "../../commands/RunMigrationCommand.js";
+import { expect } from "../testUtilsv2.js";
+import { describeMultiWS, runTestButSkipForWindows } from "../testUtilsV3.js";
 import { DConfig } from "@dendronhq/common-server";
-import { ExtensionProvider } from "../../ExtensionProvider";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
 
 suite("RunMigrationCommand", function () {
   describeMultiWS(

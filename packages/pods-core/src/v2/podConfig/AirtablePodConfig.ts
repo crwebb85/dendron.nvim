@@ -1,8 +1,8 @@
 import type { JSONSchemaType } from "ajv";
-import type { SrcFieldMapping } from "../../builtin/AirtablePod";
-import { AirtableConnection } from "../external-services/AirtableConnection";
-import type { ExternalTarget } from "../external-services/ExternalConnectionManager";
-import type { ExportPodConfigurationV2 } from "./PodV2Types";
+import type { SrcFieldMapping } from "../../builtin/AirtablePod.js";
+import { AirtableConnection } from "../external-services/AirtableConnection.js";
+import type { ExternalTarget } from "../external-services/ExternalConnectionManager.js";
+import type { ExportPodConfigurationV2 } from "./PodV2Types.js";
 
 /**
  * Defines filters for export pod

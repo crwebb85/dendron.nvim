@@ -1,8 +1,8 @@
 import { DendronError, ConfigUtils } from "@dendronhq/common-all";
 import _ from "lodash";
-import type { Migrations } from "./types";
-import { MigrationUtils, PATH_MAP } from "./utils";
-import { DEPRECATED_PATHS } from ".";
+import type { Migrations } from "./types.js";
+import { MigrationUtils, PATH_MAP } from "./utils.js";
+import { DEPRECATED_PATHS } from "./index.js";
 import { DConfig } from "@dendronhq/common-server";
 
 export const CONFIG_MIGRATIONS: Migrations = {

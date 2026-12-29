@@ -1,9 +1,9 @@
 import { NoteTestUtilsV4 } from "@dendronhq/common-test-utils";
 import { ENGINE_HOOKS } from "@dendronhq/engine-test-utils";
-import { CreateMeetingNoteCommand } from "../../commands/CreateMeetingNoteCommand";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { expect, getNoteFromTextEditor } from "../testUtilsv2";
-import { describeMultiWS } from "../testUtilsV3";
+import { CreateMeetingNoteCommand } from "../../commands/CreateMeetingNoteCommand.js";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { expect, getNoteFromTextEditor } from "../testUtilsv2.js";
+import { describeMultiWS } from "../testUtilsV3.js";
 
 suite("GIVEN CreateMeetingNoteCommand in a basic workspace", function () {
   const TEMPLATE_BODY = "test template";

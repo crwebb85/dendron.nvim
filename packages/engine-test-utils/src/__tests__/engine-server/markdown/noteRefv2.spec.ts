@@ -15,10 +15,10 @@ import {
 } from "@dendronhq/common-test-utils";
 import { DConfig } from "@dendronhq/common-server";
 import { getParsingDependencyDicts, MDUtilsV5 } from "@dendronhq/unified";
-import { TestConfigUtils } from "../../../config";
-import { runEngineTestV5 } from "../../../engine";
-import { ENGINE_HOOKS, ENGINE_SERVER } from "../../../presets";
-import { checkNotInString, checkString } from "../../../utils";
+import { TestConfigUtils } from "../../../config.js";
+import { runEngineTestV5 } from "../../../engine.js";
+import { ENGINE_HOOKS, ENGINE_SERVER } from "../../../presets/index.js";
+import { checkNotInString, checkString } from "../../../utils/index.js";
 import {
   checkNotInVFile,
   checkVFile,
@@ -28,8 +28,8 @@ import {
   processNote,
   processTextV2,
   type ProcTests,
-} from "./utils";
-import { getOpts, runTestCases } from "./v5/utils";
+} from "./utils.js";
+import { getOpts, runTestCases } from "./v5/utils.js";
 
 function runAllTests(opts: {
   name: string;

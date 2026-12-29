@@ -3,7 +3,7 @@ import { SQLiteMetadataStore } from "@dendronhq/engine-server";
 import fs from "fs-extra";
 import _ from "lodash";
 import sinon from "sinon";
-import { ENGINE_HOOKS, runEngineTestV5 } from "../../..";
+import { ENGINE_HOOKS, runEngineTestV5 } from "../../../index.js";
 // import os from "os";
 
 // current issue with windows test

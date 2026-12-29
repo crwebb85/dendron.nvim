@@ -11,9 +11,9 @@ import {
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
-import type { WSMeta } from "../types";
+import type { WSMeta } from "../types.js";
 
-export * from "./engineUtils";
+export * from "./engineUtils.js";
 
 /**
  * Details:

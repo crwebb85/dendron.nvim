@@ -8,7 +8,7 @@ import { tmpDir } from "@dendronhq/common-server";
 import { Git } from "@dendronhq/engine-server";
 import fs from "fs-extra";
 import path from "path";
-import type { DVault } from "..";
+import type { DVault } from "../index.js";
 
 export class GitTestUtils {
   static async createRepoForWorkspace(wsRoot: string) {

@@ -22,7 +22,7 @@ import {
   HTMLPublishPod,
   PodUtils,
   type RunnableGoogleDocsV2PodConfig,
-} from "../../..";
+} from "../../../index.js";
 
 export type GoogleDocsExportReturnType = RespV2<{
   created?: GoogleDocsFields[];

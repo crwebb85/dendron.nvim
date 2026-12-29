@@ -5,12 +5,12 @@ import {
   type TextEditorVisibleRangesChangeEvent,
   window,
 } from "vscode";
-import type { PreviewProxy } from "./components/views/PreviewProxy";
-import type { IDendronExtension } from "./dendronExtensionInterface";
-import { ExtensionProvider } from "./ExtensionProvider";
-import { debouncedUpdateDecorations } from "./features/windowDecorations";
-import { Logger } from "./logger";
-import { ExtensionUtils } from "./utils/ExtensionUtils";
+import type { PreviewProxy } from "./components/views/PreviewProxy.js";
+import type { IDendronExtension } from "./dendronExtensionInterface.js";
+import { ExtensionProvider } from "./ExtensionProvider.js";
+import { debouncedUpdateDecorations } from "./features/windowDecorations.js";
+import { Logger } from "./logger.js";
+import { ExtensionUtils } from "./utils/ExtensionUtils.js";
 
 const trackScrolled = _.debounce(() => {}, 2500);
 

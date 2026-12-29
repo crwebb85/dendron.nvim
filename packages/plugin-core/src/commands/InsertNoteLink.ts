@@ -8,16 +8,16 @@ import {
 import type { HistoryEvent } from "@dendronhq/engine-server";
 import _ from "lodash";
 import * as vscode from "vscode";
-import { MultiSelectBtn } from "../components/lookup/buttons";
-import { NoteLookupProviderUtils } from "../components/lookup/NoteLookupProviderUtils";
-import { DendronContext, DENDRON_COMMANDS } from "../constants";
-import { VSCodeUtils } from "../vsCodeUtils";
-import { BasicCommand } from "./base";
-import { ExtensionProvider } from "../ExtensionProvider";
-import type { NoteLookupProviderSuccessResp } from "../components/lookup/LookupProviderV3Interface";
+import { MultiSelectBtn } from "../components/lookup/buttons.js";
+import { NoteLookupProviderUtils } from "../components/lookup/NoteLookupProviderUtils.js";
+import { DendronContext, DENDRON_COMMANDS } from "../constants.js";
+import { VSCodeUtils } from "../vsCodeUtils.js";
+import { BasicCommand } from "./base.js";
+import { ExtensionProvider } from "../ExtensionProvider.js";
+import type { NoteLookupProviderSuccessResp } from "../components/lookup/LookupProviderV3Interface.js";
 import { Disposable } from "vscode";
-import { AutoCompleter } from "../utils/autoCompleter";
-import { AutoCompletableRegistrar } from "../utils/registers/AutoCompletableRegistrar";
+import { AutoCompleter } from "../utils/autoCompleter.js";
+import { AutoCompletableRegistrar } from "../utils/registers/AutoCompletableRegistrar.js";
 
 type CommandInput = {
   multiSelect?: boolean;

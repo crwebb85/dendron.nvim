@@ -3,13 +3,13 @@ import { runMochaHarness } from "@dendronhq/common-test-utils";
 import { describe } from "mocha";
 import sinon from "sinon";
 import * as vscode from "vscode";
-import { GotoCommand } from "../../commands/Goto";
-import { TargetKind } from "../../commands/GoToNoteInterface";
-import type { IDendronExtension } from "../../dendronExtensionInterface";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { GOTO_NOTE_PRESETS } from "../presets/GotoNotePreset";
-import { expect } from "../testUtilsv2";
-import { describeMultiWS } from "../testUtilsV3";
+import { GotoCommand } from "../../commands/Goto.js";
+import { TargetKind } from "../../commands/GoToNoteInterface.js";
+import type { IDendronExtension } from "../../dendronExtensionInterface.js";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { GOTO_NOTE_PRESETS } from "../presets/GotoNotePreset.js";
+import { expect } from "../testUtilsv2.js";
+import { describeMultiWS } from "../testUtilsV3.js";
 
 const executeGotoCmd = async (ext: IDendronExtension) => {
   // return vscode.commands.executeCommand(DENDRON_COMMANDS.GOTO.key);

@@ -1,10 +1,10 @@
 import { tmpDir } from "@dendronhq/common-server";
 import { SeedService } from "@dendronhq/engine-server";
 import { TestSeedUtils } from "@dendronhq/engine-test-utils";
-import { DENDRON_COMMANDS } from "../../constants";
-import { expect } from "../testUtilsv2";
-import { runLegacyMultiWorkspaceTest, setupBeforeAfter } from "../testUtilsV3";
-import { PluginTestSeedUtils } from "../utils/TestSeedUtils";
+import { DENDRON_COMMANDS } from "../../constants.js";
+import { expect } from "../testUtilsv2.js";
+import { runLegacyMultiWorkspaceTest, setupBeforeAfter } from "../testUtilsV3.js";
+import { PluginTestSeedUtils } from "../utils/TestSeedUtils.js";
 
 suite(DENDRON_COMMANDS.SEED_ADD.key, function seedAddTests() {
   const ctx = setupBeforeAfter(this, {});

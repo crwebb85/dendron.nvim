@@ -24,24 +24,24 @@ import type { ExtensionContext } from "vscode";
 import {
   SetupWorkspaceCommand,
   type SetupWorkspaceOpts,
-} from "../../commands/SetupWorkspace";
-import { DEFAULT_LEGACY_VAULT_NAME } from "../../constants";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { StateService } from "../../services/stateService";
-import { StartupPrompts } from "../../utils/StartupPrompts";
-import { VSCodeUtils } from "../../vsCodeUtils";
-import { DendronExtension } from "../../workspace";
-import { BlankInitializer } from "../../workspace/blankInitializer";
-import { TemplateInitializer } from "../../workspace/templateInitializer";
-import { _activate } from "../../_extension";
+} from "../../commands/SetupWorkspace.js";
+import { DEFAULT_LEGACY_VAULT_NAME } from "../../constants.js";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { StateService } from "../../services/stateService.js";
+import { StartupPrompts } from "../../utils/StartupPrompts.js";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
+import { DendronExtension } from "../../workspace.js";
+import { BlankInitializer } from "../../workspace/blankInitializer.js";
+import { TemplateInitializer } from "../../workspace/templateInitializer.js";
+import { _activate } from "../../_extension.js";
 import {
   expect,
   genDefaultSettings,
   genEmptyWSFiles,
   resetCodeWorkspace,
-} from "../testUtilsv2";
-import { describeSingleWS, stubSetupWorkspace } from "../testUtilsV3";
-import { VSCodeTestUtils, WorkspaceTestUtils } from "../utils";
+} from "../testUtilsv2.js";
+import { describeSingleWS, stubSetupWorkspace } from "../testUtilsV3.js";
+import { VSCodeTestUtils, WorkspaceTestUtils } from "../utils/index.js";
 
 function lapsedMessageTest({
   done,

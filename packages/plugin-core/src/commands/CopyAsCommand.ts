@@ -8,11 +8,11 @@ import {
   PodV2Types,
 } from "@dendronhq/pods-core";
 import _ from "lodash";
-import { PodCommandFactory } from "../components/pods/PodCommandFactory";
-import { PodUIControls } from "../components/pods/PodControls";
-import { DENDRON_COMMANDS } from "../constants";
-import { VSCodeUtils } from "../vsCodeUtils";
-import { BasicCommand, type CodeCommandInstance } from "./base";
+import { PodCommandFactory } from "../components/pods/PodCommandFactory.js";
+import { PodUIControls } from "../components/pods/PodControls.js";
+import { DENDRON_COMMANDS } from "../constants.js";
+import { VSCodeUtils } from "../vsCodeUtils.js";
+import { BasicCommand, type CodeCommandInstance } from "./base.js";
 
 type CommandOutput = void;
 type CommandOpts = CodeCommandInstance;

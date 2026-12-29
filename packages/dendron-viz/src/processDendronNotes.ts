@@ -5,8 +5,8 @@ import {
   type NoteProps,
 } from "@dendronhq/common-all";
 import * as nodePath from "path";
-import { shouldExcludePath } from "./shouldExcludePath";
-import type { FileType } from "./types";
+import { shouldExcludePath } from "./shouldExcludePath.js";
+import type { FileType } from "./types.js";
 
 function isDir(note: NoteProps) {
   return note.children.length !== 0;

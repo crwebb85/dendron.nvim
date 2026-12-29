@@ -16,16 +16,16 @@ import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
 import * as vscode from "vscode";
-import { CONFIG, DendronContext } from "../constants";
-import type { IDendronExtension } from "../dendronExtensionInterface";
-import { ExtensionProvider } from "../ExtensionProvider";
-import { Logger } from "../logger";
-import type { IBaseCommand } from "../types";
-import { GOOGLE_OAUTH_ID, GOOGLE_OAUTH_SECRET } from "../types/global";
-import { MarkdownUtils } from "../utils/md";
-import { VSCodeUtils } from "../vsCodeUtils";
+import { CONFIG, DendronContext } from "../constants.js";
+import type { IDendronExtension } from "../dendronExtensionInterface.js";
+import { ExtensionProvider } from "../ExtensionProvider.js";
+import { Logger } from "../logger.js";
+import type { IBaseCommand } from "../types.js";
+import { GOOGLE_OAUTH_ID, GOOGLE_OAUTH_SECRET } from "../types/global.js";
+import { MarkdownUtils } from "../utils/md.js";
+import { VSCodeUtils } from "../vsCodeUtils.js";
 import { URI, Utils } from "vscode-uri";
-import { VersionProvider } from "../versionProvider";
+import { VersionProvider } from "../versionProvider.js";
 import { Duration } from "luxon";
 
 async function startServerProcess(): Promise<{

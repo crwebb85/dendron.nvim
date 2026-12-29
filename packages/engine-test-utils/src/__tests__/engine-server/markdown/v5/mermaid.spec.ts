@@ -2,10 +2,10 @@ import type { NoteProps } from "@dendronhq/common-all";
 import { DendronASTDest, ProcFlavor } from "@dendronhq/unified";
 import fs from "fs-extra";
 import path from "path";
-import { ENGINE_HOOKS } from "../../../../presets";
-import { checkString } from "../../../../utils";
-import { createProcCompileTests } from "../utils";
-import { getOpts, modifyFooInVaultOne, runTestCases } from "./utils";
+import { ENGINE_HOOKS } from "../../../../presets/index.js";
+import { checkString } from "../../../../utils/index.js";
+import { createProcCompileTests } from "../utils.js";
+import { getOpts, modifyFooInVaultOne, runTestCases } from "./utils.js";
 
 describe("GIVEN mermaid", () => {
   describe("WHEN execute", () => {

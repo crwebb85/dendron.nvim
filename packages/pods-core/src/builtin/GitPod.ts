@@ -8,9 +8,9 @@ import {
   ExportPod,
   type ExportPodPlantOpts,
   type ExportPodConfig,
-} from "../basev3";
+} from "../basev3.js";
 import type { JSONSchemaType } from "ajv";
-import { PodUtils } from "../utils";
+import { PodUtils } from "../utils.js";
 
 export class GitPunchCardExportPod extends ExportPod {
   static id: string = "dendron.gitpunchard";

@@ -8,7 +8,7 @@ import {
   TreeItem,
   TreeItemCollapsibleState,
 } from "vscode";
-import { InstrumentedWrapperCommand } from "../commands/InstrumentedWrapperCommand";
+import { InstrumentedWrapperCommand } from "../commands/InstrumentedWrapperCommand.js";
 
 enum MenuItem {
   getStarted = "Get Started",

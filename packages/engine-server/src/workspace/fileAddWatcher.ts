@@ -1,4 +1,4 @@
-import { EngineFileWatcher } from "./fileWatcher";
+import { EngineFileWatcher } from "./fileWatcher.js";
 import _ from "lodash";
 import path from "path";
 import type { Disposable } from "vscode";

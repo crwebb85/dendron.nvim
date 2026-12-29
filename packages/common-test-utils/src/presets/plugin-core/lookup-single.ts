@@ -2,7 +2,7 @@ import type { DVault, NoteProps } from "@dendronhq/common-all";
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
-import { TestPresetEntry } from "../../utils";
+import { TestPresetEntry } from "../../utils.js";
 
 const UPDATE_ITEMS = {
   SCHEMA_SUGGESTION: new TestPresetEntry({

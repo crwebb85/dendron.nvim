@@ -15,9 +15,9 @@ import {
   type SrcFieldMapping,
 } from "@dendronhq/pods-core";
 import _ from "lodash";
-import { TestEngineUtils } from "../../..";
-import { runEngineTestV5 } from "../../../engine";
-import { checkString } from "../../../utils";
+import { TestEngineUtils } from "../../../index.js";
+import { runEngineTestV5 } from "../../../engine.js";
+import { checkString } from "../../../utils/index.js";
 
 const FakeAirtableBase = () => ({
   create: (allRecords: AirtableFieldsMap[]) => {

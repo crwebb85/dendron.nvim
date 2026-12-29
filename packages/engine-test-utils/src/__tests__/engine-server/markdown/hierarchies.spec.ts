@@ -14,9 +14,9 @@ import {
   MDUtilsV5,
   type ProcDataFullOptsV5,
 } from "@dendronhq/unified";
-import { runEngineTestV5 } from "../../../engine";
-import { ENGINE_HOOKS } from "../../../presets";
-import { checkNotInVFile, checkVFile, createProcTests } from "./utils";
+import { runEngineTestV5 } from "../../../engine.js";
+import { ENGINE_HOOKS } from "../../../presets/index.js";
+import { checkNotInVFile, checkVFile, createProcTests } from "./utils.js";
 
 function procDendronForPublish(
   opts: Omit<ProcDataFullOptsV5, "dest"> & {

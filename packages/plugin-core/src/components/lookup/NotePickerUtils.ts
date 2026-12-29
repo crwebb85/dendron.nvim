@@ -13,17 +13,17 @@ import { getDurationMilliseconds } from "@dendronhq/common-server";
 import { LinkUtils } from "@dendronhq/unified";
 import _ from "lodash";
 import path from "path";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { Logger } from "../../logger";
-import { VSCodeUtils } from "../../vsCodeUtils";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { Logger } from "../../logger.js";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
 import {
   CREATE_NEW_NOTE_DETAIL,
   CREATE_NEW_LABEL,
   CREATE_NEW_WITH_TEMPLATE_LABEL,
   CREATE_NEW_NOTE_WITH_TEMPLATE_DETAIL,
-} from "./constants";
-import type { DendronQuickPickerV2 } from "./types";
-import { filterPickerResults, PickerUtilsV2 } from "./utils";
+} from "./constants.js";
+import type { DendronQuickPickerV2 } from "./types.js";
+import { filterPickerResults, PickerUtilsV2 } from "./utils.js";
 
 export const PAGINATE_LIMIT = 50;
 

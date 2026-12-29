@@ -1,7 +1,8 @@
-const { env } = require("./env/server.js");
+import { env } from "./env/server.js";
 
 // throws if validation fails
-require("./utils/validation.js");
+import "./utils/validation.js";
+import withBundleAnalyzerFactory from "@next/bundle-analyzer";
 
 const { NEXT_PUBLIC_ASSET_PREFIX, BUILD_DIR, DATA_DIR, PUBLIC_DIR } = env;
 const isProd = process.env.NODE_ENV !== "development";
@@ -23,11 +24,11 @@ const payload = {
   bundlePagesRouterDependencies: true,
 };
 
-if (!isProd && process.env.ANALYZE) {
-  const withBundleAnalyzer = require("@next/bundle-analyzer")({
-    enabled: process.env.ANALYZE === "true",
-  });
-  module.exports = withBundleAnalyzer(payload);
-} else {
-  module.exports = payload;
-}
+const config =
+  !isProd && process.env.ANALYZE
+    ? withBundleAnalyzerFactory({
+        enabled: process.env.ANALYZE === "true",
+      })(payload)
+    : payload;
+
+export default config;

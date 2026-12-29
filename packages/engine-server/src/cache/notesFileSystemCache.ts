@@ -1,6 +1,6 @@
 import type { NotesCache, NotesCacheEntry } from "@dendronhq/common-all";
 import _ from "lodash";
-import { DendronFileSystemCache } from "./dendronFileSystemCache";
+import { DendronFileSystemCache } from "./dendronFileSystemCache.js";
 
 export class NotesFileSystemCache extends DendronFileSystemCache<
   NotesCache,

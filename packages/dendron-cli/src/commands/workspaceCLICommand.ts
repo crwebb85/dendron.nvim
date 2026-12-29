@@ -8,13 +8,13 @@ import _ from "lodash";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import yargs from "yargs";
-import { CLICommand, type CommandCommonProps } from "./base";
+import { CLICommand, type CommandCommonProps } from "./base.js";
 import {
   setupEngine,
   setupEngineArgs,
   type SetupEngineCLIOpts,
   type SetupEngineResp,
-} from "./utils";
+} from "./utils.js";
 
 type CommandCLIOpts = {
   wsRoot?: string;

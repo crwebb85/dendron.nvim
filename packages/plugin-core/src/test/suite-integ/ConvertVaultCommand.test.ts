@@ -4,9 +4,9 @@ import { ENGINE_HOOKS_MULTI, GitTestUtils } from "@dendronhq/engine-test-utils";
 import _ from "lodash";
 import path from "path";
 import sinon from "sinon";
-import { ConvertVaultCommand } from "../../commands/ConvertVaultCommand";
-import { expect } from "../testUtilsv2";
-import { describeMultiWS } from "../testUtilsV3";
+import { ConvertVaultCommand } from "../../commands/ConvertVaultCommand.js";
+import { expect } from "../testUtilsv2.js";
+import { describeMultiWS } from "../testUtilsV3.js";
 import fs from "fs-extra";
 import { before, after, describe } from "mocha";
 import {
@@ -15,7 +15,7 @@ import {
   type DendronConfig,
   VaultUtils,
 } from "@dendronhq/common-all";
-import { ExtensionProvider } from "../../ExtensionProvider";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
 
 suite("GIVEN ConvertVaultCommand", function () {
   describeMultiWS(

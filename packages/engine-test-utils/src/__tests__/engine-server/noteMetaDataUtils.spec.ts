@@ -12,8 +12,8 @@ import {
   type NotemetadataExtractScalarProps,
   NoteMetadataUtils,
 } from "@dendronhq/engine-server";
-import { runEngineTestV5 } from "../../engine";
-import { checkString } from "../../utils";
+import { runEngineTestV5 } from "../../engine.js";
+import { checkString } from "../../utils/index.js";
 
 const preSetupHookForLinksAndTags: SetupHookFunction = async ({
   wsRoot,

@@ -1,8 +1,8 @@
 import { NoteDictsUtils, TreeUtils } from "@dendronhq/common-all";
 import type { Sidebar } from "@dendronhq/common-all";
 import _ from "lodash";
-import { runEngineTestV5 } from "../../../engine";
-import { ENGINE_HOOKS } from "../../../presets";
+import { runEngineTestV5 } from "../../../engine.js";
+import { ENGINE_HOOKS } from "../../../presets/index.js";
 
 describe("GIVEN sidebar", () => {
   const sidebar: Sidebar = [

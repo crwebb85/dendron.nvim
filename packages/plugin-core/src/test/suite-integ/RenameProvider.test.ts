@@ -3,11 +3,11 @@ import { NoteTestUtilsV4 } from "@dendronhq/common-test-utils";
 import _ from "lodash";
 import { before, beforeEach, describe } from "mocha";
 import vscode from "vscode";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import RenameProvider from "../../features/RenameProvider";
-import { WSUtils } from "../../WSUtils";
-import { expect } from "../testUtilsv2";
-import { describeMultiWS } from "../testUtilsV3";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import RenameProvider from "../../features/RenameProvider.js";
+import { WSUtils } from "../../WSUtils.js";
+import { expect } from "../testUtilsv2.js";
+import { describeMultiWS } from "../testUtilsV3.js";
 
 suite("RenameProvider", function () {
   let activeNote: NoteProps;

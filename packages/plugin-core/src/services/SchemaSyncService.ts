@@ -1,11 +1,11 @@
 import _ from "lodash";
-import { Logger } from "../logger";
+import { Logger } from "../logger.js";
 import vscode, { Uri } from "vscode";
 import { SchemaParser } from "@dendronhq/engine-server";
 import path from "path";
-import { VSCodeUtils } from "../vsCodeUtils";
-import type { ISchemaSyncService } from "./SchemaSyncServiceInterface";
-import type { IDendronExtension } from "../dendronExtensionInterface";
+import { VSCodeUtils } from "../vsCodeUtils.js";
+import type { ISchemaSyncService } from "./SchemaSyncServiceInterface.js";
+import type { IDendronExtension } from "../dendronExtensionInterface.js";
 import type { WriteSchemaResp } from "@dendronhq/common-all";
 
 /** Currently responsible for keeping the engine in sync with schema

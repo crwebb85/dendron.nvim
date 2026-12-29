@@ -1,2 +1,2 @@
-export * from "./vscode-test-utils";
-export * from "./workspace";
+export * from "./vscode-test-utils.js";
+export * from "./workspace.js";

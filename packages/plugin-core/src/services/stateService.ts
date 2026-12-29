@@ -4,7 +4,7 @@ import {
   GLOBAL_STATE,
   WORKSPACE_ACTIVATION_CONTEXT,
   WORKSPACE_STATE,
-} from "../constants";
+} from "../constants.js";
 
 let _StateService: StateService | undefined;
 

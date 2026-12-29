@@ -23,24 +23,24 @@ import footnotes from "remark-footnotes";
 import frontmatterPlugin from "remark-frontmatter";
 import remarkParse from "remark-parse";
 import remark2rehype from "remark-rehype";
-import { hierarchies } from "./remark";
-import { backlinks } from "./remark/backlinks";
-import { backlinksHover } from "./remark/backlinksHover";
-import { blockAnchors } from "./remark/blockAnchors";
-import { dendronHoverPreview } from "./remark/dendronPreview";
-import { dendronPub } from "./remark/dendronPub";
-import { extendedImage } from "./remark/extendedImage";
-import { hashtags } from "./remark/hashtag";
-// import { noteRefsV2 } from "./remark/noteRefsV2";
-import { userTags } from "./remark/userTags";
-import { wikiLinks } from "./remark/wikiLinks";
-import { DendronASTDest } from "./types";
+import { hierarchies } from "./remark/index.js";
+import { backlinks } from "./remark/backlinks.js";
+import { backlinksHover } from "./remark/backlinksHover.js";
+import { blockAnchors } from "./remark/blockAnchors.js";
+import { dendronHoverPreview } from "./remark/dendronPreview.js";
+import { dendronPub } from "./remark/dendronPub.js";
+import { extendedImage } from "./remark/extendedImage.js";
+import { hashtags } from "./remark/hashtag.js";
+// import { noteRefsV2 } from "./remark/noteRefsV2.js";
+import { userTags } from "./remark/userTags.js";
+import { wikiLinks } from "./remark/wikiLinks.js";
+import { DendronASTDest } from "./types.js";
 import {
   MDUtilsV5,
   type ProcDataFullOptsV5,
   ProcMode,
   type ProcOptsV5,
-} from "./utilsv5";
+} from "./utilsv5.js";
 import type { Processor } from "unified";
 
 /**
@@ -73,7 +73,7 @@ export class MDUtilsV5Web {
       .use(remarkParse)
       .use(frontmatterPlugin, ["yaml"])
       .use(abbrPlugin)
-      .use({ settings: { listItemIndent: "one", fences: true, bullet: "-" } })
+      .use({ settings: { listItemIndent: "1", fences: true, bullet: "-" } })
       // .use(noteRefsV2) TODO: Add in note ref functionalit
       .use(blockAnchors)
       .use(hashtags)

@@ -1,8 +1,8 @@
 import _ from "lodash";
 import { window } from "vscode";
-import { DENDRON_COMMANDS } from "../constants";
-import { StateService } from "../services/stateService";
-import { BasicCommand } from "./base";
+import { DENDRON_COMMANDS } from "../constants.js";
+import { StateService } from "../services/stateService.js";
+import { BasicCommand } from "./base.js";
 
 type ConfigScope = "local" | "global" | "all";
 type CommandOpts = {

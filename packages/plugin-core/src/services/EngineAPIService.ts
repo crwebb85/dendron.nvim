@@ -40,7 +40,7 @@ import {
 } from "@dendronhq/common-all";
 import { DendronEngineClient, HistoryService } from "@dendronhq/engine-server";
 import _ from "lodash";
-import type { IEngineAPIService } from "./EngineAPIServiceInterface";
+import type { IEngineAPIService } from "./EngineAPIServiceInterface.js";
 
 export class EngineAPIService
   implements DEngineClient, IEngineAPIService, EngineEventEmitter

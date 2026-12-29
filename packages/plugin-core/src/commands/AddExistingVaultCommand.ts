@@ -28,13 +28,13 @@ import {
   Uri,
   window,
 } from "vscode";
-import { PickerUtilsV2 } from "../components/lookup/utils";
-import { DENDRON_COMMANDS, DENDRON_REMOTE_VAULTS } from "../constants";
-import type { IDendronExtension } from "../dendronExtensionInterface";
-import { Logger } from "../logger";
-import { PluginFileUtils } from "../utils/files";
-import { MessageSeverity, VSCodeUtils } from "../vsCodeUtils";
-import { BasicCommand } from "./base";
+import { PickerUtilsV2 } from "../components/lookup/utils.js";
+import { DENDRON_COMMANDS, DENDRON_REMOTE_VAULTS } from "../constants.js";
+import type { IDendronExtension } from "../dendronExtensionInterface.js";
+import { Logger } from "../logger.js";
+import { PluginFileUtils } from "../utils/files.js";
+import { MessageSeverity, VSCodeUtils } from "../vsCodeUtils.js";
+import { BasicCommand } from "./base.js";
 import { simpleGit } from "simple-git";
 
 type CommandOpts = {

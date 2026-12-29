@@ -8,7 +8,7 @@ import {
   type onCreateProps,
   type SetNameModifierResp,
 } from "@dendronhq/common-all";
-import { DendronClientUtilsV2 } from "../clientUtils";
+import { DendronClientUtilsV2 } from "../clientUtils.js";
 
 export class JournalNote implements NoteTrait {
   id: string = "journalNote";

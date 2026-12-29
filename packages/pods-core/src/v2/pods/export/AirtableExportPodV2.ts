@@ -21,7 +21,7 @@ import {
   type ExportPodV2,
   type PersistedAirtablePodConfig,
   type RunnableAirtableV2PodConfig,
-} from "../../..";
+} from "../../../index.js";
 
 type AirtableFieldsMap = { fields: { [key: string]: string | number } };
 export type AirtableExportPodV2Constructor = {

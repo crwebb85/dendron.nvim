@@ -9,8 +9,8 @@ import {
 import _ from "lodash";
 import { Socket } from "net";
 import yargs from "yargs";
-import { CLIUtils } from "../utils/cli";
-import { CLICommand, type CommandCommonProps } from "./base";
+import { CLIUtils } from "../utils/cli.js";
+import { CLICommand, type CommandCommonProps } from "./base.js";
 
 type CommandOutput = { port: number; server: any } & CommandCommonProps;
 type CommandOpts = Required<Omit<CommandCLIOpts, keyof CommandCLIOnlyOpts>> & {

@@ -6,8 +6,8 @@ import {
   SchemaUtils,
 } from "@dendronhq/common-all";
 import { NoteTestUtilsV4 } from "@dendronhq/common-test-utils";
-import { runEngineTestV5 } from "../../engine";
-import { makeSchemaTests, type SchemaTest } from "../../utils/schema";
+import { runEngineTestV5 } from "../../engine.js";
+import { makeSchemaTests, type SchemaTest } from "../../utils/schema.js";
 
 describe(`NoteUtils tests:`, () => {
   describe(`genSchemaDesc tests`, () => {

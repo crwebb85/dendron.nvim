@@ -6,16 +6,16 @@ import {
 } from "@dendronhq/common-all";
 import type { IWorkspaceService } from "@dendronhq/engine-server";
 import vscode, { type CommentController } from "vscode";
-import type { ILookupControllerV3Factory } from "./components/lookup/LookupControllerV3Interface";
+import type { ILookupControllerV3Factory } from "./components/lookup/LookupControllerV3Interface.js";
 import type {
   INoteLookupProviderFactory,
   ISchemaLookupProviderFactory,
-} from "./components/lookup/LookupProviderV3Interface";
-import { FileWatcher } from "./fileWatcher";
-import type { IEngineAPIService } from "./services/EngineAPIServiceInterface";
-import type { NoteTraitService } from "./services/NoteTraitService";
-import type { ISchemaSyncService } from "./services/SchemaSyncServiceInterface";
-import type { IWSUtilsV2 } from "./WSUtilsV2Interface";
+} from "./components/lookup/LookupProviderV3Interface.js";
+import { FileWatcher } from "./fileWatcher.js";
+import type { IEngineAPIService } from "./services/EngineAPIServiceInterface.js";
+import type { NoteTraitService } from "./services/NoteTraitService.js";
+import type { ISchemaSyncService } from "./services/SchemaSyncServiceInterface.js";
+import type { IWSUtilsV2 } from "./WSUtilsV2Interface.js";
 import type { ResultPromise } from "execa";
 
 export type DendronWorkspaceSettings = Partial<{

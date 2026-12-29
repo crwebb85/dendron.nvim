@@ -2,7 +2,7 @@ import { ConfigUtils } from "@dendronhq/common-all";
 import { DConfig } from "@dendronhq/common-server";
 import { AssertUtils, NoteTestUtilsV4 } from "@dendronhq/common-test-utils";
 import { getParsingDependencyDicts, MDUtilsV5 } from "@dendronhq/unified";
-import { runEngineTestV5, TestConfigUtils } from "../../..";
+import { runEngineTestV5, TestConfigUtils } from "../../../index.js";
 
 describe("backlinks", () => {
   describe("frontmatter tags", () => {

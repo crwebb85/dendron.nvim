@@ -1,7 +1,7 @@
 import type { JSONSchemaType } from "ajv";
-import type { ExternalTarget } from "../external-services/ExternalConnectionManager";
-import { GoogleDocsConnection } from "../external-services/GoogleDocsConnection";
-import type { ExportPodConfigurationV2 } from "./PodV2Types";
+import type { ExternalTarget } from "../external-services/ExternalConnectionManager.js";
+import { GoogleDocsConnection } from "../external-services/GoogleDocsConnection.js";
+import type { ExportPodConfigurationV2 } from "./PodV2Types.js";
 
 /**
  * Complete Pod Config for Google Docs V2

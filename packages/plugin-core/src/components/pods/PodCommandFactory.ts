@@ -6,13 +6,13 @@ import {
   PodV2Types,
 } from "@dendronhq/pods-core";
 import path from "path";
-import type { CodeCommandInstance } from "../../commands/base";
-import { AirtableExportPodCommand } from "../../commands/pods/AirtableExportPodCommand";
-import { GoogleDocsExportPodCommand } from "../../commands/pods/GoogleDocsExportPodCommand";
-import { JSONExportPodCommand } from "../../commands/pods/JSONExportPodCommand";
-import { MarkdownExportPodCommand } from "../../commands/pods/MarkdownExportPodCommand";
-import { NotionExportPodCommand } from "../../commands/pods/NotionExportPodCommand";
-import { ExtensionProvider } from "../../ExtensionProvider";
+import type { CodeCommandInstance } from "../../commands/base.js";
+import { AirtableExportPodCommand } from "../../commands/pods/AirtableExportPodCommand.js";
+import { GoogleDocsExportPodCommand } from "../../commands/pods/GoogleDocsExportPodCommand.js";
+import { JSONExportPodCommand } from "../../commands/pods/JSONExportPodCommand.js";
+import { MarkdownExportPodCommand } from "../../commands/pods/MarkdownExportPodCommand.js";
+import { NotionExportPodCommand } from "../../commands/pods/NotionExportPodCommand.js";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
 
 export class PodCommandFactory {
   /**

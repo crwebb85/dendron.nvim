@@ -13,7 +13,7 @@ import yargs from "yargs";
 import {
   type LaunchEngineServerCLIOpts,
   LaunchEngineServerCommand,
-} from "./launchEngineServer";
+} from "./launchEngineServer.js";
 
 export type SetupEngineCLIOpts = {
   enginePort?: number;

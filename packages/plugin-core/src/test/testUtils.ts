@@ -9,9 +9,9 @@ import path from "path";
 // // You can import and use all API from the 'vscode' module
 // // as well as import your extension to test it
 import * as vscode from "vscode";
-import { DendronBtn } from "../components/lookup/ButtonTypes";
-import type { DendronQuickPickerV2 } from "../components/lookup/types";
-import { VSCodeUtils } from "../vsCodeUtils";
+import { DendronBtn } from "../components/lookup/ButtonTypes.js";
+import type { DendronQuickPickerV2 } from "../components/lookup/types.js";
+import { VSCodeUtils } from "../vsCodeUtils.js";
 
 export function getActiveEditorBasename() {
   return path.basename(

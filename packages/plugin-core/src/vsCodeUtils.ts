@@ -16,8 +16,8 @@ import os from "os";
 import path from "path";
 import * as vscode from "vscode";
 import { CancellationTokenSource } from "vscode";
-import { DendronContext, GLOBAL_STATE } from "./constants";
-import { FileItem } from "./external/fileutils/FileItem";
+import { DendronContext, GLOBAL_STATE } from "./constants.js";
+import { FileItem } from "./external/fileutils/FileItem.js";
 // NOTE: This file should NOT have a dependency on getDWorkspace()/getExtension()
 // If you would like to introduce a utility for workspace add it to IWSUtilsV2/WSUtilsV2.
 

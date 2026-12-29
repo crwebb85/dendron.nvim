@@ -18,9 +18,9 @@ import {
 } from "@dendronhq/dendron-cli";
 import path from "path";
 import fs from "fs-extra";
-import { createEngineFromServer, runEngineTestV5 } from "../../../engine";
+import { createEngineFromServer, runEngineTestV5 } from "../../../engine.js";
 import _ from "lodash";
-import { GitTestUtils, TestConfigUtils } from "../../..";
+import { GitTestUtils, TestConfigUtils } from "../../../index.js";
 
 const setupBasic = async (opts: WorkspaceOpts) => {
   const { wsRoot, vaults } = opts;

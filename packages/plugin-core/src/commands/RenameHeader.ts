@@ -15,11 +15,11 @@ import {
 } from "@dendronhq/unified";
 import _ from "lodash";
 import { Range, window } from "vscode";
-import { DENDRON_COMMANDS } from "../constants";
-import { delayedUpdateDecorations } from "../features/windowDecorations";
-import { VSCodeUtils } from "../vsCodeUtils";
-import { BasicCommand } from "./base";
-import type { IDendronExtension } from "../dendronExtensionInterface";
+import { DENDRON_COMMANDS } from "../constants.js";
+import { delayedUpdateDecorations } from "../features/windowDecorations.js";
+import { VSCodeUtils } from "../vsCodeUtils.js";
+import { BasicCommand } from "./base.js";
+import type { IDendronExtension } from "../dendronExtensionInterface.js";
 
 type CommandOpts =
   | {

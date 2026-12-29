@@ -1,12 +1,12 @@
 import _ from "lodash";
-import { DENDRON_COMMANDS } from "../constants";
-import { type IDendronExtension } from "../dendronExtensionInterface";
-import { BasicCommand } from "./base";
+import { DENDRON_COMMANDS } from "../constants.js";
+import { type IDendronExtension } from "../dendronExtensionInterface.js";
+import { BasicCommand } from "./base.js";
 import {
   MoveNoteCommand,
   type CommandOpts as MoveNoteCommandOpts,
   type CommandOutput as MoveNoteCommandOutput,
-} from "./MoveNoteCommand";
+} from "./MoveNoteCommand.js";
 
 type CommandOpts = MoveNoteCommandOpts;
 type CommandInput = any;

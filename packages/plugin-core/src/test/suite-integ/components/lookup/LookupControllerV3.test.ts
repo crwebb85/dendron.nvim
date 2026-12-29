@@ -18,15 +18,15 @@ import {
   SelectionExtractBtn,
   TaskBtn,
   VaultSelectButton,
-} from "../../../../../src/components/lookup/buttons";
-import { LookupControllerV3 } from "../../../../../src/components/lookup/LookupControllerV3";
-import { NoteLookupProviderFactory } from "../../../../../src/components/lookup/LookupProviderV3Factory";
-import { ExtensionProvider } from "../../../../../src/ExtensionProvider";
-import { TwoWayBinding } from "../../../../utils/TwoWayBinding";
-import { WSUtilsV2 } from "../../../../../src/WSUtilsV2";
-import { VaultSelectionMode } from "../../../../components/lookup/types";
-import { expect } from "../../../testUtilsv2";
-import { describeMultiWS } from "../../../testUtilsV3";
+} from "../../../../../src/components/lookup/buttons.js";
+import { LookupControllerV3 } from "../../../../../src/components/lookup/LookupControllerV3.js";
+import { NoteLookupProviderFactory } from "../../../../../src/components/lookup/LookupProviderV3Factory.js";
+import { ExtensionProvider } from "../../../../../src/ExtensionProvider.js";
+import { TwoWayBinding } from "../../../../utils/TwoWayBinding.js";
+import { WSUtilsV2 } from "../../../../../src/WSUtilsV2.js";
+import { VaultSelectionMode } from "../../../../components/lookup/types.js";
+import { expect } from "../../../testUtilsv2.js";
+import { describeMultiWS } from "../../../testUtilsV3.js";
 import { NoteTestUtilsV4 } from "@dendronhq/common-test-utils";
 
 describe(`GIVEN a LookupControllerV3`, () => {

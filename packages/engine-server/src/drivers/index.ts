@@ -1,2 +1,2 @@
-export * from "./file";
-export * from "./SQLiteMetadataStore";
+export * from "./file/index.js";
+export * from "./SQLiteMetadataStore.js";

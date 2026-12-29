@@ -9,9 +9,9 @@ import {
   ImportPod,
   type ImportPodConfig,
   type ImportPodPlantOpts,
-} from "../basev3";
+} from "../basev3.js";
 import type { JSONSchemaType } from "ajv";
-import { PodUtils } from "../utils";
+import { PodUtils } from "../utils.js";
 
 const ID = "dendron.snapshot";
 

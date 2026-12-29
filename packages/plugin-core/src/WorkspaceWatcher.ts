@@ -29,13 +29,13 @@ import {
   window,
   workspace,
 } from "vscode";
-import { DoctorUtils } from "./components/doctor/utils";
-import type { IDendronExtension } from "./dendronExtensionInterface";
-import { Logger } from "./logger";
-import { TextDocumentService } from "./services/node/TextDocumentService";
-import type { ISchemaSyncService } from "./services/SchemaSyncServiceInterface";
-import { VSCodeUtils } from "./vsCodeUtils";
-import { WindowWatcher } from "./windowWatcher";
+import { DoctorUtils } from "./components/doctor/utils.js";
+import type { IDendronExtension } from "./dendronExtensionInterface.js";
+import { Logger } from "./logger.js";
+import { TextDocumentService } from "./services/node/TextDocumentService.js";
+import type { ISchemaSyncService } from "./services/SchemaSyncServiceInterface.js";
+import { VSCodeUtils } from "./vsCodeUtils.js";
+import { WindowWatcher } from "./windowWatcher.js";
 
 const MOVE_CURSOR_PAST_FRONTMATTER_DELAY = 50; /* ms */
 

@@ -7,7 +7,7 @@ import {
 import { vault2Path } from "@dendronhq/common-server";
 import fs from "fs-extra";
 import path from "path";
-import { type CreateSchemaOptsV4, NoteTestUtilsV4 } from "../noteUtils";
+import { type CreateSchemaOptsV4, NoteTestUtilsV4 } from "../noteUtils.js";
 
 type CreateSchemaFactoryOpts = Omit<CreateSchemaOptsV4, "vault" | "wsRoot">;
 type CreateSchemaPresetOptsV4 = {

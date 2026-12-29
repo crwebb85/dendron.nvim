@@ -11,12 +11,12 @@ import open from "open";
 import path from "path";
 import queryString from "query-string";
 import { ProgressLocation, type QuickPickItem, Uri, window } from "vscode";
-import { gdocRequiredScopes, GLOBAL_STATE } from "../constants";
-import { ExtensionProvider } from "../ExtensionProvider";
-import { StateService } from "../services/stateService";
-import { GOOGLE_OAUTH_ID } from "../types/global";
-import { clipboard } from "../utils";
-import { VSCodeUtils } from "../vsCodeUtils";
+import { gdocRequiredScopes, GLOBAL_STATE } from "../constants.js";
+import { ExtensionProvider } from "../ExtensionProvider.js";
+import { StateService } from "../services/stateService.js";
+import { GOOGLE_OAUTH_ID } from "../types/global.js";
+import { clipboard } from "../utils.js";
+import { VSCodeUtils } from "../vsCodeUtils.js";
 
 export type PodQuickPickItemV4 = QuickPickItem & PodItemV4;
 

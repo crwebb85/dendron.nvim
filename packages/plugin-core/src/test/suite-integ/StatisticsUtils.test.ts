@@ -1,6 +1,6 @@
 import { type NonEmptyArray, StatisticsUtils } from "@dendronhq/common-all";
 import { describe } from "mocha";
-import { expect } from "../testUtilsv2";
+import { expect } from "../testUtilsv2.js";
 
 suite("StatisticsUtils", function () {
   describe("stddev", () => {

@@ -2,8 +2,8 @@ import assert from "assert";
 import sinon from "sinon";
 import * as vscode from "vscode";
 import { Utils } from "vscode-uri";
-import { getWSRoot } from "../../../injection-providers/getWSRoot";
-import { WorkspaceHelpers } from "../../helpers/WorkspaceHelpers";
+import { getWSRoot } from "../../../injection-providers/getWSRoot.js";
+import { WorkspaceHelpers } from "../../helpers/WorkspaceHelpers.js";
 
 suite("GIVEN a workspace", () => {
   test("WHEN a code-workspace file is opened THEN the getWSRoot injector returns the workspace root URI correctly", async () => {

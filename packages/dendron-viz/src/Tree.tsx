@@ -8,7 +8,7 @@ import flatten from "lodash/flatten";
 import { CircleText } from "./CircleText";
 import { keepBetween, keepCircleInsideCircle, truncateString } from "./utils";
 
-const loadModule = require("./loadModule");
+import loadModule from "./loadModule.js";
 
 //TODO: Set default colors for different file types. Adjust this so that different types of notes (ex. schemas or journals)
 // can be color coded differently

@@ -1,5 +1,5 @@
-import { CLICommand, type CommandCommonProps } from "./base";
-import { startLanguageServer } from "../languageServer";
+import { CLICommand, type CommandCommonProps } from "./base.js";
+import { startLanguageServer } from "../languageServer.js";
 
 type LanguageServerOpts = {
   wsRoot?: string;

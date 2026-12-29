@@ -68,7 +68,7 @@ export const createProcForTest = async (opts: {
   useIdAsLink?: boolean;
   parsingDependenciesByFname?: string[];
   parsingDependenciesByNoteProps?: NoteProps[];
-}) => {
+}): Promise<Processor> => {
   const { engine, dest, vault, fname, config, parsingDependenciesByFname } =
     opts;
   // This was false by default for MDUtilsV4, but became true for MDUtilsV5.

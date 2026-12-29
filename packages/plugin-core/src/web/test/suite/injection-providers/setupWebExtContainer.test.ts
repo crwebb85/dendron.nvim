@@ -4,12 +4,12 @@ import sinon from "sinon";
 import { container } from "tsyringe";
 import * as vscode from "vscode";
 import { URI, Utils } from "vscode-uri";
-import { NoteLookupAutoCompleteCommand } from "../../../../commands/common/NoteLookupAutoCompleteCommand";
-import { NativeTreeView } from "../../../../views/common/treeview/NativeTreeView";
-import { CopyNoteURLCmd } from "../../../commands/CopyNoteURLCmd";
-import { NoteLookupCmd } from "../../../commands/NoteLookupCmd";
-import { setupWebExtContainer } from "../../../injection-providers/setupWebExtContainer";
-import { WorkspaceHelpers } from "../../helpers/WorkspaceHelpers";
+import { NoteLookupAutoCompleteCommand } from "../../../../commands/common/NoteLookupAutoCompleteCommand.js";
+import { NativeTreeView } from "../../../../views/common/treeview/NativeTreeView.js";
+import { CopyNoteURLCmd } from "../../../commands/CopyNoteURLCmd.js";
+import { NoteLookupCmd } from "../../../commands/NoteLookupCmd.js";
+import { setupWebExtContainer } from "../../../injection-providers/setupWebExtContainer.js";
+import { WorkspaceHelpers } from "../../helpers/WorkspaceHelpers.js";
 
 async function setupEnvironment() {
   const wsRoot = await WorkspaceHelpers.getWSRootForTest();

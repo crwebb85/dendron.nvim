@@ -1,5 +1,5 @@
 import vscode from "vscode";
-import { WebViewUtils } from "./utils";
+import { WebViewUtils } from "./utils.js";
 
 const UPGRADE_VIEW_HTML = `<!DOCTYPE html>
 <html lang="en">

@@ -1,6 +1,7 @@
 {
   "name": "@dendronhq/common-assets",
   "version": "0.124.0",
+  "type": "module",
   "private": true,
   "license": "Apache 2.0",
   "main": "index.js",

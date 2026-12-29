@@ -1,5 +1,5 @@
 import { EventEmitter } from "vscode";
-import { NoteLookupAutoCompleteCommand } from "../../../../commands/common/NoteLookupAutoCompleteCommand";
+import { NoteLookupAutoCompleteCommand } from "../../../../commands/common/NoteLookupAutoCompleteCommand.js";
 import assert from "assert";
 
 suite("GIVEN a NoteLookupAutoCompleteCommand", () => {

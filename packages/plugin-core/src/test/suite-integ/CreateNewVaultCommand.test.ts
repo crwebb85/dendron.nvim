@@ -12,12 +12,12 @@ import { before, describe } from "mocha";
 import path from "path";
 import sinon from "sinon";
 import * as vscode from "vscode";
-import { CreateNewVaultCommand } from "../../commands/CreateNewVaultCommand";
-import { ReloadIndexCommand } from "../../commands/ReloadIndex";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { VSCodeUtils } from "../../vsCodeUtils";
-import { expect } from "../testUtilsv2";
-import { describeSingleWS } from "../testUtilsV3";
+import { CreateNewVaultCommand } from "../../commands/CreateNewVaultCommand.js";
+import { ReloadIndexCommand } from "../../commands/ReloadIndex.js";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
+import { expect } from "../testUtilsv2.js";
+import { describeSingleWS } from "../testUtilsV3.js";
 
 suite("CreateNewVault Command", function () {
   describe("GIVEN Create new vault command is run within a workspace", () => {

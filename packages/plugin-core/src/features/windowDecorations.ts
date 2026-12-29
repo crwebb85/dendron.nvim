@@ -37,12 +37,12 @@ import {
   ThemeColor,
   window,
 } from "vscode";
-import { ExtensionProvider } from "../ExtensionProvider";
-import { Logger } from "../logger";
-import { CodeConfigKeys, type DateTimeFormat } from "../types";
-import { delayedFrontmatterWarning } from "../utils/frontmatter";
-import { VSCodeUtils } from "../vsCodeUtils";
-import { NoteRefComment } from "./NoteRefComment";
+import { ExtensionProvider } from "../ExtensionProvider.js";
+import { Logger } from "../logger.js";
+import { CodeConfigKeys, type DateTimeFormat } from "../types.js";
+import { delayedFrontmatterWarning } from "../utils/frontmatter.js";
+import { VSCodeUtils } from "../vsCodeUtils.js";
+import { NoteRefComment } from "./NoteRefComment.js";
 
 /** Wait this long in miliseconds before trying to update decorations when a command forces a decoration update. */
 const DECORATION_UPDATE_DELAY = 100;

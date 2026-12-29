@@ -1,13 +1,13 @@
 import { PodExportScope } from "@dendronhq/pods-core";
 import { describe } from "mocha";
 import * as vscode from "vscode";
-import { expect, getNoteFromTextEditor } from "../../../testUtilsv2";
-import { describeSingleWS } from "../../../testUtilsV3";
-import { AirtableExportPodCommand } from "../../../../commands/pods/AirtableExportPodCommand";
-import { ExtensionProvider } from "../../../../ExtensionProvider";
+import { expect, getNoteFromTextEditor } from "../../../testUtilsv2.js";
+import { describeSingleWS } from "../../../testUtilsV3.js";
+import { AirtableExportPodCommand } from "../../../../commands/pods/AirtableExportPodCommand.js";
+import { ExtensionProvider } from "../../../../ExtensionProvider.js";
 import { vault2Path } from "@dendronhq/common-server";
 import path from "path";
-import { VSCodeUtils } from "../../../../vsCodeUtils";
+import { VSCodeUtils } from "../../../../vsCodeUtils.js";
 import { DendronError, ErrorFactory } from "@dendronhq/common-all";
 
 suite("AirtableExportCommand", function () {

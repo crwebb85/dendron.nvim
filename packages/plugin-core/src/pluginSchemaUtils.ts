@@ -1,5 +1,5 @@
 import { SchemaUtils } from "@dendronhq/common-all";
-import { ExtensionProvider } from "./ExtensionProvider";
+import { ExtensionProvider } from "./ExtensionProvider.js";
 
 /**
  * Wrapper around SchemaUtils which can fills out values available in the

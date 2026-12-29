@@ -11,12 +11,12 @@ import {
 import { WorkspaceUtils } from "@dendronhq/engine-server";
 import _ from "lodash";
 import * as vscode from "vscode";
-import { CreateDailyJournalCommand } from "../commands/CreateDailyJournal";
-import { GotoNoteCommand } from "../commands/GotoNote";
-import type { IDendronExtension } from "../dendronExtensionInterface";
-import { Logger } from "../logger";
-import { VSCodeUtils } from "../vsCodeUtils";
-import { WebViewUtils } from "./utils";
+import { CreateDailyJournalCommand } from "../commands/CreateDailyJournal.js";
+import { GotoNoteCommand } from "../commands/GotoNote.js";
+import type { IDendronExtension } from "../dendronExtensionInterface.js";
+import { Logger } from "../logger.js";
+import { VSCodeUtils } from "../vsCodeUtils.js";
+import { WebViewUtils } from "./utils.js";
 
 export class CalendarView implements vscode.WebviewViewProvider {
   public static readonly viewType = DendronTreeViewKey.CALENDAR_VIEW;

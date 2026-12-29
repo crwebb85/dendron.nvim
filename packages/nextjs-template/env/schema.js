@@ -1,7 +1,10 @@
 // @ts-check
-const { z } = require("@dendronhq/common-all");
-const path = require("path");
-const { FRONTEND_CONSTANTS } = require("@dendronhq/common-frontend");
+import { z } from "@dendronhq/common-all";
+import path from "path";
+import { fileURLToPath } from "url";
+import { FRONTEND_CONSTANTS } from "@dendronhq/common-frontend";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 /**
  * Here we specify server-side environment variables
@@ -67,7 +70,7 @@ const clientEnv = {
   NEXT_PUBLIC_ASSET_PREFIX: process.env.NEXT_PUBLIC_ASSET_PREFIX,
 };
 
-module.exports = {
+export {
   serverSchema,
   clientSchema,
   clientEnv,

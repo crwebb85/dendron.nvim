@@ -1,16 +1,16 @@
 import { ShowcaseEntry } from "@dendronhq/engine-server";
-import { BacklinksPanelHoverTip } from "./BacklinksPanelHoverTip";
-import { CreateScratchNoteKeybindingTip } from "./CreateScratchNoteKeybindingTip";
-import { GraphPanelTip } from "./GraphPanelTip";
-import { GraphThemeTip } from "./GraphThemeTip";
-import type { IFeatureShowcaseMessage } from "./IFeatureShowcaseMessage";
-import { MeetingNotesTip } from "./MeetingNotesTip";
-import { ObsidianImportTip } from "./ObsidianImportTip";
-import { SettingsUITip } from "./SettingsUITip";
+import { BacklinksPanelHoverTip } from "./BacklinksPanelHoverTip.js";
+import { CreateScratchNoteKeybindingTip } from "./CreateScratchNoteKeybindingTip.js";
+import { GraphPanelTip } from "./GraphPanelTip.js";
+import { GraphThemeTip } from "./GraphThemeTip.js";
+import type { IFeatureShowcaseMessage } from "./IFeatureShowcaseMessage.js";
+import { MeetingNotesTip } from "./MeetingNotesTip.js";
+import { ObsidianImportTip } from "./ObsidianImportTip.js";
+import { SettingsUITip } from "./SettingsUITip.js";
 import {
   createSimpleTipOfDayMsg,
   createTipOfDayMsgWithDocsLink,
-} from "./TipFactory";
+} from "./TipFactory.js";
 
 const AUTOCOMPLETE_TIP = createSimpleTipOfDayMsg(
   ShowcaseEntry.AutocompleteTip,

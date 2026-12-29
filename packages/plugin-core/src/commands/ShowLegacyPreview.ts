@@ -1,8 +1,8 @@
 import _ from "lodash";
-import { DENDRON_COMMANDS } from "../constants";
-import { VSCodeUtils } from "../vsCodeUtils";
-import { MarkdownUtils } from "../utils/md";
-import { BasicCommand } from "./base";
+import { DENDRON_COMMANDS } from "../constants.js";
+import { VSCodeUtils } from "../vsCodeUtils.js";
+import { MarkdownUtils } from "../utils/md.js";
+import { BasicCommand } from "./base.js";
 
 type CommandOpts = {};
 type CommandOutput = any;

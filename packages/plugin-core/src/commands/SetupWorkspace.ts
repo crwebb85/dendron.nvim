@@ -11,14 +11,14 @@ import fs, { type PathLike } from "fs-extra";
 import _ from "lodash";
 import path from "path";
 import vscode, { Uri } from "vscode";
-import { DENDRON_COMMANDS } from "../constants";
-import { ExtensionProvider } from "../ExtensionProvider";
-import { Logger } from "../logger";
-import { VSCodeUtils } from "../vsCodeUtils";
-import { BlankInitializer } from "../workspace/blankInitializer";
-import { WorkspaceActivator } from "../workspace/workspaceActivator";
-import type { WorkspaceInitializer } from "../workspace/workspaceInitializer";
-import { BasicCommand } from "./base";
+import { DENDRON_COMMANDS } from "../constants.js";
+import { ExtensionProvider } from "../ExtensionProvider.js";
+import { Logger } from "../logger.js";
+import { VSCodeUtils } from "../vsCodeUtils.js";
+import { BlankInitializer } from "../workspace/blankInitializer.js";
+import { WorkspaceActivator } from "../workspace/workspaceActivator.js";
+import type { WorkspaceInitializer } from "../workspace/workspaceInitializer.js";
+import { BasicCommand } from "./base.js";
 
 type CommandInput = {
   rootDirRaw: string;

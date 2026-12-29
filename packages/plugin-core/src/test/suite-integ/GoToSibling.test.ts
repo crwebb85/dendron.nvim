@@ -7,13 +7,13 @@ import fs from "fs";
 import { describe } from "mocha";
 import path from "path";
 import vscode from "vscode";
-import { GoToSiblingCommand } from "../../commands/GoToSiblingCommand";
-import type { IDendronExtension } from "../../dendronExtensionInterface";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { VSCodeUtils } from "../../vsCodeUtils";
-import { WSUtilsV2 } from "../../WSUtilsV2";
-import { expect } from "../testUtilsv2";
-import { describeMultiWS, describeSingleWS } from "../testUtilsV3";
+import { GoToSiblingCommand } from "../../commands/GoToSiblingCommand.js";
+import type { IDendronExtension } from "../../dendronExtensionInterface.js";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
+import { WSUtilsV2 } from "../../WSUtilsV2.js";
+import { expect } from "../testUtilsv2.js";
+import { describeMultiWS, describeSingleWS } from "../testUtilsV3.js";
 
 const createNotes = async ({
   opts,

@@ -1,11 +1,11 @@
 import { ENGINE_HOOKS } from "@dendronhq/engine-test-utils";
 import { test } from "mocha";
 import sinon from "sinon";
-import { ShowLegacyPreviewCommand } from "../../commands/ShowLegacyPreview";
-import { MarkdownUtils } from "../../utils/md";
-import { WSUtils } from "../../WSUtils";
-import { expect } from "../testUtilsv2";
-import { runLegacyMultiWorkspaceTest, setupBeforeAfter } from "../testUtilsV3";
+import { ShowLegacyPreviewCommand } from "../../commands/ShowLegacyPreview.js";
+import { MarkdownUtils } from "../../utils/md.js";
+import { WSUtils } from "../../WSUtils.js";
+import { expect } from "../testUtilsv2.js";
+import { runLegacyMultiWorkspaceTest, setupBeforeAfter } from "../testUtilsV3.js";
 import type { ExtensionContext } from "vscode";
 
 suite("ShowLegacyPreview", function () {

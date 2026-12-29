@@ -15,13 +15,13 @@ import _ from "lodash";
 import { inject, injectable } from "tsyringe";
 import * as vscode from "vscode";
 import { URI } from "vscode-uri";
-import { type IPreviewLinkHandler } from "../../../components/views/IPreviewLinkHandler";
-import { type PreviewProxy } from "../../../components/views/PreviewProxy";
-import { type ITextDocumentService } from "../../../services/ITextDocumentService";
-import { type INoteRenderer } from "../../engine/INoteRenderer";
-import { WSUtilsWeb } from "../../utils/WSUtils";
-import { type IPreviewPanelConfig } from "./IPreviewPanelConfig";
-import { WebViewUtils } from "./WebViewUtils";
+import { type IPreviewLinkHandler } from "../../../components/views/IPreviewLinkHandler.js";
+import { type PreviewProxy } from "../../../components/views/PreviewProxy.js";
+import { type ITextDocumentService } from "../../../services/ITextDocumentService.js";
+import { type INoteRenderer } from "../../engine/INoteRenderer.js";
+import { WSUtilsWeb } from "../../utils/WSUtils.js";
+import { type IPreviewPanelConfig } from "./IPreviewPanelConfig.js";
+import { WebViewUtils } from "./WebViewUtils.js";
 
 /**
  * This is the default implementation of PreviewProxy. It contains a singleton

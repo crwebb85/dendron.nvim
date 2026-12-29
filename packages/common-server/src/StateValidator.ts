@@ -9,8 +9,8 @@ import {
   VaultUtils,
 } from "@dendronhq/common-all";
 import path from "path";
-import { getAllFiles } from "./files";
-import { vault2Path } from "./filesv2";
+import { getAllFiles } from "./files.js";
+import { vault2Path } from "./filesv2.js";
 
 /**
  * Validate correctness of engine notes compared with filesystem.

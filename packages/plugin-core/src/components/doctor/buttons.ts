@@ -1,5 +1,5 @@
 import { type QuickInputButton, ThemeIcon } from "vscode";
-import { type DoctorQuickPickItem, type DoctorScopeType } from "./types";
+import { type DoctorQuickPickItem, type DoctorScopeType } from "./types.js";
 
 export type DoctorQuickPicker = DoctorQuickPickItem & {
   /**

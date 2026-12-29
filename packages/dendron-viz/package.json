@@ -1,6 +1,7 @@
 {
   "name": "@dendronhq/dendron-viz",
   "version": "0.124.0",
+  "type": "module",
   "description": "dendron-viz",
   "keywords": [
     "common"

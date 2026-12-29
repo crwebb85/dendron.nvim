@@ -25,13 +25,13 @@ import {
   type RunnableGoogleDocsV2PodConfig,
 } from "@dendronhq/pods-core";
 import yargs from "yargs";
-import { CLICommand, type CommandCommonProps } from "./base";
-import { enrichPodArgs, type PodCLIOpts, setupPodArgs } from "./podsV2";
+import { CLICommand, type CommandCommonProps } from "./base.js";
+import { enrichPodArgs, type PodCLIOpts, setupPodArgs } from "./podsV2.js";
 import {
   setupEngineArgs,
   type SetupEngineCLIOpts,
   type SetupEngineResp,
-} from "./utils";
+} from "./utils.js";
 import Airtable from "airtable";
 import _ from "lodash";
 import { EngineUtils, openPortFile } from "@dendronhq/engine-server";

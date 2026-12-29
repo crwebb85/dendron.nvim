@@ -7,15 +7,15 @@ import * as vscode from "vscode";
 import {
   type CommandOutput,
   SchemaLookupCommand,
-} from "../../commands/SchemaLookupCommand";
-import { VSCodeUtils } from "../../vsCodeUtils";
-import { WSUtils } from "../../WSUtils";
-import { expect } from "../testUtilsv2";
+} from "../../commands/SchemaLookupCommand.js";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
+import { WSUtils } from "../../WSUtils.js";
+import { expect } from "../testUtilsv2.js";
 import {
   describeSingleWS,
   runLegacyMultiWorkspaceTest,
   setupBeforeAfter,
-} from "../testUtilsV3";
+} from "../testUtilsV3.js";
 
 suite("SchemaLookupCommand", function () {
   const ctx: vscode.ExtensionContext = setupBeforeAfter(this, {});

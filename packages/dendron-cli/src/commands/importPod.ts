@@ -1,17 +1,17 @@
 import { getAllImportPods, PROMPT } from "@dendronhq/pods-core";
 import yargs from "yargs";
-import { CLICommand, type CommandCommonProps } from "./base";
+import { CLICommand, type CommandCommonProps } from "./base.js";
 import {
   enrichPodArgs,
   handleConflict,
   type PodCLIOpts,
   setupPodArgs,
-} from "./pod";
+} from "./pod.js";
 import {
   setupEngineArgs,
   type SetupEngineCLIOpts,
   type SetupEngineResp,
-} from "./utils";
+} from "./utils.js";
 import prompts from "prompts";
 import { DendronError } from "@dendronhq/common-all";
 

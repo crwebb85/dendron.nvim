@@ -2,7 +2,7 @@ import { ShowcaseEntry } from "@dendronhq/engine-server";
 import {
   DisplayLocation,
   type IFeatureShowcaseMessage,
-} from "./IFeatureShowcaseMessage";
+} from "./IFeatureShowcaseMessage.js";
 import * as vscode from "vscode";
 
 /**

@@ -11,7 +11,7 @@ import type {
   ILookupProvider,
   provideItemsProps,
   workspaceState,
-} from "./ILookupProvider";
+} from "./ILookupProvider.js";
 
 /**
  * Provides Note Lookup results by querying the engine.

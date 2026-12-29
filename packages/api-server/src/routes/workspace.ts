@@ -7,7 +7,7 @@ import {
 import { type Request, type Response, Router } from "express";
 import asyncHandler from "express-async-handler";
 import _ from "lodash";
-import { WorkspaceController } from "../modules/workspace";
+import { WorkspaceController } from "../modules/workspace/index.js";
 
 const router = Router();
 

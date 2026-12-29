@@ -9,19 +9,19 @@ import { ENGINE_HOOKS } from "@dendronhq/engine-test-utils";
 import _ from "lodash";
 import { before, describe } from "mocha";
 import { CompletionItem, Position, Range } from "vscode";
-import { ExtensionProvider } from "../../ExtensionProvider";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
 import {
   provideBlockCompletionItems,
   provideCompletionItems,
-} from "../../features/completionProvider";
-import { VSCodeUtils } from "../../vsCodeUtils";
-import { WSUtilsV2 } from "../../WSUtilsV2";
-import { expect } from "../testUtilsv2";
+} from "../../features/completionProvider.js";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
+import { WSUtilsV2 } from "../../WSUtilsV2.js";
+import { expect } from "../testUtilsv2.js";
 import {
   describeMultiWS,
   runLegacyMultiWorkspaceTest,
   runTestButSkipForWindows,
-} from "../testUtilsV3";
+} from "../testUtilsV3.js";
 
 suite("completionProvider", function () {
   describeMultiWS(

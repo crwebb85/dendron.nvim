@@ -15,21 +15,21 @@ import {
 import fs from "fs-extra";
 import path from "path";
 import * as vscode from "vscode";
-import { TogglePreviewCommand } from "../commands/TogglePreview";
-import { PreviewPanelFactory } from "../components/views/PreviewViewFactory";
-import { ExtensionProvider } from "../ExtensionProvider";
-import { Logger } from "../logger";
-import { FeatureShowcaseToaster } from "../showcase/FeatureShowcaseToaster";
-import { ObsidianImportTip } from "../showcase/ObsidianImportTip";
-import { SurveyUtils } from "../survey";
-import { VSCodeUtils } from "../vsCodeUtils";
-import { DendronExtension } from "../workspace";
-import { BlankInitializer } from "./blankInitializer";
+import { TogglePreviewCommand } from "../commands/TogglePreview.js";
+import { PreviewPanelFactory } from "../components/views/PreviewViewFactory.js";
+import { ExtensionProvider } from "../ExtensionProvider.js";
+import { Logger } from "../logger.js";
+import { FeatureShowcaseToaster } from "../showcase/FeatureShowcaseToaster.js";
+import { ObsidianImportTip } from "../showcase/ObsidianImportTip.js";
+import { SurveyUtils } from "../survey.js";
+import { VSCodeUtils } from "../vsCodeUtils.js";
+import { DendronExtension } from "../workspace.js";
+import { BlankInitializer } from "./blankInitializer.js";
 import type {
   OnWorkspaceCreationOpts,
   WorkspaceInitializer,
-} from "./workspaceInitializer";
-import { TogglePreviewLockCommand } from "../commands/TogglePreviewLock";
+} from "./workspaceInitializer.js";
+import { TogglePreviewLockCommand } from "../commands/TogglePreviewLock.js";
 
 /**
  * Workspace Initializer for the Tutorial Experience. Copies tutorial notes and

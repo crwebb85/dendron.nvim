@@ -1,6 +1,6 @@
 import { DNodeUtils, type NoteProps } from "@dendronhq/common-all";
-import { VSCodeUtils } from "../vsCodeUtils";
-import { ExtensionProvider } from "../ExtensionProvider";
+import { VSCodeUtils } from "../vsCodeUtils.js";
+import { ExtensionProvider } from "../ExtensionProvider.js";
 
 export enum ProceedCancel {
   PROCEED = "proceed",

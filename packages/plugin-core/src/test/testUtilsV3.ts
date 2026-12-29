@@ -59,17 +59,17 @@ import {
 import {
   SetupWorkspaceCommand,
   type SetupWorkspaceOpts,
-} from "../commands/SetupWorkspace";
-import { VaultAddCommand } from "../commands/VaultAddCommand";
-import { ExtensionProvider } from "../ExtensionProvider";
-import { Logger } from "../logger";
-import { StateService } from "../services/stateService";
-import { WorkspaceConfig } from "../settings";
-import { VSCodeUtils } from "../vsCodeUtils";
-import { DendronExtension } from "../workspace";
-import { BlankInitializer } from "../workspace/blankInitializer";
-import { WorkspaceInitFactory } from "../workspace/WorkspaceInitFactory";
-import { _activate } from "../_extension";
+} from "../commands/SetupWorkspace.js";
+import { VaultAddCommand } from "../commands/VaultAddCommand.js";
+import { ExtensionProvider } from "../ExtensionProvider.js";
+import { Logger } from "../logger.js";
+import { StateService } from "../services/stateService.js";
+import { WorkspaceConfig } from "../settings.js";
+import { VSCodeUtils } from "../vsCodeUtils.js";
+import { DendronExtension } from "../workspace.js";
+import { BlankInitializer } from "../workspace/blankInitializer.js";
+import { WorkspaceInitFactory } from "../workspace/WorkspaceInitFactory.js";
+import { _activate } from "../_extension.js";
 import {
   cleanupVSCodeContextSubscriptions,
   setupCodeConfiguration,
@@ -77,7 +77,7 @@ import {
   stubWorkspace,
   stubWorkspaceFile,
   stubWorkspaceFolders,
-} from "./testUtilsv2";
+} from "./testUtilsv2.js";
 
 const TIMEOUT = 60 * 1000 * 5;
 

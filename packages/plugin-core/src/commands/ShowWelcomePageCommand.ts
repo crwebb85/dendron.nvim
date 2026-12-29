@@ -1,8 +1,8 @@
-import { DENDRON_COMMANDS } from "../constants";
-import { VSCodeUtils } from "../vsCodeUtils";
-import { showWelcome } from "../WelcomeUtils";
-import { DendronExtension } from "../workspace";
-import { BasicCommand } from "./base";
+import { DENDRON_COMMANDS } from "../constants.js";
+import { VSCodeUtils } from "../vsCodeUtils.js";
+import { showWelcome } from "../WelcomeUtils.js";
+import { DendronExtension } from "../workspace.js";
+import { BasicCommand } from "./base.js";
 
 type CommandOpts = {};
 

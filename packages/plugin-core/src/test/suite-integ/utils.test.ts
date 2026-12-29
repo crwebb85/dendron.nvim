@@ -5,10 +5,10 @@ import sinon from "sinon";
 import {
   PickerUtilsV2,
   type VaultPickerItem,
-} from "../../components/lookup/utils";
-import { VSCodeUtils } from "../../vsCodeUtils";
-import { expect } from "../testUtilsv2";
-import { runLegacyMultiWorkspaceTest, setupBeforeAfter } from "../testUtilsV3";
+} from "../../components/lookup/utils.js";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
+import { expect } from "../testUtilsv2.js";
+import { runLegacyMultiWorkspaceTest, setupBeforeAfter } from "../testUtilsV3.js";
 
 suite("Plugin Utils", function () {
   describe("PickerUtils", function () {

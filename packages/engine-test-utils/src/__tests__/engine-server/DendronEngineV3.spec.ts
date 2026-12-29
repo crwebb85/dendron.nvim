@@ -8,12 +8,12 @@ import {
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
-import { createEngineV3FromEngine, runEngineTestV5 } from "../../engine";
+import { createEngineV3FromEngine, runEngineTestV5 } from "../../engine.js";
 import {
   ENGINE_HOOKS,
   ENGINE_PRESETS,
   ENGINE_PRESETS_MULTI,
-} from "../../presets";
+} from "../../presets/index.js";
 
 const createEngine = createEngineV3FromEngine;
 

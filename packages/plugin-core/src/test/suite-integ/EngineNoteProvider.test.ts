@@ -11,16 +11,16 @@ import _ from "lodash";
 import { describe, after } from "mocha";
 import { container } from "tsyringe";
 import * as vscode from "vscode";
-import { EngineNoteProvider } from "../../views/common/treeview/EngineNoteProvider";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { MetadataSvcTreeViewConfig } from "../../views/node/treeview/MetadataSvcTreeViewConfig";
-import { expect } from "../testUtilsv2";
+import { EngineNoteProvider } from "../../views/common/treeview/EngineNoteProvider.js";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { MetadataSvcTreeViewConfig } from "../../views/node/treeview/MetadataSvcTreeViewConfig.js";
+import { expect } from "../testUtilsv2.js";
 import {
   describeMultiWS,
   runLegacyMultiWorkspaceTest,
   setupBeforeAfter,
-} from "../testUtilsV3";
-import { MockEngineEvents } from "./MockEngineEvents";
+} from "../testUtilsV3.js";
+import { MockEngineEvents } from "./MockEngineEvents.js";
 
 /**
  * Tests the EngineNoteProvider

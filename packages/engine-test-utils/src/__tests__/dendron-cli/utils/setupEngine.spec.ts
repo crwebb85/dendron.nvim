@@ -1,5 +1,5 @@
 import { setupEngine } from "@dendronhq/dendron-cli";
-import { createEngineFromServer, runEngineTestV5 } from "../../..";
+import { createEngineFromServer, runEngineTestV5 } from "../../../index.js";
 
 const createEngine = createEngineFromServer;
 

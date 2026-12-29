@@ -35,11 +35,11 @@ import { before, describe } from "mocha";
 import path from "path";
 import sinon from "sinon";
 import * as vscode from "vscode";
-import { ReloadIndexCommand } from "../../commands/ReloadIndex";
-import { VaultAddCommand } from "../../commands/VaultAddCommand";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { VSCodeUtils } from "../../vsCodeUtils";
-import { expect } from "../testUtilsv2";
+import { ReloadIndexCommand } from "../../commands/ReloadIndex.js";
+import { VaultAddCommand } from "../../commands/VaultAddCommand.js";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
+import { expect } from "../testUtilsv2.js";
 import {
   createSelfContainedVaultWithGit,
   createVaultWithGit,
@@ -47,7 +47,7 @@ import {
   describeSingleWS,
   runTestButSkipForWindows,
   stubVaultInput,
-} from "../testUtilsV3";
+} from "../testUtilsV3.js";
 
 suite("VaultAddCommand", function () {
   const beforeHook = () => {

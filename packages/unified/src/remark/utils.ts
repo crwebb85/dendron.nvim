@@ -66,7 +66,7 @@ import type { Node, Parent } from "unist";
 import { selectAll } from "unist-util-select";
 import visit from "unist-util-visit";
 import type { VFile } from "vfile";
-import { SiteUtils } from "../SiteUtils";
+import { SiteUtils } from "../SiteUtils.js";
 import {
   type Anchor,
   type BlockAnchor,
@@ -80,9 +80,9 @@ import {
   type UserTag,
   type WikiLinkNoteV4,
   type WikiLinkProps,
-} from "../types";
-import { MDUtilsV5, ProcFlavor, ProcMode } from "../utilsv5";
-import { getFrontmatterTags, parseFrontmatter } from "../yaml";
+} from "../types.js";
+import { MDUtilsV5, ProcFlavor, ProcMode } from "../utilsv5.js";
+import { getFrontmatterTags, parseFrontmatter } from "../yaml.js";
 
 import { toString } from "mdast-util-to-string";
 

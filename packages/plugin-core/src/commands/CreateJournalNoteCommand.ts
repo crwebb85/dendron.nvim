@@ -1,20 +1,20 @@
-import { Logger } from "../logger";
-import { DENDRON_COMMANDS } from "../constants";
-import { BasicCommand } from "./base";
-import type { LookupControllerV3CreateOpts } from "../components/lookup/LookupControllerV3";
-import type { ILookupControllerV3 } from "../components/lookup/LookupControllerV3Interface";
+import { Logger } from "../logger.js";
+import { DENDRON_COMMANDS } from "../constants.js";
+import { BasicCommand } from "./base.js";
+import type { LookupControllerV3CreateOpts } from "../components/lookup/LookupControllerV3.js";
+import type { ILookupControllerV3 } from "../components/lookup/LookupControllerV3Interface.js";
 import {
   CopyNoteLinkBtn,
   HorizontalSplitBtn,
   JournalBtn,
-} from "../components/lookup/buttons";
+} from "../components/lookup/buttons.js";
 import {
   type CommandRunOpts as NoteLookupRunOpts,
   NoteLookupCommand,
-} from "./NoteLookupCommand";
-import type { IDendronExtension } from "../dendronExtensionInterface";
+} from "./NoteLookupCommand.js";
+import type { IDendronExtension } from "../dendronExtensionInterface.js";
 import { ConfigUtils } from "@dendronhq/common-all";
-import { VaultSelectionModeConfigUtils } from "../components/lookup/vaultSelectionModeConfigUtils";
+import { VaultSelectionModeConfigUtils } from "../components/lookup/vaultSelectionModeConfigUtils.js";
 
 type CommandOpts = NoteLookupRunOpts;
 type CommandOutput = void;

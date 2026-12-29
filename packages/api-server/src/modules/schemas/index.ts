@@ -8,7 +8,7 @@ import type {
   SchemaWriteRequest,
   WriteSchemaResp,
 } from "@dendronhq/common-all";
-import { getWSEngine } from "../../utils";
+import { getWSEngine } from "../../utils.js";
 
 export class SchemaController {
   static singleton?: SchemaController;

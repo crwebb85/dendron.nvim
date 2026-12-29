@@ -9,9 +9,9 @@ import {
 } from "@dendronhq/common-all";
 import fs from "fs-extra";
 import path from "path";
-import { GitUtils } from "../git";
-import { createDisposableLogger } from "../logger";
-import type { IBackupService } from "./backupServiceInterface";
+import { GitUtils } from "../git.js";
+import { createDisposableLogger } from "../logger.js";
+import type { IBackupService } from "./backupServiceInterface.js";
 
 export type BackupServiceOpts = {
   wsRoot: string;

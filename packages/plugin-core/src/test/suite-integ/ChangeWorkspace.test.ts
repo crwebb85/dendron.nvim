@@ -1,12 +1,12 @@
-import { describeMultiWS, setupLegacyWorkspaceMulti } from "../testUtilsV3";
+import { describeMultiWS, setupLegacyWorkspaceMulti } from "../testUtilsV3.js";
 import { describe, before, beforeEach, after, afterEach } from "mocha";
-import { ChangeWorkspaceCommand } from "../../commands/ChangeWorkspace";
+import { ChangeWorkspaceCommand } from "../../commands/ChangeWorkspace.js";
 import sinon from "sinon";
 import { window } from "vscode";
-import { VSCodeUtils } from "../../vsCodeUtils";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
 import { WorkspaceType } from "@dendronhq/common-all";
-import { expect } from "../testUtilsv2";
-import { ExtensionProvider } from "../../ExtensionProvider";
+import { expect } from "../testUtilsv2.js";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
 
 suite("GIVEN ChangeWorkspace command", function () {
   describeMultiWS("WHEN command is gathering inputs", {}, () => {

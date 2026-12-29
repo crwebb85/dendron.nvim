@@ -56,9 +56,9 @@ import _ from "lodash";
 import {
   type NoteIndexLightProps,
   SQLiteMetadataStore,
-} from "./drivers/SQLiteMetadataStore";
-import { HistoryService } from "./history";
-import { EngineUtils } from "./utils";
+} from "./drivers/SQLiteMetadataStore.js";
+import { HistoryService } from "./history.js";
+import { EngineUtils } from "./utils/index.js";
 
 type DendronEngineClientOpts = {
   vaults: DVault[];

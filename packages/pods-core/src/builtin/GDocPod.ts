@@ -3,9 +3,9 @@ import {
   type ImportPodConfig,
   type ImportPodPlantOpts,
   PROMPT,
-} from "../basev3";
+} from "../basev3.js";
 import type { JSONSchemaType } from "ajv";
-import { type GDocUtilMethods, PodUtils } from "../utils";
+import { type GDocUtilMethods, PodUtils } from "../utils.js";
 import axios from "axios";
 import _ from "lodash";
 import {

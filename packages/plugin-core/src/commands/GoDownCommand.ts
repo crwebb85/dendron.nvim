@@ -1,11 +1,11 @@
 import path from "path";
-import { DENDRON_COMMANDS } from "../constants";
-import { VSCodeUtils } from "../vsCodeUtils";
-import { BasicCommand } from "./base";
+import { DENDRON_COMMANDS } from "../constants.js";
+import { VSCodeUtils } from "../vsCodeUtils.js";
+import { BasicCommand } from "./base.js";
 import {
   type CommandOutput as NoteLookupCommandOut,
   NoteLookupCommand,
-} from "./NoteLookupCommand";
+} from "./NoteLookupCommand.js";
 
 type CommandOpts = {
   noConfirm?: boolean;

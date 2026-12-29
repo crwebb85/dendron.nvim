@@ -5,16 +5,16 @@ import _ from "lodash";
 import { before, describe } from "mocha";
 import path from "path";
 import * as vscode from "vscode";
-import { ExtensionProvider } from "../../ExtensionProvider";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
 import {
   EDITOR_DECORATION_TYPES,
   updateDecorations,
-} from "../../features/windowDecorations";
-import { VSCodeUtils } from "../../vsCodeUtils";
-import { WSUtils } from "../../WSUtils";
-import { WSUtilsV2 } from "../../WSUtilsV2";
-import { expect } from "../testUtilsv2";
-import { describeMultiWS, runTestButSkipForWindows } from "../testUtilsV3";
+} from "../../features/windowDecorations.js";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
+import { WSUtils } from "../../WSUtils.js";
+import { WSUtilsV2 } from "../../WSUtilsV2.js";
+import { expect } from "../testUtilsv2.js";
+import { describeMultiWS, runTestButSkipForWindows } from "../testUtilsV3.js";
 
 /** Check if the ranges decorated by `decorations` contains `text` */
 function isTextDecorated(

@@ -5,10 +5,10 @@ import {
 } from "@dendronhq/engine-server";
 import { Duration } from "luxon";
 import * as vscode from "vscode";
-import { GLOBAL_STATE } from "../constants";
-import { StateService } from "../services/stateService";
-import { SurveyUtils } from "../survey";
-import { showWelcome } from "../WelcomeUtils";
+import { GLOBAL_STATE } from "../constants.js";
+import { StateService } from "../services/stateService.js";
+import { SurveyUtils } from "../survey.js";
+import { showWelcome } from "../WelcomeUtils.js";
 
 export class StartupPrompts {
   static async showLapsedUserMessageIfNecessary(opts: {

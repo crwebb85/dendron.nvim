@@ -24,32 +24,32 @@ import _ from "lodash";
 import * as vscode from "vscode";
 import { CancellationTokenSource } from "vscode";
 import { Utils } from "vscode-uri";
-import { DendronClientUtilsV2 } from "../../clientUtils";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { Logger } from "../../logger";
-import { clipboard } from "../../utils";
+import { DendronClientUtilsV2 } from "../../clientUtils.js";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { Logger } from "../../logger.js";
+import { clipboard } from "../../utils.js";
 import {
   findReferences,
   getOneIndexedFrontmatterEndingLineNumber,
   hasAnchorsToUpdate,
-} from "../../utils/md";
-import { VersionProvider } from "../../versionProvider";
-import { LookupPanelView } from "../../views/LookupPanelView";
-import { VSCodeUtils } from "../../vsCodeUtils";
-import { LookupV3QuickPickView } from "../views/LookupV3QuickPickView";
-import { type ButtonType, DendronBtn } from "./ButtonTypes";
+} from "../../utils/md.js";
+import { VersionProvider } from "../../versionProvider.js";
+import { LookupPanelView } from "../../views/LookupPanelView.js";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
+import { LookupV3QuickPickView } from "../views/LookupV3QuickPickView.js";
+import { type ButtonType, DendronBtn } from "./ButtonTypes.js";
 import type {
   CreateQuickPickOpts,
   ILookupControllerV3,
   LookupControllerV3CreateOpts,
   PrepareQuickPickOpts,
   ShowQuickPickOpts,
-} from "./LookupControllerV3Interface";
-import type { ILookupProviderV3 } from "./LookupProviderV3Interface";
-import type { ILookupViewModel } from "./LookupViewModel";
-import { NotePickerUtils } from "./NotePickerUtils";
-import { type DendronQuickPickerV2, VaultSelectionMode } from "./types";
-import { PickerUtilsV2 } from "./utils";
+} from "./LookupControllerV3Interface.js";
+import type { ILookupProviderV3 } from "./LookupProviderV3Interface.js";
+import type { ILookupViewModel } from "./LookupViewModel.js";
+import { NotePickerUtils } from "./NotePickerUtils.js";
+import { type DendronQuickPickerV2, VaultSelectionMode } from "./types.js";
+import { PickerUtilsV2 } from "./utils.js";
 
 export type { LookupControllerV3CreateOpts };
 

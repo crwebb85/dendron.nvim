@@ -17,9 +17,9 @@ import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
 import { ProgressLocation, window } from "vscode";
-import { ExportPodCommand } from "../commands/ExportPod";
-import { ExtensionProvider } from "../ExtensionProvider";
-import { VSCodeUtils } from "../vsCodeUtils";
+import { ExportPodCommand } from "../commands/ExportPod.js";
+import { ExtensionProvider } from "../ExtensionProvider.js";
+import { VSCodeUtils } from "../vsCodeUtils.js";
 
 export const getSiteRootDirPath = () => {
   const ws = ExtensionProvider.getDWorkspace();

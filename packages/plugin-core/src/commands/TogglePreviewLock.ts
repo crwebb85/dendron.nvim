@@ -1,7 +1,7 @@
-import { ExtensionProvider } from "../ExtensionProvider";
-import type { PreviewProxy } from "../components/views/PreviewProxy";
-import { DENDRON_COMMANDS } from "../constants";
-import { BasicCommand } from "./base";
+import { ExtensionProvider } from "../ExtensionProvider.js";
+import type { PreviewProxy } from "../components/views/PreviewProxy.js";
+import { DENDRON_COMMANDS } from "../constants.js";
+import { BasicCommand } from "./base.js";
 
 type CommandInput = {};
 

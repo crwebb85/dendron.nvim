@@ -8,7 +8,7 @@ import {
 import _ from "lodash";
 import vscode, { Uri } from "vscode";
 import { URI, Utils } from "vscode-uri";
-import { DENDRON_COMMANDS } from "../../../constants";
+import { DENDRON_COMMANDS } from "../../../constants.js";
 
 /**
  * Contains {@link NoteProps} representing a single Tree Item inside the

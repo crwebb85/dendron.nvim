@@ -25,8 +25,8 @@ import type {
 import { ExpressUtils } from "@dendronhq/common-server";
 import { type Request, type Response, Router } from "express";
 import asyncHandler from "express-async-handler";
-import { NoteController } from "../modules/notes";
-import { getWSEngine } from "../utils";
+import { NoteController } from "../modules/notes/index.js";
+import { getWSEngine } from "../utils.js";
 
 const router = Router();
 

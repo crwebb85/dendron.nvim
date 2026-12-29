@@ -4,16 +4,16 @@ import { ENGINE_HOOKS, TestEngineUtils } from "@dendronhq/engine-test-utils";
 import _ from "lodash";
 import { beforeEach, describe, it, suite } from "mocha";
 import { Selection } from "vscode";
-import { NoteLookupCommand } from "../../commands/NoteLookupCommand";
+import { NoteLookupCommand } from "../../commands/NoteLookupCommand.js";
 import {
   shouldBubbleUpCreateNew,
   sortBySimilarity,
-} from "../../components/lookup/utils";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { VSCodeUtils } from "../../vsCodeUtils";
-import { WSUtilsV2 } from "../../WSUtilsV2";
-import { expect } from "../testUtilsv2";
-import { describeMultiWS } from "../testUtilsV3";
+} from "../../components/lookup/utils.js";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
+import { WSUtilsV2 } from "../../WSUtilsV2.js";
+import { expect } from "../testUtilsv2.js";
+import { describeMultiWS } from "../testUtilsV3.js";
 
 suite("LookupProviderV3 utility methods:", () => {
   describe(`shouldBubbleUpCreateNew`, () => {

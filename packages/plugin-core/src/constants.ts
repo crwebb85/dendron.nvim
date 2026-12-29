@@ -6,7 +6,7 @@ import {
   TreeViewItemLabelTypeEnum,
   TREE_VIEWS,
 } from "@dendronhq/common-all";
-import { CodeConfigKeys } from "./types";
+import { CodeConfigKeys } from "./types.js";
 
 export const extensionQualifiedId = `dendron.dendron`;
 export const DEFAULT_LEGACY_VAULT_NAME = "vault";

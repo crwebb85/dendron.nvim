@@ -1,12 +1,12 @@
 import { ENGINE_HOOKS } from "@dendronhq/engine-test-utils";
 import sinon from "sinon";
 import * as vscode from "vscode";
-import { OpenBackupCommand } from "../../commands/OpenBackupCommand";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { describeMultiWS } from "../testUtilsV3";
-import { expect } from "../testUtilsv2";
+import { OpenBackupCommand } from "../../commands/OpenBackupCommand.js";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { describeMultiWS } from "../testUtilsV3.js";
+import { expect } from "../testUtilsv2.js";
 import { describe } from "mocha";
-import { VSCodeUtils } from "../../vsCodeUtils";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
 import path from "path";
 import fs from "fs-extra";
 

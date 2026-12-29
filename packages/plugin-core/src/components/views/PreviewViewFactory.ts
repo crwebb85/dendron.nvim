@@ -1,8 +1,8 @@
-import type { IDendronExtension } from "../../dendronExtensionInterface";
-import { PreviewLinkHandler } from "./PreviewLinkHandler";
-import type { PreviewProxy } from "./PreviewProxy";
-import { PreviewPanel } from "./PreviewPanel";
-import { TextDocumentServiceFactory } from "../../services/TextDocumentServiceFactory";
+import type { IDendronExtension } from "../../dendronExtensionInterface.js";
+import { PreviewLinkHandler } from "./PreviewLinkHandler.js";
+import type { PreviewProxy } from "./PreviewProxy.js";
+import { PreviewPanel } from "./PreviewPanel.js";
+import { TextDocumentServiceFactory } from "../../services/TextDocumentServiceFactory.js";
 
 /**
  * NOTE: This class is meant to only be used in _extension.ts/workspace.ts, or in

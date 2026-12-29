@@ -1,12 +1,12 @@
 import { type NoteProps, VaultUtils } from "@dendronhq/common-all";
 import { AssertUtils, NoteTestUtilsV4 } from "@dendronhq/common-test-utils";
 import { describe, test, before } from "mocha";
-import { PreviewPanelFactory } from "../../components/views/PreviewViewFactory";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { expect } from "../testUtilsv2";
-import { describeSingleWS } from "../testUtilsV3";
+import { PreviewPanelFactory } from "../../components/views/PreviewViewFactory.js";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { expect } from "../testUtilsv2.js";
+import { describeSingleWS } from "../testUtilsV3.js";
 import path from "path";
-import { PreviewPanel } from "../../components/views/PreviewPanel";
+import { PreviewPanel } from "../../components/views/PreviewPanel.js";
 
 async function makeTestNote({
   previewPanel,

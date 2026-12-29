@@ -4,11 +4,11 @@ import { ENGINE_HOOKS } from "@dendronhq/engine-test-utils";
 import _ from "lodash";
 import { describe, test } from "mocha";
 import * as vscode from "vscode";
-import { CopyNoteURLCommand } from "../../commands/CopyNoteURL";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { WSUtils } from "../../WSUtils";
-import { expect } from "../testUtilsv2";
-import { describeMultiWS } from "../testUtilsV3";
+import { CopyNoteURLCommand } from "../../commands/CopyNoteURL.js";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { WSUtils } from "../../WSUtils.js";
+import { expect } from "../testUtilsv2.js";
+import { describeMultiWS } from "../testUtilsV3.js";
 
 const ROOT_URL = "https://dendron.so";
 const ASSET_PREFIX = "aprefix";

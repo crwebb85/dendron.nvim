@@ -6,9 +6,9 @@ import {
 } from "@dendronhq/common-all";
 import { DConfig } from "@dendronhq/common-server";
 import * as vscode from "vscode";
-import { ConfigureCommand } from "../../commands/ConfigureCommand";
-import { WebViewUtils } from "../../views/utils";
-import { DendronExtension } from "../../workspace";
+import { ConfigureCommand } from "../../commands/ConfigureCommand.js";
+import { WebViewUtils } from "../../views/utils.js";
+import { DendronExtension } from "../../workspace.js";
 
 export class ConfigureUIPanelFactory {
   private static panel: vscode.WebviewPanel | undefined = undefined;

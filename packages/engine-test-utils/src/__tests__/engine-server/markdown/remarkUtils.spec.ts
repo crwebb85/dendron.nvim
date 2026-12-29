@@ -15,9 +15,9 @@ import {
   RemarkUtils,
 } from "@dendronhq/unified";
 import _ from "lodash";
-import { runEngineTestV5, testWithEngine } from "../../../engine";
-import { ENGINE_HOOKS } from "../../../presets";
-import { checkString } from "../../../utils";
+import { runEngineTestV5, testWithEngine } from "../../../engine.js";
+import { ENGINE_HOOKS } from "../../../presets/index.js";
+import { checkString } from "../../../utils/index.js";
 
 const checkLink = ({ src, target }: { src: Partial<DLink>; target: DLink }) => {
   const allTrue = _.every([

@@ -1,7 +1,7 @@
-import type { IDendronExtension } from "../dendronExtensionInterface";
-import { TextDocumentService } from "./node/TextDocumentService";
+import type { IDendronExtension } from "../dendronExtensionInterface.js";
+import { TextDocumentService } from "./node/TextDocumentService.js";
 import { workspace } from "vscode";
-import type { ITextDocumentService } from "./ITextDocumentService";
+import type { ITextDocumentService } from "./ITextDocumentService.js";
 
 export class TextDocumentServiceFactory {
   private static _textDocumentService: ITextDocumentService | undefined;

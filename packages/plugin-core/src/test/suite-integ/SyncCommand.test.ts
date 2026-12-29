@@ -15,16 +15,16 @@ import {
 import { GitTestUtils } from "@dendronhq/engine-test-utils";
 import _ from "lodash";
 import { describe } from "mocha";
-import { SyncCommand } from "../../commands/Sync";
-import { getExtension } from "../../workspace";
-import { expect } from "../testUtilsv2";
+import { SyncCommand } from "../../commands/Sync.js";
+import { getExtension } from "../../workspace.js";
+import { expect } from "../testUtilsv2.js";
 import {
   describeSingleWS,
   runLegacyMultiWorkspaceTest,
   setupBeforeAfter,
-} from "../testUtilsV3";
+} from "../testUtilsV3.js";
 import fs from "fs-extra";
-import { ExtensionProvider } from "../../ExtensionProvider";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
 import path from "path";
 
 suite("workspace sync command", function () {

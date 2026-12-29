@@ -10,8 +10,8 @@ import { tmpDir, vault2Path } from "@dendronhq/common-server";
 import { NoteTestUtilsV4 } from "@dendronhq/common-test-utils";
 import { NodeJSFileStore } from "@dendronhq/engine-server";
 import _ from "lodash";
-import { runEngineTestV5 } from "../../../engine";
-import { ENGINE_HOOKS } from "../../../presets";
+import { runEngineTestV5 } from "../../../engine.js";
+import { ENGINE_HOOKS } from "../../../presets/index.js";
 import fs from "fs-extra";
 
 describe("GIVEN NoteStore", () => {

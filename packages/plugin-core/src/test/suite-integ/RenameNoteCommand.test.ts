@@ -1,9 +1,9 @@
 import { VaultUtils } from "@dendronhq/common-all";
 import { NoteTestUtilsV4 } from "@dendronhq/common-test-utils";
-import { RenameNoteCommand } from "../../commands/RenameNoteCommand";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { describeMultiWS } from "../testUtilsV3";
-import { expect } from "../testUtilsv2";
+import { RenameNoteCommand } from "../../commands/RenameNoteCommand.js";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { describeMultiWS } from "../testUtilsV3.js";
+import { expect } from "../testUtilsv2.js";
 
 suite("RenameNoteCommand", function () {
   describeMultiWS("GIVEN note with invalid hierarchy", {}, () => {

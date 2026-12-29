@@ -1,6 +1,7 @@
 {
   "name": "@dendronhq/engine-test-utils",
   "version": "0.124.0",
+  "type": "module",
   "private": true,
   "repository": {
     "type": "git",

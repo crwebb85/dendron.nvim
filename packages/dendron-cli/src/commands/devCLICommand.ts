@@ -18,14 +18,14 @@ import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
 import yargs from "yargs";
-import { setupEngine } from "..";
+import { setupEngine } from "../index.js";
 import {
   BuildUtils,
   ExtensionType,
   PublishEndpoint,
   SemverVersion,
-} from "../utils/build";
-import { CLICommand, type CommandCommonProps } from "./base";
+} from "../utils/build.js";
+import { CLICommand, type CommandCommonProps } from "./base.js";
 
 type CommandCLIOpts = {
   cmd: DevCommands;

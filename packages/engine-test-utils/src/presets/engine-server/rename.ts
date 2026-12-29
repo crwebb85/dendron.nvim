@@ -24,7 +24,7 @@ import {
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
-import { checkFileNoExpect } from "../../utils";
+import { checkFileNoExpect } from "../../utils/index.js";
 
 const findCreated = (changed: NoteChangeEntry[]) => {
   const created = _.find(changed, { status: "create" });

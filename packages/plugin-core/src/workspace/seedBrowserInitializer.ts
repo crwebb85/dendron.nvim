@@ -7,9 +7,9 @@ import * as vscode from "vscode";
 import {
   SeedBrowseCommand,
   WebViewPanelFactory,
-} from "../commands/SeedBrowseCommand";
-import { getExtension } from "../workspace";
-import type { WorkspaceInitializer } from "./workspaceInitializer";
+} from "../commands/SeedBrowseCommand.js";
+import { getExtension } from "../workspace.js";
+import type { WorkspaceInitializer } from "./workspaceInitializer.js";
 
 /**
  * Seed Browser Workspace Initializer - Open the Seed Browser

@@ -1,10 +1,10 @@
 import { ShowcaseEntry } from "@dendronhq/engine-server";
 import _ from "lodash";
-import { VSCodeUtils } from "../vsCodeUtils";
+import { VSCodeUtils } from "../vsCodeUtils.js";
 import {
   DisplayLocation,
   type IFeatureShowcaseMessage,
-} from "./IFeatureShowcaseMessage";
+} from "./IFeatureShowcaseMessage.js";
 
 export class CreateScratchNoteKeybindingTip implements IFeatureShowcaseMessage {
   /**

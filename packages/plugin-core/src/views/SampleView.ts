@@ -1,6 +1,6 @@
 import { DendronTreeViewKey, type DMessage } from "@dendronhq/common-all";
 import * as vscode from "vscode";
-import { WebViewUtils } from "./utils";
+import { WebViewUtils } from "./utils.js";
 
 export class SampleView implements vscode.WebviewViewProvider {
   public static readonly viewType = DendronTreeViewKey.SAMPLE_VIEW;

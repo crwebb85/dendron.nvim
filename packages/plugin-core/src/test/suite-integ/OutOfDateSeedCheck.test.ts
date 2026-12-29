@@ -1,23 +1,23 @@
 import { DConfig, tmpDir } from "@dendronhq/common-server";
 import { before } from "mocha";
-import { expect } from "../testUtilsv2";
-import { describeSingleWS } from "../testUtilsV3";
-import { ExtensionProvider } from "../../ExtensionProvider";
+import { expect } from "../testUtilsv2.js";
+import { describeSingleWS } from "../testUtilsV3.js";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
 import type { SinonStubbedFn } from "@dendronhq/common-test-utils";
-import { VSCodeUtils } from "../../vsCodeUtils";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
 import { TestSeedUtils } from "@dendronhq/engine-test-utils";
 import { SeedService } from "@dendronhq/engine-server";
 import sinon from "sinon";
 import {
   detectOutOfDateSeeds,
   UPDATE_SEED_CONFIG_PROMPT,
-} from "../../commands/Sync";
+} from "../../commands/Sync.js";
 import {
   ConfigUtils,
   FOLDERS,
   type DendronConfig,
 } from "@dendronhq/common-all";
-import { PluginTestSeedUtils } from "../utils/TestSeedUtils";
+import { PluginTestSeedUtils } from "../utils/TestSeedUtils.js";
 
 suite("GIVEN out of date seed check", function () {
   describeSingleWS("WHEN there's a seed with an out-of-date path", {}, () => {

@@ -1,7 +1,7 @@
 import { DendronError, type DVault, VaultUtils } from "@dendronhq/common-all";
 import _ from "lodash";
 import path from "path";
-import { runEngineTestV5 } from "../../engine";
+import { runEngineTestV5 } from "../../engine.js";
 
 describe("VaultUtils", () => {
   describe("getVaultByPath", () => {

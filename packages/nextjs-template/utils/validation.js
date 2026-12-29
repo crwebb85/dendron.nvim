@@ -1,7 +1,7 @@
-const fs = require("fs-extra");
-const path = require("path");
-const { parse, treeMenuSchema } = require("@dendronhq/common-all");
-const { env } = require('../env/server')
+import fs from "fs-extra";
+import path from "path";
+import { parse, treeMenuSchema } from "@dendronhq/common-all";
+import { env } from "../env/server.js";
 
 const dataDir = env.DATA_DIR
 if (!dataDir) {

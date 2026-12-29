@@ -1,7 +1,7 @@
 import type { JSONSchemaType } from "ajv";
-import type { ExternalTarget } from "../external-services/ExternalConnectionManager";
-import { NotionConnection } from "../external-services/NotionConnection";
-import type { ExportPodConfigurationV2 } from "./PodV2Types";
+import type { ExternalTarget } from "../external-services/ExternalConnectionManager.js";
+import { NotionConnection } from "../external-services/NotionConnection.js";
+import type { ExportPodConfigurationV2 } from "./PodV2Types.js";
 
 /**
  * Complete Pod Config for Notion V2

@@ -1,5 +1,5 @@
 import { type DWorkspaceV2, WorkspaceType } from "@dendronhq/common-all";
-import { DendronBaseWorkspace } from "./baseWorkspace";
+import { DendronBaseWorkspace } from "./baseWorkspace.js";
 
 export class DendronCodeWorkspace
   extends DendronBaseWorkspace

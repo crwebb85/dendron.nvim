@@ -3,11 +3,11 @@ import {
   type PodClassEntryV4,
   PodExportScope,
 } from "@dendronhq/pods-core";
-import { PodCommandFactory } from "../../components/pods/PodCommandFactory";
-import { PodUIControls } from "../../components/pods/PodControls";
-import { DENDRON_COMMANDS } from "../../constants";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { BaseCommand, type CodeCommandInstance } from "../base";
+import { PodCommandFactory } from "../../components/pods/PodCommandFactory.js";
+import { PodUIControls } from "../../components/pods/PodControls.js";
+import { DENDRON_COMMANDS } from "../../constants.js";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { BaseCommand, type CodeCommandInstance } from "../base.js";
 
 type CommandOutput = void;
 type CommandInput = CodeCommandInstance;

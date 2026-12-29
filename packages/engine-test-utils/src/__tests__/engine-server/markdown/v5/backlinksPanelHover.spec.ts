@@ -1,10 +1,10 @@
 import { ProcFlavor } from "@dendronhq/common-all";
 import { AssertUtils, TestPresetEntryV4 } from "@dendronhq/common-test-utils";
 import { type BacklinkOpts, DendronASTDest } from "@dendronhq/unified";
-import { runEngineTestV5 } from "../../../../engine";
-import { ENGINE_HOOKS } from "../../../../presets";
-import { createProcCompileTests, type ProcTests } from "../utils";
-import { getOpts, runTestCases } from "./utils";
+import { runEngineTestV5 } from "../../../../engine.js";
+import { ENGINE_HOOKS } from "../../../../presets/index.js";
+import { createProcCompileTests, type ProcTests } from "../utils.js";
+import { getOpts, runTestCases } from "./utils.js";
 
 /**
  * Helper function to run a single test for Backlinks Panel Hover rendering

@@ -1,6 +1,6 @@
 import type { DEngineClient, NoteProps } from "@dendronhq/common-all";
 import { BackfillService } from "@dendronhq/engine-server";
-import { BaseCommand, type CommandCommonProps } from "./base";
+import { BaseCommand, type CommandCommonProps } from "./base.js";
 
 type CommandOpts = {
   engine: DEngineClient;

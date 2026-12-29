@@ -15,16 +15,16 @@ import * as fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
 import * as vscode from "vscode";
-import { PickerUtilsV2 } from "../components/lookup/utils";
-import { DENDRON_COMMANDS } from "../constants";
-import type { IDendronExtension } from "../dendronExtensionInterface";
-import { ExtensionProvider } from "../ExtensionProvider";
-import { JournalNote } from "../traits/journal";
-import { VSCodeUtils } from "../vsCodeUtils";
+import { PickerUtilsV2 } from "../components/lookup/utils.js";
+import { DENDRON_COMMANDS } from "../constants.js";
+import type { IDendronExtension } from "../dendronExtensionInterface.js";
+import { ExtensionProvider } from "../ExtensionProvider.js";
+import { JournalNote } from "../traits/journal.js";
+import { VSCodeUtils } from "../vsCodeUtils.js";
 import {
   type CommandOpts,
   CreateNoteWithTraitCommand,
-} from "./CreateNoteWithTraitCommand";
+} from "./CreateNoteWithTraitCommand.js";
 
 export type CreateDailyJournalData = {
   isFirstTime: boolean;

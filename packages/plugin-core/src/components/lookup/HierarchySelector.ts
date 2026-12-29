@@ -2,14 +2,14 @@ import { DendronError, type DVault } from "@dendronhq/common-all";
 import type { HistoryEvent } from "@dendronhq/engine-server";
 import path from "path";
 import * as vscode from "vscode";
-import type { LookupControllerV3CreateOpts } from "./LookupControllerV3Interface";
-import { Logger } from "../../logger";
-import { VSCodeUtils } from "../../vsCodeUtils";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { NoteLookupProviderUtils } from "./NoteLookupProviderUtils";
-import { DendronContext } from "../../constants";
-import { AutoCompleter } from "../../utils/autoCompleter";
-import { AutoCompletableRegistrar } from "../../utils/registers/AutoCompletableRegistrar";
+import type { LookupControllerV3CreateOpts } from "./LookupControllerV3Interface.js";
+import { Logger } from "../../logger.js";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { NoteLookupProviderUtils } from "./NoteLookupProviderUtils.js";
+import { DendronContext } from "../../constants.js";
+import { AutoCompleter } from "../../utils/autoCompleter.js";
+import { AutoCompletableRegistrar } from "../../utils/registers/AutoCompletableRegistrar.js";
 import { Disposable } from "vscode";
 
 /**

@@ -17,20 +17,20 @@ import { afterEach, before, beforeEach, describe } from "mocha";
 import path from "path";
 import sinon from "sinon";
 import * as vscode from "vscode";
-import { GotoNoteCommand } from "../../commands/GotoNote";
-import { PickerUtilsV2 } from "../../components/lookup/utils";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { PluginFileUtils } from "../../utils/files";
-import { VSCodeUtils } from "../../vsCodeUtils";
-import { WSUtils } from "../../WSUtils";
-import { GOTO_NOTE_PRESETS } from "../presets/GotoNotePreset";
-import { getActiveEditorBasename } from "../testUtils";
-import { expect, LocationTestUtils } from "../testUtilsv2";
+import { GotoNoteCommand } from "../../commands/GotoNote.js";
+import { PickerUtilsV2 } from "../../components/lookup/utils.js";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { PluginFileUtils } from "../../utils/files.js";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
+import { WSUtils } from "../../WSUtils.js";
+import { GOTO_NOTE_PRESETS } from "../presets/GotoNotePreset.js";
+import { getActiveEditorBasename } from "../testUtils.js";
+import { expect, LocationTestUtils } from "../testUtilsv2.js";
 import {
   describeMultiWS,
   runLegacyMultiWorkspaceTest,
   setupBeforeAfter,
-} from "../testUtilsV3";
+} from "../testUtilsV3.js";
 
 const { ANCHOR_WITH_SPECIAL_CHARS, ANCHOR } = GOTO_NOTE_PRESETS;
 

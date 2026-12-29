@@ -14,14 +14,14 @@ import { AnchorUtils } from "@dendronhq/unified";
 import _ from "lodash";
 import path from "path";
 import { Disposable, type TextEditor, window } from "vscode";
-import { DendronClientUtilsV2 } from "../clientUtils";
-import { PickerUtilsV2 } from "../components/lookup/utils";
-import { DENDRON_COMMANDS } from "../constants";
-import type { IDendronExtension } from "../dendronExtensionInterface";
-import { clipboard } from "../utils";
-import { EditorUtils } from "../utils/EditorUtils";
-import { VSCodeUtils } from "../vsCodeUtils";
-import { BasicCommand } from "./base";
+import { DendronClientUtilsV2 } from "../clientUtils.js";
+import { PickerUtilsV2 } from "../components/lookup/utils.js";
+import { DENDRON_COMMANDS } from "../constants.js";
+import type { IDendronExtension } from "../dendronExtensionInterface.js";
+import { clipboard } from "../utils.js";
+import { EditorUtils } from "../utils/EditorUtils.js";
+import { VSCodeUtils } from "../vsCodeUtils.js";
+import { BasicCommand } from "./base.js";
 
 type CommandOpts = {};
 type CommandOutput =

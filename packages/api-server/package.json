@@ -1,6 +1,7 @@
 {
   "name": "@dendronhq/api-server",
   "version": "0.124.0",
+  "type": "module",
   "description": "",
   "keywords": [],
   "repository": {

@@ -11,11 +11,11 @@ import { inject, injectable } from "tsyringe";
 import * as vscode from "vscode";
 import type { Event, QuickPick, QuickPickOptions } from "vscode";
 import { Utils } from "vscode-uri";
-import { DendronContext } from "../../../constants";
-import { AutoCompleter } from "../../../utils/autoCompleter";
-import { WSUtilsWeb } from "../../utils/WSUtils";
-import { type ILookupProvider } from "./ILookupProvider";
-import { VaultQuickPick } from "./VaultQuickPick";
+import { DendronContext } from "../../../constants.js";
+import { AutoCompleter } from "../../../utils/autoCompleter.js";
+import { WSUtilsWeb } from "../../utils/WSUtils.js";
+import { type ILookupProvider } from "./ILookupProvider.js";
+import { VaultQuickPick } from "./VaultQuickPick.js";
 
 const CREATE_NEW_LABEL = "Create New";
 

@@ -1,7 +1,7 @@
 import { RemarkUtils } from "@dendronhq/unified";
 import _ from "lodash";
 import vscode, { FoldingRangeKind } from "vscode";
-import { VSCodeUtils } from "../vsCodeUtils";
+import { VSCodeUtils } from "../vsCodeUtils.js";
 
 export default class FrontmatterFoldingRangeProvider
   implements vscode.FoldingRangeProvider

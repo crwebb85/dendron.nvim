@@ -7,10 +7,10 @@ import {
 import { note2File } from "@dendronhq/common-server";
 import { NoteTestUtilsV4 } from "@dendronhq/common-test-utils";
 import { DendronASTDest, MDUtilsV5, ProcFlavor } from "@dendronhq/unified";
-import { TestConfigUtils } from "../../../../config";
-import { ENGINE_HOOKS, ENGINE_HOOKS_MULTI } from "../../../../presets";
-import { checkNotInVFile, checkVFile, createProcCompileTests } from "../utils";
-import { getOpts, runTestCases } from "./utils";
+import { TestConfigUtils } from "../../../../config.js";
+import { ENGINE_HOOKS, ENGINE_HOOKS_MULTI } from "../../../../presets/index.js";
+import { checkNotInVFile, checkVFile, createProcCompileTests } from "../utils.js";
+import { getOpts, runTestCases } from "./utils.js";
 
 // NOTE: for setup code details, see, [[../packages/common-test-utils/src/presets/notes.ts#^5xetq2e7t2z4]]
 describe("GIVEN dendron.yml default", () => {

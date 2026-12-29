@@ -2,8 +2,8 @@ import type { WorkspaceRequest } from "@dendronhq/common-all";
 import { ExpressUtils } from "@dendronhq/common-server";
 import { type Request, type Response, Router } from "express";
 import asyncHandler from "express-async-handler";
-import { getLogger } from "../core";
-import { ConfigController } from "../modules/config";
+import { getLogger } from "../core.js";
+import { ConfigController } from "../modules/config.js";
 
 const router = Router();
 const L = getLogger();

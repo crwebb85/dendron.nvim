@@ -40,7 +40,7 @@ import {
 import _ from "lodash";
 import { inject, singleton } from "tsyringe";
 import { URI, Utils } from "vscode-uri";
-import { NoteParserV2 } from "./NoteParserV2";
+import { NoteParserV2 } from "./NoteParserV2.js";
 
 @singleton()
 export class DendronEngineV3Web

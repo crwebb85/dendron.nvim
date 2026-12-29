@@ -1,13 +1,13 @@
 import { describe, beforeEach, afterEach } from "mocha";
-import { KeybindingUtils } from "../../KeybindingUtils";
-import { describeMultiWS } from "../testUtilsV3";
+import { KeybindingUtils } from "../../KeybindingUtils.js";
+import { describeMultiWS } from "../testUtilsV3.js";
 import sinon from "sinon";
 import type { SinonStub } from "sinon";
 import fs from "fs-extra";
-import { expect } from "../testUtilsv2";
-import { KNOWN_KEYBINDING_CONFLICTS } from "../../constants";
+import { expect } from "../testUtilsv2.js";
+import { KNOWN_KEYBINDING_CONFLICTS } from "../../constants.js";
 import { tmpDir } from "@dendronhq/common-server";
-import { VSCodeUtils } from "../../vsCodeUtils";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
 
 function mockUserConfigDir() {
   const dir = tmpDir().name;

@@ -13,15 +13,15 @@ import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
 import vscode, { MarkdownString, Uri } from "vscode";
-import { PickerUtilsV2 } from "../components/lookup/utils";
-import { ExtensionProvider } from "../ExtensionProvider";
-import { Logger } from "../logger";
+import { PickerUtilsV2 } from "../components/lookup/utils.js";
+import { ExtensionProvider } from "../ExtensionProvider.js";
+import { Logger } from "../logger.js";
 import {
   containsImageExt,
   getReferenceAtPosition,
   type getReferenceAtPositionResp,
   isUncPath,
-} from "../utils/md";
+} from "../utils/md.js";
 
 const HOVER_IMAGE_MAX_HEIGHT = Math.max(200, 10);
 

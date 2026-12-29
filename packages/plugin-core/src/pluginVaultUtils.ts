@@ -1,5 +1,5 @@
 import { type DVault, VaultUtils } from "@dendronhq/common-all";
-import { ExtensionProvider } from "./ExtensionProvider";
+import { ExtensionProvider } from "./ExtensionProvider.js";
 
 /**
  * Wrapper around common-all VaultUtils which provides defaults

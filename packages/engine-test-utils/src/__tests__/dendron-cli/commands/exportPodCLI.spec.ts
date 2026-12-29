@@ -2,7 +2,7 @@ import { ERROR_SEVERITY } from "@dendronhq/common-all";
 import { writeYAML } from "@dendronhq/common-server";
 import { PodSource, PublishPodCLICommand } from "@dendronhq/dendron-cli";
 import path from "path";
-import { runEngineTestV5 } from "../../..";
+import { runEngineTestV5 } from "../../../index.js";
 
 describe("GIVEN export one", () => {
   describe("WHEN enrichPodArgs ", () => {

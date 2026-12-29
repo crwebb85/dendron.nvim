@@ -2,6 +2,7 @@
   "name": "@dendronhq/plugin-core",
   "displayName": "dendron",
   "version": "0.124.0",
+  "type": "module",
   "private": true,
   "description": "Dendron is a hierarchical note taking tool that grows as you do.",
   "categories": [

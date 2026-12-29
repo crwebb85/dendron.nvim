@@ -15,15 +15,15 @@ import {
 } from "@dendronhq/engine-server";
 import fs from "fs-extra";
 import path from "path";
-import { runEngineTestV5, TestEngineUtils, testWithEngine } from "../../engine";
+import { runEngineTestV5, TestEngineUtils, testWithEngine } from "../../engine.js";
 import {
   checkDir,
   checkFile,
   checkNotInDir,
   checkVaults,
   GitTestUtils,
-} from "../../utils";
-import { TestSeedUtils } from "../../utils/seed";
+} from "../../utils/index.js";
+import { TestSeedUtils } from "../../utils/seed.js";
 import sinon from "sinon";
 
 describe("WorkspaceUtils", () => {

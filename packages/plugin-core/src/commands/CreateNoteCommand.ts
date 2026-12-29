@@ -1,14 +1,14 @@
-import { DENDRON_COMMANDS } from "../constants";
-import { Logger } from "../logger";
-import { InputArgCommand } from "./base";
+import { DENDRON_COMMANDS } from "../constants.js";
+import { Logger } from "../logger.js";
+import { InputArgCommand } from "./base.js";
 import {
   type CommandOutput as NoteLookupOutput,
   type CommandRunOpts as NoteLookupRunOpts,
   NoteLookupCommand,
-} from "./NoteLookupCommand";
+} from "./NoteLookupCommand.js";
 import _ from "lodash";
 import { window } from "vscode";
-import { ExtensionProvider } from "../ExtensionProvider";
+import { ExtensionProvider } from "../ExtensionProvider.js";
 
 type CommandOpts = string & {};
 

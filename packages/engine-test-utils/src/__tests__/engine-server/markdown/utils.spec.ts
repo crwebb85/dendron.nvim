@@ -19,9 +19,9 @@ import {
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
-import { runEngineTestV5 } from "../../../engine";
-import { ENGINE_HOOKS, ENGINE_HOOKS_MULTI } from "../../../presets";
-import { checkVFile, createProcTests } from "./utils";
+import { runEngineTestV5 } from "../../../engine.js";
+import { ENGINE_HOOKS, ENGINE_HOOKS_MULTI } from "../../../presets/index.js";
+import { checkVFile, createProcTests } from "./utils.js";
 
 async function processText({ text, proc }: { text: string; proc: Processor }) {
   const respParse = proc.parse(text);

@@ -29,42 +29,42 @@ import {
   Selection2LinkBtn,
   SelectionExtractBtn,
   TaskBtn,
-} from "../components/lookup/buttons";
+} from "../components/lookup/buttons.js";
 import {
   type LookupFilterType,
   type LookupSplitType,
   LookupSplitTypeEnum,
-} from "../components/lookup/ButtonTypes";
-import { CREATE_NEW_LABEL } from "../components/lookup/constants";
-import type { ILookupControllerV3 } from "../components/lookup/LookupControllerV3Interface";
+} from "../components/lookup/ButtonTypes.js";
+import { CREATE_NEW_LABEL } from "../components/lookup/constants.js";
+import type { ILookupControllerV3 } from "../components/lookup/LookupControllerV3Interface.js";
 import type {
   ILookupProviderV3,
   NoteLookupProviderChangeStateResp,
   NoteLookupProviderSuccessResp,
-} from "../components/lookup/LookupProviderV3Interface";
-import { NotePickerUtils } from "../components/lookup/NotePickerUtils";
-import { QuickPickTemplateSelector } from "../components/lookup/QuickPickTemplateSelector";
+} from "../components/lookup/LookupProviderV3Interface.js";
+import { NotePickerUtils } from "../components/lookup/NotePickerUtils.js";
+import { QuickPickTemplateSelector } from "../components/lookup/QuickPickTemplateSelector.js";
 import {
   type DendronQuickPickerV2,
   DendronQuickPickState,
   VaultSelectionMode,
-} from "../components/lookup/types";
+} from "../components/lookup/types.js";
 import {
   node2Uri,
   type OldNewLocation,
   PickerUtilsV2,
-} from "../components/lookup/utils";
-import { VaultSelectionModeConfigUtils } from "../components/lookup/vaultSelectionModeConfigUtils";
-import { DendronContext, DENDRON_COMMANDS } from "../constants";
-import { ExtensionProvider } from "../ExtensionProvider";
-import { Logger } from "../logger";
-import type { IEngineAPIService } from "../services/EngineAPIServiceInterface";
-import { JournalNote } from "../traits/journal";
-import { AutoCompleter } from "../utils/autoCompleter";
-import { AutoCompletableRegistrar } from "../utils/registers/AutoCompletableRegistrar";
-import { VSCodeUtils } from "../vsCodeUtils";
-import { WSUtilsV2 } from "../WSUtilsV2";
-import { BaseCommand } from "./base";
+} from "../components/lookup/utils.js";
+import { VaultSelectionModeConfigUtils } from "../components/lookup/vaultSelectionModeConfigUtils.js";
+import { DendronContext, DENDRON_COMMANDS } from "../constants.js";
+import { ExtensionProvider } from "../ExtensionProvider.js";
+import { Logger } from "../logger.js";
+import type { IEngineAPIService } from "../services/EngineAPIServiceInterface.js";
+import { JournalNote } from "../traits/journal.js";
+import { AutoCompleter } from "../utils/autoCompleter.js";
+import { AutoCompletableRegistrar } from "../utils/registers/AutoCompletableRegistrar.js";
+import { VSCodeUtils } from "../vsCodeUtils.js";
+import { WSUtilsV2 } from "../WSUtilsV2.js";
+import { BaseCommand } from "./base.js";
 
 export type CommandRunOpts = {
   initialValue?: string;

@@ -7,8 +7,8 @@ import {
   type NotePropsMeta,
   type RenderNoteResp,
 } from "@dendronhq/common-all";
-import { createServer, runEngineTestV5 } from "../../engine";
-import { ENGINE_HOOKS } from "../../presets";
+import { createServer, runEngineTestV5 } from "../../engine.js";
+import { ENGINE_HOOKS } from "../../presets/index.js";
 
 async function getApiWithInitializedWS(wsRoot: string, vaults: DVault[]) {
   const { port } = await createServer({ wsRoot, vaults });

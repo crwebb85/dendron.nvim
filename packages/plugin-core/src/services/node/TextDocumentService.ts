@@ -15,10 +15,10 @@ import {
   type TextDocument,
   type TextDocumentChangeEvent,
 } from "vscode";
-import type { IDendronExtension } from "../../dendronExtensionInterface";
-import { Logger } from "../../logger";
-import type { ITextDocumentService } from "../ITextDocumentService";
-import { EditorUtils } from "../../utils/EditorUtils";
+import type { IDendronExtension } from "../../dendronExtensionInterface.js";
+import { Logger } from "../../logger.js";
+import type { ITextDocumentService } from "../ITextDocumentService.js";
+import { EditorUtils } from "../../utils/EditorUtils.js";
 
 /**
  * This service keeps client state note state synchronized with the engine

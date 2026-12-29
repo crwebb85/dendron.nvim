@@ -1,10 +1,10 @@
 import { NoteUtils, type WorkspaceOpts } from "@dendronhq/common-all";
 import { NoteTestUtilsV4 } from "@dendronhq/common-test-utils";
 import { DendronASTDest, ProcFlavor } from "@dendronhq/unified";
-import { TestConfigUtils } from "../../../../config";
-import { ENGINE_HOOKS } from "../../../../presets";
-import { checkNotInVFile, checkVFile, createProcCompileTests } from "../utils";
-import { getOpts, runTestCases } from "./utils";
+import { TestConfigUtils } from "../../../../config.js";
+import { ENGINE_HOOKS } from "../../../../presets/index.js";
+import { checkNotInVFile, checkVFile, createProcCompileTests } from "../utils.js";
+import { getOpts, runTestCases } from "./utils.js";
 
 describe("WHEN enableChildLinks", () => {
   runTestCases(

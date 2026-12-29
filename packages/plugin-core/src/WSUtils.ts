@@ -8,10 +8,10 @@ import { vault2Path } from "@dendronhq/common-server";
 import { type HistoryEvent, HistoryService } from "@dendronhq/engine-server";
 import path from "path";
 import * as vscode from "vscode";
-import { DENDRON_COMMANDS } from "./constants";
-import { ExtensionProvider } from "./ExtensionProvider";
-import { Logger } from "./logger";
-import { VSCodeUtils } from "./vsCodeUtils";
+import { DENDRON_COMMANDS } from "./constants.js";
+import { ExtensionProvider } from "./ExtensionProvider.js";
+import { Logger } from "./logger.js";
+import { VSCodeUtils } from "./vsCodeUtils.js";
 
 /**
  * Prefer to use WSUtilsV2 instead of this class to prevent circular dependencies.

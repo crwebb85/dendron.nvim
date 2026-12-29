@@ -9,10 +9,10 @@ import {
   ThemeType,
 } from "@dendronhq/common-all";
 import { WorkspaceUtils } from "@dendronhq/engine-server";
-import { getWSEngine } from "../utils";
+import { getWSEngine } from "../utils.js";
 import fs from "fs-extra";
 import path from "path";
-import { getLogger } from "../core";
+import { getLogger } from "../core.js";
 
 export class AssetsController {
   static singleton?: AssetsController;

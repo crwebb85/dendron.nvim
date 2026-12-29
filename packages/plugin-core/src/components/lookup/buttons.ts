@@ -10,8 +10,8 @@ import {
   type LookupEffectType,
   type LookupSplitType,
   type LookupFilterType,
-} from "./ButtonTypes";
-import type { DendronQuickPickerV2 } from "./types";
+} from "./ButtonTypes.js";
+import type { DendronQuickPickerV2 } from "./types.js";
 
 export type ButtonType =
   | LookupEffectType

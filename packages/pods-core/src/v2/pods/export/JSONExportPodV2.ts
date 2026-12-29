@@ -8,8 +8,8 @@ import type { JSONSchemaType } from "ajv";
 import _ from "lodash";
 import path from "path";
 import fs from "fs-extra";
-import { ConfigFileUtils, type ExportPodV2 } from "../../..";
-import type { JSONV2PodConfig, RunnableJSONV2PodConfig } from "../..";
+import { ConfigFileUtils, type ExportPodV2 } from "../../../index.js";
+import type { JSONV2PodConfig, RunnableJSONV2PodConfig } from "../../index.js";
 
 /**
  * JSON Export Pod (V2 - for compatibility with Pod V2 workflow).

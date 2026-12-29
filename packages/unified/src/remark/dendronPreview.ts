@@ -5,15 +5,17 @@ import Unified, { type Transformer } from "unified";
 import type { Node } from "unist";
 import visit from "unist-util-visit";
 import type { VFile } from "vfile";
-import { AnchorUtils, RemarkUtils } from ".";
+import { AnchorUtils, RemarkUtils } from "./index.js";
 import {
   DendronASTTypes,
   type HashTag,
   type UserTag,
   type WikiLinkNoteV4,
-} from "../types";
-import { MDUtilsV5 } from "../utilsv5";
-import { URI, Utils } from "vscode-uri";
+} from "../types.js";
+import { MDUtilsV5 } from "../utilsv5.js";
+import vscodeUri from "vscode-uri";
+
+const { URI, Utils } = vscodeUri;
 
 type PluginOpts = {};
 

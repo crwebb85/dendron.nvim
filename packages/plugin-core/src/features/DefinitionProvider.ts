@@ -7,11 +7,11 @@ import {
 } from "@dendronhq/common-all";
 import { DConfig, findNonNoteFile } from "@dendronhq/common-server";
 import vscode, { Location, Position, Uri } from "vscode";
-import { findAnchorPos, GotoNoteCommand } from "../commands/GotoNote";
-import { TargetKind } from "../commands/GoToNoteInterface";
-import { ExtensionProvider } from "../ExtensionProvider";
-import { Logger } from "../logger";
-import { getReferenceAtPosition } from "../utils/md";
+import { findAnchorPos, GotoNoteCommand } from "../commands/GotoNote.js";
+import { TargetKind } from "../commands/GoToNoteInterface.js";
+import { ExtensionProvider } from "../ExtensionProvider.js";
+import { Logger } from "../logger.js";
+import { getReferenceAtPosition } from "../utils/md.js";
 
 export default class DefinitionProvider implements vscode.DefinitionProvider {
   private async maybeNonNoteFileDefinition({

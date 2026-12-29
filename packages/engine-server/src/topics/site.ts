@@ -30,8 +30,8 @@ import {
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
-import type { DEngineClient } from "../types";
-import { HierarchyUtils, stripLocalOnlyTags } from "../utils";
+import type { DEngineClient } from "../types.js";
+import { HierarchyUtils, stripLocalOnlyTags } from "../utils/index.js";
 
 const LOGGER_NAME = "SiteUtils";
 

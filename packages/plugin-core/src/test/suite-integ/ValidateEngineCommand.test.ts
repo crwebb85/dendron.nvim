@@ -1,10 +1,10 @@
 import { ENGINE_HOOKS } from "@dendronhq/engine-test-utils";
 import * as vscode from "vscode";
-import { describeSingleWS } from "../testUtilsV3";
-import { expect } from "../testUtilsv2";
-import { ValidateEngineCommand } from "../../commands/ValidateEngineCommand";
+import { describeSingleWS } from "../testUtilsV3.js";
+import { expect } from "../testUtilsv2.js";
+import { ValidateEngineCommand } from "../../commands/ValidateEngineCommand.js";
 import sinon from "sinon";
-import { ExtensionProvider } from "../../ExtensionProvider";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
 
 suite("ValidateEngineCommand tests", function () {
   describeSingleWS(

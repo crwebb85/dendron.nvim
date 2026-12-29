@@ -3,9 +3,9 @@ import Unified, { type Transformer } from "unified";
 import type { Node } from "unist";
 import visit from "unist-util-visit";
 import type { VFile } from "vfile";
-import { DendronASTDest, type WikiLinkNoteV4, DendronASTTypes } from "../types";
-import { PublishUtils } from "../utils";
-import { MDUtilsV5 } from "../utilsv5";
+import { DendronASTDest, type WikiLinkNoteV4, DendronASTTypes } from "../types.js";
+import { PublishUtils } from "../utils.js";
+import { MDUtilsV5 } from "../utilsv5.js";
 
 type PluginOpts = {
   noteIndex: NoteProps;

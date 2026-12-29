@@ -3,7 +3,7 @@ import {
   type VisualizeCLICommandOpts,
 } from "@dendronhq/dendron-cli";
 import _ from "lodash";
-import { runEngineTestV5 } from "../../../engine";
+import { runEngineTestV5 } from "../../../engine.js";
 import * as fs from "fs";
 import { tmpDir } from "@dendronhq/common-server";
 import * as path from "path";

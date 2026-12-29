@@ -16,10 +16,10 @@ import {
 } from "@dendronhq/common-server";
 import path from "path";
 import * as vscode from "vscode";
-import type { IDendronExtension } from "../dendronExtensionInterface";
-import { ExtensionProvider } from "../ExtensionProvider";
-import { Logger } from "../logger";
-import { VSCodeUtils } from "../vsCodeUtils";
+import type { IDendronExtension } from "../dendronExtensionInterface.js";
+import { ExtensionProvider } from "../ExtensionProvider.js";
+import { Logger } from "../logger.js";
+import { VSCodeUtils } from "../vsCodeUtils.js";
 import fs from "fs-extra";
 
 export class WebViewUtils {

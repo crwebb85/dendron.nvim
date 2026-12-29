@@ -4,16 +4,16 @@ import {
   LookupSelectionTypeEnum,
 } from "@dendronhq/common-all";
 import _ from "lodash";
-import type { IDendronExtension } from "../../dendronExtensionInterface";
-import { TwoWayBinding } from "../../utils/TwoWayBinding";
-import { VaultSelectButton } from "./buttons";
-import { LookupControllerV3 } from "./LookupControllerV3";
+import type { IDendronExtension } from "../../dendronExtensionInterface.js";
+import { TwoWayBinding } from "../../utils/TwoWayBinding.js";
+import { VaultSelectButton } from "./buttons.js";
+import { LookupControllerV3 } from "./LookupControllerV3.js";
 import type {
   ILookupControllerV3,
   ILookupControllerV3Factory,
   LookupControllerV3CreateOpts,
-} from "./LookupControllerV3Interface";
-import { VaultSelectionMode } from "./types";
+} from "./LookupControllerV3Interface.js";
+import { VaultSelectionMode } from "./types.js";
 
 export class LookupControllerV3Factory implements ILookupControllerV3Factory {
   private extension: IDendronExtension;

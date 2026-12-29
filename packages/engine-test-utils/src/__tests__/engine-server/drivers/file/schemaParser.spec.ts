@@ -1,5 +1,5 @@
-import { runEngineTestV5 } from "../../../../engine";
-import { ENGINE_HOOKS } from "../../../../presets";
+import { runEngineTestV5 } from "../../../../engine.js";
+import { ENGINE_HOOKS } from "../../../../presets/index.js";
 import { DendronEngineClient, SchemaParser } from "@dendronhq/engine-server";
 import { getAllFiles, vault2Path } from "@dendronhq/common-server";
 import {

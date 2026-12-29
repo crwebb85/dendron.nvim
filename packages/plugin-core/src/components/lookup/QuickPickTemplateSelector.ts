@@ -4,16 +4,16 @@ import {
   type DLogger,
   type NoteProps,
 } from "@dendronhq/common-all";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { NoteLookupProviderUtils } from "./NoteLookupProviderUtils";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { NoteLookupProviderUtils } from "./NoteLookupProviderUtils.js";
 import type { HistoryEvent } from "@dendronhq/engine-server";
-import { Logger } from "../../logger";
+import { Logger } from "../../logger.js";
 import * as vscode from "vscode";
 import { Disposable } from "vscode";
-import { VSCodeUtils } from "../../vsCodeUtils";
-import { DendronContext } from "../../constants";
-import { AutoCompletableRegistrar } from "../../utils/registers/AutoCompletableRegistrar";
-import { AutoCompleter } from "../../utils/autoCompleter";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
+import { DendronContext } from "../../constants.js";
+import { AutoCompletableRegistrar } from "../../utils/registers/AutoCompletableRegistrar.js";
+import { AutoCompleter } from "../../utils/autoCompleter.js";
 
 export class QuickPickTemplateSelector {
   getTemplate(opts: {

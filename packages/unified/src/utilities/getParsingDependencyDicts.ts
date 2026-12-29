@@ -20,8 +20,8 @@ import {
   type NoteRefNoteV4,
   type UserTag,
   type WikiLinkNoteV4,
-} from "../types";
-import { MDUtilsV5 } from "../utilsv5";
+} from "../types.js";
+import { MDUtilsV5 } from "../utilsv5.js";
 
 /**
  * For a given note to process with unified, this function determines all

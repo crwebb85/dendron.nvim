@@ -7,7 +7,7 @@ import type {
   ReducedDEngine,
 } from "@dendronhq/common-all";
 import type { Node } from "hast";
-import type { DendronASTNode } from "../types";
+import type { DendronASTNode } from "../types.js";
 
 export { DECORATION_TYPES } from "@dendronhq/common-all";
 export type { Decoration };

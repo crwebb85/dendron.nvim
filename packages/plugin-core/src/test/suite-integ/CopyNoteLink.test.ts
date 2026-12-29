@@ -17,11 +17,11 @@ import { beforeEach, describe } from "mocha";
 import path from "path";
 import sinon from "sinon";
 import * as vscode from "vscode";
-import { CopyNoteLinkCommand } from "../../commands/CopyNoteLink";
-import { ExtensionProvider } from "../../ExtensionProvider";
-import { VSCodeUtils } from "../../vsCodeUtils";
-import { expect, LocationTestUtils } from "../testUtilsv2";
-import { describeMultiWS, describeSingleWS } from "../testUtilsV3";
+import { CopyNoteLinkCommand } from "../../commands/CopyNoteLink.js";
+import { ExtensionProvider } from "../../ExtensionProvider.js";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
+import { expect, LocationTestUtils } from "../testUtilsv2.js";
+import { describeMultiWS, describeSingleWS } from "../testUtilsV3.js";
 
 function openNote(note: NoteProps) {
   return ExtensionProvider.getExtension().wsUtils.openNote(note);

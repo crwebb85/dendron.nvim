@@ -5,12 +5,12 @@ import {
 } from "@dendronhq/common-all";
 import _ from "lodash";
 import { window } from "vscode";
-import { DendronClientUtilsV2 } from "../clientUtils";
-import { DENDRON_COMMANDS } from "../constants";
-import type { IDendronExtension } from "../dendronExtensionInterface";
-import { VSCodeUtils } from "../vsCodeUtils";
-import { WSUtils } from "../WSUtils";
-import { BasicCommand } from "./base";
+import { DendronClientUtilsV2 } from "../clientUtils.js";
+import { DENDRON_COMMANDS } from "../constants.js";
+import type { IDendronExtension } from "../dendronExtensionInterface.js";
+import { VSCodeUtils } from "../vsCodeUtils.js";
+import { WSUtils } from "../WSUtils.js";
+import { BasicCommand } from "./base.js";
 
 type CommandOpts = {
   /*

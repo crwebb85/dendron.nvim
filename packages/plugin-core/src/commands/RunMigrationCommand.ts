@@ -8,9 +8,9 @@ import {
 } from "@dendronhq/engine-server";
 import _ from "lodash";
 import * as vscode from "vscode";
-import { DENDRON_COMMANDS } from "../constants";
-import type { IDendronExtension } from "../dendronExtensionInterface";
-import { BasicCommand } from "./base";
+import { DENDRON_COMMANDS } from "../constants.js";
+import type { IDendronExtension } from "../dendronExtensionInterface.js";
+import { BasicCommand } from "./base.js";
 
 type CommandOpts = {
   version: string;

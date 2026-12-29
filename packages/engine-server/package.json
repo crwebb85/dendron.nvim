@@ -1,6 +1,7 @@
 {
   "name": "@dendronhq/engine-server",
   "version": "0.124.0",
+  "type": "module",
   "description": "dendron-engine",
   "keywords": [
     ""

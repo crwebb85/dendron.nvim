@@ -1,6 +1,6 @@
 import { describe, it } from "mocha";
-import { Logger } from "../../logger";
-import { expect } from "../testUtilsv2";
+import { Logger } from "../../logger.js";
+import { expect } from "../testUtilsv2.js";
 
 suite("logger tests", () => {
   describe(`tryExtractFullPath tests`, () => {

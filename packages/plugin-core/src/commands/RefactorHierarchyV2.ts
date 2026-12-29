@@ -15,25 +15,25 @@ import _md from "markdown-it";
 import type { HistoryEvent } from "@dendronhq/engine-server";
 import path from "path";
 import { Disposable, ProgressLocation, Uri, ViewColumn, window } from "vscode";
-import type { LookupControllerV3CreateOpts } from "../components/lookup/LookupControllerV3Interface";
-import { NoteLookupProviderUtils } from "../components/lookup/NoteLookupProviderUtils";
-import { DendronContext, DENDRON_COMMANDS } from "../constants";
-import { VSCodeUtils } from "../vsCodeUtils";
-import { WSUtils } from "../WSUtils";
-import { BasicCommand } from "./base";
+import type { LookupControllerV3CreateOpts } from "../components/lookup/LookupControllerV3Interface.js";
+import { NoteLookupProviderUtils } from "../components/lookup/NoteLookupProviderUtils.js";
+import { DendronContext, DENDRON_COMMANDS } from "../constants.js";
+import { VSCodeUtils } from "../vsCodeUtils.js";
+import { WSUtils } from "../WSUtils.js";
+import { BasicCommand } from "./base.js";
 import {
   type RenameNoteOutputV2a,
   RenameNoteV2aCommand,
-} from "./RenameNoteV2a";
+} from "./RenameNoteV2a.js";
 import {
   MultiSelectBtn,
   Selection2ItemsBtn,
-} from "../components/lookup/buttons";
-import { ExtensionProvider } from "../ExtensionProvider";
-import type { NoteLookupProviderSuccessResp } from "../components/lookup/LookupProviderV3Interface";
+} from "../components/lookup/buttons.js";
+import { ExtensionProvider } from "../ExtensionProvider.js";
+import type { NoteLookupProviderSuccessResp } from "../components/lookup/LookupProviderV3Interface.js";
 import { LinkUtils } from "@dendronhq/unified";
-import { AutoCompleter } from "../utils/autoCompleter";
-import { AutoCompletableRegistrar } from "../utils/registers/AutoCompletableRegistrar";
+import { AutoCompleter } from "../utils/autoCompleter.js";
+import { AutoCompletableRegistrar } from "../utils/registers/AutoCompletableRegistrar.js";
 
 const md = _md();
 

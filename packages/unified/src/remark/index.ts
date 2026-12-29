@@ -1,7 +1,7 @@
-export * from "./dendronPub";
-export * from "./hierarchies";
-export * from "./transformLinks";
-export { convertNoteRefToHAST, NoteRefUtils } from "./noteRefsV2";
+export * from "./dendronPub.js";
+export * from "./hierarchies.js";
+export * from "./transformLinks.js";
+export { convertNoteRefToHAST, NoteRefUtils } from "./noteRefsV2.js";
 export {
   LinkUtils,
   AnchorUtils,
@@ -12,35 +12,35 @@ export {
   ALIAS_NAME,
   LINK_CONTENTS,
   visit,
-} from "./utils";
-export type { LinkFilter, ParseLinkV2Resp } from "./utils";
-export { wikiLinks, matchWikiLink } from "./wikiLinks";
-export type { WikiLinksOpts } from "./wikiLinks";
+} from "./utils.js";
+export type { LinkFilter, ParseLinkV2Resp } from "./utils.js";
+export { wikiLinks, matchWikiLink } from "./wikiLinks.js";
+export type { WikiLinksOpts } from "./wikiLinks.js";
 export {
   blockAnchors,
   matchBlockAnchor,
   BLOCK_LINK_REGEX_LOOSE,
-} from "./blockAnchors";
-export type { BlockAnchorOpts } from "./blockAnchors";
+} from "./blockAnchors.js";
+export type { BlockAnchorOpts } from "./blockAnchors.js";
 export {
   HASHTAG_REGEX,
   HASHTAG_REGEX_LOOSE,
   HASHTAG_REGEX_BASIC,
   hashtags,
   HashTagUtils,
-} from "./hashtag";
+} from "./hashtag.js";
 export {
   USERTAG_REGEX,
   USERTAG_REGEX_LOOSE,
   userTags,
   UserTagUtils,
-} from "./userTags";
+} from "./userTags.js";
 export {
   extendedImage,
   extendedImage2html,
   extendedImage2htmlRaw,
-} from "./extendedImage";
-export type { ExtendedImageOpts } from "./extendedImage";
+} from "./extendedImage.js";
+export type { ExtendedImageOpts } from "./extendedImage.js";
 export type { Image, Link } from "mdast";
-export { makeImageUrlFullPath } from "./dendronPreview";
-export * from "./backlinksHover";
+export { makeImageUrlFullPath } from "./dendronPreview.js";
+export * from "./backlinksHover.js";

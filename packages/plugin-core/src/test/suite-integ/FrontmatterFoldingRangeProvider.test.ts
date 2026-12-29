@@ -3,14 +3,14 @@ import { ENGINE_HOOKS } from "@dendronhq/engine-test-utils";
 import { NoteTestUtilsV4 } from "@dendronhq/common-test-utils";
 import path from "path";
 import * as vscode from "vscode";
-import FrontmatterFoldingRangeProvider from "../../features/FrontmatterFoldingRangeProvider";
-import { VSCodeUtils } from "../../vsCodeUtils";
-import { expect } from "../testUtilsv2";
+import FrontmatterFoldingRangeProvider from "../../features/FrontmatterFoldingRangeProvider.js";
+import { VSCodeUtils } from "../../vsCodeUtils.js";
+import { expect } from "../testUtilsv2.js";
 import {
   runLegacyMultiWorkspaceTest,
   runLegacySingleWorkspaceTest,
   setupBeforeAfter,
-} from "../testUtilsV3";
+} from "../testUtilsV3.js";
 
 async function provide(editor: vscode.TextEditor) {
   const doc = editor?.document as vscode.TextDocument;
