@@ -1,4 +1,3 @@
-// @ts-nocheck
 import {
   assertUnreachable,
   ConfigUtils,
@@ -35,7 +34,7 @@ import remarkParse from "remark-parse";
 import remark2rehype from "remark-rehype";
 // import rehypeWrap from "rehype-wrap";
 import { wrap } from "./rehype/wrap.js";
-import type { Processor } from "unified";
+import type { DendronProcessor } from "./processor.js";
 import { hierarchies } from "./remark/index.js";
 import { backlinks } from "./remark/backlinks.js";
 import { type BacklinkOpts, backlinksHover } from "./remark/backlinksHover.js";
@@ -107,7 +106,7 @@ export type ProcDataFullOptsV5 = {
   /**
    * frontmatter variables exposed for substitution
    */
-  fm?: any;
+  fm?: unknown;
   wikiLinksOpts?: WikiLinksOpts;
   publishOpts?: DendronPubOpts;
   backlinkHoverOpts?: BacklinkOpts;
@@ -132,7 +131,7 @@ export type ProcDataFullV5 = {
   config: DendronConfig;
   insideNoteRef?: boolean;
 
-  fm?: any;
+  fm?: unknown;
   /**
    * Keep track of current note ref level
    */
@@ -147,18 +146,10 @@ function checkProps({
   data,
 }: {
   requiredProps: string[];
-  data: any;
+  data: Record<string, unknown>;
 }): { valid: true } | { valid: false; missing: string[] } {
-  const hasAllProps = _.map(requiredProps, (prop) => {
-    // @ts-ignore
-    return !_.isUndefined(data[prop]);
-  });
-  if (!_.every(hasAllProps)) {
-    // @ts-ignore
-    const missing = _.filter(requiredProps, (prop) =>
-      // @ts-ignore
-      _.isUndefined(data[prop]),
-    );
+  const missing = requiredProps.filter((prop) => _.isUndefined(data[prop]));
+  if (missing.length > 0) {
     return { valid: false, missing };
   }
   return { valid: true };
@@ -168,7 +159,7 @@ export type NoteRefId = { id: string; link: DNoteRefLink };
 export type SerializedNoteRef = {
   node: UnistNode;
   refId: NoteRefId;
-  prettyHAST: any;
+  prettyHAST: Parent;
 };
 
 type RefCache = Record<string, SerializedNoteRef>;
@@ -190,7 +181,7 @@ export class MDUtilsV5 {
   }: {
     refId: NoteRefId;
     mdast: Parent;
-    prettyHAST: any;
+    prettyHAST: Parent;
   }): void {
     if (REF_CACHE === undefined) {
       REF_CACHE = {};
@@ -212,35 +203,35 @@ export class MDUtilsV5 {
     return REF_CACHE;
   }
 
-  static getProcOpts(proc: Processor): ProcOptsV5 {
+  static getProcOpts(proc: DendronProcessor): ProcOptsV5 {
     const _data = proc.data("dendronProcOptsv5") as ProcOptsV5;
     return _data || {};
   }
 
-  static getProcData(proc: Processor): ProcDataFullV5 {
+  static getProcData(proc: DendronProcessor): ProcDataFullV5 {
     const _data = proc.data("dendronProcDatav5") as ProcDataFullV5;
     return _data || {};
   }
 
-  static setNoteRefLvl(proc: Processor, lvl: number) {
+  static setNoteRefLvl(proc: DendronProcessor, lvl: number) {
     return this.setProcData(proc, { noteRefLvl: lvl });
   }
 
-  static setProcData(proc: Processor, opts: Partial<ProcDataFullV5>) {
+  static setProcData(proc: DendronProcessor, opts: Partial<ProcDataFullV5>) {
     const _data = proc.data("dendronProcDatav5") as ProcDataFullV5;
     return proc.data("dendronProcDatav5", { ..._data, ...opts });
   }
 
-  static setProcOpts(proc: Processor, opts: ProcOptsV5) {
+  static setProcOpts(proc: DendronProcessor, opts: ProcOptsV5) {
     const _data = proc.data("dendronProcOptsv5") as ProcOptsV5;
     return proc.data("dendronProcOptsv5", { ..._data, ...opts });
   }
 
-  static isV5Active(proc: Processor) {
+  static isV5Active(proc: DendronProcessor) {
     return !_.isUndefined(this.getProcOpts(proc).mode);
   }
 
-  static shouldApplyPublishingRules(proc: Processor): boolean {
+  static shouldApplyPublishingRules(proc: DendronProcessor): boolean {
     return (
       this.getProcData(proc).dest === DendronASTDest.HTML &&
       this.getProcOpts(proc).flavor === ProcFlavor.PUBLISHING
@@ -266,10 +257,10 @@ export class MDUtilsV5 {
   static _procRemark(
     opts: ProcOptsV5,
     data: OptionalExceptFor<ProcDataFullOptsV5, "config">,
-  ): any {
+  ): DendronProcessor {
     const errors: DendronError[] = [];
     opts = _.defaults(opts, { flavor: ProcFlavor.REGULAR });
-    let proc = remark()
+    let proc = (remark() as unknown as DendronProcessor)
       .use(remarkParse)
       .use(frontmatterPlugin, ["yaml"])
       .use(abbrPlugin)
@@ -426,7 +417,7 @@ export class MDUtilsV5 {
   static _procRehype(
     opts: ProcOptsV5,
     data: Omit<ProcDataFullOptsV5, "dest">,
-  ): any {
+  ): DendronProcessor {
     const pRemarkParse = this.procRemarkParse(opts, {
       ...data,
       dest: DendronASTDest.HTML,
@@ -469,7 +460,7 @@ export class MDUtilsV5 {
   static procRemarkFull(
     data: ProcDataFullOptsV5,
     opts?: { mode?: ProcMode; flavor?: ProcFlavor },
-  ): any {
+  ): DendronProcessor {
     return this._procRemark(
       {
         mode: opts?.mode || ProcMode.FULL,
@@ -488,7 +479,7 @@ export class MDUtilsV5 {
   static procRemarkParse(
     opts: ProcOptsV5,
     data: OptionalExceptFor<ProcDataFullOptsV5, "config">,
-  ): any {
+  ): DendronProcessor {
     return this._procRemark({ ...opts, parseOnly: true }, data);
   }
 
@@ -502,7 +493,7 @@ export class MDUtilsV5 {
   static procRemarkParseNoData(
     opts: Omit<ProcOptsV5, "mode" | "parseOnly">,
     data: Partial<ProcDataFullOptsV5> & { dest: DendronASTDest },
-  ): any {
+  ): DendronProcessor {
     // ProcMode.NO_DATA doesn't need config so we generate default to pass compilation
     const withConfig = { ...data, config: ConfigUtils.genDefaultConfig() };
     return this._procRemark(
@@ -517,7 +508,7 @@ export class MDUtilsV5 {
   static procRemarkParseFull(
     opts: Omit<ProcOptsV5, "mode" | "parseOnly">,
     data: ProcDataFullOptsV5,
-  ): any {
+  ): DendronProcessor {
     return this._procRemark(
       { ...opts, parseOnly: true, mode: ProcMode.FULL },
       data,
@@ -527,7 +518,7 @@ export class MDUtilsV5 {
   static procRehypeFull(
     data: Omit<ProcDataFullOptsV5, "dest">,
     opts?: { flavor?: ProcFlavor },
-  ): any {
+  ): DendronProcessor {
     const proc = this._procRehype(
       { mode: ProcMode.FULL, parseOnly: false, flavor: opts?.flavor },
       data,

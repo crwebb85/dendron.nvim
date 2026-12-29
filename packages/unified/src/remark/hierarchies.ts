@@ -1,4 +1,3 @@
-// @ts-nocheck
 import {
   ConfigUtils,
   FOOTNOTE_DEF_CLASS,
@@ -10,9 +9,10 @@ import type {
   Content,
   FootnoteDefinition,
   FootnoteReference,
+  HTML,
   Root,
 } from "mdast";
-import Unified, { type Plugin } from "unified";
+import type { DendronPlugin, DendronProcessor } from "../processor.js";
 import type { Node } from "unist";
 import u from "unist-builder";
 import visit from "unist-util-visit";
@@ -53,10 +53,10 @@ function footnoteDef2html(definition: FootnoteDefinition) {
   );
   const lastChild = _.last(definition.children);
   if (lastChild && RemarkUtils.isParent(lastChild)) {
-    lastChild.children.push(backArrow as any);
+    (lastChild.children as Node[]).push(backArrow as Node);
   } else {
     // Fallback, not sure if this can actually happen because definition always seems to have a paragraph as a child
-    definition.children.push(backArrow as any);
+    definition.children.push(backArrow as HTML);
   }
   return u("paragraph", [
     // Put the ID target first, so even if the footnote is multiple lines long, it jumps to the start
@@ -69,7 +69,7 @@ function footnoteDef2html(definition: FootnoteDefinition) {
 }
 
 /** Adds the "Children", "Tags", and "Footnotes" items to the end of the note. Also renders footnotes. */
-const plugin: Plugin = function (this: Unified.Processor, _opts?: PluginOpts) {
+const plugin: DendronPlugin = function (this: DendronProcessor, _opts?: PluginOpts) {
   const proc = this;
   const { config } = MDUtilsV5.getProcData(this);
   let hierarchyDisplayTitle =

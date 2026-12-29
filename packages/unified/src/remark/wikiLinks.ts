@@ -1,4 +1,3 @@
-// @ts-nocheck
 import {
   ConfigUtils,
   CONSTANTS,
@@ -9,7 +8,7 @@ import {
   VaultUtils,
 } from "@dendronhq/common-all";
 import _ from "lodash";
-import Unified, { type Plugin } from "unified";
+import type { DendronPlugin, DendronProcessor } from "../processor.js";
 import {
   DendronASTDest,
   DendronASTTypes,
@@ -56,8 +55,8 @@ function normalizeSpaces(link: string) {
   return link.replace(/ /g, "%20");
 }
 
-const plugin: Plugin<[CompilerOpts?]> = function (
-  this: Unified.Processor,
+const plugin: DendronPlugin<[CompilerOpts?]> = function (
+  this: DendronProcessor,
   opts?: PluginOpts,
 ) {
   attachParser(this);
@@ -66,7 +65,7 @@ const plugin: Plugin<[CompilerOpts?]> = function (
   }
 };
 
-function attachCompiler(proc: Unified.Processor, opts?: CompilerOpts) {
+function attachCompiler(proc: DendronProcessor, opts?: CompilerOpts) {
   const copts = _.defaults(opts || {}, {
     convertObsidianLinks: false,
     useId: false,
@@ -186,7 +185,7 @@ function attachCompiler(proc: Unified.Processor, opts?: CompilerOpts) {
   }
 }
 
-function attachParser(proc: Unified.Processor) {
+function attachParser(proc: DendronProcessor) {
   function locator(value: string, fromIndex: number) {
     return value.indexOf("[", fromIndex);
   }

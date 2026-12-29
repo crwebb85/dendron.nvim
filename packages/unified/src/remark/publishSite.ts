@@ -1,9 +1,7 @@
-// @ts-nocheck
 import type { NoteProps } from "@dendronhq/common-all";
-import Unified, { type Transformer } from "unified";
 import type { Node } from "unist";
+import type { DendronProcessor, DendronTransformer } from "../processor.js";
 import visit from "unist-util-visit";
-import type { VFile } from "vfile";
 import { DendronASTDest, type WikiLinkNoteV4, DendronASTTypes } from "../types.js";
 import { PublishUtils } from "../utils.js";
 import { MDUtilsV5 } from "../utilsv5.js";
@@ -16,10 +14,10 @@ type PluginOpts = {
  * Used when publishing
  * Rewrite index note
  */
-function plugin(this: Unified.Processor, opts: PluginOpts): Transformer {
+function plugin(this: DendronProcessor, opts: PluginOpts): DendronTransformer {
   const proc = this;
   const { dest, config } = MDUtilsV5.getProcData(proc);
-  function transformer(tree: Node, _file: VFile) {
+  function transformer(tree: Node, _file: unknown) {
     if (dest !== DendronASTDest.HTML) {
       return;
     }

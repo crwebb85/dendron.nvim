@@ -1,7 +1,6 @@
-// @ts-nocheck
 import _ from "lodash";
 import { DendronError } from "@dendronhq/common-all";
-import Unified, { type Plugin } from "unified";
+import type { DendronPlugin, DendronProcessor } from "../processor.js";
 import u from "unist-builder";
 import { DendronASTDest, DendronASTTypes, type ExtendedImage } from "../types.js";
 import type { Element } from "hast";
@@ -27,8 +26,8 @@ export const matchExtendedImage = (
 
 type PluginOpts = {};
 
-const plugin: Plugin<[PluginOpts?]> = function (
-  this: Unified.Processor,
+const plugin: DendronPlugin<[PluginOpts?]> = function (
+  this: DendronProcessor,
   opts?: PluginOpts,
 ) {
   attachParser(this);
@@ -37,7 +36,7 @@ const plugin: Plugin<[PluginOpts?]> = function (
   }
 };
 
-function attachParser(proc: Unified.Processor) {
+function attachParser(proc: DendronProcessor) {
   function locator(value: string, fromIndex: number) {
     return value.indexOf("!", fromIndex);
   }
@@ -45,9 +44,13 @@ function attachParser(proc: Unified.Processor) {
   function inlineTokenizer(eat: Eat, value: string) {
     const match = EXTENDED_IMAGE_REGEX.exec(value);
     if (match && match.groups?.url) {
-      let props: { [key: string]: any } = {};
+      let props: Record<string, unknown>;
       try {
-        props = YAML.load(match.groups.props) as any;
+        const loaded: unknown = YAML.load(match.groups.props);
+        if (loaded === null || typeof loaded !== "object" || Array.isArray(loaded)) {
+          return;
+        }
+        props = loaded as Record<string, unknown>;
       } catch {
         // Reject bad props so that it falls back to a regular image
         return;
@@ -73,7 +76,7 @@ function attachParser(proc: Unified.Processor) {
   inlineMethods.splice(inlineMethods.indexOf("link"), 0, "extendedImage");
 }
 
-function attachCompiler(proc: Unified.Processor, _opts?: PluginOpts) {
+function attachCompiler(proc: DendronProcessor, _opts?: PluginOpts) {
   const Compiler = proc.Compiler;
   const visitors = Compiler.prototype.visitors;
 

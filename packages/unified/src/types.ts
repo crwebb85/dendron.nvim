@@ -151,5 +151,5 @@ export type Anchor = BlockAnchor | Heading;
 export type ExtendedImage = DendronASTNode &
   Image & {
     /** User provided props, to set things like width and height. */
-    props: { [key: string]: any };
+    props: Record<string, unknown>;
   };

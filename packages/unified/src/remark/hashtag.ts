@@ -1,11 +1,10 @@
-// @ts-nocheck
 import {
   ConfigUtils,
   DendronError,
   TAGS_HIERARCHY,
 } from "@dendronhq/common-all";
 import type { Element } from "hast";
-import Unified, { type Plugin } from "unified";
+import type { DendronPlugin, DendronProcessor } from "../processor.js";
 import { SiteUtils } from "../SiteUtils.js";
 import { DendronASTDest, DendronASTTypes, type HashTag } from "../types.js";
 import { MDUtilsV5 } from "../utilsv5.js";
@@ -90,8 +89,8 @@ export class HashTagUtils {
 
 type PluginOpts = {};
 
-const plugin: Plugin<[PluginOpts?]> = function plugin(
-  this: Unified.Processor,
+const plugin: DendronPlugin<[PluginOpts?]> = function plugin(
+  this: DendronProcessor,
   opts?: PluginOpts,
 ) {
   attachParser(this);
@@ -100,7 +99,7 @@ const plugin: Plugin<[PluginOpts?]> = function plugin(
   }
 };
 
-function attachParser(proc: Unified.Processor) {
+function attachParser(proc: DendronProcessor) {
   function locator(value: string, fromIndex: number) {
     // Do not locate a symbol if the previous character is non-whitespace.
     // Unified cals tokenizer starting at the index we return here,
@@ -142,7 +141,7 @@ function attachParser(proc: Unified.Processor) {
   inlineMethods.splice(inlineMethods.indexOf("link"), 0, "hashtag");
 }
 
-function attachCompiler(proc: Unified.Processor, _opts?: PluginOpts) {
+function attachCompiler(proc: DendronProcessor, _opts?: PluginOpts) {
   const Compiler = proc.Compiler;
   const visitors = Compiler.prototype.visitors;
 

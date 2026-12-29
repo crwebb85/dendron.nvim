@@ -1,7 +1,6 @@
-// @ts-nocheck
-import type { Processor, Plugin } from "unified";
 import visit from "unist-util-visit";
 import type { Node } from "unist";
+import type { DendronPlugin, DendronProcessor } from "../processor.js";
 // @ts-ignore
 import type { HastNode } from "hast-util-select";
 // @ts-ignore
@@ -15,7 +14,10 @@ type PluginOpts = {
   fallback?: boolean;
 };
 
-const plugin: Plugin<[PluginOpts]> = function plugin(this: Processor, opts) {
+const plugin: DendronPlugin<[PluginOpts]> = function plugin(
+  this: DendronProcessor,
+  opts,
+) {
   function transformer(tree: Node): void {
     const root = tree as HastNode;
     for (const match of selectAll(opts.selector, root)) {

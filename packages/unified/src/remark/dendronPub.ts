@@ -1,4 +1,3 @@
-// @ts-nocheck
 import {
   ConfigUtils,
   DendronError,
@@ -17,13 +16,16 @@ import {
   VaultUtils,
 } from "@dendronhq/common-all";
 import _ from "lodash";
+import type { Element } from "hast";
 import type { Image, Link, Root } from "mdast";
-import Unified, { type Processor, type Transformer } from "unified";
 import type { Node, Parent } from "unist";
 import u from "unist-builder";
 import { visitParents } from "unist-util-visit-parents";
-import type { VFile } from "vfile";
 import { SiteUtils } from "../SiteUtils.js";
+import type {
+  DendronProcessor,
+  DendronTransformer,
+} from "../processor.js";
 import {
   type BlockAnchor,
   DendronASTDest,
@@ -117,8 +119,8 @@ type DendronUnifiedHandlerMatchOpts = {
   pData: ProcDataFullOptsV5;
 };
 
-type DendronUnifiedHandlerHandleOpts<T = any> = {
-  proc: Processor;
+type DendronUnifiedHandlerHandleOpts<T = unknown> = {
+  proc: DendronProcessor;
   parent: Node;
   cOpts?: T;
 };
@@ -141,7 +143,7 @@ class NodeUrlHandler {
     return url.startsWith("#");
   }
 
-  static match(node: Node | any, { pData }: DendronUnifiedHandlerMatchOpts) {
+  static match(node: Node, { pData }: DendronUnifiedHandlerMatchOpts) {
     return (
       (node.type === DendronASTTypes.IMAGE ||
         node.type === DendronASTTypes.EXTENDED_IMAGE ||
@@ -169,7 +171,7 @@ class NodeUrlHandler {
   }
 }
 
-function shouldInsertTitle({ proc }: { proc: Processor }) {
+function shouldInsertTitle({ proc }: { proc: DendronProcessor }) {
   const data = MDUtilsV5.getProcData(proc);
   const opts = MDUtilsV5.getProcOpts(proc);
   const isNoteRef = !_.isNumber(data.noteRefLvl) && data.noteRefLvl > 0;
@@ -188,7 +190,7 @@ function shouldInsertTitle({ proc }: { proc: Processor }) {
   return insertTitle;
 }
 
-function plugin(this: Unified.Processor, opts?: PluginOpts): Transformer {
+function plugin(this: DendronProcessor, opts?: PluginOpts): DendronTransformer {
   const proc = this;
   const { vault, vaults, wsRoot } = MDUtilsV5.getProcData(proc);
   const pOpts = MDUtilsV5.getProcOpts(proc);
@@ -203,7 +205,7 @@ function plugin(this: Unified.Processor, opts?: PluginOpts): Transformer {
     noteCacheForRenderDict,
   } = pData;
 
-  function transformer(tree: Node, _file: VFile) {
+  function transformer(tree: Node, _file: unknown) {
     const root = tree as Root;
     const insertTitle = shouldInsertTitle({ proc });
     if (mode !== ProcMode.IMPORT && !insideNoteRef && root.children) {
@@ -233,8 +235,8 @@ function plugin(this: Unified.Processor, opts?: PluginOpts): Transformer {
       }
     }
     visitParents(tree, (node, ancestors) => {
-      const parent = _.last(ancestors);
-      if (_.isUndefined(parent) || !RemarkUtils.isParent(parent)) return; // root node
+      const parent = _.last(ancestors) as Parent | undefined;
+      if (_.isUndefined(parent)) return; // root node
       if (node.type === DendronASTTypes.HASHTAG) {
         const hashtag = node as HashTag;
         const parentIndex = _.findIndex(parent.children, node);
@@ -482,12 +484,14 @@ function plugin(this: Unified.Processor, opts?: PluginOpts): Transformer {
         }
         const anchorHTML = blockAnchor2html(node as BlockAnchor);
         let target: Node | undefined;
-        const grandParent = ancestors[ancestors.length - 2];
+        const grandParent = ancestors[ancestors.length - 2] as
+          | Parent
+          | undefined;
         if (
-          RemarkUtils.isParagraph(parent) &&
+          parent.type === "paragraph" &&
           parent.children.length === 1 &&
           isNotUndefined(grandParent) &&
-          RemarkUtils.isRoot(grandParent)
+          grandParent.type === "root"
         ) {
           // If the block anchor is at the top level, then it references the block before it
           const parentIndex = _.indexOf(grandParent.children, parent);
@@ -499,15 +503,18 @@ function plugin(this: Unified.Processor, opts?: PluginOpts): Transformer {
             // There's an actual block before the anchor
             target = previous;
           }
-        } else if (RemarkUtils.isTableRow(grandParent)) {
+        } else if (grandParent?.type === "tableRow") {
           // An anchor inside a table references the whole table.
-          const greatGrandParent = ancestors[ancestors.length - 3];
+          const greatGrandParent = ancestors[ancestors.length - 3] as
+            | Parent
+            | undefined;
           if (
             isNotUndefined(greatGrandParent) &&
-            RemarkUtils.isTable(greatGrandParent)
+            greatGrandParent.type === "table"
           ) {
             // The table HTML generation drops anything not attached to a cell, so we put this in the first cell instead.
-            target = greatGrandParent.children[0]?.children[0];
+            const table = greatGrandParent as Parent;
+            target = (table.children[0] as Parent | undefined)?.children[0];
           }
         } else {
           // Otherwise, it references the block it's inside
@@ -524,13 +531,13 @@ function plugin(this: Unified.Processor, opts?: PluginOpts): Transformer {
           target = target.children[0].children[0];
         }
 
-        if (RemarkUtils.isParent(target)) {
+        if ("children" in target) {
           // Install the block anchor at the target node
-          target.children.unshift(anchorHTML);
-        } else if (RemarkUtils.isRoot(target)) {
+          (target as Parent).children.unshift(anchorHTML);
+        } else if (target.type === "root") {
           // If the anchor is the first thing in the note, anchorHTML goes to the start of the document
-          target.children.unshift(anchorHTML);
-        } else if (RemarkUtils.isParent(grandParent)) {
+          (target as Parent).children.unshift(anchorHTML);
+        } else if (grandParent && "children" in grandParent) {
           // For some elements (for example code blocks) we can't install the block anchor on them.
           // In that case we at least put a link before the element so that the link will at least work.
           const targetIndex = _.indexOf(grandParent.children, target);
@@ -595,8 +602,8 @@ function linkExtras({
   note?: NoteProps;
   config: DendronConfig;
 }): {
-  before: any[];
-  after: any[];
+  before: Parent[];
+  after: Parent[];
 } {
   const before = [];
   const after = [];
@@ -613,14 +620,15 @@ function linkExtras({
       taskConfig,
     });
     if (status) {
-      const checkbox: { [key: string]: any } = {
+      const checkbox: Element = {
         type: "element",
         tagName: "input",
         properties: {
           type: "checkbox",
           disabled: true,
-          className: "task-before task-status",
+          className: ["task-before", "task-status"],
         },
+        children: [],
       };
       if (TaskNoteUtils.isTaskComplete({ note, taskConfig })) {
         checkbox.properties.checked = true;
@@ -649,12 +657,12 @@ function linkExtras({
 }
 
 /** Generates a hast (unifiedjs html) element for a span that has the given class names, and contains the given text as contents. */
-function span(className: string, text: string) {
+function span(className: string, text: string): Element {
   return {
     type: "element",
     tagName: "span",
     properties: {
-      className,
+      className: [className],
     },
     children: [{ type: "text", value: text }],
   };

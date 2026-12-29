@@ -1,9 +1,7 @@
-// @ts-nocheck
 import type { HTML, Paragraph } from "mdast";
-import Unified, { type Transformer } from "unified";
-import type { Node, Position } from "unist";
+import type { Node, Parent, Position } from "unist";
 import visit from "unist-util-visit";
-import type { VFile } from "vfile";
+import type { DendronProcessor, DendronTransformer } from "../processor.js";
 import { DendronASTTypes } from "../types.js";
 import { RemarkUtils } from "./utils.js";
 
@@ -37,10 +35,10 @@ export type BacklinkOpts = {
  * @returns
  */
 export function backlinksHover(
-  this: Unified.Processor,
+  this: DendronProcessor,
   _opts?: BacklinkOpts,
-): Transformer {
-  function transformer(tree: Node, _file: VFile) {
+): DendronTransformer {
+  function transformer(tree: Node, _file: unknown) {
     if (!_opts) {
       return;
     }
@@ -60,7 +58,7 @@ export function backlinksHover(
     visit(
       tree,
       [DendronASTTypes.ROOT],
-      (node: Node, _index: any, _parent: any) => {
+      (node: Node, _index: number | undefined, _parent: Parent | undefined) => {
         if (RemarkUtils.isRoot(node)) {
           documentEndLine = node.position?.end.line ?? 0;
 
@@ -200,7 +198,7 @@ export function backlinksHover(
     visit(
       tree,
       [DendronASTTypes.ROOT],
-      (node: Node, _index: any, _parent: any) => {
+      (node: Node, _index: number | undefined, _parent: Parent | undefined) => {
         if (!RemarkUtils.isRoot(node) || !node.position) {
           return;
         }

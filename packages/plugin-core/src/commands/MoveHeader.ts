@@ -20,7 +20,7 @@ import { DConfig, file2Note, vault2Path } from "@dendronhq/common-server";
 import type { HistoryEvent, Node } from "@dendronhq/engine-server";
 import {
   MDUtilsV5,
-  type Processor,
+  type DendronProcessor,
   type DendronASTNode,
   DendronASTTypes,
   MdastUtils,
@@ -117,7 +117,7 @@ export class MoveHeaderCommand extends BasicCommand<
    * @returns {}
    */
   private async validateAndProcessInput(engine: IEngineAPIService): Promise<{
-    proc: Processor;
+    proc: DendronProcessor;
     origin: NoteProps;
     targetHeader: Heading;
     targetHeaderIndex: number;

@@ -1,4 +1,3 @@
-// @ts-nocheck
 import {
   ALIAS_NAME,
   assertUnreachable,
@@ -62,11 +61,10 @@ import type {
   Text,
   YAML,
 } from "mdast";
-import type { Processor } from "unified";
+import type { DendronProcessor } from "../processor.js";
 import type { Node, Parent } from "unist";
 import { selectAll } from "unist-util-select";
 import visit from "unist-util-visit";
-import type { VFile } from "vfile";
 import { SiteUtils } from "../SiteUtils.js";
 import {
   type Anchor,
@@ -91,7 +89,7 @@ export { select, selectAll } from "unist-util-select";
 export { visit };
 export { LINK_CONTENTS, LINK_NAME, ALIAS_NAME };
 
-export function addError(proc: Processor, err: DendronError) {
+export function addError(proc: DendronProcessor, err: DendronError) {
   const errors = proc.data("errors") as DendronError[];
   errors.push(err);
   // no need to put errors back into proc, it's a mutable array
@@ -1373,8 +1371,8 @@ export class RemarkUtils {
     changes: NoteChangeEntry[],
   ) {
     const prevNote = { ...note };
-    return function (this: Processor) {
-      return (tree: Node, _vfile: VFile) => {
+    return function (this: DendronProcessor) {
+      return (tree: Node, _vfile: unknown) => {
         const root = tree as DendronASTRoot;
         const wikiLinks: WikiLinkNoteV4[] = selectAll(
           DendronASTTypes.WIKI_LINK,
@@ -1424,8 +1422,8 @@ export class RemarkUtils {
     dendronConfig: DendronConfig,
   ) {
     const prevNote = { ...note };
-    return function (this: Processor) {
-      return async (tree: Node, _vfile: VFile) => {
+    return function (this: DendronProcessor) {
+      return async (tree: Node, _vfile: unknown) => {
         const root = tree as DendronASTRoot;
         const wikiLinks: WikiLinkNoteV4[] = selectAll(
           DendronASTTypes.WIKI_LINK,
@@ -1471,8 +1469,8 @@ export class RemarkUtils {
 
   static h1ToTitle(note: NoteProps, changes: NoteChangeEntry[]) {
     const prevNote = { ...note };
-    return function (this: Processor) {
-      return (tree: Node, _vfile: VFile) => {
+    return function (this: DendronProcessor) {
+      return (tree: Node, _vfile: unknown) => {
         const root = tree as Root;
         const idx = _.findIndex(
           root.children,
@@ -1495,8 +1493,8 @@ export class RemarkUtils {
 
   static h1ToH2(note: NoteProps, changes: NoteChangeEntry[]) {
     const prevNote = { ...note };
-    return function (this: Processor) {
-      return (tree: Node, _vfile: VFile) => {
+    return function (this: DendronProcessor) {
+      return (tree: Node, _vfile: unknown) => {
         const root = tree as Root;
         const idx = _.findIndex(
           root.children,

@@ -1,4 +1,3 @@
-// @ts-nocheck
 import {
   ConfigUtils,
   CONSTANTS,
@@ -22,7 +21,7 @@ import {
 import _ from "lodash";
 import type { Heading } from "mdast";
 import u from "unist-builder";
-import Unified, { type Plugin, type Processor } from "unified";
+import type { DendronPlugin, DendronProcessor } from "../processor.js";
 import type { Data, Node, Parent } from "unist";
 import { MdastUtils } from "../index.js";
 import { RemarkUtils } from "../remark/index.js";
@@ -36,7 +35,12 @@ import {
   type NoteRefNoteV4,
 } from "../types.js";
 import type { ParentWithIndex } from "../utils.js";
-import { getRefId, MDUtilsV5, ProcMode } from "../utilsv5.js";
+import {
+  getRefId,
+  MDUtilsV5,
+  ProcMode,
+  type ProcOptsV5,
+} from "../utilsv5.js";
 import { LinkUtils } from "./utils.js";
 import type { WikiLinksOpts } from "./wikiLinks.js";
 
@@ -51,7 +55,7 @@ type CompilerOpts = {
 
 type ConvertNoteRefOpts = {
   link: DNoteRefLink;
-  proc: Unified.Processor;
+  proc: DendronProcessor;
   compilerOpts: CompilerOpts;
 };
 
@@ -126,7 +130,7 @@ export function isEndBlockAnchorId(anchorId: string) {
   return anchorId === "end";
 }
 
-function shouldRenderPretty({ proc }: { proc: Processor }): boolean {
+function shouldRenderPretty({ proc }: { proc: DendronProcessor }): boolean {
   const procData = MDUtilsV5.getProcData(proc);
   const { config, dest, noteToRender } = procData;
 
@@ -156,7 +160,7 @@ function shouldRenderPretty({ proc }: { proc: Processor }): boolean {
   return prettyRefs;
 }
 
-const plugin: Plugin = function (this: Unified.Processor, opts?: PluginOpts) {
+const plugin: DendronPlugin = function (this: DendronProcessor, opts?: PluginOpts) {
   const procOptsV5 = MDUtilsV5.getProcOpts(this);
 
   attachParser(this);
@@ -165,7 +169,7 @@ const plugin: Plugin = function (this: Unified.Processor, opts?: PluginOpts) {
   }
 };
 
-function attachParser(proc: Unified.Processor) {
+function attachParser(proc: DendronProcessor) {
   function locator(value: string, fromIndex: number) {
     return value.indexOf("![[", fromIndex);
   }
@@ -216,7 +220,7 @@ function attachParser(proc: Unified.Processor) {
   return Parser;
 }
 
-function attachCompiler(proc: Unified.Processor, _opts?: CompilerOpts) {
+function attachCompiler(proc: DendronProcessor, _opts?: CompilerOpts) {
   const Compiler = proc.Compiler;
   const visitors = Compiler.prototype.visitors;
   const { dest } = MDUtilsV5.getProcData(proc);
@@ -241,7 +245,7 @@ const MAX_REF_LVL = 3;
  * This exists because {@link dendronPub} converts note refs using the AST
  */
 export function convertNoteRefToHAST(
-  opts: ConvertNoteRefOpts & { procOpts: any },
+  opts: ConvertNoteRefOpts & { procOpts: ProcOptsV5 },
 ): { error: DendronError | undefined; data: Parent[] | undefined } {
   const errors: IDendronError[] = [];
   const { link, proc, compilerOpts, procOpts } = opts;
@@ -258,7 +262,7 @@ export function convertNoteRefToHAST(
     ref: DNoteLoc,
     note: NoteProps,
     fname: string,
-  ): Parent<Node<any>, any> {
+  ): Parent {
     try {
       if (
         shouldApplyPublishRules &&
@@ -611,7 +615,7 @@ export function prepareNoteRefIndices<T>({
   start: FindAnchorResult;
   end: FindAnchorResult;
   data: T | null;
-  error: any;
+  error: IDendronError | null;
 } {
   const genErrorMsg = (anchorName: string, anchorType: "Start" | "End") => {
     return `${anchorType} anchor ${anchorName} not found`;
@@ -737,10 +741,10 @@ export function prepareNoteRefIndices<T>({
 }
 
 function convertNoteRefToMDAST(
-  opts: ConvertNoteRefHelperOpts & { procOpts: any },
+  opts: ConvertNoteRefHelperOpts & { procOpts: ProcOptsV5 },
 ): Required<RespV2<Parent>> {
   const { proc, refLvl, link, note } = opts;
-  let noteRefProc: Processor;
+  let noteRefProc: DendronProcessor;
   const { config, noteCacheForRenderDict } = MDUtilsV5.getProcData(proc);
 
   // Create a new proc to parse the reference; set the fname accordingly.

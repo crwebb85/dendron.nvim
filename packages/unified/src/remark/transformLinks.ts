@@ -1,9 +1,7 @@
-// @ts-nocheck
 import type { DNoteLoc } from "@dendronhq/common-all";
-import Unified, { type Transformer } from "unified";
 import type { Node } from "unist";
+import type { DendronProcessor, DendronTransformer } from "../processor.js";
 import visit from "unist-util-visit";
-import type { VFile } from "vfile";
 import {
   DendronASTTypes,
   type NoteRefNoteV4,
@@ -18,10 +16,10 @@ type PluginOpts = {
 /**
  * Used from renaming wikilinks
  */
-function plugin(this: Unified.Processor, opts: PluginOpts): Transformer {
+function plugin(this: DendronProcessor, opts: PluginOpts): DendronTransformer {
   // @ts-ignore
   const proc = this;
-  function transformer(tree: Node, _file: VFile) {
+  function transformer(tree: Node, _file: unknown) {
     visit(tree, (node, _idx, _parent) => {
       if (node.type === DendronASTTypes.WIKI_LINK) {
         const cnode = node as WikiLinkNoteV4;

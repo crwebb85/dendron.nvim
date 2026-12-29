@@ -1,4 +1,5 @@
-// @ts-nocheck
+import type { Paragraph, Root, Text } from "mdast";
+import type { Parent } from "unist";
 import visit from "unist-util-visit";
 
 type Abbreviation = {
@@ -9,17 +10,18 @@ type Abbreviation = {
 const definition = /^\*\[([^\]]+)\]:\s*(.+)$/;
 
 export function abbrPlugin() {
-  return function transformer(tree: any) {
+  return function transformer(tree: Root) {
     const abbreviations = new Map<string, Abbreviation>();
 
-    visit(tree, "paragraph", (node: any, index: number, parent: any) => {
-      if (!parent) return;
+    visit(tree, "paragraph", (node: Paragraph, index, parent) => {
+      if (!parent || index === undefined) return;
       const value = node.children
-        .map((child: any) =>
-          child.type === "linkReference"
-            ? `[${child.label || child.identifier}]`
-            : child.value || "",
-        )
+        .map((child) => {
+          if (child.type === "linkReference") {
+            return `[${child.label || child.identifier}]`;
+          }
+          return child.type === "text" ? child.value : "";
+        })
         .join("");
       const newline = value.indexOf("\n");
       const match = definition.exec(
@@ -37,11 +39,11 @@ export function abbrPlugin() {
 
     if (abbreviations.size === 0) return;
 
-    visit(tree, "text", (node: any, index: number, parent: any) => {
-      if (!parent || !node.value) return;
+    visit(tree, "text", (node: Text, index, parent: Parent | undefined) => {
+      if (!parent || index === undefined || !node.value) return;
       const names = [...abbreviations.keys()].map(escapeRegExp).join("|");
       const matcher = new RegExp(`(^|\\W)(${names})(?=\\W|$)`, "g");
-      const parts = [];
+      const parts: Array<Text | AbbreviationNode> = [];
       let last = 0;
       let match;
       while ((match = matcher.exec(node.value))) {
@@ -50,6 +52,7 @@ export function abbrPlugin() {
         }
         if (match[1]) parts.push({ type: "text", value: match[1] });
         const item = abbreviations.get(match[2]);
+        if (!item) continue;
         parts.push({
           type: "abbr",
           abbr: item.abbr,
@@ -70,6 +73,17 @@ export function abbrPlugin() {
     });
   };
 }
+
+type AbbreviationNode = {
+  type: "abbr";
+  abbr: string;
+  reference: string;
+  children: [Text];
+  data: {
+    hName: "abbr";
+    hProperties: { title: string };
+  };
+};
 
 function escapeRegExp(value: string) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

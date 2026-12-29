@@ -1,4 +1,3 @@
-// @ts-nocheck
 import {
   assertUnreachable,
   DendronError,
@@ -42,7 +41,7 @@ import {
   ProcMode,
   type ProcOptsV5,
 } from "./utilsv5.js";
-import type { Processor } from "unified";
+import type { DendronProcessor } from "./processor.js";
 
 /**
  * Special version of MDUtilsV5 to get preview working in the web extension.
@@ -53,7 +52,7 @@ export class MDUtilsV5Web {
   public static procRehypeWeb(
     data: Omit<ProcDataFullOptsV5, "dest">,
     opts?: { flavor?: ProcFlavor },
-  ): Processor<remark.PartialRemarkOptions> {
+  ): DendronProcessor {
     const proc = this._procRehype(
       { mode: ProcMode.FULL, parseOnly: false, flavor: opts?.flavor },
       data,
@@ -70,7 +69,7 @@ export class MDUtilsV5Web {
   ) {
     const errors: DendronError[] = [];
     opts = _.defaults(opts, { flavor: ProcFlavor.REGULAR });
-    let proc = remark()
+    let proc = (remark() as unknown as DendronProcessor)
       .use(remarkParse)
       .use(frontmatterPlugin, ["yaml"])
       .use(abbrPlugin)
@@ -195,7 +194,7 @@ export class MDUtilsV5Web {
     opts: ProcOptsV5,
     data?: Partial<ProcDataFullOptsV5>,
     // data?: Partial<ProcDataFullWebV5>
-  ) {
+  ): DendronProcessor {
     const pRemarkParse = this.procRemarkParse(opts, {
       ...data,
       dest: DendronASTDest.HTML,

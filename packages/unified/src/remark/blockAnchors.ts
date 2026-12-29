@@ -1,11 +1,10 @@
-// @ts-nocheck
 import _ from "lodash";
 import { DendronError } from "@dendronhq/common-all";
-import Unified, { type Plugin } from "unified";
 import { type BlockAnchor, DendronASTDest } from "../types.js";
 import type { Element } from "hast";
 import u from "unist-builder";
 import { MDUtilsV5 } from "../index.js";
+import type { DendronPlugin, DendronProcessor } from "../processor.js";
 import type { Eat } from "./types.js";
 
 // Letters, digits, dashes, and underscores.
@@ -36,8 +35,8 @@ type PluginOpts = {
   hideBlockAnchors?: boolean;
 };
 
-const plugin: Plugin<[PluginOpts?]> = function (
-  this: Unified.Processor,
+const plugin: DendronPlugin<[PluginOpts?]> = function (
+  this: DendronProcessor,
   opts?: PluginOpts,
 ) {
   attachParser(this);
@@ -46,7 +45,7 @@ const plugin: Plugin<[PluginOpts?]> = function (
   }
 };
 
-function attachParser(proc: Unified.Processor) {
+function attachParser(proc: DendronProcessor) {
   function locator(value: string, fromIndex: number) {
     return value.indexOf("^", fromIndex);
   }
@@ -72,7 +71,7 @@ function attachParser(proc: Unified.Processor) {
   inlineMethods.splice(inlineMethods.indexOf("link"), 0, "blockAnchor");
 }
 
-function attachCompiler(proc: Unified.Processor, _opts?: PluginOpts) {
+function attachCompiler(proc: DendronProcessor, _opts?: PluginOpts) {
   const Compiler = proc.Compiler;
   const visitors = Compiler.prototype.visitors;
 

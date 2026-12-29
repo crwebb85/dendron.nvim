@@ -1,16 +1,15 @@
-// @ts-nocheck
 import { ConfigUtils, NoteDictsUtils, VaultUtils } from "@dendronhq/common-all";
 import _ from "lodash";
 import type { Content, Root } from "mdast";
-import Unified, { type Plugin } from "unified";
 import type { Node } from "unist";
 import u from "unist-builder";
 import { SiteUtils } from "../SiteUtils.js";
+import type { DendronPlugin, DendronProcessor } from "../processor.js";
 import { DendronASTDest, DendronASTTypes, type WikiLinkNoteV4 } from "../types.js";
 import { MDUtilsV5 } from "../utilsv5.js";
 
 // Plugin that adds backlinks at the end of each page if they exist
-const plugin: Plugin = function (this: Unified.Processor) {
+const plugin: DendronPlugin = function (this: DendronProcessor) {
   const proc = this;
   function transformer(tree: Node): void {
     const root = tree as Root;

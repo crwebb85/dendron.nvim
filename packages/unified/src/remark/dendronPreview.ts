@@ -1,11 +1,9 @@
-// @ts-nocheck
 import { vault2Path } from "@dendronhq/common-all";
 import _ from "lodash";
 import type { Image, Link, Text } from "mdast";
-import Unified, { type Transformer } from "unified";
 import type { Node } from "unist";
 import visit from "unist-util-visit";
-import type { VFile } from "vfile";
+import type { DendronProcessor, DendronTransformer } from "../processor.js";
 import { AnchorUtils, RemarkUtils } from "./index.js";
 import {
   DendronASTTypes,
@@ -30,7 +28,7 @@ export function makeImageUrlFullPath({
   proc,
   node,
 }: {
-  proc: Unified.Processor;
+  proc: DendronProcessor;
   node: Image;
 }) {
   // ignore web images
@@ -53,7 +51,7 @@ function modifyWikilinkValueToCommandUri({
   proc,
   node,
 }: {
-  proc: Unified.Processor;
+  proc: DendronProcessor;
   node: WikiLinkNoteV4;
 }) {
   const { vault } = MDUtilsV5.getProcData(proc);
@@ -80,7 +78,7 @@ function modifyTagValueToCommandUri({
   proc,
   node,
 }: {
-  proc: Unified.Processor;
+  proc: DendronProcessor;
   node: UserTag | HashTag;
 }) {
   const { vault } = MDUtilsV5.getProcData(proc);
@@ -107,11 +105,11 @@ function modifyTagValueToCommandUri({
 }
 
 export function dendronHoverPreview(
-  this: Unified.Processor,
+  this: DendronProcessor,
   _opts?: PluginOpts,
-): Transformer {
+): DendronTransformer {
   const proc = this;
-  function transformer(tree: Node, _file: VFile) {
+  function transformer(tree: Node, _file: unknown) {
     visit(
       tree,
       [
