@@ -1,7 +1,11 @@
 import fs from "fs-extra";
+import path from "path";
 import { findUpTo } from "./filesv2.js";
 
-const currentDir = typeof __dirname === "string" ? __dirname : process.cwd();
+const currentDir =
+  typeof __dirname === "string"
+    ? __dirname
+    : path.dirname(process.argv[1] ?? process.cwd());
 
 export class NodeJSUtils {
   static getVersionFromPkg(): string | undefined {
