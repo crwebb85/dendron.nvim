@@ -73,7 +73,7 @@ export class MDUtilsV5Web {
       .use(remarkParse)
       .use(frontmatterPlugin, ["yaml"])
       .use(abbrPlugin)
-      .use({ settings: { listItemIndent: "1", fences: true, bullet: "-" } })
+      .use({ settings: { listItemIndent: "one", fences: true, bullet: "-" } })
       // .use(noteRefsV2) TODO: Add in note ref functionalit
       .use(blockAnchors)
       .use(hashtags)
