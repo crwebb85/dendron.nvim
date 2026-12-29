@@ -1,4 +1,6 @@
-import { isMatch } from "micromatch";
+import micromatch from "micromatch";
+
+const { isMatch } = micromatch;
 
 /**
  * True if path is excluded by either the path or glob criteria.

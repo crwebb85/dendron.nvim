@@ -1,7 +1,14 @@
+import { createRequire } from "module";
+const require = createRequire(import.meta.url);
+import { fileURLToPath } from "url";
+import paths from "./paths.js";
+import modules from "./modules.js";
+import getClientEnvironment from "./env.js";
 "use strict";
 
 const fs = require("fs");
 const path = require("path");
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const webpack = require("webpack");
 const resolve = require("resolve");
 const PnpWebpackPlugin = require("pnp-webpack-plugin");
@@ -16,16 +23,13 @@ const InterpolateHtmlPlugin = require("react-dev-utils/InterpolateHtmlPlugin");
 const ModuleScopePlugin = require("react-dev-utils/ModuleScopePlugin");
 const getCSSModuleLocalIdent = require("react-dev-utils/getCSSModuleLocalIdent");
 const ESLintPlugin = require("eslint-webpack-plugin");
-const paths = require("./paths");
-const modules = require("./modules");
-const getClientEnvironment = require("./env");
 const ModuleNotFoundPlugin = require("react-dev-utils/ModuleNotFoundPlugin");
 const ForkTsCheckerWebpackPlugin = require("react-dev-utils/ForkTsCheckerWebpackPlugin");
 const ReactRefreshWebpackPlugin = require("@pmmmwh/react-refresh-webpack-plugin");
 
 const postcssNormalize = require("postcss-normalize");
 
-const appPackageJson = require(paths.appPackageJson);
+const appPackageJson = JSON.parse(fs.readFileSync(paths.appPackageJson, "utf8"));
 
 // Source maps are resource heavy and can cause out of memory issue for large source files.
 const shouldUseSourceMap = process.env.GENERATE_SOURCEMAP !== "false";
@@ -78,7 +82,7 @@ const hasJsxRuntime = (() => {
 
 // This is the production and development configuration.
 // It is focused on developer experience, fast rebuilds, and a minimal bundle.
-module.exports = function (webpackEnv) {
+export default function (webpackEnv) {
   const isEnvDevelopment = webpackEnv === "development";
   const isEnvProduction = webpackEnv === "production";
   const isBuildDev = process.env.BUILD_DEV;
@@ -369,7 +373,7 @@ module.exports = function (webpackEnv) {
       plugins: [
         // Also related to Plug'n'Play, but this time it tells webpack to load its loaders
         // from the current package.
-        PnpWebpackPlugin.moduleLoader(module),
+        PnpWebpackPlugin.moduleLoader({}),
       ],
     },
     module: {

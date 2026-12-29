@@ -1,3 +1,5 @@
+import { createRequire } from "module";
+const require = createRequire(import.meta.url);
 'use strict';
 
 const babelJest = require('babel-jest');
@@ -15,7 +17,7 @@ const hasJsxRuntime = (() => {
   }
 })();
 
-module.exports = babelJest.createTransformer({
+export default babelJest.createTransformer({
   presets: [
     [
       require.resolve('babel-preset-react-app'),

@@ -1,7 +1,10 @@
 import { sort as sortPaths } from "cross-path-sort";
 import _ from "lodash";
 import path from "path";
-import { URI } from "vscode-uri";
+import vscodeUri from "vscode-uri";
+import type { URI } from "vscode-uri";
+
+const { URI: URIClass } = vscodeUri;
 import type { RefT, WorkspaceCache } from "../types.js";
 
 export { sortPaths };
@@ -93,7 +96,7 @@ export const positionToOffset = (
 };
 
 export const getFileUrlForMarkdownPreview = (filePath: string): string =>
-  URI.file(filePath).toString().replace("file://", "");
+  URIClass.file(filePath).toString().replace("file://", "");
 
 export const isInFencedCodeBlock = (
   content: string,

@@ -1,8 +1,11 @@
-const fs = require("fs");
-const path = require("path");
-const os = require("os");
-const https = require("https");
-const { admZip: AdmZip } = require("./adm-zip");
+import fs from "node:fs";
+import path from "node:path";
+import os from "node:os";
+import https from "node:https";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const AdmZip = require("./adm-zip.cjs");
 
 const DENDRON_SYSTEM_ROOT = path.join(os.homedir(), ".dendron");
 
@@ -53,6 +56,4 @@ async function loadPrisma() {
   }
 }
 
-module.exports = {
-  loadPrisma,
-};
+export { loadPrisma };

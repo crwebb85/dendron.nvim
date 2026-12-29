@@ -1,4 +1,4 @@
-import uniqueId from "lodash/uniqueId";
+import uniqueId from "lodash/uniqueId.js";
 import { useMemo } from "react";
 
 interface CircleTextProps {

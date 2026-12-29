@@ -8,9 +8,11 @@ import {
   type NotePropsMeta,
 } from "@dendronhq/common-all";
 import _ from "lodash";
-import { URI } from "vscode-uri";
+import vscodeUri from "vscode-uri";
+
+const { URI } = vscodeUri;
 // @ts-ignore
-import { loadPrisma } from "./prisma-shim";
+import { loadPrisma } from "./prisma-shim.js";
 
 type PrismaClient = any;
 

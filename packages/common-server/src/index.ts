@@ -1,6 +1,12 @@
 export * from "./files.js";
 export * from "./filesv2.js";
-export * from "./logger.js";
+export {
+  createLogger,
+  createDisposableLogger,
+  pino,
+  type DLogger,
+  type LogLvl,
+} from "./logger.js";
 export * from "./parser.js";
 export * from "./git.js";
 export * from "./etc.js";

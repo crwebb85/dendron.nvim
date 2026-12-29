@@ -10,7 +10,7 @@ import {
 import { readYAML } from "@dendronhq/common-server";
 import Ajv, { type JSONSchemaType } from "ajv";
 import addFormats from "ajv-formats";
-import fs, { ensureDirSync, writeFileSync } from "fs-extra";
+import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
 import type { PodClassEntryV4, PodItemV4 } from "./types.js";
@@ -204,7 +204,7 @@ export class PodUtils {
     force?: boolean;
   }) {
     const podConfigPath = PodUtils.getConfigPath({ podsDir, podClass });
-    ensureDirSync(path.dirname(podConfigPath));
+    fs.ensureDirSync(path.dirname(podConfigPath));
     const pod = new podClass();
     const required = pod.config.required;
     const podConfig = pod.config.properties;
@@ -226,7 +226,7 @@ export class PodUtils {
       .join("\n\n");
 
     if (!fs.existsSync(podConfigPath) || force) {
-      writeFileSync(podConfigPath, config);
+      fs.writeFileSync(podConfigPath, config);
     }
     return podConfigPath;
   }

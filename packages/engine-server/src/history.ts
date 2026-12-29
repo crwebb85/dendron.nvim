@@ -1,5 +1,5 @@
 import _ from "lodash";
-import { URI } from "vscode-uri";
+import type { URI } from "vscode-uri";
 
 export type HistoryEvent = {
   action: HistoryEventAction;

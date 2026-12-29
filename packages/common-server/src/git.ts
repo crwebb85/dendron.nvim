@@ -13,13 +13,13 @@ import { execa } from "execa";
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
-import simpleGit, {
-  type SimpleGit,
-  ResetMode as SimpleGitResetMode,
-} from "simple-git";
+import * as simpleGitModule from "simple-git";
+import type { SimpleGit } from "simple-git";
 import { parse } from "url";
 import { readYAMLAsync } from "./index.js";
 import { vault2Path } from "./filesv2.js";
+
+const { simpleGit, ResetMode: SimpleGitResetMode } = simpleGitModule;
 
 export { simpleGit, SimpleGitResetMode };
 export type { SimpleGit };

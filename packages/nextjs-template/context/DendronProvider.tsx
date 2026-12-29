@@ -17,7 +17,11 @@ export interface DendronContext extends DendronState {
 
 export const dendronContext = React.createContext<DendronContext>(null as any); // null because it gets set in the jsx
 
-export const DendronProvider: React.FC = (props: any) => {
+type DendronProviderProps = {
+  children?: React.ReactNode;
+};
+
+export const DendronProvider: React.FC<DendronProviderProps> = (props) => {
   const [state, setState] = React.useState<DendronState>({
     ...defaultDendronState,
   });

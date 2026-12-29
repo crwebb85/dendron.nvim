@@ -3,20 +3,20 @@
 import { env } from "@dendronhq/common-all";
 import _ from "lodash";
 import yargs from "yargs";
-import { PublishCLICommand } from "../src/commands";
-import { DevCLICommand } from "../src/commands/devCLICommand";
-import { DoctorCLICommand } from "../src/commands/doctor";
-import { ExportPodCLICommand } from "../src/commands/exportPod";
-import { ExportPodV2CLICommand } from "../src/commands/exportPodV2";
-import { ImportPodCLICommand } from "../src/commands/importPod";
-import { LaunchEngineServerCommand } from "../src/commands/launchEngineServer";
-import { NoteCLICommand } from "../src/commands/notes";
-import { PublishPodCLICommand } from "../src/commands/publishPod";
-import { SeedCLICommand } from "../src/commands/seedCLICommand";
-import { VaultCLICommand } from "../src/commands/vaultCLICommand";
-import { WorkspaceCLICommand } from "../src/commands/workspaceCLICommand";
-import { VisualizeCLICommand } from "../src/commands/visualizeCLICommand";
-import { LanguageServerCLICommand } from "../src/commands/languageServer";
+import { PublishCLICommand } from "../src/commands/index.js";
+import { DevCLICommand } from "../src/commands/devCLICommand.js";
+import { DoctorCLICommand } from "../src/commands/doctor.js";
+import { ExportPodCLICommand } from "../src/commands/exportPod.js";
+import { ExportPodV2CLICommand } from "../src/commands/exportPodV2.js";
+import { ImportPodCLICommand } from "../src/commands/importPod.js";
+import { LaunchEngineServerCommand } from "../src/commands/launchEngineServer.js";
+import { NoteCLICommand } from "../src/commands/notes.js";
+import { PublishPodCLICommand } from "../src/commands/publishPod.js";
+import { SeedCLICommand } from "../src/commands/seedCLICommand.js";
+import { VaultCLICommand } from "../src/commands/vaultCLICommand.js";
+import { WorkspaceCLICommand } from "../src/commands/workspaceCLICommand.js";
+import { VisualizeCLICommand } from "../src/commands/visualizeCLICommand.js";
+import { LanguageServerCLICommand } from "../src/commands/languageServer.js";
 // import { WorkspaceCLICommand } from "../src/commands/workspace";
 
 if (_.isUndefined(env("LOG_LEVEL", { shouldThrow: false }))) {

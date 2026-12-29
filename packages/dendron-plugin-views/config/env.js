@@ -1,12 +1,12 @@
+import { createRequire } from "module";
+const require = createRequire(import.meta.url);
 'use strict';
 
 const fs = require('fs');
 const path = require('path');
-const paths = require('./paths');
+import paths from "./paths.js";
 
 // Make sure that including paths.js after env.js will read .env variables.
-delete require.cache[require.resolve('./paths')];
-
 const NODE_ENV = process.env.NODE_ENV;
 if (!NODE_ENV) {
   throw new Error(
@@ -102,4 +102,4 @@ function getClientEnvironment(publicUrl) {
   return { raw, stringified };
 }
 
-module.exports = getClientEnvironment;
+export default getClientEnvironment;

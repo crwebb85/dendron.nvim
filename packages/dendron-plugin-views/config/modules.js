@@ -1,8 +1,10 @@
+import { createRequire } from "module";
+const require = createRequire(import.meta.url);
 'use strict';
 
 const fs = require('fs');
 const path = require('path');
-const paths = require('./paths');
+import paths from "./paths.js";
 const chalk = require('react-dev-utils/chalk');
 const resolve = require('resolve');
 
@@ -131,4 +133,4 @@ function getModules() {
   };
 }
 
-module.exports = getModules();
+export default getModules();

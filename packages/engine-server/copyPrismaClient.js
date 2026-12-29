@@ -24,7 +24,7 @@ function main() {
 	// copy zip dep
 	const tgt = "adm-zip.js";
 	shimPathSrc = path.join(__dirname, "src", "drivers", tgt);
-	shimPathDst = path.join(__dirname, "lib", "drivers", tgt);
+	shimPathDst = path.join(__dirname, "lib", "drivers", "adm-zip.cjs");
 	fs.copy(shimPathSrc, shimPathDst, { overwrite: true });
 
 	console.log("done");

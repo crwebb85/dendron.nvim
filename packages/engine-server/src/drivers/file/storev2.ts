@@ -68,7 +68,9 @@ import { LinkUtils } from "@dendronhq/unified";
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
-import { URI } from "vscode-uri";
+import vscodeUri from "vscode-uri";
+
+const { URI } = vscodeUri;
 import { NotesFileSystemCache } from "../../cache/index.js";
 import { HookUtils, type RequireHookResp } from "../../topics/hooks.js";
 import { InMemoryNoteCache } from "../../util/inMemoryNoteCache.js";

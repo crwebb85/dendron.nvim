@@ -1,3 +1,5 @@
+import { createRequire } from "module";
+const require = createRequire(import.meta.url);
 'use strict';
 
 const path = require('path');
@@ -6,7 +8,7 @@ const camelcase = require('camelcase');
 // This is a custom Jest transformer turning file imports into filenames.
 // http://facebook.github.io/jest/docs/en/webpack.html
 
-module.exports = {
+export default {
   process(src, filename) {
     const assetFilename = JSON.stringify(path.basename(filename));
 
@@ -18,7 +20,7 @@ module.exports = {
       });
       const componentName = `Svg${pascalCaseFilename}`;
       return `const React = require('react');
-      module.exports = {
+      export default {
         __esModule: true,
         default: ${assetFilename},
         ReactComponent: React.forwardRef(function ${componentName}(props, ref) {

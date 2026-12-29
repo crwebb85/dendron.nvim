@@ -1,12 +1,12 @@
 import { useMemo, useRef, useState } from "react";
-import type { FileType } from "./types";
-import countBy from "lodash/countBy";
-import maxBy from "lodash/maxBy";
-import entries from "lodash/entries";
-import uniq from "lodash/uniq";
-import flatten from "lodash/flatten";
-import { CircleText } from "./CircleText";
-import { keepBetween, keepCircleInsideCircle, truncateString } from "./utils";
+import type { FileType } from "./types.js";
+import countBy from "lodash/countBy.js";
+import maxBy from "lodash/maxBy.js";
+import entries from "lodash/entries.js";
+import uniq from "lodash/uniq.js";
+import flatten from "lodash/flatten.js";
+import { CircleText } from "./CircleText.js";
+import { keepBetween, keepCircleInsideCircle, truncateString } from "./utils.js";
 
 import loadModule from "./loadModule.js";
 

@@ -48,7 +48,9 @@ import fs from "fs-extra";
 import _ from "lodash";
 import os from "os";
 import path, { basename } from "path";
-import { URI } from "vscode-uri";
+import vscodeUri from "vscode-uri";
+
+const { URI } = vscodeUri;
 import { WorkspaceUtils } from "./index.js";
 import { MetadataService } from "../metadata/index.js";
 import {

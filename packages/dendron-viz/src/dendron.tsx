@@ -3,9 +3,9 @@
 import { VaultUtils } from "@dendronhq/common-all";
 import fs from "fs-extra";
 import ReactDOMServer from "react-dom/server";
-import { processDir } from "./processDendronNotes";
-import { createTree } from "./Tree";
-import type { InputArgs, VisualizationInput } from "./types";
+import { processDir } from "./processDendronNotes.js";
+import { createTree } from "./Tree.js";
+import type { InputArgs, VisualizationInput } from "./types.js";
 import path from "path";
 
 function collectInput(args: InputArgs) {

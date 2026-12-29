@@ -1,3 +1,5 @@
+import { createRequire } from "module";
+const require = createRequire(import.meta.url);
 const fs = require("fs-extra");
 const path = require("path");
 const _ = require("lodash");

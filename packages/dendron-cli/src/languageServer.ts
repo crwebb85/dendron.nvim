@@ -43,7 +43,7 @@ import {
   TextEdit,
   TextDocumentSyncKind,
   Position,
-} from "vscode-languageserver/node";
+} from "vscode-languageserver/node.js";
 import { TextDocument } from "vscode-languageserver-textdocument";
 import type {
   CodeActionParams,

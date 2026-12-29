@@ -321,7 +321,7 @@ function MatchBody(props: {
   if (bodyMatches.length === 0)
     return <>{body.slice(undefined, MAX_NOTE_SNIPPET_LENGTH)}</>;
 
-  const renderedBody: (String | JSX.Element)[] = [];
+  const renderedBody: (String | React.JSX.Element)[] = [];
   // For simplicity, we highlight the longest range only. Otherwise output looks too complicated.
   const [startIndex, endIndex] = bodyMatches[0];
 
@@ -384,7 +384,7 @@ const highlight: (
   i: number,
   indices?: Fuse.FuseResultMatch["indices"],
   value?: string,
-) => JSX.Element | null = (
+) => React.JSX.Element | null = (
   i: number,
   indices?: Fuse.FuseResultMatch["indices"],
   value?: string,
@@ -415,7 +415,7 @@ const TitleHighlight = ({
   };
   attribute: string;
   title: string;
-}): JSX.Element | null => {
+}): React.JSX.Element | null => {
   const matches =
     typeof hit.item === "string"
       ? hit.matches?.[0]

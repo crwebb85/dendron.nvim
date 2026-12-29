@@ -1,5 +1,3 @@
-"use strict";
-
 const write = (method, args) => {
   if (typeof console[method] === "function") {
     console[method](...args);
@@ -14,4 +12,4 @@ const createLogger = (context) => ({
   warn: (...args) => write("warn", [context, ...args]),
 });
 
-module.exports = { createLogger };
+export { createLogger };

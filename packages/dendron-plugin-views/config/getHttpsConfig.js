@@ -1,10 +1,12 @@
+import { createRequire } from "module";
+const require = createRequire(import.meta.url);
 'use strict';
 
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const chalk = require('react-dev-utils/chalk');
-const paths = require('./paths');
+import paths from "./paths.js";
 
 // Ensure the certificate and key provided are valid and if not
 // throw an easy to debug error
@@ -63,4 +65,4 @@ function getHttpsConfig() {
   return isHttps;
 }
 
-module.exports = getHttpsConfig;
+export default getHttpsConfig;

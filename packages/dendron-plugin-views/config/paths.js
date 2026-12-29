@@ -1,3 +1,5 @@
+import { createRequire } from "module";
+const require = createRequire(import.meta.url);
 "use strict";
 
 const path = require("path");
@@ -53,7 +55,7 @@ const resolveModule = (resolveFn, filePath) => {
 };
 
 // config after eject: we're in ./config/
-module.exports = {
+const paths = {
   dotenv: resolveApp(".env"),
   appPath: resolveApp("."),
   appBuild: resolveApp(buildPath),
@@ -71,4 +73,6 @@ module.exports = {
   publicUrlOrPath,
 };
 
-module.exports.moduleFileExtensions = moduleFileExtensions;
+paths.moduleFileExtensions = moduleFileExtensions;
+
+export default paths;

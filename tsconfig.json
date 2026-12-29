@@ -2,16 +2,16 @@
   "extends": "./tsconfig.build.json",
   "compilerOptions": {
     "paths": {
-      "@dendronhq/api-server": ["./packages/api-server/src"],
-      "@dendronhq/common-all": ["./packages/common-all/src"],
-      "@dendronhq/unified": ["./packages/unified/src"],
-      "@dendronhq/common-server": ["./packages/common-server/src"],
-      "@dendronhq/common-test-utils": ["./packages/common-test-utils/src"],
-      "@dendronhq/engine-test-utils": ["./packages/engine-test-utils/src"],
-      "@dendronhq/dendron-cli": ["./packages/dendron-cli/src"],
-      "@dendronhq/engine-server": ["./packages/engine-server/src"],
-      "@dendronhq/plugin-core": ["./packages/plugin-core/src"],
-      "@dendronhq/pods-core": ["./packages/pods-core/src"]
+      "@dendronhq/api-server": ["./packages/api-server/lib"],
+      "@dendronhq/common-all": ["./packages/common-all/lib"],
+      "@dendronhq/unified": ["./packages/unified/lib"],
+      "@dendronhq/common-server": ["./packages/common-server/lib"],
+      "@dendronhq/common-test-utils": ["./packages/common-test-utils/lib"],
+      "@dendronhq/engine-test-utils": ["./packages/engine-test-utils/lib"],
+      "@dendronhq/dendron-cli": ["./packages/dendron-cli/lib"],
+      "@dendronhq/engine-server": ["./packages/engine-server/lib"],
+      "@dendronhq/plugin-core": ["./packages/plugin-core/out"],
+      "@dendronhq/pods-core": ["./packages/pods-core/lib"]
     }
   }
 }

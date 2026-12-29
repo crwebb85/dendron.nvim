@@ -1,6 +1,6 @@
-const { WebViewCommonUtils } = require("@dendronhq/common-server");
-const fs = require("fs-extra");
-const path = require("path");
+import { WebViewCommonUtils } from "@dendronhq/common-server";
+import fs from "fs-extra";
+import path from "path";
 
 // Compile Dendron `index.html` template
 let theme = process.env.THEME || "light";

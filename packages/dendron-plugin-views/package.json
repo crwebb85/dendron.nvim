@@ -1,11 +1,12 @@
 {
   "name": "@dendronhq/dendron-plugin-views",
   "version": "0.124.0",
+  "type": "module",
   "private": true,
   "scripts": {
     "build": "npm run build:dev && npm run build:styles",
     "build:dev": "npm run setup && cross-env BUILD_DEV=1 node scripts/build.js",
-    "build:index": "node scripts/buildIndex.cjs",
+    "build:index": "node scripts/buildIndex.js",
     "build:prod": "npm run setup && cross-env GENERATE_SOURCEMAP=false node scripts/build.js",
     "build:styles": "node scripts/buildStyles.js",
     "buildCI": "npm run build",

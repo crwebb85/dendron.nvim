@@ -30,7 +30,7 @@ import {
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
-import { URI } from "vscode-uri";
+import type { URI } from "vscode-uri";
 import { SiteUtils } from "../topics/site.js";
 import {
   type SyncActionResult,

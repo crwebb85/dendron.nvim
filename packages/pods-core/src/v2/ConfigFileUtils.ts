@@ -1,6 +1,6 @@
 import { assertUnreachable } from "@dendronhq/common-all";
 import { readYAML } from "@dendronhq/common-server";
-import fs, { ensureDirSync, writeFileSync } from "fs-extra";
+import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
 import {
@@ -35,7 +35,7 @@ export class ConfigFileUtils {
     force?: boolean;
     setProperties?: Partial<T>;
   }) {
-    ensureDirSync(path.dirname(fPath));
+    fs.ensureDirSync(path.dirname(fPath));
     const required = configSchema.required;
     const podConfig = configSchema.properties;
     const config = Object.keys(podConfig)
@@ -77,7 +77,7 @@ export class ConfigFileUtils {
 
     const fileExists = fs.existsSync(fPath);
     if (!fileExists || force) {
-      writeFileSync(fPath, config);
+      fs.writeFileSync(fPath, config);
     } else if (fileExists && !force) {
       throw new Error("Config already exists!");
     }
