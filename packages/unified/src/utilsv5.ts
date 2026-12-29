@@ -269,10 +269,10 @@ export class MDUtilsV5 {
     const errors: DendronError[] = [];
     opts = _.defaults(opts, { flavor: ProcFlavor.REGULAR });
     let proc = remark()
-      .use(remarkParse, { gfm: true })
+      .use(remarkParse)
       .use(frontmatterPlugin, ["yaml"])
       .use(abbrPlugin)
-      .use({ settings: { listItemIndent: "1", fences: true, bullet: "-" } })
+      .use({ settings: { listItemIndent: "one", fences: true, bullet: "-" } })
       .use(noteRefsV2)
       .use(blockAnchors)
       .use(hashtags)

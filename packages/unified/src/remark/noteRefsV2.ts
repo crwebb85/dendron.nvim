@@ -20,13 +20,13 @@ import {
 } from "@dendronhq/common-all";
 import _ from "lodash";
 import type { Heading } from "mdast";
-import type { Eat } from "remark-parse";
 import u from "unist-builder";
 import Unified, { type Plugin, type Processor } from "unified";
 import type { Data, Node, Parent } from "unist";
 import { MdastUtils } from "..";
 import { RemarkUtils } from "../remark";
 import { SiteUtils } from "../SiteUtils";
+import type { Eat } from "./types";
 import {
   DendronASTDest,
   type DendronASTNode,

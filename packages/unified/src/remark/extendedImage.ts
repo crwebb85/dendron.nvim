@@ -1,12 +1,12 @@
 import _ from "lodash";
 import { DendronError } from "@dendronhq/common-all";
-import type { Eat } from "remark-parse";
 import Unified, { type Plugin } from "unified";
 import u from "unist-builder";
 import { DendronASTDest, DendronASTTypes, type ExtendedImage } from "../types";
 import type { Element } from "hast";
 import YAML from "js-yaml";
 import { MDUtilsV5 } from "../utilsv5";
+import type { Eat } from "./types";
 
 export const EXTENDED_IMAGE_REGEX =
   /^!\[(?<alt>[^[\]]*)\]\((?<url>.*)\)(?<props>{[^{}]*})/;

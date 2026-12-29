@@ -4,11 +4,11 @@ import {
   USERS_HIERARCHY,
 } from "@dendronhq/common-all";
 import type { Element } from "hast";
-import type { Eat } from "remark-parse";
 import Unified, { type Plugin } from "unified";
 import { SiteUtils } from "../SiteUtils";
 import { DendronASTDest, DendronASTTypes, type HashTag } from "../types";
 import { MDUtilsV5 } from "../utilsv5";
+import type { Eat } from "./types";
 import { PUNCTUATION_MARKS } from "./hashtag";
 
 /** Can have period in the middle */

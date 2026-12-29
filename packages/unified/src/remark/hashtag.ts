@@ -4,11 +4,11 @@ import {
   TAGS_HIERARCHY,
 } from "@dendronhq/common-all";
 import type { Element } from "hast";
-import type { Eat } from "remark-parse";
 import Unified, { type Plugin } from "unified";
 import { SiteUtils } from "../SiteUtils";
 import { DendronASTDest, DendronASTTypes, type HashTag } from "../types";
 import { MDUtilsV5 } from "../utilsv5";
+import type { Eat } from "./types";
 
 /** All sorts of punctuation marks and quotation marks from different languages. Please add any that may be missing.
  *

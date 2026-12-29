@@ -8,7 +8,6 @@ import {
   VaultUtils,
 } from "@dendronhq/common-all";
 import _ from "lodash";
-import type { Eat } from "remark-parse";
 import Unified, { type Plugin } from "unified";
 import {
   DendronASTDest,
@@ -17,6 +16,7 @@ import {
   type WikiLinkNoteV4,
 } from "../types";
 import { MDUtilsV5, ProcMode } from "../utilsv5";
+import type { Eat } from "./types";
 import { addError, getNoteOrError, LinkUtils } from "./utils";
 
 export const LINK_REGEX = /^\[\[([^\]\n]+)\]\]/;

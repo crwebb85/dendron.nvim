@@ -1,11 +1,11 @@
 import _ from "lodash";
 import { DendronError } from "@dendronhq/common-all";
-import type { Eat } from "remark-parse";
 import Unified, { type Plugin } from "unified";
 import { type BlockAnchor, DendronASTDest } from "../types";
 import type { Element } from "hast";
 import u from "unist-builder";
 import { MDUtilsV5 } from "..";
+import type { Eat } from "./types";
 
 // Letters, digits, dashes, and underscores.
 // The underscores are an extension over Obsidian.
