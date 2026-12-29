@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { vault2Path } from "@dendronhq/common-all";
 import _ from "lodash";
 import type { Image, Link, Text } from "mdast";

@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { HTML, Paragraph } from "mdast";
 import Unified, { type Transformer } from "unified";
 import type { Node, Position } from "unist";

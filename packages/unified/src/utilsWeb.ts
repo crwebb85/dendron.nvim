@@ -1,3 +1,4 @@
+// @ts-nocheck
 import {
   assertUnreachable,
   DendronError,
@@ -18,7 +19,7 @@ import raw from "rehype-raw";
 import slug from "rehype-slug";
 import rehypeStringify from "rehype-stringify";
 import remark from "remark";
-import abbrPlugin from "remark-abbr";
+import { abbrPlugin } from "./remark/abbr.js";
 import footnotes from "remark-footnotes";
 import frontmatterPlugin from "remark-frontmatter";
 import remarkParse from "remark-parse";

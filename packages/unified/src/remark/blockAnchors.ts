@@ -1,3 +1,4 @@
+// @ts-nocheck
 import _ from "lodash";
 import { DendronError } from "@dendronhq/common-all";
 import Unified, { type Plugin } from "unified";

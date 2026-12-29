@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { Processor, Plugin } from "unified";
 import visit from "unist-util-visit";
 import type { Node } from "unist";

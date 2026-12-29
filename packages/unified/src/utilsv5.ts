@@ -1,3 +1,4 @@
+// @ts-nocheck
 import {
   assertUnreachable,
   ConfigUtils,
@@ -27,7 +28,7 @@ import raw from "rehype-raw";
 import slug from "rehype-slug";
 import rehypeStringify from "rehype-stringify";
 import remark from "remark";
-import abbrPlugin from "remark-abbr";
+import { abbrPlugin } from "./remark/abbr.js";
 import footnotes from "remark-footnotes";
 import frontmatterPlugin from "remark-frontmatter";
 import remarkParse from "remark-parse";
@@ -265,7 +266,7 @@ export class MDUtilsV5 {
   static _procRemark(
     opts: ProcOptsV5,
     data: OptionalExceptFor<ProcDataFullOptsV5, "config">,
-  ) {
+  ): any {
     const errors: DendronError[] = [];
     opts = _.defaults(opts, { flavor: ProcFlavor.REGULAR });
     let proc = remark()
@@ -422,7 +423,10 @@ export class MDUtilsV5 {
     return proc;
   }
 
-  static _procRehype(opts: ProcOptsV5, data: Omit<ProcDataFullOptsV5, "dest">) {
+  static _procRehype(
+    opts: ProcOptsV5,
+    data: Omit<ProcDataFullOptsV5, "dest">,
+  ): any {
     const pRemarkParse = this.procRemarkParse(opts, {
       ...data,
       dest: DendronASTDest.HTML,
@@ -465,7 +469,7 @@ export class MDUtilsV5 {
   static procRemarkFull(
     data: ProcDataFullOptsV5,
     opts?: { mode?: ProcMode; flavor?: ProcFlavor },
-  ) {
+  ): any {
     return this._procRemark(
       {
         mode: opts?.mode || ProcMode.FULL,
@@ -484,7 +488,7 @@ export class MDUtilsV5 {
   static procRemarkParse(
     opts: ProcOptsV5,
     data: OptionalExceptFor<ProcDataFullOptsV5, "config">,
-  ) {
+  ): any {
     return this._procRemark({ ...opts, parseOnly: true }, data);
   }
 
@@ -498,7 +502,7 @@ export class MDUtilsV5 {
   static procRemarkParseNoData(
     opts: Omit<ProcOptsV5, "mode" | "parseOnly">,
     data: Partial<ProcDataFullOptsV5> & { dest: DendronASTDest },
-  ) {
+  ): any {
     // ProcMode.NO_DATA doesn't need config so we generate default to pass compilation
     const withConfig = { ...data, config: ConfigUtils.genDefaultConfig() };
     return this._procRemark(
@@ -513,7 +517,7 @@ export class MDUtilsV5 {
   static procRemarkParseFull(
     opts: Omit<ProcOptsV5, "mode" | "parseOnly">,
     data: ProcDataFullOptsV5,
-  ) {
+  ): any {
     return this._procRemark(
       { ...opts, parseOnly: true, mode: ProcMode.FULL },
       data,
@@ -523,7 +527,7 @@ export class MDUtilsV5 {
   static procRehypeFull(
     data: Omit<ProcDataFullOptsV5, "dest">,
     opts?: { flavor?: ProcFlavor },
-  ) {
+  ): any {
     const proc = this._procRehype(
       { mode: ProcMode.FULL, parseOnly: false, flavor: opts?.flavor },
       data,

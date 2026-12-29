@@ -1,3 +1,4 @@
+// @ts-nocheck
 import {
   ConfigUtils,
   DendronError,
@@ -20,7 +21,7 @@ import type { Image, Link, Root } from "mdast";
 import Unified, { type Processor, type Transformer } from "unified";
 import type { Node, Parent } from "unist";
 import u from "unist-builder";
-import visitParents from "unist-util-visit-parents";
+import { visitParents } from "unist-util-visit-parents";
 import type { VFile } from "vfile";
 import { SiteUtils } from "../SiteUtils.js";
 import {

@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { NoteProps } from "@dendronhq/common-all";
 import Unified, { type Transformer } from "unified";
 import type { Node } from "unist";

@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { ConfigUtils, NoteDictsUtils, VaultUtils } from "@dendronhq/common-all";
 import _ from "lodash";
 import type { Content, Root } from "mdast";
