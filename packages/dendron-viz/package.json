@@ -1,6 +1,6 @@
 {
   "name": "@dendronhq/dendron-viz",
-  "version": "0.124.0",
+  "version": "1.0.0",
   "type": "module",
   "description": "dendron-viz",
   "keywords": [
@@ -28,8 +28,8 @@
     "watch": "npm run copyNonTSFiles && npm run compile -- --watch"
   },
   "dependencies": {
-    "@dendronhq/common-all": "^0.124.0",
-    "@dendronhq/engine-server": "^0.124.0",
+    "@dendronhq/common-all": "^1.0.0",
+    "@dendronhq/engine-server": "^1.0.0",
     "d3": "^7.6.1",
     "micromatch": "^4.0.4",
     "yargs": "^17.4.1"

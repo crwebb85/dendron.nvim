@@ -1,6 +1,6 @@
 {
   "name": "@dendronhq/nextjs-template",
-  "version": "0.124.0",
+  "version": "1.0.0",
   "type": "module",
   "private": true,
   "repository": {
@@ -23,8 +23,8 @@
     "test:skipbuild": "cross-env SKIP_BUILD=1 npm run test"
   },
   "dependencies": {
-    "@dendronhq/common-all": "^0.124.0",
-    "@dendronhq/common-frontend": "^0.124.0",
+    "@dendronhq/common-all": "^1.0.0",
+    "@dendronhq/common-frontend": "^1.0.0",
     "@giscus/react": "^2.2.0",
     "@reduxjs/toolkit": "^2.17.0",
     "antd": "^4.15.5",

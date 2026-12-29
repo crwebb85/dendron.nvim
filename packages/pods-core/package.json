@@ -1,6 +1,6 @@
 {
   "name": "@dendronhq/pods-core",
-  "version": "0.124.0",
+  "version": "1.0.0",
   "type": "module",
   "description": "pods-core",
   "keywords": [
@@ -29,10 +29,10 @@
     "watch": "npm run compile -- --watch"
   },
   "dependencies": {
-    "@dendronhq/common-all": "^0.124.0",
-    "@dendronhq/common-server": "^0.124.0",
-    "@dendronhq/engine-server": "^0.124.0",
-    "@dendronhq/unified": "^0.124.0",
+    "@dendronhq/common-all": "^1.0.0",
+    "@dendronhq/common-server": "^1.0.0",
+    "@dendronhq/engine-server": "^1.0.0",
+    "@dendronhq/unified": "^1.0.0",
     "@notionhq/client": "^0.1.9",
     "@octokit/graphql": "7.1.1",
     "@tryfabric/martian": "^1.2.4",

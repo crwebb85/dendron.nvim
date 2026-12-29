@@ -1,6 +1,6 @@
 {
   "name": "@dendronhq/engine-test-utils",
-  "version": "0.124.0",
+  "version": "1.0.0",
   "type": "module",
   "private": true,
   "repository": {
@@ -26,15 +26,15 @@
     "watch": "npm run compile -- --watch"
   },
   "dependencies": {
-    "@dendronhq/api-server": "^0.124.0",
-    "@dendronhq/common-all": "^0.124.0",
-    "@dendronhq/common-frontend": "^0.124.0",
-    "@dendronhq/common-server": "^0.124.0",
-    "@dendronhq/common-test-utils": "^0.124.0",
-    "@dendronhq/dendron-cli": "^0.124.0",
-    "@dendronhq/engine-server": "^0.124.0",
-    "@dendronhq/pods-core": "^0.124.0",
-    "@dendronhq/unified": "^0.124.0",
+    "@dendronhq/api-server": "^1.0.0",
+    "@dendronhq/common-all": "^1.0.0",
+    "@dendronhq/common-frontend": "^1.0.0",
+    "@dendronhq/common-server": "^1.0.0",
+    "@dendronhq/common-test-utils": "^1.0.0",
+    "@dendronhq/dendron-cli": "^1.0.0",
+    "@dendronhq/engine-server": "^1.0.0",
+    "@dendronhq/pods-core": "^1.0.0",
+    "@dendronhq/unified": "^1.0.0",
     "@reduxjs/toolkit": "^2.17.0",
     "@types/sinon": "^9.0.11",
     "prompts": "^2.4.2",

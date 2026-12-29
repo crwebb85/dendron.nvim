@@ -1,6 +1,6 @@
 {
   "name": "@dendronhq/common-server",
-  "version": "0.124.0",
+  "version": "1.0.0",
   "type": "module",
   "description": "common-server",
   "repository": {
@@ -24,7 +24,7 @@
     "watch": "npm run compile -- --watch"
   },
   "dependencies": {
-    "@dendronhq/common-all": "^0.124.0",
+    "@dendronhq/common-all": "^1.0.0",
     "ajv": "^8.21.0",
     "ajv-errors": "^3.0.0",
     "anymatch": "^3.1.2",

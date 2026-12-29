@@ -1,7 +1,7 @@
 {
   "name": "@dendronhq/plugin-core",
   "displayName": "dendron",
-  "version": "0.124.0",
+  "version": "1.0.0",
   "type": "module",
   "private": true,
   "description": "Dendron is a hierarchical note taking tool that grows as you do.",
@@ -1487,11 +1487,11 @@
     "*"
   ],
   "dependencies": {
-    "@dendronhq/api-server": "^0.124.0",
-    "@dendronhq/common-all": "^0.124.0",
-    "@dendronhq/common-server": "^0.124.0",
-    "@dendronhq/engine-server": "^0.124.0",
-    "@dendronhq/pods-core": "^0.124.0",
+    "@dendronhq/api-server": "^1.0.0",
+    "@dendronhq/common-all": "^1.0.0",
+    "@dendronhq/common-server": "^1.0.0",
+    "@dendronhq/engine-server": "^1.0.0",
+    "@dendronhq/pods-core": "^1.0.0",
     "browserify": "^17.0.1",
     "cross-path-sort": "^1.0.0",
     "is-url": "^1.2.4",
@@ -1514,8 +1514,8 @@
     "vscode-uri": "^3.2.0"
   },
   "devDependencies": {
-    "@dendronhq/common-test-utils": "^0.124.0",
-    "@dendronhq/engine-test-utils": "^0.124.0",
+    "@dendronhq/common-test-utils": "^1.0.0",
+    "@dendronhq/engine-test-utils": "^1.0.0",
     "@mapbox/node-pre-gyp": "^2.0.3",
     "@types/glob": "^7.1.1",
     "@types/is-url": "^1.2.30",
