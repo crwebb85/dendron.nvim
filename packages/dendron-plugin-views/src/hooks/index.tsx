@@ -57,7 +57,7 @@ export const useRenderedNoteBody = ({
   } else {
     noteContent = noteId ? engine.notesRendered[noteId] : undefined;
   }
-  const renderedNoteContentHash = React.useRef<string>();
+  const renderedNoteContentHash = React.useRef<string | undefined>(undefined);
   const dispatch = engineHooks.useEngineAppDispatch();
 
   React.useEffect(() => {

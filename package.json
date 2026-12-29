@@ -90,7 +90,7 @@
     "@types/babel__traverse": "^7.28.0",
     "@types/fs-extra": "^11.0.4",
     "@types/jest": "27.5.2",
-    "@types/klaw": "3.0.3",
+    "@types/klaw": "^3.0.8",
     "@types/linkify-it": "3.0.2",
     "@types/lodash": "^4.17.28",
     "@types/node": "^24.19.5",
