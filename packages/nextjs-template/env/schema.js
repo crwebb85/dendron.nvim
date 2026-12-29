@@ -11,7 +11,13 @@ const serverSchema = z
   .object({
     DATA_DIR: z
       .string()
-      .default(path.join(__dirname, "..", FRONTEND_CONSTANTS.DEFAULT_DATA_DIR)),
+      .default(
+        path.join(
+          /* turbopackIgnore: true */ __dirname,
+          "..",
+          FRONTEND_CONSTANTS.DEFAULT_DATA_DIR
+        )
+      ),
     PUBLIC_DIR: z.string().default(path.join(__dirname, "..", "public")),
     NODE_ENV: z.enum(["development", "test", "production"]),
   })
