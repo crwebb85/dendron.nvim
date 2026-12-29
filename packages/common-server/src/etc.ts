@@ -1,9 +1,7 @@
 import fs from "fs-extra";
-import path from "path";
-import { fileURLToPath } from "url";
 import { findUpTo } from "./filesv2.js";
 
-const currentDir = path.dirname(fileURLToPath(import.meta.url));
+const currentDir = typeof __dirname === "string" ? __dirname : process.cwd();
 
 export class NodeJSUtils {
   static getVersionFromPkg(): string | undefined {
