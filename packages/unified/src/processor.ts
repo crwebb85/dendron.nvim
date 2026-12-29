@@ -28,6 +28,7 @@ export type DendronPlugin<Settings extends unknown[] = never[]> = (
 ) => void | DendronTransformer;
 
 export type DendronProcessor = {
+  (input?: string): DendronProcessor;
   attachers: unknown[];
   Parser: LegacyParser;
   Compiler: LegacyCompiler;
