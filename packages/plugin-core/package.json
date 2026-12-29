@@ -1515,6 +1515,7 @@
   "devDependencies": {
     "@dendronhq/common-test-utils": "^0.124.0",
     "@dendronhq/engine-test-utils": "^0.124.0",
+    "@mapbox/node-pre-gyp": "^2.0.3",
     "@types/glob": "^7.1.1",
     "@types/is-url": "^1.2.30",
     "@types/luxon": "^1.25.0",
@@ -1524,19 +1525,18 @@
     "@types/semver": "^7.3.1",
     "@types/vscode": "^1.150.0",
     "@types/webpack-env": "^1.17.0",
+    "@vscode/test-electron": "^4.0.0",
     "@vscode/test-web": "^0.0.81",
-    "copy-webpack-plugin": "^9.0.1",
+    "copy-webpack-plugin": "14.0.0",
     "glob": "^7.1.6",
     "ignore-loader": "^0.1.2",
     "node-loader": "^2.0.0",
-    "@mapbox/node-pre-gyp": "^2.0.3",
     "ovsx": "^1.5.0",
     "reflect-metadata": "^0.1.13",
     "source-map-loader": "^3.0.0",
     "ts-loader": "^8.0.0",
     "ts-sinon": "^2.0.2",
-    "tsyringe": "^4.7.0",
-    "@vscode/test-electron": "^4.0.0"
+    "tsyringe": "^4.7.0"
   },
   "extensionPack": [
     "dendron.dendron-paste-image"
