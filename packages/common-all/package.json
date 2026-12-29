@@ -27,7 +27,7 @@
   },
   "dependencies": {
     "@swc/helpers": "^0.3.2",
-    "axios": "^0.36.0",
+    "axios": "^1.23.0",
     "dropbox": "^4.0.30",
     "fast-levenshtein": "^3.0.0",
     "fuse.js": "^6.4.6",
