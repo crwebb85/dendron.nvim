@@ -48,8 +48,13 @@ import fs from "fs-extra";
 import _ from "lodash";
 import os from "os";
 import path, { basename } from "path";
-import vscodeUri from "vscode-uri";
+import * as vscodeUriNamespace from "vscode-uri";
 
+const vscodeUri = (
+  "default" in vscodeUriNamespace
+    ? vscodeUriNamespace.default
+    : vscodeUriNamespace
+) as typeof vscodeUriNamespace;
 const { URI } = vscodeUri;
 import { WorkspaceUtils } from "./index.js";
 import { MetadataService } from "../metadata/index.js";

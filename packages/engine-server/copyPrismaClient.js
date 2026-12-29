@@ -17,8 +17,8 @@ function main() {
 	fs.copy(srcPath, libPath, { overwrite: true });
 
 	// copy shim
-	let shimPathSrc = path.join(__dirname, "src", "drivers", "prisma-shim.js");
-	let shimPathDst = path.join(__dirname, "lib", "drivers", "prisma-shim.js");
+	let shimPathSrc = path.join(__dirname, "src", "drivers", "prisma-shim.cjs");
+	let shimPathDst = path.join(__dirname, "lib", "drivers", "prisma-shim.cjs");
 	fs.copy(shimPathSrc, shimPathDst, { overwrite: true });
 
 	// copy zip dep

@@ -13,8 +13,13 @@ import {
   type WikiLinkNoteV4,
 } from "../types.js";
 import { MDUtilsV5 } from "../utilsv5.js";
-import vscodeUri from "vscode-uri";
+import * as vscodeUriNamespace from "vscode-uri";
 
+const vscodeUri = (
+  "default" in vscodeUriNamespace
+    ? vscodeUriNamespace.default
+    : vscodeUriNamespace
+) as typeof vscodeUriNamespace;
 const { URI, Utils } = vscodeUri;
 
 type PluginOpts = {};

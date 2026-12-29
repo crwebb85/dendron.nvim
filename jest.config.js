@@ -43,6 +43,7 @@ const commonConfig = {
   moduleFileExtensions: ["ts", "tsx", "js", "json"],
   modulePathIgnorePatterns: ["lib", "build", "docs"],
   moduleNameMapper: {
+    "^(\\.{1,2}/.*)\\.js$": "$1",
     "^d3$": "<rootDir>/node_modules/d3/dist/d3.js",
     "^unicorn-magic$": "<rootDir>/node_modules/unicorn-magic/node.js",
     "^clipboardy$":

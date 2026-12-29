@@ -68,8 +68,13 @@ import { LinkUtils } from "@dendronhq/unified";
 import fs from "fs-extra";
 import _ from "lodash";
 import path from "path";
-import vscodeUri from "vscode-uri";
+import * as vscodeUriNamespace from "vscode-uri";
 
+const vscodeUri = (
+  "default" in vscodeUriNamespace
+    ? vscodeUriNamespace.default
+    : vscodeUriNamespace
+) as typeof vscodeUriNamespace;
 const { URI } = vscodeUri;
 import { NotesFileSystemCache } from "../../cache/index.js";
 import { HookUtils, type RequireHookResp } from "../../topics/hooks.js";

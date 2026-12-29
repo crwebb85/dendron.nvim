@@ -1,9 +1,14 @@
 import { sort as sortPaths } from "cross-path-sort";
 import _ from "lodash";
 import path from "path";
-import vscodeUri from "vscode-uri";
+import * as vscodeUriNamespace from "vscode-uri";
 import type { URI } from "vscode-uri";
 
+const vscodeUri = (
+  "default" in vscodeUriNamespace
+    ? vscodeUriNamespace.default
+    : vscodeUriNamespace
+) as typeof vscodeUriNamespace;
 const { URI: URIClass } = vscodeUri;
 import type { RefT, WorkspaceCache } from "../types.js";
 
