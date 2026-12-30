@@ -4,7 +4,7 @@ import { DENDRON_COMMANDS } from "../constants.js";
 import { clipboard, getOpenGraphMetadata } from "../utils.js";
 import { VSCodeUtils } from "../vsCodeUtils.js";
 import { BasicCommand } from "./base.js";
-import type { SuccessResult } from "open-graph-scraper/types";
+import type { OpenGraphMetadata } from "../utils.js";
 
 type CommandOpts = {
   link?: string;
@@ -27,7 +27,7 @@ export class PasteLinkCommand extends BasicCommand<CommandOpts, CommandOutput> {
   }
 
   getFormattedLinkFromOpenGraphResult(
-    result: SuccessResult["result"],
+    result: OpenGraphMetadata,
     url: string,
   ) {
     // Check whichever field has non falsy info

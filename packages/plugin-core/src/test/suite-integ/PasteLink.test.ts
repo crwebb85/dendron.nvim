@@ -6,7 +6,7 @@ import * as utils from "../../utils.js";
 import { WSUtils } from "../../WSUtils.js";
 import { expect } from "../testUtilsv2.js";
 import { describeMultiWS, setupBeforeAfter } from "../testUtilsV3.js";
-import type { ErrorResult, SuccessResult } from "open-graph-scraper/types";
+import type { OpenGraphMetadataResult } from "../../utils.js";
 
 // Avoid https://minaluke.medium.com/how-to-stub-spy-a-default-exported-function-a2dc1b580a6b
 // function fakeDefaultExport(moduleRelativePath: string, stubs: any) {
@@ -24,17 +24,33 @@ import type { ErrorResult, SuccessResult } from "open-graph-scraper/types";
 const DEFAULT_OPENGRAPH_RESPONSE_SUCCESS = {
   error: false,
   result: { ogTitle: "Dendron Home" },
-} as SuccessResult;
-const DEFAULT_OPENGRAPH_RESPONSE_FAIL = { error: true } as ErrorResult;
+} satisfies OpenGraphMetadataResult;
+const DEFAULT_OPENGRAPH_RESPONSE_FAIL = {
+  error: true,
+} satisfies OpenGraphMetadataResult;
 
 const OPENGRAPH_RESPONSE_SUCCESS_NOTTRIMMED = {
   error: false,
   result: { ogTitle: "\n \t Dendron Home \n \t " },
-} as SuccessResult;
+} satisfies OpenGraphMetadataResult;
 
 // TODO: issues with stubbing proprty using sinon
 suite("pasteLink", function () {
   const ctx = setupBeforeAfter(this);
+
+  test("parses supported metadata attributes", () => {
+    expect(
+      utils.parseOpenGraphMetadata(`
+        <meta property="og:title" content="Dendron &amp; Home">
+        <meta name="twitter:title" content="Twitter title">
+        <meta name="dcterms.title" content="DC title">
+      `),
+    ).toEqual({
+      ogTitle: "Dendron & Home",
+      twitterTitle: "Twitter title",
+      dcTitle: "DC title",
+    });
+  });
 
   describeMultiWS(
     "WHEN pasting regular link",
