@@ -4,8 +4,7 @@ import {
   ERROR_STATUS,
   ProcFlavor,
 } from "@dendronhq/common-all";
-// @ts-ignore
-import rehypePrism from "@mapbox/rehype-prism";
+import rehypePrism from "rehype-prism-plus";
 // @ts-ignore
 import mermaid from "@dendronhq/remark-mermaid";
 import _ from "lodash";
@@ -37,6 +36,7 @@ import { wikiLinks } from "./remark/wikiLinks.js";
 import { DendronASTDest } from "./types.js";
 import {
   MDUtilsV5,
+  initializeLegacyMarkdownParser,
   type ProcDataFullOptsV5,
   ProcMode,
   type ProcOptsV5,
@@ -71,6 +71,7 @@ export class MDUtilsV5Web {
     opts = _.defaults(opts, { flavor: ProcFlavor.REGULAR });
     let proc = (remark() as unknown as DendronProcessor)
       .use(remarkParse)
+      .use(initializeLegacyMarkdownParser)
       .use(frontmatterPlugin, ["yaml"])
       .use(abbrPlugin)
       .use({ settings: { listItemIndent: "one", fences: true, bullet: "-" } })

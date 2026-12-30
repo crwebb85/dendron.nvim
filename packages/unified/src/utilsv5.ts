@@ -12,8 +12,7 @@ import {
   type OptionalExceptFor,
   ProcFlavor,
 } from "@dendronhq/common-all";
-// @ts-ignore
-import rehypePrism from "@mapbox/rehype-prism";
+import rehypePrism from "rehype-prism-plus";
 // @ts-ignore
 import mermaid from "@dendronhq/remark-mermaid";
 import _ from "lodash";
@@ -36,7 +35,10 @@ import remarkParse from "remark-parse";
 import remark2rehype from "remark-rehype";
 // import rehypeWrap from "rehype-wrap";
 import { wrap } from "./rehype/wrap.js";
-import type { DendronProcessor } from "./processor.js";
+import type {
+  DendronProcessor,
+  DendronTransformer,
+} from "./processor.js";
 import { hierarchies } from "./remark/index.js";
 import { backlinks } from "./remark/backlinks.js";
 import { type BacklinkOpts, backlinksHover } from "./remark/backlinksHover.js";
@@ -50,7 +52,8 @@ import { userTags } from "./remark/userTags.js";
 import { wikiLinks, type WikiLinksOpts } from "./remark/wikiLinks.js";
 import { DendronASTDest, type UnistNode } from "./types.js";
 import path from "path";
-import type { Parent } from "unist";
+import type { Node, Parent } from "unist";
+import visit from "unist-util-visit";
 
 export { ProcFlavor };
 
@@ -96,6 +99,85 @@ const initializeLegacyMarkdownVisitors = function (
       writable: true,
     });
   }
+};
+
+export const initializeLegacyMarkdownParser = function (
+  this: DendronProcessor,
+): DendronTransformer {
+  const Parser = this.Parser;
+  if (!Parser) {
+    return () => undefined;
+  }
+  Parser.prototype.inlineTokenizers ??= {};
+  Parser.prototype.inlineMethods ??= ["link"];
+
+  return (tree: Node): Node => {
+    visit(tree, "text", (node, _index, parent) => {
+      if (!parent || !("value" in node) || typeof node.value !== "string") {
+        return;
+      }
+
+      const value = node.value;
+      const children: Node[] = [];
+      let offset = 0;
+      let textStart = 0;
+
+      const flushText = (end: number) => {
+        if (end > textStart) {
+          children.push({
+            type: "text",
+            value: value.slice(textStart, end),
+          } as Node & { value: string });
+        }
+      };
+
+      while (offset < value.length) {
+        let replacement: Node | undefined;
+        let consumed = 0;
+        for (const method of Parser.prototype.inlineMethods) {
+          const tokenizer = Parser.prototype.inlineTokenizers[method] as
+            | ((eat: (value: string) => (node: Node) => Node, value: string) => Node | void) & {
+                locator?: (value: string, fromIndex: number) => number;
+              }
+            | undefined;
+          if (!tokenizer) {
+            continue;
+          }
+          const input = value.slice(offset);
+          if (tokenizer.locator && tokenizer.locator(input, 0) !== 0) {
+            continue;
+          }
+          let eaten = "";
+          const eat = (token: string) => (tokenNode: Node) => {
+            eaten = token;
+            return tokenNode;
+          };
+          const tokenNode = tokenizer(eat, input);
+          if (tokenNode && eaten.length > 0) {
+            replacement = tokenNode;
+            consumed = eaten.length;
+            break;
+          }
+        }
+
+        if (!replacement) {
+          offset += 1;
+          continue;
+        }
+
+        flushText(offset);
+        children.push(replacement);
+        offset += consumed;
+        textStart = offset;
+      }
+
+      flushText(value.length);
+      if (children.length > 0) {
+        parent.children.splice(parent.children.indexOf(node), 1, ...children);
+      }
+    });
+    return tree;
+  };
 };
 
 const configureLegacyMarkdownVisitors = function (
@@ -365,6 +447,7 @@ export class MDUtilsV5 {
     opts = _.defaults(opts, { flavor: ProcFlavor.REGULAR });
     let proc = (remark() as unknown as DendronProcessor)
       .use(remarkParse)
+      .use(initializeLegacyMarkdownParser)
       .use(initializeLegacyMarkdownVisitors);
     proc.data("toMarkdownExtensions", [
       { handlers: {} } satisfies LegacyMarkdownExtension,

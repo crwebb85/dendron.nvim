@@ -32,7 +32,6 @@
     "@dendronhq/common-server": "^1.0.0",
     "@dendronhq/unified": "^1.0.0",
     "@jcoreio/async-throttle": "^1.4.3",
-    "@mapbox/rehype-prism": "^0.9.0",
     "axios": "^1.23.0",
     "chokidar": "^3.6.0",
     "cross-path-sort": "^1.0.0",
