@@ -37,7 +37,7 @@
     "@octokit/graphql": "7.1.1",
     "@tryfabric/martian": "^1.2.4",
     "airtable": "^0.11.1",
-    "ajv": "^8.21.0",
+    "ajv": "8.20.0",
     "ajv-formats": "^3.0.1",
     "async": "^3.2.4",
     "csv-stringify": "^6.9.0",

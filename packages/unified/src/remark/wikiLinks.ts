@@ -70,7 +70,7 @@ function attachCompiler(proc: DendronProcessor, opts?: CompilerOpts) {
     convertObsidianLinks: false,
     useId: false,
   });
-  const Compiler = proc.Compiler;
+  const Compiler = proc.Compiler!;
   const visitors = Compiler.prototype.visitors;
   if (visitors) {
     visitors.wikiLink = function (node: WikiLinkNoteV4) {
@@ -242,7 +242,7 @@ function attachParser(proc: DendronProcessor) {
   }
   inlineTokenizer.locator = locator;
 
-  const Parser = proc.Parser;
+  const Parser = proc.Parser!;
   const inlineTokenizers = Parser.prototype.inlineTokenizers;
   const inlineMethods = Parser.prototype.inlineMethods;
   inlineTokenizers.wikiLink = inlineTokenizer;

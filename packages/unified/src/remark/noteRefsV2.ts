@@ -211,7 +211,7 @@ function attachParser(proc: DendronProcessor) {
   }
   inlineTokenizerV5.locator = locator;
 
-  const Parser = proc.Parser;
+  const Parser = proc.Parser!;
   const inlineTokenizers = Parser.prototype.inlineTokenizers;
   const inlineMethods = Parser.prototype.inlineMethods;
 
@@ -221,7 +221,7 @@ function attachParser(proc: DendronProcessor) {
 }
 
 function attachCompiler(proc: DendronProcessor, _opts?: CompilerOpts) {
-  const Compiler = proc.Compiler;
+  const Compiler = proc.Compiler!;
   const visitors = Compiler.prototype.visitors;
   const { dest } = MDUtilsV5.getProcData(proc);
 

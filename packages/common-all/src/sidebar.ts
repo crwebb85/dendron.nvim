@@ -339,9 +339,16 @@ export function processSidebar(
         }),
   );
 
-  return sidebarResult
-    .andThen((sidebar) => Result.combine(sidebar.map(safeProcessItem)))
-    .map((x) => x.flat());
+  return sidebarResult.andThen((sidebar) => {
+    const processedItems: Result<SidebarItem[], IDendronError>[] = sidebar.map(
+      safeProcessItem,
+    );
+    const combined = Result.combine(processedItems) as Result<
+      SidebarItem[][],
+      IDendronError
+    >;
+    return combined.map((items) => items.flat());
+  });
 }
 
 export function parseSidebarConfig(
@@ -381,7 +388,7 @@ export function parseSidebarConfig(
           );
       }
     });
-    return Result.combine(resultList);
+    return Result.combine(resultList) as Result<SidebarConfig, IDendronError>;
   }
 
   return err(new DendronError({ message: "Sidebar object is not an array" }));

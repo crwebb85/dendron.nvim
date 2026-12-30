@@ -14,6 +14,7 @@ type LegacyCompiler = {
 };
 
 export type DendronProcessedFile = {
+  contents: string | Uint8Array;
   toString(): string;
 };
 

@@ -113,7 +113,7 @@ function attachParser(proc: DendronProcessor) {
   }
   inlineTokenizer.locator = locator;
 
-  const Parser = proc.Parser;
+  const Parser = proc.Parser!;
   const inlineTokenizers = Parser.prototype.inlineTokenizers;
   const inlineMethods = Parser.prototype.inlineMethods;
   inlineTokenizers.users = inlineTokenizer;
@@ -121,7 +121,7 @@ function attachParser(proc: DendronProcessor) {
 }
 
 function attachCompiler(proc: DendronProcessor, _opts?: PluginOpts) {
-  const Compiler = proc.Compiler;
+  const Compiler = proc.Compiler!;
   const visitors = Compiler.prototype.visitors;
 
   if (visitors) {
