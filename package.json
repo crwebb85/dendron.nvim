@@ -151,6 +151,10 @@
     "webpack-sources": "3.2.3"
   },
   "overrides": {
+    "minimatch": "^11.0.31",
+    "@vscode/vsce": {
+      "minimatch": "^11.0.31"
+    },
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "react": "19.3.1",
