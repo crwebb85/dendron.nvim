@@ -14,6 +14,7 @@ export class BacklinkUtils {
     const maybeToNoteFname = link.to?.fname;
     if (maybeToNoteFname) {
       return {
+        alias: link.alias,
         from: link.from,
         type: "backlink",
         position: link.position,

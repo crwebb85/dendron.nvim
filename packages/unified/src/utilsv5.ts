@@ -19,7 +19,6 @@ import _ from "lodash";
 import link from "rehype-autolink-headings";
 import math from "remark-math";
 import { toMarkdown } from "mdast-util-to-markdown";
-import { toMarkdown as gfmTable } from "mdast-util-gfm-table";
 // @ts-ignore
 import variables from "remark-variables";
 // @ts-ignore
@@ -29,7 +28,7 @@ import slug from "rehype-slug";
 import rehypeStringify from "rehype-stringify";
 import { unified } from "unified";
 import { abbrPlugin } from "./remark/abbr.js";
-import footnotes from "remark-footnotes";
+import remarkGfm from "remark-gfm";
 import frontmatterPlugin from "remark-frontmatter";
 import remarkParse from "remark-parse";
 import remark2rehype from "remark-rehype";
@@ -52,10 +51,11 @@ import { hashtags } from "./remark/hashtag.js";
 import { noteRefsV2 } from "./remark/noteRefsV2.js";
 import { userTags } from "./remark/userTags.js";
 import { wikiLinks, type WikiLinksOpts } from "./remark/wikiLinks.js";
-import { DendronASTDest, type UnistNode } from "./types.js";
+import { DendronASTDest, DendronASTTypes, type UnistNode } from "./types.js";
 import path from "path";
 import type { Node, Parent } from "unist";
 import visit from "unist-util-visit";
+import YAML from "js-yaml";
 
 export { ProcFlavor };
 
@@ -72,7 +72,6 @@ function createMarkdownCompiler(
     const options = {
       ...((processor.data("settings") as Record<string, unknown> | null) ?? {}),
       extensions: [
-        gfmTable(),
         ...((processor.data("toMarkdownExtensions") as
           | LegacyMarkdownExtension[]
           | null) ?? []),
@@ -109,12 +108,60 @@ function applyLegacyInlineTokenizers(
   tree: Node,
   file: unknown,
 ): Node {
-  visit(tree, "text", (node, _index, parent) => {
+  visit(tree, "image", (node, index, parent) => {
+    if (!parent || index === undefined || index === null) return;
+    const next = parent.children[index + 1] as Node & { value?: string } | undefined;
+    if (!next || next.type !== "text" || typeof next.value !== "string") return;
+    const match = /^\{([^{}]*)\}/.exec(next.value);
+    if (!match) return;
+    let props: Record<string, unknown>;
+    try {
+      const loaded = YAML.load(match[0]);
+      if (!loaded || typeof loaded !== "object" || Array.isArray(loaded)) return;
+      props = loaded as Record<string, unknown>;
+    } catch {
+      return;
+    }
+    const extended = {
+      ...node,
+      type: "extendedImage",
+      props,
+      value: `${(node as Node & { value?: string }).value ?? ""}${match[0]}`,
+    } as Node;
+    parent.children[index] = extended;
+    if (match[0].length === next.value.length) {
+      parent.children.splice(index + 1, 1);
+    } else {
+      next.value = next.value.slice(match[0].length);
+    }
+  });
+
+  visit(tree, "text", (node, index, parent) => {
     if (!parent || !("value" in node) || typeof node.value !== "string") {
     return;
     }
 
     const value = node.value;
+    const previous =
+      index !== undefined && index !== null && index > 0
+        ? parent.children[index - 1]
+        : undefined;
+    const previousValue =
+      typeof (previous as Node & { value?: unknown } | undefined)?.value ===
+      "string"
+        ? (previous as Node & { value: string }).value
+        : undefined;
+    const blockedInitialSymbol =
+      previousValue !== undefined &&
+      previousValue.length > 0 &&
+      !/\s$/.test(previousValue) &&
+      value[0] !== undefined &&
+      /[#@]/.test(value[0]);
+    if (blockedInitialSymbol && previous && index !== undefined && index !== null) {
+      (previous as Node & { value: string }).value += value;
+      parent.children.splice(index, 1);
+      return;
+    }
     const children: Node[] = [];
     let offset = 0;
     let textStart = 0;
@@ -125,23 +172,59 @@ function applyLegacyInlineTokenizers(
     };
     }).position;
 
+    const pointAt = (index: number) => {
+    if (!position) return undefined;
+    const prefix = value.slice(0, index);
+    const lines = prefix.split("\n");
+    return {
+      line: position.start.line + lines.length - 1,
+      column:
+        lines.length === 1
+          ? position.start.column + index
+          : lines[lines.length - 1].length + 1,
+      ...(position.start.offset === undefined
+        ? {}
+        : { offset: position.start.offset + index }),
+    };
+    };
+
     const flushText = (end: number) => {
     if (end > textStart) {
-      children.push({
+      const textNode = {
         type: "text",
         value: value.slice(textStart, end),
-      } as Node & { value: string });
+      } as Node & { value: string };
+      const start = pointAt(textStart);
+      const finish = pointAt(end);
+      if (start && finish) {
+        textNode.position = { start, end: finish };
+      }
+      children.push(textNode);
     }
     };
 
     while (offset < value.length) {
+    if (offset === 0 && blockedInitialSymbol) {
+      offset += 1;
+      continue;
+    }
     if (offset > 0 && value[offset - 1] === "[" && value[offset] === "[") {
       offset += 1;
       continue;
     }
     let replacement: Node | undefined;
     let consumed = 0;
+    const footnote = /^\[\^([^\]\n]+)\]/.exec(value.slice(offset));
+    if (footnote) {
+      replacement = {
+        type: "footnoteReference",
+        identifier: footnote[1].toLowerCase(),
+        label: footnote[1],
+      } as Node;
+      consumed = footnote[0].length;
+    }
     for (const method of Parser.prototype.inlineMethods) {
+      if (replacement) break;
       const tokenizer = Parser.prototype.inlineTokenizers[method] as
         | ((eat: (value: string) => (node: Node) => Node, value: string) => Node | void) & {
             locator?: (value: string, fromIndex: number) => number;
@@ -181,21 +264,12 @@ function applyLegacyInlineTokenizers(
 
     flushText(offset);
     if (position && !replacement.position) {
+      const start = pointAt(offset);
+      const end = pointAt(offset + consumed);
       replacement.position = {
-        start: {
-          line: position.start.line,
-          column: position.start.column + offset,
-          ...(position.start.offset === undefined
-            ? {}
-            : { offset: position.start.offset + offset }),
-        },
-        end: {
-          line: position.start.line,
-          column: position.start.column + offset + consumed,
-          ...(position.start.offset === undefined
-            ? {}
-            : { offset: position.start.offset + offset + consumed }),
-        },
+        indent: [],
+        start: start!,
+        end: end!,
       };
     }
     children.push(replacement);
@@ -206,6 +280,26 @@ function applyLegacyInlineTokenizers(
     flushText(value.length);
     if (children.length > 0) {
     parent.children.splice(parent.children.indexOf(node), 1, ...children);
+    }
+  });
+  visit(tree, (node) => {
+    if (!("children" in node)) return;
+    const children = (node as Parent).children;
+    for (let index = 1; index < children.length; index += 1) {
+      const current = children[index] as Node & { value?: string };
+      const previous = children[index - 1] as Node & { value?: string };
+      if (
+        (current.type === DendronASTTypes.HASHTAG ||
+          current.type === DendronASTTypes.USERTAG) &&
+        previous.type === "text" &&
+        typeof previous.value === "string" &&
+        typeof current.value === "string" &&
+        !/\s$/.test(previous.value)
+      ) {
+        previous.value += current.value;
+        children.splice(index, 1);
+        index -= 1;
+      }
     }
   });
   return tree;
@@ -277,7 +371,6 @@ const configureLegacyMarkdownVisitors = function (
   this.data("settings", {
     ...settings,
     extensions: [
-      gfmTable(),
       ...((this.data("toMarkdownExtensions") as
         | LegacyMarkdownExtension[]
         | null) ?? []),
@@ -525,7 +618,7 @@ export class MDUtilsV5 {
       .use(hashtags)
       .use(userTags)
       .use(extendedImage)
-      .use(footnotes)
+      .use(remarkGfm)
       .use(variables)
       .use(backlinksHover, data.backlinkHoverOpts)
       .data("errors", errors);

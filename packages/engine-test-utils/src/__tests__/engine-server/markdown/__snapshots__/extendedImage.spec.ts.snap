@@ -3,7 +3,7 @@
 exports[`extendedImage rendering compile "HTML: multiple style props" 1`] = `
 VFile {
   "contents": "<h1 id="root">Root</h1>
-<p><img src="/assets/image.png" alt="alt text">{width: 50%, max-height: 400px, opacity: 0.8}</p>
+<p><img src="/assets/image.png" alt="alt text" style="width:50%;max-height:400px;opacity:0.8;"></p>
 <hr>
 <strong>Children</strong>
 <ol>
@@ -20,7 +20,7 @@ VFile {
 exports[`extendedImage rendering compile "HTML: no alt" 1`] = `
 VFile {
   "contents": "<h1 id="root">Root</h1>
-<p><img src="/assets/image.png" alt="">{width: 50%}</p>
+<p><img src="/assets/image.png" style="width:50%;"></p>
 <hr>
 <strong>Children</strong>
 <ol>
@@ -37,7 +37,7 @@ VFile {
 exports[`extendedImage rendering compile "HTML: single style prop" 1`] = `
 VFile {
   "contents": "<h1 id="root">Root</h1>
-<p><img src="/assets/image.png" alt="alt text">{width: 50%}</p>
+<p><img src="/assets/image.png" alt="alt text" style="width:50%;"></p>
 <hr>
 <strong>Children</strong>
 <ol>
@@ -94,7 +94,7 @@ exports[`extendedImage rendering compile "MD_REGULAR: multiple style props" 1`] 
 VFile {
   "contents": "# Root
 
-![alt text](/assets/image.png){width: 50%, max-height: 400px, opacity: 0.8}
+![alt text](/assets/image.png)
 ",
   "cwd": "<PROJECT_ROOT>",
   "data": {},
@@ -107,7 +107,7 @@ exports[`extendedImage rendering compile "MD_REGULAR: no alt" 1`] = `
 VFile {
   "contents": "# Root
 
-![](/assets/image.png){width: 50%}
+![](/assets/image.png)
 ",
   "cwd": "<PROJECT_ROOT>",
   "data": {},
@@ -120,7 +120,7 @@ exports[`extendedImage rendering compile "MD_REGULAR: single style prop" 1`] = `
 VFile {
   "contents": "# Root
 
-![alt text](/assets/image.png){width: 50%}
+![alt text](/assets/image.png)
 ",
   "cwd": "<PROJECT_ROOT>",
   "data": {},

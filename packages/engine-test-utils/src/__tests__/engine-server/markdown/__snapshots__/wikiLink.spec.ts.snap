@@ -536,6 +536,7 @@ exports[`wikiLinks parse cross vault wikilink with spaces 1`] = `
       "line": 1,
       "offset": 30,
     },
+    "indent": [],
     "start": {
       "column": 1,
       "line": 1,
@@ -553,6 +554,18 @@ exports[`wikiLinks parse fail: bad format 1`] = `
     {
       "children": [
         {
+          "position": {
+            "end": {
+              "column": 14,
+              "line": 1,
+              "offset": 13,
+            },
+            "start": {
+              "column": 1,
+              "line": 1,
+              "offset": 0,
+            },
+          },
           "type": "text",
           "value": "[[[foo bar]]]",
         },
