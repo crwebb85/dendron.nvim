@@ -104,91 +104,139 @@ const initializeLegacyMarkdownVisitors = function (
   }
 };
 
+function applyLegacyInlineTokenizers(
+  Parser: DendronProcessor,
+  tree: Node,
+  file: unknown,
+): Node {
+  visit(tree, "text", (node, _index, parent) => {
+    if (!parent || !("value" in node) || typeof node.value !== "string") {
+    return;
+    }
+
+    const value = node.value;
+    const children: Node[] = [];
+    let offset = 0;
+    let textStart = 0;
+    const position = (node as Node & {
+    position?: {
+      start: { line: number; column: number; offset?: number };
+      end: { line: number; column: number; offset?: number };
+    };
+    }).position;
+
+    const flushText = (end: number) => {
+    if (end > textStart) {
+      children.push({
+        type: "text",
+        value: value.slice(textStart, end),
+      } as Node & { value: string });
+    }
+    };
+
+    while (offset < value.length) {
+    if (offset > 0 && value[offset - 1] === "[" && value[offset] === "[") {
+      offset += 1;
+      continue;
+    }
+    let replacement: Node | undefined;
+    let consumed = 0;
+    for (const method of Parser.prototype.inlineMethods) {
+      const tokenizer = Parser.prototype.inlineTokenizers[method] as
+        | ((eat: (value: string) => (node: Node) => Node, value: string) => Node | void) & {
+            locator?: (value: string, fromIndex: number) => number;
+          }
+        | undefined;
+      if (!tokenizer) {
+        continue;
+      }
+      const input = value.slice(offset);
+      if (tokenizer.locator && tokenizer.locator(input, 0) !== 0) {
+        continue;
+      }
+      let eaten = "";
+      const eat = (token: string) => (tokenNode: Node) => {
+        eaten = token;
+        return tokenNode;
+      };
+      eat.now = () => undefined;
+      const parserContext = {
+        file,
+        tokenizeInline: (text: string) => [
+          { type: "text", value: text } as Node & { value: string },
+        ],
+      };
+      const tokenNode = tokenizer.call(parserContext, eat, input);
+      if (tokenNode && eaten.length > 0) {
+        replacement = tokenNode;
+        consumed = eaten.length;
+        break;
+      }
+    }
+
+    if (!replacement) {
+      offset += 1;
+      continue;
+    }
+
+    flushText(offset);
+    if (position && !replacement.position) {
+      replacement.position = {
+        start: {
+          line: position.start.line,
+          column: position.start.column + offset,
+          ...(position.start.offset === undefined
+            ? {}
+            : { offset: position.start.offset + offset }),
+        },
+        end: {
+          line: position.start.line,
+          column: position.start.column + offset + consumed,
+          ...(position.start.offset === undefined
+            ? {}
+            : { offset: position.start.offset + offset + consumed }),
+        },
+      };
+    }
+    children.push(replacement);
+    offset += consumed;
+    textStart = offset;
+    }
+
+    flushText(value.length);
+    if (children.length > 0) {
+    parent.children.splice(parent.children.indexOf(node), 1, ...children);
+    }
+  });
+  return tree;
+}
+
 export const initializeLegacyMarkdownParser = function (
   this: DendronProcessor,
 ): DendronTransformer {
-  if (!this.Parser) {
-    this.Parser =
-      this.parser ??
-      function LegacyParser() {};
-  }
-  const Parser = this.Parser;
+  const modernParser = this.Parser ?? this.parser;
+  const Parser = modernParser ?? function LegacyParser() {};
+  this.Parser = Parser;
   Parser.prototype.inlineTokenizers ??= {};
   Parser.prototype.inlineMethods ??= ["link"];
 
+  if (modernParser && !modernParser.__dendronLegacyWrapped) {
+    const wrappedParser = function (doc: unknown, file: unknown) {
+      const parsed = applyLegacyInlineTokenizers(
+        wrappedParser,
+        modernParser(doc, file),
+        file,
+      );
+      return parsed;
+    };
+    wrappedParser.prototype = modernParser.prototype;
+    wrappedParser.__dendronLegacyWrapped = true;
+    this.parser = wrappedParser;
+    this.Parser = wrappedParser;
+  }
+
   return (tree: Node, file: unknown): Node => {
-    visit(tree, "text", (node, _index, parent) => {
-      if (!parent || !("value" in node) || typeof node.value !== "string") {
-        return;
-      }
-
-      const value = node.value;
-      const children: Node[] = [];
-      let offset = 0;
-      let textStart = 0;
-
-      const flushText = (end: number) => {
-        if (end > textStart) {
-          children.push({
-            type: "text",
-            value: value.slice(textStart, end),
-          } as Node & { value: string });
-        }
-      };
-
-      while (offset < value.length) {
-        let replacement: Node | undefined;
-        let consumed = 0;
-        for (const method of Parser.prototype.inlineMethods) {
-          const tokenizer = Parser.prototype.inlineTokenizers[method] as
-            | ((eat: (value: string) => (node: Node) => Node, value: string) => Node | void) & {
-                locator?: (value: string, fromIndex: number) => number;
-              }
-            | undefined;
-          if (!tokenizer) {
-            continue;
-          }
-          const input = value.slice(offset);
-          if (tokenizer.locator && tokenizer.locator(input, 0) !== 0) {
-            continue;
-          }
-          let eaten = "";
-          const eat = (token: string) => (tokenNode: Node) => {
-            eaten = token;
-            return tokenNode;
-          };
-          eat.now = () => undefined;
-          const parserContext = {
-            file,
-            tokenizeInline: (text: string) => [
-              { type: "text", value: text } as Node & { value: string },
-            ],
-          };
-          const tokenNode = tokenizer.call(parserContext, eat, input);
-          if (tokenNode && eaten.length > 0) {
-            replacement = tokenNode;
-            consumed = eaten.length;
-            break;
-          }
-        }
-
-        if (!replacement) {
-          offset += 1;
-          continue;
-        }
-
-        flushText(offset);
-        children.push(replacement);
-        offset += consumed;
-        textStart = offset;
-      }
-
-      flushText(value.length);
-      if (children.length > 0) {
-        parent.children.splice(parent.children.indexOf(node), 1, ...children);
-      }
-    });
-    return tree;
+    return applyLegacyInlineTokenizers(this.Parser, tree, file);
   };
 };
 

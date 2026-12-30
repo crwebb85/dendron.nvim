@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`WHEN run 'dendron note lookup_legacy' AND WHEN lookup note and --output = markdown_dendron THEN get note body in markdown_dendron 1`] = `
 "---

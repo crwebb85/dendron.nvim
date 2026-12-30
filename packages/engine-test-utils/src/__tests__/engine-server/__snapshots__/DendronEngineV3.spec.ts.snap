@@ -1,9 +1,24 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`engine, notes/ render "CUSTOM_FM" 1`] = `
-"<h1 id=\\"fm\\">Fm</h1>
+"<h1 id="fm">Fm</h1>
+<hr>
+<h2 id="id-fmtitle-fmdesc-updated-1created-1foo-egg">id: fm
+title: Fm
+desc: ''
+updated: 1
+created: 1
+foo: egg</h2>
 <p>egg</p>
 <p>title: Fm</p>"
 `;
 
-exports[`engine, notes/ render "EMPTY_NOTE" 1`] = `"<h1 id=\\"empty\\">Empty</h1>"`;
+exports[`engine, notes/ render "EMPTY_NOTE" 1`] = `
+"<h1 id="empty">Empty</h1>
+<hr>
+<h2 id="id-emptytitle-emptydesc-updated-1created-1">id: empty
+title: Empty
+desc: ''
+updated: 1
+created: 1</h2>"
+`;

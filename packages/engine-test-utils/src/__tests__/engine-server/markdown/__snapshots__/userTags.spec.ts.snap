@@ -1,74 +1,74 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`user tags WHEN disabled in config THEN user tags don't get parsed or processed 1`] = `
 VFile {
-  "contents": "<h1 id=\\"root\\">Root</h1>
+  "contents": "<h1 id="root">Root</h1>
 <p>@test</p>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`user tags WHEN disabled in config THEN user tags don't get parsed or processed 2`] = `
 VFile {
-  "contents": "<h1 id=\\"root\\">Root</h1>
+  "contents": "<h1 id="root">Root</h1>
 <p>@test</p>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`user tags rendering compile "HTML: inside a link" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"root\\">Root</h1>
-<p><a href=\\"https://twitter.com/dendronhq\\">@dendronhq</a></p>
+  "contents": "<h1 id="root">Root</h1>
+<p><a href="https://twitter.com/dendronhq">@dendronhq</a></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"bar\\">Bar</a></li>
-<li><a href=\\"foo\\">Foo</a></li>
+<li><a href="bar">Bar</a></li>
+<li><a href="foo">Foo</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`user tags rendering compile "HTML: inside a link" 2`] = `
 VFile {
-  "contents": "<h1 id=\\"root\\">Root</h1>
-<p><a href=\\"https://twitter.com/dendronhq\\">@dendronhq</a></p>
+  "contents": "<h1 id="root">Root</h1>
+<p><a href="https://twitter.com/dendronhq">@dendronhq</a></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"bar\\">Bar</a></li>
-<li><a href=\\"foo\\">Foo</a></li>
+<li><a href="bar">Bar</a></li>
+<li><a href="foo">Foo</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`user tags rendering compile "HTML: simple" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"root\\">Root</h1>
-<p><a href=\\"user.Hamilton.Margaret\\">@Hamilton.Margaret</a></p>
+  "contents": "<h1 id="root">Root</h1>
+<p><a href="user.Hamilton.Margaret">@Hamilton.Margaret</a></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"bar\\">Bar</a></li>
-<li><a href=\\"foo\\">Foo</a></li>
+<li><a href="bar">Bar</a></li>
+<li><a href="foo">Foo</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;

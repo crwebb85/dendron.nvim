@@ -5,7 +5,6 @@ node_modules
 /logs/
 /build
 coverage
-__snapshots__
 local
 vendor
 dendron.code-workspace

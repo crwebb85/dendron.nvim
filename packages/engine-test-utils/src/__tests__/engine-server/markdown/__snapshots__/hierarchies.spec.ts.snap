@@ -1,73 +1,73 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`hierarchies "HTML: BASIC" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<p><a href=\\"/foo.ch1.html\\">Ch1</a></p>
+  "contents": "<h1 id="foo">Foo</h1>
+<p><a href="/foo.ch1.html">Ch1</a></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"foo.ch1\\">Ch1</a></li>
+<li><a href="foo.ch1">Ch1</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`hierarchies "HTML: DIFF_HIERARCHY_TITLE" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<p><a href=\\"/foo.ch1.html\\">Ch1</a></p>
+  "contents": "<h1 id="foo">Foo</h1>
+<p><a href="/foo.ch1.html">Ch1</a></p>
 <hr>
 <strong>Better Children</strong>
 <ol>
-<li><a href=\\"foo.ch1\\">Ch1</a></li>
+<li><a href="foo.ch1">Ch1</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`hierarchies "HTML: NO_HIERARCHY" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<p><a href=\\"/foo.ch1.html\\">Ch1</a></p>",
+  "contents": "<h1 id="foo">Foo</h1>
+<p><a href="/foo.ch1.html">Ch1</a></p>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`hierarchies "HTML: NO_HIERARCHY_VIA_FM" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<p><a href=\\"/foo.ch1.html\\">Ch1</a></p>",
+  "contents": "<h1 id="foo">Foo</h1>
+<p><a href="/foo.ch1.html">Ch1</a></p>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`hierarchies "HTML: SKIP_LEVELS" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"daily\\">Daily</h1>
-<p><a href=\\"/foo.ch1.html\\">Ch1</a></p>
+  "contents": "<h1 id="daily">Daily</h1>
+<p><a href="/foo.ch1.html">Ch1</a></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"daily.journal.2020.07.01.one\\">One</a></li>
-<li><a href=\\"daily.journal.2020.07.05.two\\">Two</a></li>
+<li><a href="daily.journal.2020.07.01.one">One</a></li>
+<li><a href="daily.journal.2020.07.05.two">Two</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -76,12 +76,11 @@ VFile {
   "contents": "# Foo
 
 [Ch1](foo.ch1.html)
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -90,12 +89,11 @@ VFile {
   "contents": "# Foo
 
 [Ch1](foo.ch1.html)
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -104,12 +102,11 @@ VFile {
   "contents": "# Foo
 
 [Ch1](foo.ch1.html)
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -118,11 +115,10 @@ VFile {
   "contents": "# Daily
 
 [Ch1](foo.ch1.html)
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;

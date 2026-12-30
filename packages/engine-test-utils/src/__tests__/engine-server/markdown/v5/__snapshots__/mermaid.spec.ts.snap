@@ -1,22 +1,28 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`GIVEN mermaid WHEN execute "HTML: WITH_MERMAID: PUBLISHING" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo<a aria-hidden=\\"true\\" class=\\"anchor-heading icon-link\\" href=\\"#foo\\"></a></h1>
-<h1 id=\\"mermaid-code-block\\">mermaid code block<a aria-hidden=\\"true\\" class=\\"anchor-heading icon-link\\" href=\\"#mermaid-code-block\\"></a></h1>
-<div class=\\"mermaid\\">
+  "contents": "<h1 id="foo">Foo<a aria-hidden="true" class="anchor-heading icon-link" href="#foo"></a></h1>
+<hr>
+<h2 id="id-foo-idtitle-foodesc-updated-1created-1">id: foo-id
+title: Foo
+desc: ''
+updated: 1
+created: 1<a aria-hidden="true" class="anchor-heading icon-link" href="#id-foo-idtitle-foodesc-updated-1created-1"></a></h2>
+<h1 id="mermaid-code-block">mermaid code block<a aria-hidden="true" class="anchor-heading icon-link" href="#mermaid-code-block"></a></h1>
+<div class="mermaid">
   graph LR
 Start --> Stop
 </div>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"/notes/foo.ch1\\">Ch1</a></li>
+<li><a href="/notes/foo.ch1">Ch1</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [
+  "data": {},
+  "history": [],
+  "messages": [
     [11:1-14:4: mermaid code block replaced with div],
   ],
 }

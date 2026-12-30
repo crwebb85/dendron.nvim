@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`GDoc import pod Import Comments in Markdown as json 1`] = `
 "
@@ -10,7 +10,7 @@ This is the first line
 
 ### Comments
 
- [{\\"author\\":\\"harshita joshi\\",\\"content\\":\\"first\\",\\"replies\\":[{\\"author\\":\\"harshita joshi\\",\\"content\\":\\"@abc This is a reply\\"}]}]"
+ [{"author":"harshita joshi","content":"first","replies":[{"author":"harshita joshi","content":"@abc This is a reply"}]}]"
 `;
 
 exports[`GDoc import pod Import Comments in Markdown as text 1`] = `

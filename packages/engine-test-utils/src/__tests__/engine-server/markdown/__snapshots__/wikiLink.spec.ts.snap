@@ -1,199 +1,199 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`wikiLinks compile "HTML: WITH_ALIAS" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"root\\">Root</h1>
-<p><a href=\\"foo\\">bar doesn't foo</a></p>
+  "contents": "<h1 id="root">Root</h1>
+<p><a href="foo">bar doesn't foo</a></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"bar\\">Bar</a></li>
-<li><a href=\\"foo\\">Foo</a></li>
+<li><a href="bar">Bar</a></li>
+<li><a href="foo">Foo</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`wikiLinks compile "HTML: WITH_ALIAS_APOSTROPHE" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"root\\">Root</h1>
-<p><a href=\\"kb.note.20211011124050\\">Coulomb's Constant</a></p>
+  "contents": "<h1 id="root">Root</h1>
+<p><a href="kb.note.20211011124050">Coulomb's Constant</a></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"bar\\">Bar</a></li>
-<li><a href=\\"foo\\">Foo</a></li>
+<li><a href="bar">Bar</a></li>
+<li><a href="foo">Foo</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`wikiLinks compile "HTML: WITH_ALIAS_HASH" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"root\\">Root</h1>
-<p><a href=\\"foo\\">#bar</a></p>
+  "contents": "<h1 id="root">Root</h1>
+<p><a href="foo">#bar</a></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"bar\\">Bar</a></li>
-<li><a href=\\"foo\\">Foo</a></li>
+<li><a href="bar">Bar</a></li>
+<li><a href="foo">Foo</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`wikiLinks compile "HTML: WITH_ANCHOR" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"root\\">Root</h1>
-<p><a href=\\"foo#one\\">Foo</a></p>
+  "contents": "<h1 id="root">Root</h1>
+<p><a href="foo#one">Foo</a></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"bar\\">Bar</a></li>
-<li><a href=\\"foo\\">Foo</a></li>
+<li><a href="bar">Bar</a></li>
+<li><a href="foo">Foo</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`wikiLinks compile "HTML: WITH_BLOCK_ANCHOR" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"root\\">Root</h1>
-<p><a href=\\"foo#^block\\">Foo</a></p>
+  "contents": "<h1 id="root">Root</h1>
+<p><a href="foo#^block">Foo</a></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"bar\\">Bar</a></li>
-<li><a href=\\"foo\\">Foo</a></li>
+<li><a href="bar">Bar</a></li>
+<li><a href="foo">Foo</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`wikiLinks compile "HTML: WITH_EXTENSION" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"root\\">Root</h1>
-<p><a href=\\"foo\\">Foo</a></p>
+  "contents": "<h1 id="root">Root</h1>
+<p><a href="foo">Foo</a></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"bar\\">Bar</a></li>
-<li><a href=\\"foo\\">Foo</a></li>
+<li><a href="bar">Bar</a></li>
+<li><a href="foo">Foo</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`wikiLinks compile "HTML: WITH_ID_AS_LINK" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"root\\">Root</h1>
-<p><a href=\\"foo-id\\">Foo</a></p>
+  "contents": "<h1 id="root">Root</h1>
+<p><a href="foo-id">Foo</a></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"foo-id\\">Foo</a></li>
+<li><a href="foo-id">Foo</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`wikiLinks compile "HTML: WITH_SAME_FILE_BLOCK_ANCHOR" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"root\\">Root</h1>
-<p><a href=\\"/\\">Root</a></p>
+  "contents": "<h1 id="root">Root</h1>
+<p><a href="/">Root</a></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"bar\\">Bar</a></li>
-<li><a href=\\"foo\\">Foo</a></li>
+<li><a href="bar">Bar</a></li>
+<li><a href="foo">Foo</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`wikiLinks compile "HTML: WITH_XVAULT_LINK_TO_OTHER_VAULT" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"root\\">Root</h1>
-<p><a href=\\"foo-2\\">Foo</a></p>",
+  "contents": "<h1 id="root">Root</h1>
+<p><a href="foo-2">Foo</a></p>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`wikiLinks compile "HTML: WITH_XVAULT_LINK_TO_SAME_VAULT" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"root\\">Root</h1>
-<p><a href=\\"foo\\">Foo</a></p>
+  "contents": "<h1 id="root">Root</h1>
+<p><a href="foo">Foo</a></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"bar\\">Bar</a></li>
-<li><a href=\\"foo\\">Foo</a></li>
+<li><a href="bar">Bar</a></li>
+<li><a href="foo">Foo</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`wikiLinks compile "HTML: WITH_XVAULT_LINK_TO_SAME_VAULT_AND_ALIAS" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"root\\">Root</h1>
-<p><a href=\\"foo\\">bar</a></p>
+  "contents": "<h1 id="root">Root</h1>
+<p><a href="foo">bar</a></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"bar\\">Bar</a></li>
-<li><a href=\\"foo\\">Foo</a></li>
+<li><a href="bar">Bar</a></li>
+<li><a href="foo">Foo</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`wikiLinks compile "HTML: regular" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"root\\">Root</h1>
-<p><a href=\\"foo\\">Foo</a></p>
+  "contents": "<h1 id="root">Root</h1>
+<p><a href="foo">Foo</a></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"bar\\">Bar</a></li>
-<li><a href=\\"foo\\">Foo</a></li>
+<li><a href="bar">Bar</a></li>
+<li><a href="foo">Foo</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -202,12 +202,11 @@ VFile {
   "contents": "# Root
 
 [[bar doesn't foo|foo]]
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -216,12 +215,11 @@ VFile {
   "contents": "# Root
 
 [[Coulomb's Constant|kb.note.20211011124050]]
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -230,12 +228,11 @@ VFile {
   "contents": "# Root
 
 [[#bar|foo]]
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -244,12 +241,11 @@ VFile {
   "contents": "# Root
 
 [[foo#one]]
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -258,12 +254,11 @@ VFile {
   "contents": "# Root
 
 [[foo#^block]]
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -272,12 +267,11 @@ VFile {
   "contents": "# Root
 
 [[foo]]
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -286,12 +280,11 @@ VFile {
   "contents": "# Root
 
 [[foo]]
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -300,12 +293,11 @@ VFile {
   "contents": "# Root
 
 [[root#^block]]
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -314,12 +306,11 @@ VFile {
   "contents": "# Root
 
 [[bar|foo bar]]
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -328,12 +319,11 @@ VFile {
   "contents": "# Root
 
 [[dendron://vault2/foo]]
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -342,12 +332,11 @@ VFile {
   "contents": "# Root
 
 [[dendron://vault1/foo]]
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -356,12 +345,11 @@ VFile {
   "contents": "# Root
 
 [[bar|dendron://vault1/foo]]
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -370,12 +358,11 @@ VFile {
   "contents": "# Root
 
 [[foo]]
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -384,12 +371,11 @@ VFile {
   "contents": "# Root
 
 [bar doesn't foo](foo)
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -398,12 +384,11 @@ VFile {
   "contents": "# Root
 
 [Coulomb's Constant](kb.note.20211011124050)
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -412,12 +397,11 @@ VFile {
   "contents": "# Root
 
 [#bar](foo)
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -426,12 +410,11 @@ VFile {
   "contents": "# Root
 
 [Foo](foo)
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -440,12 +423,11 @@ VFile {
   "contents": "# Root
 
 [Foo](foo)
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -454,12 +436,11 @@ VFile {
   "contents": "# Root
 
 [Foo](foo)
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -468,12 +449,11 @@ VFile {
   "contents": "# Root
 
 [Root](root)
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -482,12 +462,11 @@ VFile {
   "contents": "# Root
 
 [bar](foo%20bar)
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -496,12 +475,11 @@ VFile {
   "contents": "# Root
 
 [Foo](foo)
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -510,12 +488,11 @@ VFile {
   "contents": "# Root
 
 [Foo](foo)
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -524,12 +501,11 @@ VFile {
   "contents": "# Root
 
 [bar](foo)
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -538,31 +514,29 @@ VFile {
   "contents": "# Root
 
 [Foo](foo)
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`wikiLinks parse cross vault wikilink with spaces 1`] = `
-Object {
-  "data": Object {
+{
+  "data": {
     "alias": "foo",
     "anchorHeader": undefined,
     "sameFile": false,
     "vaultName": "vault1",
   },
-  "position": Position {
-    "end": Object {
+  "position": {
+    "end": {
       "column": 31,
       "line": 1,
       "offset": 30,
     },
-    "indent": Array [],
-    "start": Object {
+    "start": {
       "column": 1,
       "line": 1,
       "offset": 0,
@@ -574,76 +548,22 @@ Object {
 `;
 
 exports[`wikiLinks parse fail: bad format 1`] = `
-Object {
-  "children": Array [
-    Object {
-      "children": Array [
-        Object {
-          "position": Position {
-            "end": Object {
-              "column": 2,
-              "line": 1,
-              "offset": 1,
-            },
-            "indent": Array [],
-            "start": Object {
-              "column": 1,
-              "line": 1,
-              "offset": 0,
-            },
-          },
+{
+  "children": [
+    {
+      "children": [
+        {
           "type": "text",
-          "value": "[",
-        },
-        Object {
-          "data": Object {
-            "alias": undefined,
-            "anchorHeader": undefined,
-            "sameFile": false,
-            "vaultName": undefined,
-          },
-          "position": Position {
-            "end": Object {
-              "column": 13,
-              "line": 1,
-              "offset": 12,
-            },
-            "indent": Array [],
-            "start": Object {
-              "column": 2,
-              "line": 1,
-              "offset": 1,
-            },
-          },
-          "type": "wikiLink",
-          "value": "foo bar",
-        },
-        Object {
-          "position": Position {
-            "end": Object {
-              "column": 14,
-              "line": 1,
-              "offset": 13,
-            },
-            "indent": Array [],
-            "start": Object {
-              "column": 13,
-              "line": 1,
-              "offset": 12,
-            },
-          },
-          "type": "text",
-          "value": "]",
+          "value": "[[[foo bar]]]",
         },
       ],
-      "position": Position {
-        "end": Object {
+      "position": {
+        "end": {
           "column": 14,
           "line": 1,
           "offset": 13,
         },
-        "indent": Array [],
-        "start": Object {
+        "start": {
           "column": 1,
           "line": 1,
           "offset": 0,
@@ -652,13 +572,13 @@ Object {
       "type": "paragraph",
     },
   ],
-  "position": Object {
-    "end": Object {
+  "position": {
+    "end": {
       "column": 14,
       "line": 1,
       "offset": 13,
     },
-    "start": Object {
+    "start": {
       "column": 1,
       "line": 1,
       "offset": 0,

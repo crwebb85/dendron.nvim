@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`GIVEN a ConfigFileUtils class WHEN generating a config file with a basic schema AND optional properties to be present, but commented out 1`] = `
 "# description: foo

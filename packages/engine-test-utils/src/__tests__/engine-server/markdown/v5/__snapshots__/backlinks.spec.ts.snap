@@ -1,137 +1,183 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`GIVEN dendron.yml default WHEN enableBackLinks = false AND WHEN no note override "HTML: THEN backlinks are not generated: PUBLISHING" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"alpha\\">Alpha<a aria-hidden=\\"true\\" class=\\"anchor-heading icon-link\\" href=\\"#alpha\\"></a></h1>",
+  "contents": "<h1 id="alpha">Alpha<a aria-hidden="true" class="anchor-heading icon-link" href="#alpha"></a></h1>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
+  "value": "<h1 id="alpha">Alpha<a aria-hidden="true" class="anchor-heading icon-link" href="#alpha"></a></h1>",
 }
 `;
 
 exports[`GIVEN dendron.yml default WHEN enableBackLinks = false GIVEN note override, WHEN note enableBackLinks = false "HTML: THEN backlinks are not generated: PUBLISHING" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"alpha\\">Alpha<a aria-hidden=\\"true\\" class=\\"anchor-heading icon-link\\" href=\\"#alpha\\"></a></h1>",
+  "contents": "<h1 id="alpha">Alpha<a aria-hidden="true" class="anchor-heading icon-link" href="#alpha"></a></h1>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
+  "value": "<h1 id="alpha">Alpha<a aria-hidden="true" class="anchor-heading icon-link" href="#alpha"></a></h1>",
 }
 `;
 
 exports[`GIVEN dendron.yml default WHEN enableBackLinks = false GIVEN note override, WHEN note enableBackLinks = true "HTML: THEN backlinks are generated: PUBLISHING" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"alpha\\">Alpha<a aria-hidden=\\"true\\" class=\\"anchor-heading icon-link\\" href=\\"#alpha\\"></a></h1>
+  "contents": "<h1 id="alpha">Alpha<a aria-hidden="true" class="anchor-heading icon-link" href="#alpha"></a></h1>
 <hr>
 <strong>Backlinks</strong>
 <ul>
-<li><a href=\\"/notes/beta\\">Beta (vault1)</a></li>
+<li><a href="/notes/beta">Beta (vault1)</a></li>
 </ul>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
+  "value": "<h1 id="alpha">Alpha<a aria-hidden="true" class="anchor-heading icon-link" href="#alpha"></a></h1>
+<hr>
+<strong>Backlinks</strong>
+<ul>
+<li><a href="/notes/beta">Beta (vault1)</a></li>
+</ul>",
 }
 `;
 
 exports[`GIVEN dendron.yml default WHEN generating backlink to invalid note "HTML: THEN do not crash: PUBLISHING" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"one\\">One<a aria-hidden=\\"true\\" class=\\"anchor-heading icon-link\\" href=\\"#one\\"></a></h1>
+  "contents": "<h1 id="one">One<a aria-hidden="true" class="anchor-heading icon-link" href="#one"></a></h1>
 <hr>
 <strong>Backlinks</strong>
 <ul>
-<li><a href=\\"/notes/duplicateOne\\">duplicateTwo (vault2)</a></li>
+<li><a href="/notes/duplicateOne">duplicateTwo (vault2)</a></li>
 </ul>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
+  "value": "<h1 id="one">One<a aria-hidden="true" class="anchor-heading icon-link" href="#one"></a></h1>
+<hr>
+<strong>Backlinks</strong>
+<ul>
+<li><a href="/notes/duplicateOne">duplicateTwo (vault2)</a></li>
+</ul>",
 }
 `;
 
 exports[`GIVEN dendron.yml default WHEN generating backlinks for publishing AND note has backlink to home page "HTML: THEN backlinks are generated: PUBLISHING" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"beta\\">Beta<a aria-hidden=\\"true\\" class=\\"anchor-heading icon-link\\" href=\\"#beta\\"></a></h1>
+  "contents": "<h1 id="beta">Beta<a aria-hidden="true" class="anchor-heading icon-link" href="#beta"></a></h1>
 <hr>
 <strong>Backlinks</strong>
 <ul>
-<li><a href=\\"/\\">Alpha (vault1)</a></li>
-<li><a title=\\"Private\\" href=\\"https://wiki.dendron.so/notes/hfyvYGJZQiUwQaaxQO27q.html\\" target=\\"_blank\\" class=\\"private\\">Omega (vault1) (Private)</a></li>
+<li><a href="/">Alpha (vault1)</a></li>
+<li><a title="Private" href="https://wiki.dendron.so/notes/hfyvYGJZQiUwQaaxQO27q.html" target="_blank" class="private">Omega (vault1) (Private)</a></li>
 </ul>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
+  "value": "<h1 id="beta">Beta<a aria-hidden="true" class="anchor-heading icon-link" href="#beta"></a></h1>
+<hr>
+<strong>Backlinks</strong>
+<ul>
+<li><a href="/">Alpha (vault1)</a></li>
+<li><a title="Private" href="https://wiki.dendron.so/notes/hfyvYGJZQiUwQaaxQO27q.html" target="_blank" class="private">Omega (vault1) (Private)</a></li>
+</ul>",
 }
 `;
 
 exports[`GIVEN dendron.yml default WHEN generating backlinks to private vaults "HTML: THEN private backlinks not added: PUBLISHING" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"one\\">One<a aria-hidden=\\"true\\" class=\\"anchor-heading icon-link\\" href=\\"#one\\"></a></h1>
+  "contents": "<h1 id="one">One<a aria-hidden="true" class="anchor-heading icon-link" href="#one"></a></h1>
 <hr>
 <strong>Backlinks</strong>
 <ul>
-<li><a href=\\"/notes/not-secret\\">Not Secret (vaultThree)</a></li>
+<li><a href="/notes/not-secret">Not Secret (vaultThree)</a></li>
 </ul>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
+  "value": "<h1 id="one">One<a aria-hidden="true" class="anchor-heading icon-link" href="#one"></a></h1>
+<hr>
+<strong>Backlinks</strong>
+<ul>
+<li><a href="/notes/not-secret">Not Secret (vaultThree)</a></li>
+</ul>",
 }
 `;
 
 exports[`GIVEN dendron.yml default WHEN generating backlinks to private vaults "HTML: THEN private backlinks not added: PUBLISHING" 2`] = `
 VFile {
-  "contents": "<h1 id=\\"one\\">One<a aria-hidden=\\"true\\" class=\\"anchor-heading icon-link\\" href=\\"#one\\"></a></h1>
+  "contents": "<h1 id="one">One<a aria-hidden="true" class="anchor-heading icon-link" href="#one"></a></h1>
 <hr>
 <strong>Backlinks</strong>
 <ul>
-<li><a href=\\"/notes/not-secret\\">Not Secret (vaultThree)</a></li>
+<li><a href="/notes/not-secret">Not Secret (vaultThree)</a></li>
 </ul>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
+  "value": "<h1 id="one">One<a aria-hidden="true" class="anchor-heading icon-link" href="#one"></a></h1>
+<hr>
+<strong>Backlinks</strong>
+<ul>
+<li><a href="/notes/not-secret">Not Secret (vaultThree)</a></li>
+</ul>",
 }
 `;
 
 exports[`GIVEN dendron.yml default WHEN regular run AND note has backlinks "HTML: THEN backlinks are generated: PUBLISHING" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"alpha\\">Alpha<a aria-hidden=\\"true\\" class=\\"anchor-heading icon-link\\" href=\\"#alpha\\"></a></h1>
+  "contents": "<h1 id="alpha">Alpha<a aria-hidden="true" class="anchor-heading icon-link" href="#alpha"></a></h1>
 <hr>
 <strong>Backlinks</strong>
 <ul>
-<li><a href=\\"/notes/beta\\">Beta (vault1)</a></li>
+<li><a href="/notes/beta">Beta (vault1)</a></li>
 </ul>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
+  "value": "<h1 id="alpha">Alpha<a aria-hidden="true" class="anchor-heading icon-link" href="#alpha"></a></h1>
+<hr>
+<strong>Backlinks</strong>
+<ul>
+<li><a href="/notes/beta">Beta (vault1)</a></li>
+</ul>",
 }
 `;
 
 exports[`GIVEN note override, WHEN note enableBackLinks = false "HTML: THEN backlinks are not generated: PUBLISHING" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"alpha\\">Alpha<a aria-hidden=\\"true\\" class=\\"anchor-heading icon-link\\" href=\\"#alpha\\"></a></h1>",
+  "contents": "<h1 id="alpha">Alpha<a aria-hidden="true" class="anchor-heading icon-link" href="#alpha"></a></h1>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
+  "value": "<h1 id="alpha">Alpha<a aria-hidden="true" class="anchor-heading icon-link" href="#alpha"></a></h1>",
 }
 `;
 
 exports[`GIVEN note override, WHEN note enableBackLinks = true "HTML: THEN backlinks are generated: PUBLISHING" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"alpha\\">Alpha<a aria-hidden=\\"true\\" class=\\"anchor-heading icon-link\\" href=\\"#alpha\\"></a></h1>
+  "contents": "<h1 id="alpha">Alpha<a aria-hidden="true" class="anchor-heading icon-link" href="#alpha"></a></h1>
 <hr>
 <strong>Backlinks</strong>
 <ul>
-<li><a href=\\"/notes/beta\\">Beta (vault1)</a></li>
+<li><a href="/notes/beta">Beta (vault1)</a></li>
 </ul>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
+  "value": "<h1 id="alpha">Alpha<a aria-hidden="true" class="anchor-heading icon-link" href="#alpha"></a></h1>
+<hr>
+<strong>Backlinks</strong>
+<ul>
+<li><a href="/notes/beta">Beta (vault1)</a></li>
+</ul>",
 }
 `;

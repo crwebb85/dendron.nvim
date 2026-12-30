@@ -1,16 +1,16 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`GIVEN basic workspace WHEN creating a TreeNode from engine notes, then expect TreeNode to match snapshots 1`] = `
-Object {
-  "children": Array [
-    Object {
-      "children": Array [],
+{
+  "children": [
+    {
+      "children": [],
       "fname": "bar",
     },
-    Object {
-      "children": Array [
-        Object {
-          "children": Array [],
+    {
+      "children": [
+        {
+          "children": [],
           "fname": "ch1",
         },
       ],
@@ -22,16 +22,16 @@ Object {
 `;
 
 exports[`GIVEN basic workspace WHEN creating a TreeNode from engine notes, then expect TreeNode to match snapshots 2`] = `
-Object {
-  "children": Array [
-    Object {
-      "children": Array [],
+{
+  "children": [
+    {
+      "children": [],
       "fname": "bar",
     },
-    Object {
-      "children": Array [
-        Object {
-          "children": Array [],
+    {
+      "children": [
+        {
+          "children": [],
           "fname": "ch1",
         },
       ],
@@ -43,11 +43,11 @@ Object {
 `;
 
 exports[`GIVEN sidebar WHEN regular tree THEN return regular tree 1`] = `
-Array [
-  Object {
-    "children": Array [
-      Object {
-        "children": Array [],
+[
+  {
+    "children": [
+      {
+        "children": [],
         "hasTitleNumberOutlined": false,
         "icon": null,
         "key": "foo.ch1",

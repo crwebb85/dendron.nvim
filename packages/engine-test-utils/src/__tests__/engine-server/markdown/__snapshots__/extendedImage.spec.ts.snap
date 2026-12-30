@@ -1,53 +1,53 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`extendedImage rendering compile "HTML: multiple style props" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"root\\">Root</h1>
-<p><img src=\\"/assets/image.png\\" alt=\\"alt text\\" style=\\"width:50%;max-height:400px;opacity:0.8;\\"></p>
+  "contents": "<h1 id="root">Root</h1>
+<p><img src="/assets/image.png" alt="alt text">{width: 50%, max-height: 400px, opacity: 0.8}</p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"bar\\">Bar</a></li>
-<li><a href=\\"foo\\">Foo</a></li>
+<li><a href="bar">Bar</a></li>
+<li><a href="foo">Foo</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`extendedImage rendering compile "HTML: no alt" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"root\\">Root</h1>
-<p><img src=\\"/assets/image.png\\" style=\\"width:50%;\\"></p>
+  "contents": "<h1 id="root">Root</h1>
+<p><img src="/assets/image.png" alt="">{width: 50%}</p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"bar\\">Bar</a></li>
-<li><a href=\\"foo\\">Foo</a></li>
+<li><a href="bar">Bar</a></li>
+<li><a href="foo">Foo</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`extendedImage rendering compile "HTML: single style prop" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"root\\">Root</h1>
-<p><img src=\\"/assets/image.png\\" alt=\\"alt text\\" style=\\"width:50%;\\"></p>
+  "contents": "<h1 id="root">Root</h1>
+<p><img src="/assets/image.png" alt="alt text">{width: 50%}</p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"bar\\">Bar</a></li>
-<li><a href=\\"foo\\">Foo</a></li>
+<li><a href="bar">Bar</a></li>
+<li><a href="foo">Foo</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -56,12 +56,11 @@ VFile {
   "contents": "# Root
 
 ![alt text](/assets/image.png){width: 50%, max-height: 400px, opacity: 0.8}
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -70,12 +69,11 @@ VFile {
   "contents": "# Root
 
 ![](/assets/image.png){width: 50%}
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -84,12 +82,11 @@ VFile {
   "contents": "# Root
 
 ![alt text](/assets/image.png){width: 50%}
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -97,13 +94,12 @@ exports[`extendedImage rendering compile "MD_REGULAR: multiple style props" 1`] 
 VFile {
   "contents": "# Root
 
-![alt text](/assets/image.png)
-
+![alt text](/assets/image.png){width: 50%, max-height: 400px, opacity: 0.8}
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -111,13 +107,12 @@ exports[`extendedImage rendering compile "MD_REGULAR: no alt" 1`] = `
 VFile {
   "contents": "# Root
 
-![](/assets/image.png)
-
+![](/assets/image.png){width: 50%}
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -125,12 +120,11 @@ exports[`extendedImage rendering compile "MD_REGULAR: single style prop" 1`] = `
 VFile {
   "contents": "# Root
 
-![alt text](/assets/image.png)
-
+![alt text](/assets/image.png){width: 50%}
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;

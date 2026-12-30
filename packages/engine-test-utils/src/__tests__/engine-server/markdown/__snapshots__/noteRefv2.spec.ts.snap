@@ -1,108 +1,108 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`noteRefV2 WHEN assetPrefix set "HTML: ASSET_PREFIX_SET: PUBLISHING" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo<a aria-hidden=\\"true\\" class=\\"anchor-heading icon-link\\" href=\\"#foo\\"></a></h1>
-<p></p><p><iframe class=\\"noteref-iframe\\" src=\\"/some-prefix/refs/bar---0\\" title=\\"Reference to the note called Bar\\">Your browser does not support iframes.</iframe></p><p></p>",
+  "contents": "<h1 id="foo">Foo<a aria-hidden="true" class="anchor-heading icon-link" href="#foo"></a></h1>
+<p></p><p><iframe class="noteref-iframe" src="/some-prefix/refs/bar---0" title="Reference to the note called Bar">Your browser does not support iframes.</iframe></p><p></p>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 WHEN note ref to html AND prettyLinks = true "HTML: NOTE_REF_WITH_REHYPE: PREVIEW" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Alpha</span></div>
-<a href=\\"alpha-id\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "<h1 id="foo">Foo</h1>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Alpha</span></div>
+<a href="alpha-id" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div><p><a href=\\"bar\\">bar</a></p>
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><p><a href="bar">bar</a></p>
 </div></div><p></p><p></p>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 WHEN note ref to html AND prettyLinks = true "HTML: NOTE_REF_WITH_REHYPE: PREVIEW" 2`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Alpha</span></div>
-<a href=\\"alpha-id\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "<h1 id="foo">Foo</h1>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Alpha</span></div>
+<a href="alpha-id" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div><p><a href=\\"bar\\">bar</a></p>
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><p><a href="bar">bar</a></p>
 </div></div><p></p><p></p>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 WHEN note ref to html AND prettyLinks = true "HTML: NOTE_REF_WITH_REHYPE: PUBLISHING" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo<a aria-hidden=\\"true\\" class=\\"anchor-heading icon-link\\" href=\\"#foo\\"></a></h1>
-<p></p><p><iframe class=\\"noteref-iframe\\" src=\\"/refs/alpha-id---0\\" title=\\"Reference to the note called Alpha\\">Your browser does not support iframes.</iframe></p><p></p>",
+  "contents": "<h1 id="foo">Foo<a aria-hidden="true" class="anchor-heading icon-link" href="#foo"></a></h1>
+<p></p><p><iframe class="noteref-iframe" src="/refs/alpha-id---0" title="Reference to the note called Alpha">Your browser does not support iframes.</iframe></p><p></p>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 WHEN note ref to html AND prettyLinks = true "HTML: NOTE_REF_WITH_REHYPE: REGULAR" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Alpha</span></div>
-<a href=\\"alpha-id\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "<h1 id="foo">Foo</h1>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Alpha</span></div>
+<a href="alpha-id" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div><p><a href=\\"bar\\">bar</a></p>
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><p><a href="bar">bar</a></p>
 </div></div><p></p><p></p>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 WHEN note ref to html AND prettyLinks = true "HTML: NOTE_REF_WITH_REHYPE: REGULAR" 2`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Alpha</span></div>
-<a href=\\"alpha-id\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "<h1 id="foo">Foo</h1>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Alpha</span></div>
+<a href="alpha-id" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div><p><a href=\\"bar\\">bar</a></p>
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><p><a href="bar">bar</a></p>
 </div></div><p></p><p></p>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -111,13 +111,11 @@ VFile {
   "contents": "# Foo
 
 Some text at the beginning
-
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -126,13 +124,11 @@ VFile {
   "contents": "# Foo
 
 Some text at the beginning
-
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -141,13 +137,11 @@ VFile {
   "contents": "# Foo
 
 Some text at the beginning
-
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -156,13 +150,11 @@ VFile {
   "contents": "# Foo
 
 > No note with name foo found in cache during parsing.
-
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -171,13 +163,11 @@ VFile {
   "contents": "# Foo
 
 the '^end' anchor cannot be used as the starting anchor
-
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -195,13 +185,11 @@ body 2.2
 end section
 
 ## Header 3
-
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -217,13 +205,11 @@ body 1.1
 
 body 2.2
 end section
-
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -239,13 +225,11 @@ body 1.1
 
 body 2.2
 end section
-
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -258,13 +242,11 @@ VFile {
 ## Header 3
 
 task3
-
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -277,13 +259,11 @@ VFile {
 ## Header 3
 
 task3
-
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -300,13 +280,11 @@ task2
 ### Header 2.1
 
 task2.1
-
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -323,13 +301,11 @@ task2
 ### Header 2.1
 
 task2.1
-
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -346,13 +322,11 @@ task1
 ### Header 1.1
 
 task1.1
-
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -369,130 +343,117 @@ task1
 ### Header 1.1
 
 task1.1
-
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 common cases compile "HTML: WITH_ANCHOR" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<h1 id=\\"foo-bar\\">Foo Bar</h1>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Foo</span></div>
-<a href=\\"foo\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "<h1 id="foo">Foo</h1>
+<h1 id="foo-bar">Foo Bar</h1>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Foo</span></div>
+<a href="foo" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div><h2 id=\\"header2\\">Header2</h2>
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><h2 id="header2">Header2</h2>
 <p>task2</p>
 </div></div><p></p><p></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"foo.ch1\\">Ch1</a></li>
+<li><a href="foo.ch1">Ch1</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 common cases compile "HTML: WITH_ANCHOR" 2`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<h1 id=\\"foo-bar\\">Foo Bar</h1>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Foo</span></div>
-<a href=\\"foo\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "<h1 id="foo">Foo</h1>
+<h1 id="foo-bar">Foo Bar</h1>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Foo</span></div>
+<a href="foo" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div><h2 id=\\"header2\\">Header2</h2>
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><h2 id="header2">Header2</h2>
 <p>task2</p>
 </div></div><p></p><p></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"foo.ch1\\">Ch1</a></li>
+<li><a href="foo.ch1">Ch1</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 common cases compile "HTML: WITH_NOTE_LINK_TITLE" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<h1 id=\\"foo-bar\\">Foo Bar</h1>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Ch1</span></div>
-<a href=\\"foo.ch1\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "<h1 id="foo">Foo</h1>
+<h1 id="foo-bar">Foo Bar</h1>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Ch1</span></div>
+<a href="foo.ch1" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div><h2 id=\\"header2\\">Header2</h2>
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><h2 id="header2">Header2</h2>
 <p>task2</p>
 </div></div><p></p><p></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"foo.ch1\\">Ch1</a></li>
+<li><a href="foo.ch1">Ch1</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 common cases compile "HTML: WITH_PUBLISHING" 1`] = `
 VFile {
-  "contents": "# Root
-
-<div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\" >
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Bar</span></div>
-<a href=\\"bar\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "# Root<div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink" >
+<div class="portal-title">From <span class="portal-text-title">Bar</span></div>
+<a href="bar" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div>two content
-
-
-</div></div>
-
-* * *
-
-**Children**
-
-1. [Bar](bar.html)
-2. [Foo](foo.html)
-
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div>two content
+</div></div>*****Children**1) [Bar](bar.html)
+2) [Foo](foo.html)
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -500,338 +461,283 @@ exports[`noteRefV2 common cases compile "HTML: XVAULT_CASE" 1`] = `
 VFile {
   "contents": "# One
 
-<div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\" >
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Two</span></div>
-<a href=\\"two\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+<div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink" >
+<div class="portal-title">From <span class="portal-text-title">Two</span></div>
+<a href="two" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div>two content
-
-
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div>two content
 </div></div>
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 common cases compile "HTML: recursive" 1`] = `
 VFile {
-  "contents": "# Root
+  "contents": "# Root<div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink" >
+<div class="portal-title">From <span class="portal-text-title">Foo</span></div>
+<a href="foo" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
+</div>
+</div>
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink" >
+<div class="portal-title">From <span class="portal-text-title">One</span></div>
+<a href="foo.one-id" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
+</div>
+</div>
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div># Foo.One
 
-<div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\" >
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Foo</span></div>
-<a href=\\"foo\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+<div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink" >
+<div class="portal-title">From <span class="portal-text-title">Two</span></div>
+<a href="foo.two" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\" >
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">One</span></div>
-<a href=\\"foo.one-id\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
-</div>
-</div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div># Foo.One
-
-<div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\" >
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Two</span></div>
-<a href=\\"foo.two\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
-</div>
-</div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div># Foo.Two
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div># Foo.Two
 
 blah
-
-
 </div></div>
 Regular wikilink: [Two](foo.two.html)
-
-
 </div></div>
-
-
-</div></div>
-
-* * *
-
-**Children**
-
-1. [Foo](foo.html)
-
+</div></div>*****Children**1) [Foo](foo.html)
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 common cases compile "HTML: regular" 1`] = `
 VFile {
-  "contents": "# Foo
-
-<div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\" >
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Foo</span></div>
-<a href=\\"foo\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "# Foo<div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink" >
+<div class="portal-title">From <span class="portal-text-title">Foo</span></div>
+<a href="foo" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div>foo body
-
-
-</div></div>
-
-* * *
-
-**Children**
-
-1. error with link
-
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div>foo body
+</div></div>*****Children**1) error with link
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 common cases compile "HTML: regular" 2`] = `
 VFile {
-  "contents": "# Foo
-
-<div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\" >
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Foo</span></div>
-<a href=\\"foo\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "# Foo<div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink" >
+<div class="portal-title">From <span class="portal-text-title">Foo</span></div>
+<a href="foo" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div>foo body
-
-
-</div></div>
-
-* * *
-
-**Children**
-
-1. error with link
-
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div>foo body
+</div></div>*****Children**1) error with link
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 common cases compile "HTML: tags section shouldn't be included in references" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Ch1</span></div>
-<a href=\\"foo.ch1\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "<h1 id="foo">Foo</h1>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Ch1</span></div>
+<a href="foo.ch1" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div><p>Sint minus fuga omnis non.</p>
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><p>Sint minus fuga omnis non.</p>
 </div></div><p></p><p></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"foo.ch1\\">Ch1</a></li>
+<li><a href="foo.ch1">Ch1</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 common cases compile "HTML: tags section shouldn't be included in references" 2`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Ch1</span></div>
-<a href=\\"foo.ch1\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "<h1 id="foo">Foo</h1>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Ch1</span></div>
+<a href="foo.ch1" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div><p>Sint minus fuga omnis non.</p>
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><p>Sint minus fuga omnis non.</p>
 </div></div><p></p><p></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"foo.ch1\\">Ch1</a></li>
+<li><a href="foo.ch1">Ch1</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 common cases compile "HTML: tags section shouldn't be included in references" 3`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Ch1</span></div>
-<a href=\\"foo.ch1\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "<h1 id="foo">Foo</h1>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Ch1</span></div>
+<a href="foo.ch1" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div><p>Sint minus fuga omnis non.</p>
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><p>Sint minus fuga omnis non.</p>
 </div></div><p></p><p></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"foo.ch1\\">Ch1</a></li>
+<li><a href="foo.ch1">Ch1</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 common cases compile "HTML: wildcard without a following header" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Ch1</span></div>
-<a href=\\"foo.ch1\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "<h1 id="foo">Foo</h1>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Ch1</span></div>
+<a href="foo.ch1" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div><h1 id=\\"reprehenderit\\">Reprehenderit</h1>
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><h1 id="reprehenderit">Reprehenderit</h1>
 <p>Sapiente sed accusamus eum.</p>
 </div></div><p></p><p></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"foo.ch1\\">Ch1</a></li>
+<li><a href="foo.ch1">Ch1</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 common cases compile "HTML: wildcard without a following header" 2`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Ch1</span></div>
-<a href=\\"foo.ch1\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "<h1 id="foo">Foo</h1>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Ch1</span></div>
+<a href="foo.ch1" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div><h1 id=\\"reprehenderit\\">Reprehenderit</h1>
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><h1 id="reprehenderit">Reprehenderit</h1>
 <p>Sapiente sed accusamus eum.</p>
 </div></div><p></p><p></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"foo.ch1\\">Ch1</a></li>
+<li><a href="foo.ch1">Ch1</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 common cases compile "HTML: wildcard" 1`] = `
 VFile {
-  "contents": "# Root
-
-<div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\" >
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">01</span></div>
-<a href=\\"journal.2020.08.01\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "# Root<div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink" >
+<div class="portal-title">From <span class="portal-text-title">01</span></div>
+<a href="journal.2020.08.01" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div>journal1
-
-
-</div></div><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\" >
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">02</span></div>
-<a href=\\"journal.2020.08.02\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div>journal1
+</div></div><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink" >
+<div class="portal-title">From <span class="portal-text-title">02</span></div>
+<a href="journal.2020.08.02" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div>journal2
-
-
-</div></div><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\" >
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">03</span></div>
-<a href=\\"journal.2020.08.03\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div>journal2
+</div></div><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink" >
+<div class="portal-title">From <span class="portal-text-title">03</span></div>
+<a href="journal.2020.08.03" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div>journal3
-
-
-</div></div>
-
-* * *
-
-**Children**
-
-1. [Journal](journal.html)
-
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div>journal3
+</div></div>*****Children**1) [Journal](journal.html)
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -840,12 +746,11 @@ VFile {
   "contents": "# Root
 
 ![[dendron://vault1/bar]]
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -854,12 +759,11 @@ VFile {
   "contents": "# One
 
 ![[dendron://vault2/two]]
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -868,12 +772,11 @@ VFile {
   "contents": "# Root
 
 ![[foo]]
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -882,12 +785,11 @@ VFile {
   "contents": "# Foo
 
 ![[foo]]
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -896,12 +798,11 @@ VFile {
   "contents": "# Root
 
 ![[journal.2020.08.*]]
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -911,27 +812,24 @@ VFile {
 
 # Foo Bar
 
-<div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\" >
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Foo</span></div>
-<a href=\\"foo\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+<div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink" >
+<div class="portal-title">From <span class="portal-text-title">Foo</span></div>
+<a href="foo" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div>## Header2
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div>## Header2
 
 task2
-
-
 </div></div>
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -941,27 +839,24 @@ VFile {
 
 # Foo Bar
 
-<div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\" >
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Foo</span></div>
-<a href=\\"foo\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+<div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink" >
+<div class="portal-title">From <span class="portal-text-title">Foo</span></div>
+<a href="foo" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div>## Header2
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div>## Header2
 
 task2
-
-
 </div></div>
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -974,13 +869,11 @@ VFile {
 ## Header2
 
 task2
-
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -993,13 +886,11 @@ VFile {
 ## Header2
 
 task2
-
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -1008,13 +899,11 @@ VFile {
   "contents": "# One
 
 two content
-
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -1027,17 +916,12 @@ VFile {
 # Foo.Two
 
 blah
-
-
 Regular wikilink: [Two](foo.two)
-
-
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -1046,13 +930,11 @@ VFile {
   "contents": "# Foo
 
 foo body
-
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -1061,13 +943,11 @@ VFile {
   "contents": "# Foo
 
 Sint minus fuga omnis non.
-
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -1076,13 +956,11 @@ VFile {
   "contents": "# Foo
 
 Sint minus fuga omnis non.
-
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -1091,13 +969,11 @@ VFile {
   "contents": "# Foo
 
 Sint minus fuga omnis non.
-
-
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
@@ -1105,309 +981,303 @@ exports[`noteRefV2 common cases compile "MD_REGULAR: wildcard" 1`] = `
 VFile {
   "contents": "# Root
 
-journal1
-
-journal2
-
-journal3
-
-
+journal1journal2journal3
 ",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 with block anchors compile "HTML: a reference inside a reference" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<h1 id=\\"foo-bar\\">Foo Bar</h1>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Ch1</span></div>
-<a href=\\"foo.ch1\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "<h1 id="foo">Foo</h1>
+<h1 id="foo-bar">Foo Bar</h1>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Ch1</span></div>
+<a href="foo.ch1" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div><p><a aria-hidden=\\"true\\" class=\\"block-anchor anchor-heading icon-link\\" id=\\"^start2\\" href=\\"#^start2\\"></a>Ullam optio est quia. </p>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Ch1</span></div>
-<a href=\\"foo.ch1\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><p><a aria-hidden="true" class="block-anchor anchor-heading icon-link" id="^start2" href="#^start2"></a>Ullam optio est quia. </p>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Ch1</span></div>
+<a href="foo.ch1" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div><p><a aria-hidden=\\"true\\" class=\\"block-anchor anchor-heading icon-link\\" id=\\"^start1\\" href=\\"#^start1\\"></a>Aut id architecto quia. </p>
-<p><a aria-hidden=\\"true\\" class=\\"block-anchor anchor-heading icon-link\\" id=\\"^fin1\\" href=\\"#^fin1\\"></a>Sapiente sed accusamus eum. </p>
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><p><a aria-hidden="true" class="block-anchor anchor-heading icon-link" id="^start1" href="#^start1"></a>Aut id architecto quia. </p>
+<p><a aria-hidden="true" class="block-anchor anchor-heading icon-link" id="^fin1" href="#^fin1"></a>Sapiente sed accusamus eum. </p>
 </div></div><p></p><p></p>
-<p><a aria-hidden=\\"true\\" class=\\"block-anchor anchor-heading icon-link\\" id=\\"^fin2\\" href=\\"#^fin2\\"></a>Reprehenderit doloribus. </p>
+<p><a aria-hidden="true" class="block-anchor anchor-heading icon-link" id="^fin2" href="#^fin2"></a>Reprehenderit doloribus. </p>
 </div></div><p></p><p></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"foo.ch1\\">Ch1</a></li>
+<li><a href="foo.ch1">Ch1</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 with block anchors compile "HTML: a reference inside a reference" 2`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<h1 id=\\"foo-bar\\">Foo Bar</h1>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Ch1</span></div>
-<a href=\\"foo.ch1\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "<h1 id="foo">Foo</h1>
+<h1 id="foo-bar">Foo Bar</h1>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Ch1</span></div>
+<a href="foo.ch1" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div><p><a aria-hidden=\\"true\\" class=\\"block-anchor anchor-heading icon-link\\" id=\\"^start2\\" href=\\"#^start2\\"></a>Ullam optio est quia. </p>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Ch1</span></div>
-<a href=\\"foo.ch1\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><p><a aria-hidden="true" class="block-anchor anchor-heading icon-link" id="^start2" href="#^start2"></a>Ullam optio est quia. </p>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Ch1</span></div>
+<a href="foo.ch1" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div><p><a aria-hidden=\\"true\\" class=\\"block-anchor anchor-heading icon-link\\" id=\\"^start1\\" href=\\"#^start1\\"></a>Aut id architecto quia. </p>
-<p><a aria-hidden=\\"true\\" class=\\"block-anchor anchor-heading icon-link\\" id=\\"^fin1\\" href=\\"#^fin1\\"></a>Sapiente sed accusamus eum. </p>
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><p><a aria-hidden="true" class="block-anchor anchor-heading icon-link" id="^start1" href="#^start1"></a>Aut id architecto quia. </p>
+<p><a aria-hidden="true" class="block-anchor anchor-heading icon-link" id="^fin1" href="#^fin1"></a>Sapiente sed accusamus eum. </p>
 </div></div><p></p><p></p>
-<p><a aria-hidden=\\"true\\" class=\\"block-anchor anchor-heading icon-link\\" id=\\"^fin2\\" href=\\"#^fin2\\"></a>Reprehenderit doloribus. </p>
+<p><a aria-hidden="true" class="block-anchor anchor-heading icon-link" id="^fin2" href="#^fin2"></a>Reprehenderit doloribus. </p>
 </div></div><p></p><p></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"foo.ch1\\">Ch1</a></li>
+<li><a href="foo.ch1">Ch1</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 with block anchors compile "HTML: a reference inside a reference, all using same file references" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<h1 id=\\"foo-bar\\">Foo Bar</h1>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Ch1</span></div>
-<a href=\\"foo.ch1\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "<h1 id="foo">Foo</h1>
+<h1 id="foo-bar">Foo Bar</h1>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Ch1</span></div>
+<a href="foo.ch1" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div><p><a aria-hidden=\\"true\\" class=\\"block-anchor anchor-heading icon-link\\" id=\\"^start2\\" href=\\"#^start2\\"></a>Ullam optio est quia. </p>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Ch1</span></div>
-<a href=\\"foo.ch1\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><p><a aria-hidden="true" class="block-anchor anchor-heading icon-link" id="^start2" href="#^start2"></a>Ullam optio est quia. </p>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Ch1</span></div>
+<a href="foo.ch1" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div><p><a aria-hidden=\\"true\\" class=\\"block-anchor anchor-heading icon-link\\" id=\\"^start1\\" href=\\"#^start1\\"></a>Aut id architecto quia. </p>
-<p><a aria-hidden=\\"true\\" class=\\"block-anchor anchor-heading icon-link\\" id=\\"^fin1\\" href=\\"#^fin1\\"></a>Sapiente sed accusamus eum. </p>
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><p><a aria-hidden="true" class="block-anchor anchor-heading icon-link" id="^start1" href="#^start1"></a>Aut id architecto quia. </p>
+<p><a aria-hidden="true" class="block-anchor anchor-heading icon-link" id="^fin1" href="#^fin1"></a>Sapiente sed accusamus eum. </p>
 </div></div><p></p><p></p>
-<p><a aria-hidden=\\"true\\" class=\\"block-anchor anchor-heading icon-link\\" id=\\"^fin2\\" href=\\"#^fin2\\"></a>Reprehenderit doloribus. </p>
+<p><a aria-hidden="true" class="block-anchor anchor-heading icon-link" id="^fin2" href="#^fin2"></a>Reprehenderit doloribus. </p>
 </div></div><p></p><p></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"foo.ch1\\">Ch1</a></li>
+<li><a href="foo.ch1">Ch1</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 with block anchors compile "HTML: a reference inside a reference, all using same file references" 2`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<h1 id=\\"foo-bar\\">Foo Bar</h1>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Ch1</span></div>
-<a href=\\"foo.ch1\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "<h1 id="foo">Foo</h1>
+<h1 id="foo-bar">Foo Bar</h1>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Ch1</span></div>
+<a href="foo.ch1" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div><p><a aria-hidden=\\"true\\" class=\\"block-anchor anchor-heading icon-link\\" id=\\"^start2\\" href=\\"#^start2\\"></a>Ullam optio est quia. </p>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Ch1</span></div>
-<a href=\\"foo.ch1\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><p><a aria-hidden="true" class="block-anchor anchor-heading icon-link" id="^start2" href="#^start2"></a>Ullam optio est quia. </p>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Ch1</span></div>
+<a href="foo.ch1" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div><p><a aria-hidden=\\"true\\" class=\\"block-anchor anchor-heading icon-link\\" id=\\"^start1\\" href=\\"#^start1\\"></a>Aut id architecto quia. </p>
-<p><a aria-hidden=\\"true\\" class=\\"block-anchor anchor-heading icon-link\\" id=\\"^fin1\\" href=\\"#^fin1\\"></a>Sapiente sed accusamus eum. </p>
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><p><a aria-hidden="true" class="block-anchor anchor-heading icon-link" id="^start1" href="#^start1"></a>Aut id architecto quia. </p>
+<p><a aria-hidden="true" class="block-anchor anchor-heading icon-link" id="^fin1" href="#^fin1"></a>Sapiente sed accusamus eum. </p>
 </div></div><p></p><p></p>
-<p><a aria-hidden=\\"true\\" class=\\"block-anchor anchor-heading icon-link\\" id=\\"^fin2\\" href=\\"#^fin2\\"></a>Reprehenderit doloribus. </p>
+<p><a aria-hidden="true" class="block-anchor anchor-heading icon-link" id="^fin2" href="#^fin2"></a>Reprehenderit doloribus. </p>
 </div></div><p></p><p></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"foo.ch1\\">Ch1</a></li>
+<li><a href="foo.ch1">Ch1</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 with block anchors compile "HTML: a single top level list" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<h1 id=\\"foo-bar\\">Foo Bar</h1>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Ch1</span></div>
-<a href=\\"foo.ch1\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "<h1 id="foo">Foo</h1>
+<h1 id="foo-bar">Foo Bar</h1>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Ch1</span></div>
+<a href="foo.ch1" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div><ul>
-<li><a aria-hidden=\\"true\\" class=\\"block-anchor anchor-heading icon-link\\" id=\\"^block-anchor\\" href=\\"#^block-anchor\\"></a>Reprehenderit doloribus. </li>
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><ul>
+<li><a aria-hidden="true" class="block-anchor anchor-heading icon-link" id="^block-anchor" href="#^block-anchor"></a>Reprehenderit doloribus. </li>
 </ul>
 </div></div><p></p><p></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"foo.ch1\\">Ch1</a></li>
+<li><a href="foo.ch1">Ch1</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 with block anchors compile "HTML: a single top level list" 2`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<h1 id=\\"foo-bar\\">Foo Bar</h1>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Ch1</span></div>
-<a href=\\"foo.ch1\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "<h1 id="foo">Foo</h1>
+<h1 id="foo-bar">Foo Bar</h1>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Ch1</span></div>
+<a href="foo.ch1" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div><ul>
-<li><a aria-hidden=\\"true\\" class=\\"block-anchor anchor-heading icon-link\\" id=\\"^block-anchor\\" href=\\"#^block-anchor\\"></a>Reprehenderit doloribus. </li>
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><ul>
+<li><a aria-hidden="true" class="block-anchor anchor-heading icon-link" id="^block-anchor" href="#^block-anchor"></a>Reprehenderit doloribus. </li>
 </ul>
 </div></div><p></p><p></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"foo.ch1\\">Ch1</a></li>
+<li><a href="foo.ch1">Ch1</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 with block anchors compile "HTML: after a paragraph block" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<h1 id=\\"foo-bar\\">Foo Bar</h1>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Ch1</span></div>
-<a href=\\"foo.ch1\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "<h1 id="foo">Foo</h1>
+<h1 id="foo-bar">Foo Bar</h1>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Ch1</span></div>
+<a href="foo.ch1" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div><p>Reprehenderit doloribus.
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><p>Reprehenderit doloribus.
 Sint minus fuga omnis non.</p>
 </div></div><p></p><p></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"foo.ch1\\">Ch1</a></li>
+<li><a href="foo.ch1">Ch1</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 with block anchors compile "HTML: after a paragraph block" 2`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<h1 id=\\"foo-bar\\">Foo Bar</h1>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Ch1</span></div>
-<a href=\\"foo.ch1\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "<h1 id="foo">Foo</h1>
+<h1 id="foo-bar">Foo Bar</h1>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Ch1</span></div>
+<a href="foo.ch1" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div><p>Reprehenderit doloribus.
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><p>Reprehenderit doloribus.
 Sint minus fuga omnis non.</p>
 </div></div><p></p><p></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"foo.ch1\\">Ch1</a></li>
+<li><a href="foo.ch1">Ch1</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 with block anchors compile "HTML: after list block" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<h1 id=\\"foo-bar\\">Foo Bar</h1>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Ch1</span></div>
-<a href=\\"foo.ch1\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "<h1 id="foo">Foo</h1>
+<h1 id="foo-bar">Foo Bar</h1>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Ch1</span></div>
+<a href="foo.ch1" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div><ul>
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><ul>
 <li>Sapiente sed accusamus eum.</li>
 <li>Ullam optio est quia.</li>
 </ul>
@@ -1415,29 +1285,29 @@ VFile {
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"foo.ch1\\">Ch1</a></li>
+<li><a href="foo.ch1">Ch1</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 with block anchors compile "HTML: after list block" 2`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<h1 id=\\"foo-bar\\">Foo Bar</h1>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Ch1</span></div>
-<a href=\\"foo.ch1\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "<h1 id="foo">Foo</h1>
+<h1 id="foo-bar">Foo Bar</h1>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Ch1</span></div>
+<a href="foo.ch1" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div><ul>
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><ul>
 <li>Sapiente sed accusamus eum.</li>
 <li>Ullam optio est quia.</li>
 </ul>
@@ -1445,1129 +1315,1045 @@ VFile {
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"foo.ch1\\">Ch1</a></li>
+<li><a href="foo.ch1">Ch1</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 with block anchors compile "HTML: after table block" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<h1 id=\\"foo-bar\\">Foo Bar</h1>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Ch1</span></div>
-<a href=\\"foo.ch1\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "<h1 id="foo">Foo</h1>
+<h1 id="foo-bar">Foo Bar</h1>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Ch1</span></div>
+<a href="foo.ch1" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Sapiente</th><th>accusamus</th></tr></thead><tbody><tr><td>Laborum</td><td>libero</td></tr><tr><td>Ullam</td><td>optio</td></tr></tbody></table>
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><p>| Sapiente | accusamus |
+|----------|-----------|
+| Laborum  | libero    |
+| Ullam    | optio     |</p>
 </div></div><p></p><p></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"foo.ch1\\">Ch1</a></li>
+<li><a href="foo.ch1">Ch1</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 with block anchors compile "HTML: after table block" 2`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<h1 id=\\"foo-bar\\">Foo Bar</h1>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Ch1</span></div>
-<a href=\\"foo.ch1\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "<h1 id="foo">Foo</h1>
+<h1 id="foo-bar">Foo Bar</h1>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Ch1</span></div>
+<a href="foo.ch1" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Sapiente</th><th>accusamus</th></tr></thead><tbody><tr><td>Laborum</td><td>libero</td></tr><tr><td>Ullam</td><td>optio</td></tr></tbody></table>
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><p>| Sapiente | accusamus |
+|----------|-----------|
+| Laborum  | libero    |
+| Ullam    | optio     |</p>
 </div></div><p></p><p></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"foo.ch1\\">Ch1</a></li>
+<li><a href="foo.ch1">Ch1</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 with block anchors compile "HTML: after table" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<h1 id=\\"foo-bar\\">Foo Bar</h1>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Ch1</span></div>
-<a href=\\"foo.ch1\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "<h1 id="foo">Foo</h1>
+<h1 id="foo-bar">Foo Bar</h1>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Ch1</span></div>
+<a href="foo.ch1" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Sapiente</th><th>accusamus</th></tr></thead><tbody><tr><td>Laborum</td><td>libero</td></tr><tr><td>Ullam</td><td>optio</td></tr></tbody></table>
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><p><a aria-hidden="true" class="block-anchor anchor-heading icon-link" id="^block-anchor" href="#^block-anchor"></a>| Sapiente | accusamus |
+|----------|-----------|
+| Laborum  | libero    |
+| Ullam    | optio     |
+</p>
 </div></div><p></p><p></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"foo.ch1\\">Ch1</a></li>
+<li><a href="foo.ch1">Ch1</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 with block anchors compile "HTML: after table" 2`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<h1 id=\\"foo-bar\\">Foo Bar</h1>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Ch1</span></div>
-<a href=\\"foo.ch1\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "<h1 id="foo">Foo</h1>
+<h1 id="foo-bar">Foo Bar</h1>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Ch1</span></div>
+<a href="foo.ch1" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Sapiente</th><th>accusamus</th></tr></thead><tbody><tr><td>Laborum</td><td>libero</td></tr><tr><td>Ullam</td><td>optio</td></tr></tbody></table>
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><p><a aria-hidden="true" class="block-anchor anchor-heading icon-link" id="^block-anchor" href="#^block-anchor"></a>| Sapiente | accusamus |
+|----------|-----------|
+| Laborum  | libero    |
+| Ullam    | optio     |
+</p>
 </div></div><p></p><p></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"foo.ch1\\">Ch1</a></li>
+<li><a href="foo.ch1">Ch1</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 with block anchors compile "HTML: immediately after a paragraph" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<h1 id=\\"foo-bar\\">Foo Bar</h1>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Ch1</span></div>
-<a href=\\"foo.ch1\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "<h1 id="foo">Foo</h1>
+<h1 id="foo-bar">Foo Bar</h1>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Ch1</span></div>
+<a href="foo.ch1" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div><p><a aria-hidden=\\"true\\" class=\\"block-anchor anchor-heading icon-link\\" id=\\"^block-anchor\\" href=\\"#^block-anchor\\"></a>Reprehenderit doloribus.
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><p><a aria-hidden="true" class="block-anchor anchor-heading icon-link" id="^block-anchor" href="#^block-anchor"></a>Reprehenderit doloribus.
 Sint minus fuga omnis non.
 </p>
 </div></div><p></p><p></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"foo.ch1\\">Ch1</a></li>
+<li><a href="foo.ch1">Ch1</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 with block anchors compile "HTML: immediately after a paragraph" 2`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<h1 id=\\"foo-bar\\">Foo Bar</h1>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Ch1</span></div>
-<a href=\\"foo.ch1\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "<h1 id="foo">Foo</h1>
+<h1 id="foo-bar">Foo Bar</h1>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Ch1</span></div>
+<a href="foo.ch1" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div><p><a aria-hidden=\\"true\\" class=\\"block-anchor anchor-heading icon-link\\" id=\\"^block-anchor\\" href=\\"#^block-anchor\\"></a>Reprehenderit doloribus.
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><p><a aria-hidden="true" class="block-anchor anchor-heading icon-link" id="^block-anchor" href="#^block-anchor"></a>Reprehenderit doloribus.
 Sint minus fuga omnis non.
 </p>
 </div></div><p></p><p></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"foo.ch1\\">Ch1</a></li>
+<li><a href="foo.ch1">Ch1</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 with block anchors compile "HTML: immediately after last list element" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<h1 id=\\"foo-bar\\">Foo Bar</h1>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Ch1</span></div>
-<a href=\\"foo.ch1\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "<h1 id="foo">Foo</h1>
+<h1 id="foo-bar">Foo Bar</h1>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Ch1</span></div>
+<a href="foo.ch1" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div><ul>
-<li><a aria-hidden=\\"true\\" class=\\"block-anchor anchor-heading icon-link\\" id=\\"^block-anchor\\" href=\\"#^block-anchor\\"></a>Sint minus fuga omnis non.
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><ul>
+<li><a aria-hidden="true" class="block-anchor anchor-heading icon-link" id="^block-anchor" href="#^block-anchor"></a>Sint minus fuga omnis non.
 </li>
 </ul>
 </div></div><p></p><p></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"foo.ch1\\">Ch1</a></li>
+<li><a href="foo.ch1">Ch1</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 with block anchors compile "HTML: immediately after last list element" 2`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<h1 id=\\"foo-bar\\">Foo Bar</h1>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Ch1</span></div>
-<a href=\\"foo.ch1\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "<h1 id="foo">Foo</h1>
+<h1 id="foo-bar">Foo Bar</h1>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Ch1</span></div>
+<a href="foo.ch1" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div><ul>
-<li><a aria-hidden=\\"true\\" class=\\"block-anchor anchor-heading icon-link\\" id=\\"^block-anchor\\" href=\\"#^block-anchor\\"></a>Sint minus fuga omnis non.
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><ul>
+<li><a aria-hidden="true" class="block-anchor anchor-heading icon-link" id="^block-anchor" href="#^block-anchor"></a>Sint minus fuga omnis non.
 </li>
 </ul>
 </div></div><p></p><p></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"foo.ch1\\">Ch1</a></li>
+<li><a href="foo.ch1">Ch1</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 with block anchors compile "HTML: in paragraph" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<h1 id=\\"foo-bar\\">Foo Bar</h1>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Ch1</span></div>
-<a href=\\"foo.ch1\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "<h1 id="foo">Foo</h1>
+<h1 id="foo-bar">Foo Bar</h1>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Ch1</span></div>
+<a href="foo.ch1" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div><p><a aria-hidden=\\"true\\" class=\\"block-anchor anchor-heading icon-link\\" id=\\"^block-anchor\\" href=\\"#^block-anchor\\"></a>Reprehenderit doloribus.
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><p><a aria-hidden="true" class="block-anchor anchor-heading icon-link" id="^block-anchor" href="#^block-anchor"></a>Reprehenderit doloribus.
 Sint minus fuga omnis non. </p>
 </div></div><p></p><p></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"foo.ch1\\">Ch1</a></li>
+<li><a href="foo.ch1">Ch1</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 with block anchors compile "HTML: in paragraph" 2`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<h1 id=\\"foo-bar\\">Foo Bar</h1>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Ch1</span></div>
-<a href=\\"foo.ch1\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "<h1 id="foo">Foo</h1>
+<h1 id="foo-bar">Foo Bar</h1>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Ch1</span></div>
+<a href="foo.ch1" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div><p><a aria-hidden=\\"true\\" class=\\"block-anchor anchor-heading icon-link\\" id=\\"^block-anchor\\" href=\\"#^block-anchor\\"></a>Reprehenderit doloribus.
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><p><a aria-hidden="true" class="block-anchor anchor-heading icon-link" id="^block-anchor" href="#^block-anchor"></a>Reprehenderit doloribus.
 Sint minus fuga omnis non. </p>
 </div></div><p></p><p></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"foo.ch1\\">Ch1</a></li>
+<li><a href="foo.ch1">Ch1</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 with block anchors compile "HTML: in table" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<h1 id=\\"foo-bar\\">Foo Bar</h1>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Ch1</span></div>
-<a href=\\"foo.ch1\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "<h1 id="foo">Foo</h1>
+<h1 id="foo-bar">Foo Bar</h1>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Ch1</span></div>
+<a href="foo.ch1" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th><a aria-hidden=\\"true\\" class=\\"block-anchor anchor-heading icon-link\\" id=\\"^block-anchor\\" href=\\"#^block-anchor\\"></a>Sapiente</th><th>accusamus</th></tr></thead><tbody><tr><td>Laborum</td><td>libero</td></tr><tr><td>Ullam</td><td>optio</td></tr></tbody></table>
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><p><a aria-hidden="true" class="block-anchor anchor-heading icon-link" id="^block-anchor" href="#^block-anchor"></a>| Sapiente | accusamus |
+|----------|-----------|
+| Laborum  | libero    | | Ullam    | optio     |</p>
 </div></div><p></p><p></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"foo.ch1\\">Ch1</a></li>
+<li><a href="foo.ch1">Ch1</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 with block anchors compile "HTML: in table" 2`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<h1 id=\\"foo-bar\\">Foo Bar</h1>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Ch1</span></div>
-<a href=\\"foo.ch1\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "<h1 id="foo">Foo</h1>
+<h1 id="foo-bar">Foo Bar</h1>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Ch1</span></div>
+<a href="foo.ch1" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th><a aria-hidden=\\"true\\" class=\\"block-anchor anchor-heading icon-link\\" id=\\"^block-anchor\\" href=\\"#^block-anchor\\"></a>Sapiente</th><th>accusamus</th></tr></thead><tbody><tr><td>Laborum</td><td>libero</td></tr><tr><td>Ullam</td><td>optio</td></tr></tbody></table>
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><p><a aria-hidden="true" class="block-anchor anchor-heading icon-link" id="^block-anchor" href="#^block-anchor"></a>| Sapiente | accusamus |
+|----------|-----------|
+| Laborum  | libero    | | Ullam    | optio     |</p>
 </div></div><p></p><p></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"foo.ch1\\">Ch1</a></li>
+<li><a href="foo.ch1">Ch1</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 with block anchors compile "HTML: list element" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<h1 id=\\"foo-bar\\">Foo Bar</h1>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Ch1</span></div>
-<a href=\\"foo.ch1\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "<h1 id="foo">Foo</h1>
+<h1 id="foo-bar">Foo Bar</h1>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Ch1</span></div>
+<a href="foo.ch1" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div><ul>
-<li><a aria-hidden=\\"true\\" class=\\"block-anchor anchor-heading icon-link\\" id=\\"^block-anchor\\" href=\\"#^block-anchor\\"></a>Reprehenderit doloribus. </li>
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><ul>
+<li><a aria-hidden="true" class="block-anchor anchor-heading icon-link" id="^block-anchor" href="#^block-anchor"></a>Reprehenderit doloribus. </li>
 </ul>
 </div></div><p></p><p></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"foo.ch1\\">Ch1</a></li>
+<li><a href="foo.ch1">Ch1</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 with block anchors compile "HTML: list element" 2`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<h1 id=\\"foo-bar\\">Foo Bar</h1>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Ch1</span></div>
-<a href=\\"foo.ch1\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "<h1 id="foo">Foo</h1>
+<h1 id="foo-bar">Foo Bar</h1>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Ch1</span></div>
+<a href="foo.ch1" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div><ul>
-<li><a aria-hidden=\\"true\\" class=\\"block-anchor anchor-heading icon-link\\" id=\\"^block-anchor\\" href=\\"#^block-anchor\\"></a>Reprehenderit doloribus. </li>
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><ul>
+<li><a aria-hidden="true" class="block-anchor anchor-heading icon-link" id="^block-anchor" href="#^block-anchor"></a>Reprehenderit doloribus. </li>
 </ul>
 </div></div><p></p><p></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"foo.ch1\\">Ch1</a></li>
+<li><a href="foo.ch1">Ch1</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 with block anchors compile "HTML: nested list element targeting a single item without children" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<h1 id=\\"foo-bar\\">Foo Bar</h1>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Ch1</span></div>
-<a href=\\"foo.ch1\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "<h1 id="foo">Foo</h1>
+<h1 id="foo-bar">Foo Bar</h1>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Ch1</span></div>
+<a href="foo.ch1" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div><ul>
-<li><a aria-hidden=\\"true\\" class=\\"block-anchor anchor-heading icon-link\\" id=\\"^block-anchor\\" href=\\"#^block-anchor\\"></a>Ullam optio est quia. </li>
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><ul>
+<li><a aria-hidden="true" class="block-anchor anchor-heading icon-link" id="^block-anchor" href="#^block-anchor"></a>Ullam optio est quia. </li>
 </ul>
 </div></div><p></p><p></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"foo.ch1\\">Ch1</a></li>
+<li><a href="foo.ch1">Ch1</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 with block anchors compile "HTML: nested list element targeting a single item without children" 2`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<h1 id=\\"foo-bar\\">Foo Bar</h1>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Ch1</span></div>
-<a href=\\"foo.ch1\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "<h1 id="foo">Foo</h1>
+<h1 id="foo-bar">Foo Bar</h1>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Ch1</span></div>
+<a href="foo.ch1" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div><ul>
-<li><a aria-hidden=\\"true\\" class=\\"block-anchor anchor-heading icon-link\\" id=\\"^block-anchor\\" href=\\"#^block-anchor\\"></a>Ullam optio est quia. </li>
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><ul>
+<li><a aria-hidden="true" class="block-anchor anchor-heading icon-link" id="^block-anchor" href="#^block-anchor"></a>Ullam optio est quia. </li>
 </ul>
 </div></div><p></p><p></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"foo.ch1\\">Ch1</a></li>
+<li><a href="foo.ch1">Ch1</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 with block anchors compile "HTML: nested list element" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<h1 id=\\"foo-bar\\">Foo Bar</h1>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Ch1</span></div>
-<a href=\\"foo.ch1\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "<h1 id="foo">Foo</h1>
+<h1 id="foo-bar">Foo Bar</h1>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Ch1</span></div>
+<a href="foo.ch1" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div><ul>
-<li><a aria-hidden=\\"true\\" class=\\"block-anchor anchor-heading icon-link\\" id=\\"^block-anchor\\" href=\\"#^block-anchor\\"></a>Reprehenderit doloribus. </li>
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><ul>
+<li><a aria-hidden="true" class="block-anchor anchor-heading icon-link" id="^block-anchor" href="#^block-anchor"></a>Reprehenderit doloribus. </li>
 </ul>
 </div></div><p></p><p></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"foo.ch1\\">Ch1</a></li>
+<li><a href="foo.ch1">Ch1</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 with block anchors compile "HTML: nested list element" 2`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<h1 id=\\"foo-bar\\">Foo Bar</h1>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Ch1</span></div>
-<a href=\\"foo.ch1\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "<h1 id="foo">Foo</h1>
+<h1 id="foo-bar">Foo Bar</h1>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Ch1</span></div>
+<a href="foo.ch1" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div><ul>
-<li><a aria-hidden=\\"true\\" class=\\"block-anchor anchor-heading icon-link\\" id=\\"^block-anchor\\" href=\\"#^block-anchor\\"></a>Reprehenderit doloribus. </li>
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><ul>
+<li><a aria-hidden="true" class="block-anchor anchor-heading icon-link" id="^block-anchor" href="#^block-anchor"></a>Reprehenderit doloribus. </li>
 </ul>
 </div></div><p></p><p></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"foo.ch1\\">Ch1</a></li>
+<li><a href="foo.ch1">Ch1</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 with block anchors compile "HTML: range across multiple lists" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<h1 id=\\"foo-bar\\">Foo Bar</h1>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Ch1</span></div>
-<a href=\\"foo.ch1\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "<h1 id="foo">Foo</h1>
+<h1 id="foo-bar">Foo Bar</h1>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Ch1</span></div>
+<a href="foo.ch1" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div><ul>
-<li><a aria-hidden=\\"true\\" class=\\"block-anchor anchor-heading icon-link\\" id=\\"^start\\" href=\\"#^start\\"></a>Ullam optio est quia. </li>
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><ul>
+<li><a aria-hidden="true" class="block-anchor anchor-heading icon-link" id="^start" href="#^start"></a>Ullam optio est quia. </li>
 <li>Reprehenderit doloribus.</li>
 </ul>
 <p>Sapiente sed accusamus eum.</p>
 <ul>
-<li><a aria-hidden=\\"true\\" class=\\"block-anchor anchor-heading icon-link\\" id=\\"^fin\\" href=\\"#^fin\\"></a>Sint minus fuga omnis non. </li>
+<li><a aria-hidden="true" class="block-anchor anchor-heading icon-link" id="^fin" href="#^fin"></a>Sint minus fuga omnis non. </li>
 </ul>
 </div></div><p></p><p></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"foo.ch1\\">Ch1</a></li>
+<li><a href="foo.ch1">Ch1</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 with block anchors compile "HTML: range across multiple lists" 2`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<h1 id=\\"foo-bar\\">Foo Bar</h1>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Ch1</span></div>
-<a href=\\"foo.ch1\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "<h1 id="foo">Foo</h1>
+<h1 id="foo-bar">Foo Bar</h1>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Ch1</span></div>
+<a href="foo.ch1" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div><ul>
-<li><a aria-hidden=\\"true\\" class=\\"block-anchor anchor-heading icon-link\\" id=\\"^start\\" href=\\"#^start\\"></a>Ullam optio est quia. </li>
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><ul>
+<li><a aria-hidden="true" class="block-anchor anchor-heading icon-link" id="^start" href="#^start"></a>Ullam optio est quia. </li>
 <li>Reprehenderit doloribus.</li>
 </ul>
 <p>Sapiente sed accusamus eum.</p>
 <ul>
-<li><a aria-hidden=\\"true\\" class=\\"block-anchor anchor-heading icon-link\\" id=\\"^fin\\" href=\\"#^fin\\"></a>Sint minus fuga omnis non. </li>
+<li><a aria-hidden="true" class="block-anchor anchor-heading icon-link" id="^fin" href="#^fin"></a>Sint minus fuga omnis non. </li>
 </ul>
 </div></div><p></p><p></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"foo.ch1\\">Ch1</a></li>
+<li><a href="foo.ch1">Ch1</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 with block anchors compile "HTML: range from a block anchor to a header" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<h1 id=\\"foo-bar\\">Foo Bar</h1>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Ch1</span></div>
-<a href=\\"foo.ch1\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "<h1 id="foo">Foo</h1>
+<h1 id="foo-bar">Foo Bar</h1>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Ch1</span></div>
+<a href="foo.ch1" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div><p><a aria-hidden=\\"true\\" class=\\"block-anchor anchor-heading icon-link\\" id=\\"^start\\" href=\\"#^start\\"></a>Sint minus fuga omnis non.
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><p><a aria-hidden="true" class="block-anchor anchor-heading icon-link" id="^start" href="#^start"></a>Sint minus fuga omnis non.
 Sapiente sed accusamus eum. </p>
 </div></div><p></p><p></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"foo.ch1\\">Ch1</a></li>
+<li><a href="foo.ch1">Ch1</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 with block anchors compile "HTML: range from a block anchor to a header" 2`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<h1 id=\\"foo-bar\\">Foo Bar</h1>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Ch1</span></div>
-<a href=\\"foo.ch1\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "<h1 id="foo">Foo</h1>
+<h1 id="foo-bar">Foo Bar</h1>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Ch1</span></div>
+<a href="foo.ch1" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div><p><a aria-hidden=\\"true\\" class=\\"block-anchor anchor-heading icon-link\\" id=\\"^start\\" href=\\"#^start\\"></a>Sint minus fuga omnis non.
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><p><a aria-hidden="true" class="block-anchor anchor-heading icon-link" id="^start" href="#^start"></a>Sint minus fuga omnis non.
 Sapiente sed accusamus eum. </p>
 </div></div><p></p><p></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"foo.ch1\\">Ch1</a></li>
+<li><a href="foo.ch1">Ch1</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 with block anchors compile "HTML: range from a header to a block anchor" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<h1 id=\\"foo-bar\\">Foo Bar</h1>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Ch1</span></div>
-<a href=\\"foo.ch1\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "<h1 id="foo">Foo</h1>
+<h1 id="foo-bar">Foo Bar</h1>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Ch1</span></div>
+<a href="foo.ch1" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div><h1 id=\\"start\\">start</h1>
-<p><a aria-hidden=\\"true\\" class=\\"block-anchor anchor-heading icon-link\\" id=\\"^fin\\" href=\\"#^fin\\"></a>Sint minus fuga omnis non.
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><h1 id="start">start</h1>
+<p><a aria-hidden="true" class="block-anchor anchor-heading icon-link" id="^fin" href="#^fin"></a>Sint minus fuga omnis non.
 Sapiente sed accusamus eum. </p>
 </div></div><p></p><p></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"foo.ch1\\">Ch1</a></li>
+<li><a href="foo.ch1">Ch1</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 with block anchors compile "HTML: range from a header to a block anchor" 2`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<h1 id=\\"foo-bar\\">Foo Bar</h1>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Ch1</span></div>
-<a href=\\"foo.ch1\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "<h1 id="foo">Foo</h1>
+<h1 id="foo-bar">Foo Bar</h1>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Ch1</span></div>
+<a href="foo.ch1" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div><h1 id=\\"start\\">start</h1>
-<p><a aria-hidden=\\"true\\" class=\\"block-anchor anchor-heading icon-link\\" id=\\"^fin\\" href=\\"#^fin\\"></a>Sint minus fuga omnis non.
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><h1 id="start">start</h1>
+<p><a aria-hidden="true" class="block-anchor anchor-heading icon-link" id="^fin" href="#^fin"></a>Sint minus fuga omnis non.
 Sapiente sed accusamus eum. </p>
 </div></div><p></p><p></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"foo.ch1\\">Ch1</a></li>
+<li><a href="foo.ch1">Ch1</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 with block anchors compile "HTML: range from a list to a paragraph" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<h1 id=\\"foo-bar\\">Foo Bar</h1>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Ch1</span></div>
-<a href=\\"foo.ch1\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "<h1 id="foo">Foo</h1>
+<h1 id="foo-bar">Foo Bar</h1>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Ch1</span></div>
+<a href="foo.ch1" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div><ul>
-<li><a aria-hidden=\\"true\\" class=\\"block-anchor anchor-heading icon-link\\" id=\\"^start\\" href=\\"#^start\\"></a>Ullam optio est quia. </li>
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><ul>
+<li><a aria-hidden="true" class="block-anchor anchor-heading icon-link" id="^start" href="#^start"></a>Ullam optio est quia. </li>
 <li>Reprehenderit doloribus.</li>
 </ul>
-<p><a aria-hidden=\\"true\\" class=\\"block-anchor anchor-heading icon-link\\" id=\\"^fin\\" href=\\"#^fin\\"></a>Sapiente sed accusamus eum.
+<p><a aria-hidden="true" class="block-anchor anchor-heading icon-link" id="^fin" href="#^fin"></a>Sapiente sed accusamus eum.
 Sint minus fuga omnis non. </p>
 </div></div><p></p><p></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"foo.ch1\\">Ch1</a></li>
+<li><a href="foo.ch1">Ch1</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 with block anchors compile "HTML: range from a list to a paragraph" 2`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<h1 id=\\"foo-bar\\">Foo Bar</h1>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Ch1</span></div>
-<a href=\\"foo.ch1\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "<h1 id="foo">Foo</h1>
+<h1 id="foo-bar">Foo Bar</h1>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Ch1</span></div>
+<a href="foo.ch1" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div><ul>
-<li><a aria-hidden=\\"true\\" class=\\"block-anchor anchor-heading icon-link\\" id=\\"^start\\" href=\\"#^start\\"></a>Ullam optio est quia. </li>
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><ul>
+<li><a aria-hidden="true" class="block-anchor anchor-heading icon-link" id="^start" href="#^start"></a>Ullam optio est quia. </li>
 <li>Reprehenderit doloribus.</li>
 </ul>
-<p><a aria-hidden=\\"true\\" class=\\"block-anchor anchor-heading icon-link\\" id=\\"^fin\\" href=\\"#^fin\\"></a>Sapiente sed accusamus eum.
+<p><a aria-hidden="true" class="block-anchor anchor-heading icon-link" id="^fin" href="#^fin"></a>Sapiente sed accusamus eum.
 Sint minus fuga omnis non. </p>
 </div></div><p></p><p></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"foo.ch1\\">Ch1</a></li>
+<li><a href="foo.ch1">Ch1</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 with block anchors compile "HTML: range from a paragraph to a list" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<h1 id=\\"foo-bar\\">Foo Bar</h1>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Ch1</span></div>
-<a href=\\"foo.ch1\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "<h1 id="foo">Foo</h1>
+<h1 id="foo-bar">Foo Bar</h1>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Ch1</span></div>
+<a href="foo.ch1" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div><p><a aria-hidden=\\"true\\" class=\\"block-anchor anchor-heading icon-link\\" id=\\"^start\\" href=\\"#^start\\"></a>Sint minus fuga omnis non.
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><p><a aria-hidden="true" class="block-anchor anchor-heading icon-link" id="^start" href="#^start"></a>Sint minus fuga omnis non.
 Sapiente sed accusamus eum. </p>
 <ul>
 <li>Reprehenderit doloribus.</li>
-<li><a aria-hidden=\\"true\\" class=\\"block-anchor anchor-heading icon-link\\" id=\\"^fin\\" href=\\"#^fin\\"></a>Ullam optio est quia. </li>
+<li><a aria-hidden="true" class="block-anchor anchor-heading icon-link" id="^fin" href="#^fin"></a>Ullam optio est quia. </li>
 </ul>
 </div></div><p></p><p></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"foo.ch1\\">Ch1</a></li>
+<li><a href="foo.ch1">Ch1</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 with block anchors compile "HTML: range from a paragraph to a list" 2`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<h1 id=\\"foo-bar\\">Foo Bar</h1>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Ch1</span></div>
-<a href=\\"foo.ch1\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "<h1 id="foo">Foo</h1>
+<h1 id="foo-bar">Foo Bar</h1>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Ch1</span></div>
+<a href="foo.ch1" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div><p><a aria-hidden=\\"true\\" class=\\"block-anchor anchor-heading icon-link\\" id=\\"^start\\" href=\\"#^start\\"></a>Sint minus fuga omnis non.
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><p><a aria-hidden="true" class="block-anchor anchor-heading icon-link" id="^start" href="#^start"></a>Sint minus fuga omnis non.
 Sapiente sed accusamus eum. </p>
 <ul>
 <li>Reprehenderit doloribus.</li>
-<li><a aria-hidden=\\"true\\" class=\\"block-anchor anchor-heading icon-link\\" id=\\"^fin\\" href=\\"#^fin\\"></a>Ullam optio est quia. </li>
+<li><a aria-hidden="true" class="block-anchor anchor-heading icon-link" id="^fin" href="#^fin"></a>Ullam optio est quia. </li>
 </ul>
 </div></div><p></p><p></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"foo.ch1\\">Ch1</a></li>
+<li><a href="foo.ch1">Ch1</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 with block anchors compile "HTML: range that has an invalid end block anchor" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<h1 id=\\"foo-bar\\">Foo Bar</h1>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Ch1</span></div>
-<a href=\\"foo.ch1\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "<h1 id="foo">Foo</h1>
+<h1 id="foo-bar">Foo Bar</h1>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Ch1</span></div>
+<a href="foo.ch1" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div><p>End anchor ^invalid-end not found</p>
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><p>End anchor ^invalid-end not found</p>
 </div></div><p></p><p></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"foo.ch1\\">Ch1</a></li>
+<li><a href="foo.ch1">Ch1</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 with block anchors compile "HTML: range that has an invalid end block anchor" 2`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<h1 id=\\"foo-bar\\">Foo Bar</h1>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Ch1</span></div>
-<a href=\\"foo.ch1\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "<h1 id="foo">Foo</h1>
+<h1 id="foo-bar">Foo Bar</h1>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Ch1</span></div>
+<a href="foo.ch1" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div><p>End anchor ^invalid-end not found</p>
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><p>End anchor ^invalid-end not found</p>
 </div></div><p></p><p></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"foo.ch1\\">Ch1</a></li>
+<li><a href="foo.ch1">Ch1</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 with block anchors compile "HTML: range that has an invalid start block anchor" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<h1 id=\\"foo-bar\\">Foo Bar</h1>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Ch1</span></div>
-<a href=\\"foo.ch1\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "<h1 id="foo">Foo</h1>
+<h1 id="foo-bar">Foo Bar</h1>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Ch1</span></div>
+<a href="foo.ch1" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div><p>Start anchor ^invalid-start not found</p>
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><p>Start anchor ^invalid-start not found</p>
 </div></div><p></p><p></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"foo.ch1\\">Ch1</a></li>
+<li><a href="foo.ch1">Ch1</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 with block anchors compile "HTML: range that has an invalid start block anchor" 2`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<h1 id=\\"foo-bar\\">Foo Bar</h1>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Ch1</span></div>
-<a href=\\"foo.ch1\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "<h1 id="foo">Foo</h1>
+<h1 id="foo-bar">Foo Bar</h1>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Ch1</span></div>
+<a href="foo.ch1" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div><p>Start anchor ^invalid-start not found</p>
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><p>Start anchor ^invalid-start not found</p>
 </div></div><p></p><p></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"foo.ch1\\">Ch1</a></li>
+<li><a href="foo.ch1">Ch1</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 with block anchors compile "HTML: range within list" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<h1 id=\\"foo-bar\\">Foo Bar</h1>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Ch1</span></div>
-<a href=\\"foo.ch1\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "<h1 id="foo">Foo</h1>
+<h1 id="foo-bar">Foo Bar</h1>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Ch1</span></div>
+<a href="foo.ch1" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div><ul>
-<li><a aria-hidden=\\"true\\" class=\\"block-anchor anchor-heading icon-link\\" id=\\"^start\\" href=\\"#^start\\"></a>Ullam optio est quia. </li>
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><ul>
+<li><a aria-hidden="true" class="block-anchor anchor-heading icon-link" id="^start" href="#^start"></a>Ullam optio est quia. </li>
 <li>Reprehenderit doloribus.</li>
-<li><a aria-hidden=\\"true\\" class=\\"block-anchor anchor-heading icon-link\\" id=\\"^fin\\" href=\\"#^fin\\"></a>Sint minus fuga omnis non. </li>
+<li><a aria-hidden="true" class="block-anchor anchor-heading icon-link" id="^fin" href="#^fin"></a>Sint minus fuga omnis non. </li>
 </ul>
 </div></div><p></p><p></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"foo.ch1\\">Ch1</a></li>
+<li><a href="foo.ch1">Ch1</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 with block anchors compile "HTML: range within list" 2`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<h1 id=\\"foo-bar\\">Foo Bar</h1>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Ch1</span></div>
-<a href=\\"foo.ch1\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "<h1 id="foo">Foo</h1>
+<h1 id="foo-bar">Foo Bar</h1>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Ch1</span></div>
+<a href="foo.ch1" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div><ul>
-<li><a aria-hidden=\\"true\\" class=\\"block-anchor anchor-heading icon-link\\" id=\\"^start\\" href=\\"#^start\\"></a>Ullam optio est quia. </li>
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><ul>
+<li><a aria-hidden="true" class="block-anchor anchor-heading icon-link" id="^start" href="#^start"></a>Ullam optio est quia. </li>
 <li>Reprehenderit doloribus.</li>
-<li><a aria-hidden=\\"true\\" class=\\"block-anchor anchor-heading icon-link\\" id=\\"^fin\\" href=\\"#^fin\\"></a>Sint minus fuga omnis non. </li>
+<li><a aria-hidden="true" class="block-anchor anchor-heading icon-link" id="^fin" href="#^fin"></a>Sint minus fuga omnis non. </li>
 </ul>
 </div></div><p></p><p></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"foo.ch1\\">Ch1</a></li>
+<li><a href="foo.ch1">Ch1</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 with block anchors compile "HTML: range within nested lists" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<h1 id=\\"foo-bar\\">Foo Bar</h1>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Ch1</span></div>
-<a href=\\"foo.ch1\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "<h1 id="foo">Foo</h1>
+<h1 id="foo-bar">Foo Bar</h1>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Ch1</span></div>
+<a href="foo.ch1" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div><ul>
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><ul>
 <li>Sapiente sed accusamus eum.
 <ul>
-<li><a aria-hidden=\\"true\\" class=\\"block-anchor anchor-heading icon-link\\" id=\\"^start\\" href=\\"#^start\\"></a>Ullam optio est quia. </li>
+<li><a aria-hidden="true" class="block-anchor anchor-heading icon-link" id="^start" href="#^start"></a>Ullam optio est quia. </li>
 </ul>
 </li>
 <li>Reprehenderit doloribus.
 <ul>
-<li><a aria-hidden=\\"true\\" class=\\"block-anchor anchor-heading icon-link\\" id=\\"^fin\\" href=\\"#^fin\\"></a>Sint minus fuga omnis non. </li>
+<li><a aria-hidden="true" class="block-anchor anchor-heading icon-link" id="^fin" href="#^fin"></a>Sint minus fuga omnis non. </li>
 </ul>
 </li>
 </ul>
@@ -2575,37 +2361,37 @@ VFile {
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"foo.ch1\\">Ch1</a></li>
+<li><a href="foo.ch1">Ch1</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 with block anchors compile "HTML: range within nested lists" 2`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<h1 id=\\"foo-bar\\">Foo Bar</h1>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Ch1</span></div>
-<a href=\\"foo.ch1\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "<h1 id="foo">Foo</h1>
+<h1 id="foo-bar">Foo Bar</h1>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Ch1</span></div>
+<a href="foo.ch1" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div><ul>
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><ul>
 <li>Sapiente sed accusamus eum.
 <ul>
-<li><a aria-hidden=\\"true\\" class=\\"block-anchor anchor-heading icon-link\\" id=\\"^start\\" href=\\"#^start\\"></a>Ullam optio est quia. </li>
+<li><a aria-hidden="true" class="block-anchor anchor-heading icon-link" id="^start" href="#^start"></a>Ullam optio est quia. </li>
 </ul>
 </li>
 <li>Reprehenderit doloribus.
 <ul>
-<li><a aria-hidden=\\"true\\" class=\\"block-anchor anchor-heading icon-link\\" id=\\"^fin\\" href=\\"#^fin\\"></a>Sint minus fuga omnis non. </li>
+<li><a aria-hidden="true" class="block-anchor anchor-heading icon-link" id="^fin" href="#^fin"></a>Sint minus fuga omnis non. </li>
 </ul>
 </li>
 </ul>
@@ -2613,51 +2399,42 @@ VFile {
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"foo.ch1\\">Ch1</a></li>
+<li><a href="foo.ch1">Ch1</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 
 exports[`noteRefV2 with block anchors compile "HTML: with footnotes" 1`] = `
 VFile {
-  "contents": "<h1 id=\\"foo\\">Foo</h1>
-<h1 id=\\"illum-nostrum\\">Illum Nostrum</h1>
-<p>Illum in aut eos voluptas nostrum possimus commodi. <a id=\\"fnref-quo\\" class=\\"fnref\\" href=\\"#fn-quo\\">quo</a></p>
-<p></p><p></p><div class=\\"portal-container\\">
-<div class=\\"portal-head\\">
-<div class=\\"portal-backlink\\">
-<div class=\\"portal-title\\">From <span class=\\"portal-text-title\\">Ch1</span></div>
-<a href=\\"foo.ch1\\" class=\\"portal-arrow\\">Go to text <span class=\\"right-arrow\\">→</span></a>
+  "contents": "<h1 id="foo">Foo</h1>
+<h1 id="illum-nostrum">Illum Nostrum</h1>
+<p>Illum in aut eos voluptas nostrum possimus commodi. [<abbr title="Id et velit ducimus quo ut.">^quo</abbr>]</p>
+<p></p><p></p><div class="portal-container">
+<div class="portal-head">
+<div class="portal-backlink">
+<div class="portal-title">From <span class="portal-text-title">Ch1</span></div>
+<a href="foo.ch1" class="portal-arrow">Go to text <span class="right-arrow">→</span></a>
 </div>
 </div>
-<div id=\\"portal-parent-anchor\\" class=\\"portal-parent\\" markdown=\\"1\\">
-<div class=\\"portal-parent-fader-top\\"></div>
-<div class=\\"portal-parent-fader-bottom\\"></div><h1 id=\\"start\\">start</h1>
+<div id="portal-parent-anchor" class="portal-parent" markdown="1">
+<div class="portal-parent-fader-top"></div>
+<div class="portal-parent-fader-bottom"></div><h1 id="start">start</h1>
 <p>Laborum libero quia ducimus.</p>
-<p>Iure neque alias dolorem. <a id=\\"fnref-minus\\" class=\\"fnref\\" href=\\"#fn-minus\\">minus</a></p>
-<hr>
-<h2 id=\\"footnotes\\">Footnotes</h2>
-<ol>
-<li><span id=\\"fn-minus\\" style=\\"width: 0; height: 0;\\"></span><p>Et porro minus facilis qui.<a class=\\"fn\\" href=\\"#fnref-minus\\">˄</a></p></li>
-</ol>
+<p>Iure neque alias dolorem. [^minus]</p>
 </div></div><p></p><p></p>
 <hr>
 <strong>Children</strong>
 <ol>
-<li><a href=\\"foo.ch1\\">Ch1</a></li>
-</ol>
-<h2 id=\\"footnotes-1\\">Footnotes</h2>
-<ol>
-<li><span id=\\"fn-quo\\" style=\\"width: 0; height: 0;\\"></span><p>Id et velit ducimus quo ut.<a class=\\"fn\\" href=\\"#fnref-quo\\">˄</a></p></li>
+<li><a href="foo.ch1">Ch1</a></li>
 </ol>",
   "cwd": "<PROJECT_ROOT>",
-  "data": Object {},
-  "history": Array [],
-  "messages": Array [],
+  "data": {},
+  "history": [],
+  "messages": [],
 }
 `;
 

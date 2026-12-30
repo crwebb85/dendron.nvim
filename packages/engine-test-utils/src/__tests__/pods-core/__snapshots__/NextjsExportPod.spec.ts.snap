@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`GIVEN NextExport pod WHEN copy siteBanner AND WHEN siteBanner exist THEN banner is copied 1`] = `"export default function Banner { return <div> Banner </div> };"`;
 
