@@ -16,7 +16,7 @@ import variables from "remark-variables";
 import raw from "rehype-raw";
 import slug from "rehype-slug";
 import rehypeStringify from "rehype-stringify";
-import remark from "remark";
+import { unified } from "unified";
 import { abbrPlugin } from "./remark/abbr.js";
 import footnotes from "remark-footnotes";
 import frontmatterPlugin from "remark-frontmatter";
@@ -42,6 +42,7 @@ import {
   type ProcOptsV5,
 } from "./utilsv5.js";
 import type { DendronProcessor } from "./processor.js";
+import { initializeLegacyVFile } from "./processor.js";
 
 /**
  * Special version of MDUtilsV5 to get preview working in the web extension.
@@ -69,9 +70,10 @@ export class MDUtilsV5Web {
   ) {
     const errors: DendronError[] = [];
     opts = _.defaults(opts, { flavor: ProcFlavor.REGULAR });
-    let proc = (remark() as unknown as DendronProcessor)
+    let proc = (unified() as unknown as DendronProcessor)
       .use(remarkParse)
       .use(initializeLegacyMarkdownParser)
+      .use(initializeLegacyVFile)
       .use(frontmatterPlugin, ["yaml"])
       .use(abbrPlugin)
       .use({ settings: { listItemIndent: "one", fences: true, bullet: "-" } })

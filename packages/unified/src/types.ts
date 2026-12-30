@@ -8,11 +8,14 @@ import {
 } from "@dendronhq/common-all";
 import type { Heading, Image, Parent, Root } from "mdast";
 import type { Processor } from "unified";
+import type { VFile as UnifiedVFile } from "vfile";
 import type { DendronPubOpts } from "./remark/dendronPub.js";
 import type { WikiLinksOpts } from "./remark/wikiLinks.js";
 
 export type { Node as UnistNode } from "unist";
-export type { VFile } from "vfile";
+export type VFile = UnifiedVFile & {
+  contents?: UnifiedVFile["value"];
+};
 export type { Processor };
 export { DendronASTDest };
 

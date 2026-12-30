@@ -18,7 +18,7 @@ import mermaid from "@dendronhq/remark-mermaid";
 import _ from "lodash";
 import link from "rehype-autolink-headings";
 import math from "remark-math";
-import toMarkdown from "mdast-util-to-markdown";
+import { toMarkdown } from "mdast-util-to-markdown";
 import { toMarkdown as gfmTable } from "mdast-util-gfm-table";
 // @ts-ignore
 import variables from "remark-variables";
@@ -27,7 +27,7 @@ import katex from "rehype-katex";
 import raw from "rehype-raw";
 import slug from "rehype-slug";
 import rehypeStringify from "rehype-stringify";
-import remark from "remark";
+import { unified } from "unified";
 import { abbrPlugin } from "./remark/abbr.js";
 import footnotes from "remark-footnotes";
 import frontmatterPlugin from "remark-frontmatter";
@@ -35,9 +35,11 @@ import remarkParse from "remark-parse";
 import remark2rehype from "remark-rehype";
 // import rehypeWrap from "rehype-wrap";
 import { wrap } from "./rehype/wrap.js";
-import type {
-  DendronProcessor,
-  DendronTransformer,
+import {
+  initializeLegacyVFile,
+  hideModernVFileValue,
+  type DendronProcessor,
+  type DendronTransformer,
 } from "./processor.js";
 import { hierarchies } from "./remark/index.js";
 import { backlinks } from "./remark/backlinks.js";
@@ -65,7 +67,8 @@ type LegacyMarkdownExtension = {
 function createMarkdownCompiler(
   processor: DendronProcessor,
 ): DendronProcessor["Compiler"] {
-  const compiler = (tree: Node): string => {
+  function compiler(tree: Node, file: unknown): string {
+    hideModernVFileValue(file);
     const options = {
       ...((processor.data("settings") as Record<string, unknown> | null) ?? {}),
       extensions: [
@@ -82,7 +85,7 @@ function createMarkdownCompiler(
     return (tree as { type?: string }).type === "root"
       ? output
       : output.replace(/\n$/, "");
-  };
+  }
   return compiler as unknown as DendronProcessor["Compiler"];
 }
 
@@ -104,10 +107,12 @@ const initializeLegacyMarkdownVisitors = function (
 export const initializeLegacyMarkdownParser = function (
   this: DendronProcessor,
 ): DendronTransformer {
-  const Parser = this.Parser;
-  if (!Parser) {
-    return () => undefined;
+  if (!this.Parser) {
+    this.Parser =
+      this.parser ??
+      function LegacyParser() {};
   }
+  const Parser = this.Parser;
   Parser.prototype.inlineTokenizers ??= {};
   Parser.prototype.inlineMethods ??= ["link"];
 
@@ -233,7 +238,10 @@ const rehypeStringifyCompat = function (this: DendronProcessor): void {
   attachRehypeStringify.call(this);
   const modernCompiler = this.compiler;
   if (modernCompiler) {
-    this.Compiler = modernCompiler;
+    this.Compiler = function compiler(tree: Node, file: unknown): unknown {
+      hideModernVFileValue(file);
+      return modernCompiler(tree, file);
+    };
   }
 };
 
@@ -445,9 +453,10 @@ export class MDUtilsV5 {
   ): DendronProcessor {
     const errors: DendronError[] = [];
     opts = _.defaults(opts, { flavor: ProcFlavor.REGULAR });
-    let proc = (remark() as unknown as DendronProcessor)
+    let proc = (unified() as unknown as DendronProcessor)
       .use(remarkParse)
       .use(initializeLegacyMarkdownParser)
+      .use(initializeLegacyVFile)
       .use(initializeLegacyMarkdownVisitors);
     proc.data("toMarkdownExtensions", [
       { handlers: {} } satisfies LegacyMarkdownExtension,

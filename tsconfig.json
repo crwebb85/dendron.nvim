@@ -13,5 +13,9 @@
       "@dendronhq/plugin-core": ["./packages/plugin-core/out"],
       "@dendronhq/pods-core": ["./packages/pods-core/lib"]
     }
-  }
+  },
+  "exclude": [
+    "packages/nextjs-template/e2e",
+    "packages/nextjs-template/playwright.config.ts"
+  ]
 }
