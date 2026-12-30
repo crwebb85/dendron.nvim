@@ -116,7 +116,7 @@ export const initializeLegacyMarkdownParser = function (
   Parser.prototype.inlineTokenizers ??= {};
   Parser.prototype.inlineMethods ??= ["link"];
 
-  return (tree: Node): Node => {
+  return (tree: Node, file: unknown): Node => {
     visit(tree, "text", (node, _index, parent) => {
       if (!parent || !("value" in node) || typeof node.value !== "string") {
         return;
@@ -157,7 +157,14 @@ export const initializeLegacyMarkdownParser = function (
             eaten = token;
             return tokenNode;
           };
-          const tokenNode = tokenizer(eat, input);
+          eat.now = () => undefined;
+          const parserContext = {
+            file,
+            tokenizeInline: (text: string) => [
+              { type: "text", value: text } as Node & { value: string },
+            ],
+          };
+          const tokenNode = tokenizer.call(parserContext, eat, input);
           if (tokenNode && eaten.length > 0) {
             replacement = tokenNode;
             consumed = eaten.length;
