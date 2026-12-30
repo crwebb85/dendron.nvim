@@ -32,6 +32,8 @@ export type DendronProcessor = {
   attachers: unknown[];
   Parser: LegacyParser;
   Compiler: LegacyCompiler;
+  compiler?: (tree: Node, file?: unknown) => string;
+  data(): Record<string, unknown>;
   data(name: string): unknown;
   data(name: string, value: unknown): DendronProcessor;
   use(plugin: unknown, ...settings: unknown[]): DendronProcessor;

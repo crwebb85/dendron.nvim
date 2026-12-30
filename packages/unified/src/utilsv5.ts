@@ -19,6 +19,8 @@ import mermaid from "@dendronhq/remark-mermaid";
 import _ from "lodash";
 import link from "rehype-autolink-headings";
 import math from "remark-math";
+import toMarkdown from "mdast-util-to-markdown";
+import { toMarkdown as gfmTable } from "mdast-util-gfm-table";
 // @ts-ignore
 import variables from "remark-variables";
 // @ts-ignore
@@ -51,6 +53,107 @@ import path from "path";
 import type { Parent } from "unist";
 
 export { ProcFlavor };
+
+type LegacyMarkdownVisitor = (node: Node) => string;
+type LegacyMarkdownExtension = {
+  handlers: Record<string, LegacyMarkdownVisitor>;
+};
+
+function createMarkdownCompiler(
+  processor: DendronProcessor,
+): DendronProcessor["Compiler"] {
+  const compiler = (tree: Node): string => {
+    const options = {
+      ...((processor.data("settings") as Record<string, unknown> | null) ?? {}),
+      extensions: [
+        gfmTable(),
+        ...((processor.data("toMarkdownExtensions") as
+          | LegacyMarkdownExtension[]
+          | null) ?? []),
+      ],
+    } as NonNullable<Parameters<typeof toMarkdown>[1]>;
+    const output = toMarkdown(
+      tree as unknown as Parameters<typeof toMarkdown>[0],
+      options,
+    );
+    return (tree as { type?: string }).type === "root"
+      ? output
+      : output.replace(/\n$/, "");
+  };
+  return compiler as unknown as DendronProcessor["Compiler"];
+}
+
+const initializeLegacyMarkdownVisitors = function (
+  this: DendronProcessor,
+): void {
+  if (typeof this.Compiler !== "function") {
+    this.Compiler = createMarkdownCompiler(this);
+  }
+  if (!Object.prototype.hasOwnProperty.call(this.Compiler.prototype, "visitors")) {
+    Object.defineProperty(this.Compiler.prototype, "visitors", {
+      configurable: true,
+      value: {},
+      writable: true,
+    });
+  }
+};
+
+const configureLegacyMarkdownVisitors = function (
+  this: DendronProcessor,
+): void {
+  const visitors = this.Compiler.prototype.visitors;
+  if (!visitors) {
+    return;
+  }
+
+  const processor = this;
+  const handlers: Record<string, LegacyMarkdownVisitor> = {};
+  for (const [type, visitor] of Object.entries(visitors)) {
+    handlers[type] = function (this: unknown, node: Node): string {
+      const context =
+        this && typeof this === "object"
+          ? {
+              ...(this as Record<string, unknown>),
+              file:
+                (this as Record<string, unknown>).file ??
+                ({ data: processor.data() } as unknown),
+            }
+          : { file: { data: processor.data() } };
+      return (visitor as unknown as (this: unknown, node: Node) => string).call(
+        context,
+        node,
+      );
+    };
+  }
+  const extensions = this.data("toMarkdownExtensions") as
+    | LegacyMarkdownExtension[]
+    | null;
+  if (extensions?.[0]) {
+    Object.assign(extensions[0].handlers, handlers);
+  }
+  const settings = (this.data("settings") as Record<string, unknown> | null) ?? {};
+  this.data("settings", {
+    ...settings,
+    extensions: [
+      gfmTable(),
+      ...((this.data("toMarkdownExtensions") as
+        | LegacyMarkdownExtension[]
+        | null) ?? []),
+    ],
+  });
+  this.Compiler = createMarkdownCompiler(this);
+};
+
+const rehypeStringifyCompat = function (this: DendronProcessor): void {
+  const attachRehypeStringify = rehypeStringify as unknown as (
+    this: DendronProcessor,
+  ) => void;
+  attachRehypeStringify.call(this);
+  const modernCompiler = this.compiler;
+  if (modernCompiler) {
+    this.Compiler = modernCompiler;
+  }
+};
 
 /**
  * What mode a processor should run in
@@ -262,6 +365,11 @@ export class MDUtilsV5 {
     opts = _.defaults(opts, { flavor: ProcFlavor.REGULAR });
     let proc = (remark() as unknown as DendronProcessor)
       .use(remarkParse)
+      .use(initializeLegacyMarkdownVisitors);
+    proc.data("toMarkdownExtensions", [
+      { handlers: {} } satisfies LegacyMarkdownExtension,
+    ]);
+    proc = proc
       .use(frontmatterPlugin, ["yaml"])
       .use(abbrPlugin)
       .use({ settings: { listItemIndent: "one", fences: true, bullet: "-" } })
@@ -411,6 +519,7 @@ export class MDUtilsV5 {
       default:
         assertUnreachable(opts.mode);
     }
+    proc = proc.use(configureLegacyMarkdownVisitors);
     return proc;
   }
 
@@ -523,7 +632,7 @@ export class MDUtilsV5 {
       { mode: ProcMode.FULL, parseOnly: false, flavor: opts?.flavor },
       data,
     );
-    return proc.use(rehypeStringify);
+    return proc.use(rehypeStringifyCompat);
   }
 }
 

@@ -240,7 +240,7 @@ describe("GIVEN an ExternalConnectionManager class", () => {
         });
       };
 
-      expect(fn).rejects.toThrowError();
+      expect(fn).rejects.toThrow();
     });
   });
 

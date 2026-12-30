@@ -318,7 +318,7 @@ describe("GIVEN NextExport pod", () => {
           async ({ engine, vaults, wsRoot }) => {
             await expect(
               setupExport({ engine, wsRoot, vaults }),
-            ).rejects.toThrowError();
+            ).rejects.toThrow();
           },
           {
             expect,

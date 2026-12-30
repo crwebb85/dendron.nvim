@@ -1,4 +1,4 @@
-import type { Paragraph, Root, Text } from "mdast";
+import type { Content, Paragraph, Root, Text } from "mdast";
 import type { Parent } from "unist";
 import visit from "unist-util-visit";
 
@@ -7,7 +7,7 @@ type Abbreviation = {
   reference: string;
 };
 
-const definition = /^\*\[([^\]]+)\]:\s*(.+)$/;
+const definition = /^\*?\[([^\]]+)\]:\s*(.+)$/;
 
 export function abbrPlugin() {
   return function transformer(tree: Root) {
@@ -15,23 +15,25 @@ export function abbrPlugin() {
 
     visit(tree, "paragraph", (node: Paragraph, index, parent) => {
       if (!parent || index === undefined) return;
-      const value = node.children
-        .map((child) => {
-          if (child.type === "linkReference") {
-            return `[${child.label || child.identifier}]`;
-          }
-          return child.type === "text" ? child.value : "";
-        })
-        .join("");
-      const newline = value.indexOf("\n");
-      const match = definition.exec(
-        (newline === -1 ? value : value.slice(0, newline)).trim(),
-      );
-      if (!match) return;
-      abbreviations.set(match[1], { abbr: match[1], reference: match[2] });
-      const remainder = newline === -1 ? "" : value.slice(newline + 1).trim();
-      if (remainder) {
-        node.children = [{ type: "text", value: remainder }];
+      const lines = node.children
+        .map((child) => contentToText(child))
+        .join("")
+        .split("\n");
+      const remainder: string[] = [];
+      for (const line of lines) {
+        const match = definition.exec(line.trim());
+        if (match) {
+          abbreviations.set(match[1], {
+            abbr: match[1],
+            reference: match[2],
+          });
+        } else if (line.trim()) {
+          remainder.push(line);
+        }
+      }
+      if (abbreviations.size === 0) return;
+      if (remainder.length > 0) {
+        node.children = [{ type: "text", value: remainder.join("\n") }];
       } else {
         parent.children.splice(index, 1);
       }
@@ -41,6 +43,7 @@ export function abbrPlugin() {
 
     visit(tree, "text", (node: Text, index, parent: Parent | undefined) => {
       if (!parent || index === undefined || !node.value) return;
+      if (parent.type === "abbr") return;
       const names = [...abbreviations.keys()].map(escapeRegExp).join("|");
       const matcher = new RegExp(`(^|\\W)(${names})(?=\\W|$)`, "g");
       const parts: Array<Text | AbbreviationNode> = [];
@@ -84,6 +87,17 @@ type AbbreviationNode = {
     hProperties: { title: string };
   };
 };
+
+function contentToText(node: Content): string {
+  if (node.type === "text") return node.value;
+  if (node.type === "linkReference") {
+    return `[${node.label || node.identifier}]`;
+  }
+  if ("children" in node) {
+    return node.children.map((child) => contentToText(child)).join("");
+  }
+  return "";
+}
 
 function escapeRegExp(value: string) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
