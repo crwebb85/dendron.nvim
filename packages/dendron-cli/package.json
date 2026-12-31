@@ -45,14 +45,12 @@
     "gray-matter": "^4.0.2",
     "ora": "^10.0.0",
     "prompts": "^2.4.2",
-    "rsync": "^0.7.0",
     "ts-json-schema-generator": "^0.95.0",
     "vscode-languageserver": "^9.0.1",
     "vscode-languageserver-textdocument": "^1.0.16",
     "yargs": "^15.4.1"
   },
   "devDependencies": {
-    "@types/rsync": "^0.4.30",
     "@types/semver": "^7.3.8",
     "@types/yargs": "^15.0.5"
   }
