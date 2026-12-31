@@ -174,7 +174,7 @@ const commonConfig = {
 };
 
 module.exports = {
-  notify: true,
+  notify: false,
   notifyMode: "always",
   coverageDirectory: "coverage",
   coverageReporters: ["text", "clover"],

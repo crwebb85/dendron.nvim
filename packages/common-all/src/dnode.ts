@@ -1,7 +1,7 @@
 // @ts-ignore
 import matter from "gray-matter";
 import _ from "lodash";
-import minimatch from "minimatch";
+import { minimatch } from "minimatch";
 import path from "path";
 import title from "title";
 import { URI } from "vscode-uri";
@@ -1674,7 +1674,10 @@ export class SchemaUtils {
     const notePathClean = notePath.replace(/\./g, "/");
     let namespace = false;
     const match = _.find(schemas, (sc) => {
-      const pattern = SchemaUtils.getPatternRecursive(sc, schemaModule.schemas);
+      const pattern = SchemaUtils.getPatternRecursive(
+        sc,
+        schemaModule.schemas,
+      ).replace(/\+\(\[!\]\)/g, "+(?*)");
       if (sc?.data?.namespace && matchNamespace) {
         namespace = true;
         // current note is at the level of the namespace node.
