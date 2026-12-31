@@ -9,6 +9,7 @@ import {
 } from "@dendronhq/common-all";
 import _ from "lodash";
 import * as vscodeUriNamespace from "vscode-uri";
+import { PrismaClient } from "@prisma/client";
 
 const vscodeUri = (
   "default" in vscodeUriNamespace
@@ -16,16 +17,15 @@ const vscodeUri = (
     : vscodeUriNamespace
 ) as typeof vscodeUriNamespace;
 const { URI } = vscodeUri;
-// @ts-ignore
-import prismaShim from "./prisma-shim.cjs";
 
-const { loadPrisma } = prismaShim;
+type PrismaClientInstance = InstanceType<typeof PrismaClient>;
+type PrismaNoteCreateData = Parameters<
+  PrismaClientInstance["note"]["create"]
+>[0]["data"];
 
-type PrismaClient = any;
+let _prisma: PrismaClientInstance | undefined;
 
-let _prisma: PrismaClient | undefined;
-
-function getPrismaClient(): PrismaClient {
+function getPrismaClient(): PrismaClientInstance {
   if (_prisma === undefined) {
     throw Error("prisma client not initialized");
   }
@@ -47,7 +47,7 @@ export class SQLiteMetadataStore implements IDataStore<string, NotePropsMeta> {
     force,
   }: {
     wsRoot: string;
-    client?: PrismaClient;
+    client?: PrismaClientInstance;
     force?: boolean;
   }) {
     if (_prisma && (!force || client)) {
@@ -64,16 +64,14 @@ export class SQLiteMetadataStore implements IDataStore<string, NotePropsMeta> {
     this.status = "loading";
     // example uri: "DATABASE_URL="file://Users/kevinlin/code/dendron/local/notes.db""
     const dbUrl = URI.file(`${wsRoot}/metadata.db`);
-    loadPrisma().then(({ PrismaClient }: { PrismaClient: any }) => {
-      _prisma = new PrismaClient({
-        datasources: {
-          db: {
-            url: dbUrl.toString(),
-          },
+    _prisma = new PrismaClient({
+      datasources: {
+        db: {
+          url: dbUrl.toString(),
         },
-      });
-      this.status = "ready";
+      },
     });
+    this.status = "ready";
   }
 
   dispose() {}
@@ -99,7 +97,9 @@ export class SQLiteMetadataStore implements IDataStore<string, NotePropsMeta> {
 
   async write(key: string, data: NotePropsMeta) {
     try {
-      await getPrismaClient().note.create({ data });
+      await getPrismaClient().note.create({
+        data: data as unknown as PrismaNoteCreateData,
+      });
     } catch (err) {
       return {
         error: err as Error,

@@ -19,10 +19,10 @@
   ],
   "scripts": {
     "prebuild": "npm run clean && echo Using TypeScript && tsc --version",
-    "build": "npm run compile && npm run buildPrismaClient",
-    "buildCI": "npm run compile && npm run buildPrismaClient",
-    "buildPrismaClient": "npx prisma generate && node copyPrismaClient.js",
-    "clean": "rimraf lib && rimraf coverage && rimraf src/drivers/generated-prisma-client && rimraf tsconfig.build.tsbuildinfo",
+    "build": "npm run buildPrismaClient && npm run compile",
+    "buildCI": "npm run buildPrismaClient && npm run compile",
+    "buildPrismaClient": "npx prisma generate",
+    "clean": "rimraf lib && rimraf coverage && rimraf tsconfig.build.tsbuildinfo",
     "compile": "tsc -p tsconfig.build.json ",
     "prepublishOnly": "npm run build",
     "watch": "npm run compile -- --watch"

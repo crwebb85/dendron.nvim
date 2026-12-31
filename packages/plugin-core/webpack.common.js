@@ -29,7 +29,6 @@ const config = {
     },
     // see [[../packages/plugin-core/webpack-require-hack.js]] for more details
     /\.\/webpack-require-hack/,
-    /\.\/prisma-shim/,
     /\.\/sqlite3-binding/,
   ],
   resolve: {
