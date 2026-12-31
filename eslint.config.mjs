@@ -1,12 +1,13 @@
-const { globalIgnores } = require("eslint/config");
+import { globalIgnores } from "eslint/config";
+import globals from "globals";
+import tsParser from "@typescript-eslint/parser";
+import typescriptEslint from "@typescript-eslint/eslint-plugin";
+import eslintReact from "@eslint-react/eslint-plugin";
+import jest from "eslint-plugin-jest";
 
-const globals = require("globals");
-const tsParser = require("@typescript-eslint/parser");
-const typescriptEslint = require("@typescript-eslint/eslint-plugin");
-const jest = require("eslint-plugin-jest");
-
-module.exports = [
+export default [
   typescriptEslint.configs["flat/eslint-recommended"],
+  eslintReact.configs["recommended-typescript"],
   {
     files: ["**/*.{ts,tsx}"],
     settings: {
@@ -77,7 +78,9 @@ module.exports = [
       "function-paren-newline": "off",
       "brace-style": "off",
       "operator-linebreak": "off",
-      "import/no-extraneous-dependencies": "off",
+      "@eslint-react/no-missing-key": "warn",
+      "@eslint-react/no-nested-component-definitions": "warn",
+      "@eslint-react/static-components": "warn",
       "@typescript-eslint/explicit-function-return-type": "off",
       "@typescript-eslint/no-explicit-any": "warn",
       "@typescript-eslint/ban-ts-comment": [
@@ -102,18 +105,13 @@ module.exports = [
       "@typescript-eslint/no-use-before-define": "off",
       "no-shadow": "off",
       "@typescript-eslint/no-shadow": "off",
-      "import/order": "off",
-      "import/no-cycle": "off",
       "no-param-reassign": "off",
       "max-classes-per-file": "off",
       "spaced-comment": "off",
       "prefer-destructuring": "off",
       "no-useless-return": "off",
-      "import/prefer-default-export": "off",
       "no-underscore-dangle": "off",
       "class-methods-use-this": "off",
-      "import/no-unresolved": "off",
-      "import/extensions": "off",
     },
   },
   globalIgnores([
