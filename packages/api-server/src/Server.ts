@@ -1,4 +1,8 @@
-import { error2PlainObject, StatusCodes } from "@dendronhq/common-all";
+import {
+  error2PlainObject,
+  StatusCodes,
+  stringifyQuery,
+} from "@dendronhq/common-all";
 import { findInParent } from "@dendronhq/common-server";
 import cors from "cors";
 import express, {
@@ -10,7 +14,6 @@ import asyncHandler from "express-async-handler";
 import fs from "fs-extra";
 import morgan from "morgan";
 import path from "path";
-import querystring from "querystring";
 import { getLogger } from "./core.js";
 import { GoogleAuthController } from "./modules/oauth.js";
 import { baseRouter } from "./routes/index.js";
@@ -69,7 +72,7 @@ export function appModule({
         "/vscode" +
         req.path.replace(/.html/, "") +
         "?" +
-        querystring.stringify(req.query as any);
+        stringifyQuery(req.query as Record<string, any>);
       logger.info({ ctx, msg: "redirecting", redirectUrl });
       return res.redirect(redirectUrl);
     });

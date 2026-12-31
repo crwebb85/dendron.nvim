@@ -3,7 +3,6 @@ import _ from "lodash";
 import { minimatch } from "minimatch";
 import path from "path";
 import normalizePath from "normalize-path";
-import querystring from "querystring";
 import semver from "semver";
 import type { Result } from "neverthrow";
 import { DateTime, LruCache, type NotePropsMeta, VaultUtils } from "../index.js";
@@ -64,13 +63,34 @@ export * from "./lookup.js";
 export * from "./publishUtils.js";
 export * from "./vscode-utils.js";
 
+export type QueryParamValue =
+  | string
+  | number
+  | boolean
+  | null
+  | undefined
+  | readonly (string | number | boolean | null | undefined)[];
+
+export const stringifyQuery = (
+  params: Record<string, QueryParamValue>,
+): string => {
+  const searchParams = new URLSearchParams();
+  Object.entries(params).forEach(([key, value]) => {
+    const values = Array.isArray(value) ? value : [value];
+    values.forEach((item) => {
+      searchParams.append(key, item == null ? "" : String(item));
+    });
+  });
+  return searchParams.toString();
+};
+
 /**
  * Dendron utilities
  */
 export class DUtils {
   static minimatch = minimatch;
   static semver = semver;
-  static querystring = querystring;
+  static querystring = { stringify: stringifyQuery };
 }
 
 export const getSlugger = () => {
