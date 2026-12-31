@@ -1,20 +1,12 @@
-const { defineConfig, globalIgnores } = require("eslint/config");
+const { globalIgnores } = require("eslint/config");
 
 const globals = require("globals");
 const tsParser = require("@typescript-eslint/parser");
 const typescriptEslint = require("@typescript-eslint/eslint-plugin");
 const jest = require("eslint-plugin-jest");
-const js = require("@eslint/js");
 
-const { FlatCompat } = require("@eslint/eslintrc");
-
-const compat = new FlatCompat({
-  baseDirectory: __dirname,
-  recommendedConfig: js.configs.recommended,
-  allConfig: js.configs.all,
-});
-
-module.exports = defineConfig([
+module.exports = [
+  typescriptEslint.configs["flat/eslint-recommended"],
   {
     files: ["**/*.{ts,tsx}"],
     settings: {
@@ -34,11 +26,6 @@ module.exports = defineConfig([
       parser: tsParser,
       parserOptions: {},
     },
-
-    extends: compat.extends(
-      "plugin:react/recommended",
-      "plugin:@typescript-eslint/eslint-recommended",
-    ),
 
     plugins: {
       "@typescript-eslint": typescriptEslint,
@@ -117,42 +104,6 @@ module.exports = defineConfig([
       "@typescript-eslint/no-shadow": "off",
       "import/order": "off",
       "import/no-cycle": "off",
-      "react/prop-types": "off",
-      "react-hooks/exhaustive-deps": "off",
-      "react/react-in-jsx-scope": "off",
-
-      "react/jsx-filename-extension": [
-        1,
-        {
-          extensions: [".js", ".jsx", ".ts", ".tsx"],
-        },
-      ],
-
-      "react/destructuring-assignment": "off",
-      "react/jsx-curly-newline": "off",
-      "react/jsx-props-no-spreading": "off",
-      "react/jsx-indent": "off",
-      "react/jsx-indent-props": "off",
-      "react/static-property-placement": "off",
-      "react/prefer-stateless-function": "off",
-      "react/no-did-update-set-state": "off",
-
-      "react/sort-comp": [
-        1,
-        {
-          order: [
-            "static-methods",
-            "instance-variables",
-            "lifecycle",
-            "/^on.+$/",
-            "everything-else",
-            "render",
-          ],
-        },
-      ],
-
-      "react/require-default-props": "off",
-      "react/no-array-index-key": "off",
       "no-param-reassign": "off",
       "max-classes-per-file": "off",
       "spaced-comment": "off",
@@ -174,8 +125,9 @@ module.exports = defineConfig([
     "**/build/**/*",
     "**/coverage/**/*",
     "**/.next/**/*",
+    "**/.vscode-test/**/*",
     "**/*/.min.js",
     "packages/engine-server/src/drivers/generated-prisma-client/",
     "packages/engine-server/src/generated-prisma-client/",
   ]),
-]);
+];
